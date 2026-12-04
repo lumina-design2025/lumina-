@@ -1,0 +1,153 @@
+{
+  "exam_title": "CVS Pathology - Rheumatic Fever Exam",
+  "source_file": "16. CVS PATHO- RH FEVER.pdf",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "difficulty": "Easy",
+      "question": "Which microorganism initiates the upper respiratory tract infection that predisposes individuals to Rheumatic Fever?",
+      "options": {
+        "A": "Staphylococcus aureus",
+        "B": "Group A beta-hemolytic Streptococci",
+        "C": "Streptococcus viridans",
+        "D": "Streptococcus pneumoniae",
+        "E": "Group B beta-hemolytic Streptococci"
+      },
+      "correct_answer": "B",
+      "explanation": "Rheumatic fever is triggered by an upper respiratory tract infection (such as pharyngitis or tonsillitis) caused specifically by rheumatogenic Group A beta-hemolytic Streptococci."
+    },
+    {
+      "question_number": 2,
+      "difficulty": "Easy",
+      "question": "What is the pathognomonic microscopic lesion found within the myocardial interstitium during the acute phase of Rheumatic Myocarditis?",
+      "options": {
+        "A": "Mac Callum's patch",
+        "B": "Milk spots",
+        "C": "Aschoff body",
+        "D": "Erythema marginatum",
+        "E": "Buttonhole stenosis"
+      },
+      "correct_answer": "C",
+      "explanation": "Aschoff bodies (or nodules) are pathognomonic paravascular lesions in the myocardium during acute rheumatic myocarditis, characterized by central fibrinoid necrosis surrounded by lymphocytes, histiocytes, and Aschoff/Anitschkow cells."
+    },
+    {
+      "question_number": 3,
+      "difficulty": "Medium",
+      "question": "Which of the following statements accurately describes the chronic phase of Rheumatic Fever?",
+      "options": {
+        "A": "It commonly leads to permanent joint deformities in large joints.",
+        "B": "It affects only the heart, while all extracardiac lesions resolve completely without chronicity.",
+        "C": "It typically manifests clinically within 2 to 5 weeks after the initial pharyngitis.",
+        "D": "Sydenham chorea becomes irreversible due to permanent basal ganglia necrosis.",
+        "E": "Subcutaneous nodules persist permanently and calcify over bony prominences."
+      },
+      "correct_answer": "B",
+      "explanation": "In rheumatic fever, all extracardiac manifestations (arthritis, chorea, skin lesions) resolve completely without chronic sequelae; chronic disease involves the heart exclusively, primarily causing valvular fibrosis."
+    },
+    {
+      "question_number": 4,
+      "difficulty": "Medium",
+      "question": "In acute rheumatic endocarditis, where are the small (1–3 mm), firmly adherent vegetations characteristically located?",
+      "options": {
+        "A": "Along the lines of contact (closure) of the swollen valve cusps",
+        "B": "On the ventricular surface of the mitral and tricuspid valves",
+        "C": "On the atrial surface of the aortic and pulmonary valves",
+        "D": "Exclusively on the chordae tendineae and papillary muscles",
+        "E": "Scattered diffusely across the anterior wall of the right atrium"
+      },
+      "correct_answer": "A",
+      "explanation": "Swollen valve cusps rub against each other, causing endothelial damage and thrombus (vegetation) formation along the lines of closure—specifically on the atrial surface of AV valves and ventricular surface of semilunar valves."
+    },
+    {
+      "question_number": 5,
+      "difficulty": "Medium",
+      "question": "Which morphological feature is characteristic of acute rheumatic pericarditis?",
+      "options": {
+        "A": "Whitish fibrotic 'milk spots' on the epicardial surface",
+        "B": "Adherent mediastino-pericarditis",
+        "C": "Serofibrinous exudate giving a 'bread and butter' appearance",
+        "D": "Extensive purulent effusion with bacterial colonies",
+        "E": "Calcific constriction of the parietal pericardium"
+      },
+      "correct_answer": "C",
+      "explanation": "Acute rheumatic pericarditis features dry serofibrinous inflammation where fibrin deposits between the visceral and parietal layers produce a classic 'bread and butter' appearance; milk spots and adhesions belong to the chronic phase."
+    },
+    {
+      "question_number": 6,
+      "difficulty": "Hard",
+      "question": "Regarding cardiac valve involvement in Rheumatic Heart Disease, what is the relative frequency of left-sided valve affection?",
+      "options": {
+        "A": "Aortic valve alone: 75%; Mitral & Aortic together: 25%",
+        "B": "Mitral valve alone: 75%; Mitral & Aortic together: 25%",
+        "C": "Mitral valve alone: 50%; Tricuspid & Pulmonary together: 50%",
+        "D": "Mitral & Aortic together: 75%; Mitral valve alone: 25%",
+        "E": "Aortic valve alone: 60%; Mitral valve alone: 40%"
+      },
+      "correct_answer": "B",
+      "explanation": "Left-sided valves are most frequently affected in rheumatic endocarditis, with the mitral valve involved alone in 75% of cases and combined mitral and aortic valve involvement accounting for 25%."
+    },
+    {
+      "question_number": 7,
+      "difficulty": "Hard",
+      "question": "Which combination accurately matches the chronic valvular lesion in Chronic Rheumatic Valvulitis with its underlying structural mechanism?",
+      "options": {
+        "A": "Valve incompetence — bridging fibrosis across the valve commissures",
+        "B": "Valve stenosis — retraction and shortening of the fibrotic cusps",
+        "C": "Valve stenosis — bridging fibrosis across the commissures leading to a 'fish-mouth' orifice",
+        "D": "Mac Callum's patch — fibrous organization of vegetations on the anterior mitral leaflet",
+        "E": "Double valve lesion — rupture of the infarcted papillary muscle"
+      },
+      "correct_answer": "C",
+      "explanation": "Bridging fibrosis across the commissures fuses the cusps together and narrows the orifice into a 'fish-mouth' or 'buttonhole' stenosis, whereas fibrous retraction of the cusps causes valve incompetence."
+    },
+    {
+      "question_number": 8,
+      "difficulty": "Hard",
+      "question": "Which statement best differentiates Anitschkow (caterpillar) cells and subcutaneous rheumatic nodules in Rheumatic Fever?",
+      "options": {
+        "A": "Anitschkow cells are multinucleated myocardial muscle cells, while subcutaneous nodules consist purely of neutrophils.",
+        "B": "Aschoff cells (including Anitschkow cells) are of histiocytic origin, and subcutaneous nodules share a microscopic structure similar to Aschoff bodies.",
+        "C": "Subcutaneous nodules measure 1–2 mm and occur in the myocardium, whereas Aschoff bodies measure 2–20 mm over bony prominences.",
+        "D": "Anitschkow cells appear only in the chronic scarring phase, while subcutaneous nodules cause permanent skin ulceration.",
+        "E": "Subcutaneous nodules are composed of bacterial granulomas, whereas Aschoff bodies contain live streptococci."
+      },
+      "correct_answer": "B",
+      "explanation": "Aschoff and Anitschkow (caterpillar) cells are large mononuclear or multinucleated cells derived from histiocytes, and extracardiac subcutaneous nodules (2–20 mm over bony prominences) closely resemble Aschoff bodies microscopically."
+    },
+    {
+      "question_number": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 10-year-old child presents with migratory polyarthritis, fever, and involuntary jerky movements 3 weeks after untreated tonsillitis. Blood cultures and joint aspirate cultures are completely negative for bacteria. Which immunological mechanism best explains the tissue damage in this patient?",
+      "options": {
+        "A": "Direct hematogenous invasion and toxin release by Streptococcus viridans within the synovium and basal ganglia",
+        "B": "Antibodies directed against streptococcal M protein cross-reacting with immunologically identical human connective tissue glycoproteins and muscle sarcolemma",
+        "C": "IgE-mediated immediate mast cell degranulation triggered by streptococcal exotoxins in the myocardium",
+        "D": "Primary immune complex deposition restricted exclusively to the right-sided cardiac valves",
+        "E": "Delayed-type hypersensitivity caused by persistent intracellular streptococci surviving inside cardiac myocytes"
+      },
+      "correct_answer": "B",
+      "explanation": "Because bacteria are absent from both blood and lesions after the 2–5 week latent period, rheumatic fever is an autoimmune disease driven by antigenic similarity (cross-reactivity between anti-M protein antibodies and human connective tissue/sarcolemma) and altered antigenicity."
+    },
+    {
+      "question_number": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 32-year-old patient with a childhood history of recurrent rheumatic fever develops progressive dyspnea and heart failure. Autopsy reveals a thickened, fibrotic white plaque on the posterior wall of the left atrium and severe mitral stenosis. What is the pathological link between the patient's recurrent throat infections and these chronic findings?",
+      "options": {
+        "A": "Each recurrent streptococcal URTI triggered cumulative episodes of pancarditis, causing healing of mural Aschoff bodies into Mac Callum's patch and commissural fibrosis of the mitral valve.",
+        "B": "Chronic persistent streptococcal bacteremia directly eroded the posterior left atrial endocardium and calcified the normal valve cusps.",
+        "C": "Acute fulminant myocarditis during childhood directly transformed into subacute infective endocarditis without any latent period.",
+        "D": "Unresolved migratory arthritis spread hematogenously to the left atrium, forming fibrous adhesions with the mediastinum.",
+        "E": "Repeated antigenic cross-reactivity selectively destroyed right ventricular myocardium, leading to secondary left atrial endocardial scarring."
+      },
+      "correct_answer": "A",
+      "explanation": "Recurrent URTIs with rheumatogenic streptococci cause repeated attacks of rheumatic carditis and cumulative cardiac damage: acute mural Aschoff bodies on the posterior left atrial wall heal into Mac Callum's patch, while valvular inflammation organizes into severe fibrotic stenosis that precipitates heart failure years to decades later."
+    }
+  ]
+}

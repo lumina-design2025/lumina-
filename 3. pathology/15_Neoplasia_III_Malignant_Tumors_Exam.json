@@ -1,0 +1,153 @@
+{
+  "exam_title": "Neoplasia (III) - Malignant Epithelial and Mesenchymal Tumors Exam",
+  "source_file": "15. MALIGNANT TUMORS MINE TABLED (1).pdf",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "difficulty": "Easy",
+      "question": "Which term refers to a locally malignant tumor arising from the basal layer of the skin epidermis that almost never metastasizes to distant sites?",
+      "options": {
+        "A": "Squamous cell carcinoma",
+        "B": "Basal cell carcinoma (Rodent ulcer)",
+        "C": "Transitional cell carcinoma",
+        "D": "Melanocarcinoma",
+        "E": "Fibrosarcoma"
+      },
+      "correct_answer": "B",
+      "explanation": "Basal cell carcinoma (rodent ulcer) arises from the basal layer of the epidermis on sun-exposed skin, spreads locally, and exhibits no distant spread unless it undergoes malignant transformation into basosquamous or squamous cell carcinoma."
+    },
+    {
+      "question_number": 2,
+      "difficulty": "Easy",
+      "question": "Which malignant mesenchymal tumor originates from smooth muscle and occurs most commonly in the uterus and gastrointestinal tract?",
+      "options": {
+        "A": "Rhabdomyosarcoma",
+        "B": "Liposarcoma",
+        "C": "Leiomyosarcoma",
+        "D": "Chondrosarcoma",
+        "E": "Angiosarcoma"
+      },
+      "correct_answer": "C",
+      "explanation": "Leiomyosarcoma is a malignant tumor of smooth muscle that arises most commonly in the uterus and GIT, showing malignant spindle cells with cytoplasmic actin."
+    },
+    {
+      "question_number": 3,
+      "difficulty": "Medium",
+      "question": "How is a well-differentiated Squamous Cell Carcinoma classified according to Broder's grading system?",
+      "options": {
+        "A": "Grade I: 75–100% of the tumor consists of cell nests",
+        "B": "Grade II: 75–100% of the tumor consists of cell nests",
+        "C": "Grade III: 50–75% of the tumor consists of cell nests",
+        "D": "Grade IV: 25–50% of the tumor consists of cell nests",
+        "E": "Grade I: 0–25% of the tumor consists of cell nests"
+      },
+      "correct_answer": "A",
+      "explanation": "Broder's grading evaluates the proportion of keratinized epithelial cell nests: Grade I is 75–100%, Grade II is 50–75%, Grade III is 25–50%, and Grade IV is 0–25%."
+    },
+    {
+      "question_number": 4,
+      "difficulty": "Medium",
+      "question": "Which feature distinguishes Papillary Transitional Cell Carcinoma (TCC) from Non-papillary TCC?",
+      "options": {
+        "A": "Papillary TCC forms solid invasive groups and carries a worse prognosis.",
+        "B": "Papillary TCC consists of malignant transitional cells (>6 layers) overlying vascular connective tissue cores and has a better prognosis.",
+        "C": "Papillary TCC occurs exclusively in the skin and oral mucosa.",
+        "D": "Non-papillary TCC never spreads by lymphatics or transluminal implantation.",
+        "E": "Papillary TCC lacks any connective tissue core and always invades deeply."
+      },
+      "correct_answer": "B",
+      "explanation": "Papillary TCC features >6 layers of malignant transitional cells covering vascular CT cores; it invades less deeply than solid non-papillary TCC and therefore carries a better prognosis."
+    },
+    {
+      "question_number": 5,
+      "difficulty": "Medium",
+      "question": "Which combination accurately characterizes Scirrhous Carcinoma compared to Medullary Carcinoma (subtypes of Carcinoma Simplex)?",
+      "options": {
+        "A": "Many tumor cells, minimal stroma, soft brain-like consistency, rapid growth",
+        "B": "Few tumor cells, abundant desmoplastic fibrous stroma, stony-hard consistency, slower growth",
+        "C": "Abundant extracellular mucin pools surrounding malignant acini",
+        "D": "Intracytoplasmic mucin pushing the nucleus to the periphery",
+        "E": "Well-formed keratin pearls with peripheral palisading"
+      },
+      "correct_answer": "B",
+      "explanation": "Scirrhous carcinoma has few malignant cells embedded in abundant desmoplastic fibrous stroma, giving it a stony-hard consistency and slower growth, whereas medullary carcinoma has many cells, little stroma, and a soft brain-like consistency."
+    },
+    {
+      "question_number": 6,
+      "difficulty": "Hard",
+      "question": "Which microscopic feature differentiates Mucinous (Colloid) Carcinoma from Signet Ring Cell Carcinoma?",
+      "options": {
+        "A": "Mucinous carcinoma shows intracytoplasmic mucin displacing nuclei eccentrically, whereas signet ring cell carcinoma shows extracellular mucin pools.",
+        "B": "Mucinous carcinoma shows abundant extracellular pale pools of mucin around malignant acini, whereas signet ring cell carcinoma shows intracytoplasmic mucin pushing nuclei eccentrically with no acinar differentiation.",
+        "C": "Signet ring cell carcinoma has well-formed malignant acini and an excellent prognosis, whereas mucinous carcinoma lacks acini.",
+        "D": "Mucinous carcinoma arises exclusively from stratified squamous epithelium, whereas signet ring cell carcinoma arises from mesenchyme.",
+        "E": "Signet ring cell carcinoma is a subtype of carcinoma simplex that produces zero mucin."
+      },
+      "correct_answer": "B",
+      "explanation": "Both are mucin-secreting adenocarcinomas, but mucinous (colloid) carcinoma secretes abundant extracellular mucin around acini, while signet ring cell carcinoma retains mucin intracellularly (pushing the nucleus to the periphery), lacks acinar differentiation, and has a poor prognosis."
+    },
+    {
+      "question_number": 7,
+      "difficulty": "Hard",
+      "question": "Which of the following correctly pairs a type of Rhabdomyosarcoma with its typical age group, site, or histological feature?",
+      "options": {
+        "A": "Embryonal rhabdomyosarcoma (Sarcoma botryoides) — occurs in adults in deep intermuscular septa with abundant collagen",
+        "B": "Pleomorphic rhabdomyosarcoma — occurs in children in the urinary bladder and vagina as small spindle cells in a myxoid matrix",
+        "C": "Pleomorphic rhabdomyosarcoma — occurs in adults in soft tissue/intermuscular septa with tadpole, racquet-shaped, or strap cells showing cross-striations",
+        "D": "Alveolar rhabdomyosarcoma — composed purely of mature adipocytes with peripheral nuclei",
+        "E": "Embryonal rhabdomyosarcoma — characterized by extracellular mucin lakes and keratin pearls"
+      },
+      "correct_answer": "C",
+      "explanation": "Pleomorphic rhabdomyosarcoma affects adults in intermuscular septa/soft tissue and shows highly pleomorphic cells (tadpole, racquet, strap cells) with cytoplasmic cross-striations, whereas embryonal rhabdomyosarcoma (sarcoma botryoides) occurs in children (UB, cervix, vagina)."
+    },
+    {
+      "question_number": 8,
+      "difficulty": "Hard",
+      "question": "How do well-differentiated Liposarcoma and well-differentiated Fibrosarcoma compare microscopically and clinically?",
+      "options": {
+        "A": "Both spread primarily via early lymphatic invasion and carry a worse prognosis than undifferentiated forms.",
+        "B": "Well-differentiated liposarcoma shows abundant intracytoplasmic fat (lipoblastic differentiation), well-differentiated fibrosarcoma shows abundant collagenous stroma between spindle cells, and both spread slowly via direct and blood routes.",
+        "C": "Well-differentiated fibrosarcoma shows myxoid lipoblasts, while well-differentiated liposarcoma shows dense osteoid.",
+        "D": "Both are carcinomas of glandular origin that exhibit transcoelomic spread.",
+        "E": "Well-differentiated liposarcoma lacks fat vacuoles, while well-differentiated fibrosarcoma lacks collagen."
+      },
+      "correct_answer": "B",
+      "explanation": "Both are sarcomas spreading via direct and hematogenous (blood) routes with slower spread and better prognosis in well-differentiated forms; liposarcoma shows lipoblastic fat differentiation while fibrosarcoma shows spindle cells separated by abundant collagen."
+    },
+    {
+      "question_number": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A biopsy of a facial skin ulcer located above a line drawn from the angle of the mouth to the ear lobule demonstrates raised, inverted (rolled-in), beaded edges. Histopathology reveals dermal masses of malignant epithelial cells with peripheral palisading columnar basal cells and central polyhedral cells, without keratin pearls. Which clinical behavior is expected for this lesion?",
+      "options": {
+        "A": "Early metastasis to regional cervical lymph nodes followed by hematogenous spread to the lungs",
+        "B": "Slow local tissue destruction without distant metastasis, unless it undergoes squamous/basosquamous differentiation",
+        "C": "Rapid transcoelomic dissemination across serous cavities",
+        "D": "Spontaneous regression following topical antibiotic therapy",
+        "E": "Immediate hematogenous dissemination via sinusoidal invasion characteristic of sarcomas"
+      },
+      "correct_answer": "B",
+      "explanation": "The anatomical location (upper face above the mouth-to-earlobe line), rolled-in beaded ulcer edges, and peripheral palisading basaloid nests without keratin pearls identify Basal Cell Carcinoma (rodent ulcer), which spreads locally and does not metastasize distantly unless basosquamous/squamous change occurs."
+    },
+    {
+      "question_number": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A patient with chronic Bilharzial cystitis develops an irregular ulcerating bladder mass with raised everted edges and an indurated base. Histological examination shows invasive nests of malignant cells exhibiting peripheral basal cells, prickle cells, and central keratin formation infiltrating the submucosa. Which pathological sequence best accounts for this tumor?",
+      "options": {
+        "A": "Direct malignant transformation of normal urinary bladder transitional epithelium into papillary urothelial carcinoma",
+        "B": "Chronic irritation from Bilharzial cystitis induced squamous metaplasia of the bladder mucosa, which subsequently progressed to invasive Squamous Cell Carcinoma",
+        "C": "Ectopic glandular mucosa in the bladder underwent malignant transformation into mucinous colloid carcinoma",
+        "D": "Submucosal smooth muscle cells underwent malignant change into leiomyosarcoma",
+        "E": "Undifferentiated mesenchymal cells in the bladder wall formed a botryoid embryonal rhabdomyosarcoma"
+      },
+      "correct_answer": "B",
+      "explanation": "Although the urinary bladder is normally lined by transitional epithelium, chronic Bilharzial cystitis induces squamous metaplasia, which predisposes to invasive Squamous Cell Carcinoma characterized grossly by an everted-edge ulcer and microscopically by keratinized cell nests."
+    }
+  ]
+}
