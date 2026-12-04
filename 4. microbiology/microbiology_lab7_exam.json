@@ -1,0 +1,142 @@
+{
+  "exam_title": "General Microbiology Lab Exam (Lab 7: Principles and uses of Microbiological Instruments)",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order_thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "easy",
+      "question": "Which laboratory instrument is used to magnify microorganisms in order to observe bacterial morphology and motility?",
+      "options": {
+        "A": "Spectrophotometer",
+        "B": "Microscope",
+        "C": "Autoclave",
+        "D": "Centrifuge"
+      },
+      "correct_answer": "B",
+      "explanation": "A microscope magnifies microorganisms to observe morphology, motility, and stained/fluorescent cells."
+    },
+    {
+      "id": 2,
+      "difficulty": "easy",
+      "question": "What is the primary function of a pH meter in the microbiology laboratory?",
+      "options": {
+        "A": "To purify water through distillation",
+        "B": "To separate cells from liquid media",
+        "C": "To measure the acidity or alkalinity of aqueous solutions",
+        "D": "To count viable bacterial colonies on agar plates"
+      },
+      "correct_answer": "C",
+      "explanation": "A pH meter measures the acidity or alkalinity of aqueous solutions."
+    },
+    {
+      "id": 3,
+      "difficulty": "medium",
+      "question": "Which of the following correctly describes the path and manipulation of light in a compound microscope before reaching the viewer's eye?",
+      "options": {
+        "A": "Light passes through the specimen -> Objective lens focuses light -> Condenser magnifies the image -> Eyepiece further magnifies it",
+        "B": "Condenser focuses light onto the specimen -> Light passes through the specimen -> Objective lens magnifies the specimen -> Eyepiece further magnifies the image",
+        "C": "Illuminator magnifies the specimen -> Diaphragm focuses light -> Eyepiece magnifies the specimen -> Objective lens projects it",
+        "D": "Eyepiece focuses light onto the specimen -> Condenser magnifies it -> Objective lens adjusts brightness"
+      },
+      "correct_answer": "B",
+      "explanation": "Light is focused onto the specimen by the condenser, passes through the specimen, is magnified by the objective lens, and further magnified by the ocular lens (eyepiece)."
+    },
+    {
+      "id": 4,
+      "difficulty": "medium",
+      "question": "How does a magnetic stirrer achieve continuous mixing of a liquid sample?",
+      "options": {
+        "A": "By vibrating a rubber cup at high speeds when a tube is pressed against it",
+        "B": "By using mechanical blades to break down solid tissues into suspensions",
+        "C": "By using a rotating magnetic field to drive a magnetic stirring bar inside the liquid",
+        "D": "By oscillating a platform holding multiple Erlenmeyer flasks"
+      },
+      "correct_answer": "C",
+      "explanation": "A magnetic stirrer uses a rotating magnetic field to spin a stir bar inside the container."
+    },
+    {
+      "id": 5,
+      "difficulty": "medium",
+      "question": "Why are disposable polypropylene tips used with a micropipette?",
+      "options": {
+        "A": "To withstand high dry-heat sterilization temperatures",
+        "B": "To reduce the possibility of cross-contamination when transferring small liquid volumes",
+        "C": "To counteract the weight of liquids using electromagnetic force",
+        "D": "To prevent air currents and dust from interfering with measurements"
+      },
+      "correct_answer": "B",
+      "explanation": "Disposable polypropylene tips prevent cross-contamination between different liquid samples."
+    },
+    {
+      "id": 6,
+      "difficulty": "hard",
+      "question": "What is the fundamental difference in the sterilization mechanism between an Autoclave and a Hot Air Oven?",
+      "options": {
+        "A": "An autoclave uses dry heat for heat-tolerant materials, whereas a hot air oven uses pressurized steam.",
+        "B": "An autoclave relies on steam, pressure, temperature, and exposure time, whereas a hot air oven sterilizes using dry heat for materials that tolerate high temperatures without melting or catching fire.",
+        "C": "An autoclave sterilizes via HEPA-filtered uniform airflow, whereas a hot air oven uses open gas flames.",
+        "D": "An autoclave is restricted to sterilizing inoculating loops, whereas a hot air oven sterilizes liquid culture media."
+      },
+      "correct_answer": "B",
+      "explanation": "Autoclaves use moist heat (steam under pressure), while Hot Air Ovens use dry heat for heat-resistant items."
+    },
+    {
+      "id": 7,
+      "difficulty": "hard",
+      "question": "In SDS-PAGE, what is the specific role of Sodium Dodecyl Sulfate (SDS) during the separation of proteins?",
+      "options": {
+        "A": "It creates a pH gradient that stops proteins at their isoelectric point.",
+        "B": "It cross-links the polyacrylamide gel to create smaller pores for DNA fragments.",
+        "C": "It denatures proteins and imparts a broadly similar charge-to-mass ratio, allowing separation primarily based on molecular weight.",
+        "D": "It stains the proteins so they can be visualized under fluorescent light."
+      },
+      "correct_answer": "C",
+      "explanation": "SDS denatures proteins and coats them with a uniform negative charge-to-mass ratio so they separate strictly by size/molecular weight."
+    },
+    {
+      "id": 8,
+      "difficulty": "hard",
+      "question": "Which statement accurately describes the operational principle of a Rotary Evaporator (Rotavapor)?",
+      "options": {
+        "A": "It increases atmospheric pressure inside a rotary flask to boil off aqueous solutions at high temperatures.",
+        "B": "It uses a vacuum pump to reduce pressure, allowing efficient removal of solvents at lower temperatures while a condenser cools the vapor back into liquid in a receiving flask.",
+        "C": "It uses centrifugal force to separate solvents from solutes based on particle density.",
+        "D": "It passes filtered air in a uniform direction to evaporate solvents without airborne contamination."
+      },
+      "correct_answer": "B",
+      "explanation": "A rotary evaporator lowers pressure via a vacuum pump to evaporate solvents gently, then condenses the vapor into a receiving flask."
+    },
+    {
+      "id": 9,
+      "difficulty": "higher_order_thinking",
+      "question": "A researcher needs to cultivate an obligate aerobic bacterium in a liquid broth medium to achieve maximum cell density. Comparing a standard Incubator, a Water Bath, and a Shaking Incubator, which instrument is the most appropriate choice and why?",
+      "options": {
+        "A": "A Water Bath, because water conducts heat faster than air and prevents evaporation of the broth.",
+        "B": "A standard Incubator, because maintaining static humidity is essential for aerobic bacteria to settle at the bottom.",
+        "C": "A Shaking Incubator, because it maintains controlled temperature conditions while providing continuous agitation to improve mixing and oxygen transfer throughout the liquid medium.",
+        "D": "A BOD Incubator, because it measures the exact amount of oxygen consumed without allowing new oxygen to enter the flask."
+      },
+      "correct_answer": "C",
+      "explanation": "Obligate aerobes require oxygen; a shaking incubator provides both temperature control and continuous agitation to enhance oxygen transfer in liquid media."
+    },
+    {
+      "id": 10,
+      "difficulty": "higher_order_thinking",
+      "question": "During a gel electrophoresis run, a student loads a mixture of linear DNA fragments (ranging from 100 bp to 5,000 bp) into the sample wells and turns on the power supply. After 45 minutes, no bands have migrated into the gel, and the buffer shows no bubbles. Upon inspection, the student notices the sample wells were placed near the Anode (+) instead of the Cathode (-), and the polarity was reversed. What actually happened to the DNA samples?",
+      "options": {
+        "A": "The negatively charged DNA fragments migrated backward out of the wells toward the nearby Anode (+) and into the electrophoresis buffer.",
+        "B": "The positively charged DNA fragments were repelled by the Anode (+) and remained trapped inside the wells.",
+        "C": "The larger 5,000 bp fragments migrated faster than the 100 bp fragments toward the Cathode (-).",
+        "D": "The DNA denatured into single strands due to the reversed electric field and became invisible."
+      },
+      "correct_answer": "A",
+      "explanation": "Because DNA is negatively charged, it always migrates from the Cathode (-) toward the Anode (+). Placing the wells next to the Anode (+) caused the DNA to run backward out of the gel into the surrounding buffer."
+    }
+  ]
+}
