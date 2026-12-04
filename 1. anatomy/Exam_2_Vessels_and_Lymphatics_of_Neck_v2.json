@@ -1,0 +1,153 @@
+{
+  "exam_title": "Vessels and Lymphatics of the Neck",
+  "lecturer": "Dr. Rasha Abdelaziz Abd Ellatif",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order_thinking": 2
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "difficulty": "Easy",
+      "question": "From which vessel does the right common carotid artery originate?",
+      "options": {
+        "A": "Arch of the aorta",
+        "B": "Right subclavian artery",
+        "C": "Innominate (brachiocephalic) artery",
+        "D": "Internal thoracic artery",
+        "E": "Thyrocervical trunk"
+      },
+      "correct_answer": "C",
+      "explanation": "On the right side, the common carotid artery arises from the innominate artery, whereas on the left side it arises directly from the arch of the aorta."
+    },
+    {
+      "question_number": 2,
+      "difficulty": "Easy",
+      "question": "Which two terminal branches arise from the external carotid artery within the parotid gland?",
+      "options": {
+        "A": "Facial and lingual arteries",
+        "B": "Occipital and posterior auricular arteries",
+        "C": "Maxillary and superficial temporal arteries",
+        "D": "Superior thyroid and ascending pharyngeal arteries",
+        "E": "Internal carotid and maxillary arteries"
+      },
+      "correct_answer": "C",
+      "explanation": "The external carotid artery terminates inside the parotid gland behind the neck of the mandible by dividing into the maxillary and superficial temporal arteries."
+    },
+    {
+      "question_number": 3,
+      "difficulty": "Medium",
+      "question": "At which vertebral level does the common carotid artery bifurcate into the internal and external carotid arteries?",
+      "options": {
+        "A": "Opposite the disc between C2 and C3 vertebrae",
+        "B": "Opposite the disc between C3 and C4 vertebrae",
+        "C": "Opposite the body of C5 vertebra",
+        "D": "Opposite the disc between C6 and C7 vertebrae",
+        "E": "Opposite the body of C1 vertebra"
+      },
+      "correct_answer": "B",
+      "explanation": "The common carotid artery ends at the upper border of the thyroid cartilage, which corresponds to the intervertebral disc between the 3rd and 4th cervical vertebrae."
+    },
+    {
+      "question_number": 4,
+      "difficulty": "Medium",
+      "question": "Which cranial nerve provides parasympathetic and sensory innervation to the carotid sinus and carotid body?",
+      "options": {
+        "A": "Vagus nerve (CN X)",
+        "B": "Hypoglossal nerve (CN XII)",
+        "C": "Glossopharyngeal nerve (CN IX)",
+        "D": "Accessory nerve (CN XI)",
+        "E": "Facial nerve (CN VII)"
+      },
+      "correct_answer": "C",
+      "explanation": "The carotid branch of the glossopharyngeal nerve (CN IX) innervates both the baroreceptors in the carotid sinus and the chemoreceptors in the carotid body."
+    },
+    {
+      "question_number": 5,
+      "difficulty": "Medium",
+      "question": "How does the internal jugular vein terminate at the root of the neck?",
+      "options": {
+        "A": "By draining into the superior vena cava directly",
+        "B": "By joining the external jugular vein",
+        "C": "By joining the subclavian vein to form the brachiocephalic vein",
+        "D": "By joining the anterior jugular vein",
+        "E": "By emptying into the vertebral vein"
+      },
+      "correct_answer": "C",
+      "explanation": "The internal jugular vein descends inside the carotid sheath and ends behind the medial end of the clavicle by uniting with the subclavian vein to form the brachiocephalic vein."
+    },
+    {
+      "question_number": 6,
+      "difficulty": "Hard",
+      "question": "Which structure is located between the external carotid artery and the internal carotid artery?",
+      "options": {
+        "A": "Posterior belly of digastric muscle",
+        "B": "Hypoglossal nerve",
+        "C": "Styloglossus muscle",
+        "D": "Superior thyroid vein",
+        "E": "Retromandibular vein"
+      },
+      "correct_answer": "C",
+      "explanation": "Structures passing between the external and internal carotid arteries include the styloid process, styloglossus, stylopharyngeus, glossopharyngeal nerve, and pharyngeal branch of the vagus nerve."
+    },
+    {
+      "question_number": 7,
+      "difficulty": "Hard",
+      "question": "Which branch of the external carotid artery runs forwards above the hyoid bone and deep to the hyoglossus muscle?",
+      "options": {
+        "A": "Facial artery",
+        "B": "Superior thyroid artery",
+        "C": "Lingual artery",
+        "D": "Ascending pharyngeal artery",
+        "E": "Occipital artery"
+      },
+      "correct_answer": "C",
+      "explanation": "The lingual artery arises at the level of the tip of the greater cornu of the hyoid bone and courses anteriorly above the hyoid bone and deep to the hyoglossus muscle."
+    },
+    {
+      "question_number": 8,
+      "difficulty": "Hard",
+      "question": "Which deep cervical lymph node is located just inferior to the intermediate tendon of the omohyoid muscle and receives lymph from the tongue?",
+      "options": {
+        "A": "Jugulodigastric node",
+        "B": "Jugulo-omohyoid node",
+        "C": "Submental node",
+        "D": "Mastoid node",
+        "E": "Superficial cervical node"
+      },
+      "correct_answer": "B",
+      "explanation": "The jugulo-omohyoid node lies at or just below the intermediate tendon of the omohyoid muscle and primarily receives lymphatic drainage from the tongue."
+    },
+    {
+      "question_number": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A patient with tonsillitis develops a tender, enlarged lymph node where the posterior belly of the digastric muscle crosses the internal jugular vein. Which node is affected and into which major lymphatic duct does its side drain if it is on the left?",
+      "options": {
+        "A": "Jugulo-omohyoid node; right lymphatic duct",
+        "B": "Jugulodigastric node; thoracic duct",
+        "C": "Jugulodigastric node; right lymphatic duct",
+        "D": "Superficial cervical node; thoracic duct",
+        "E": "Submandibular node; cisterna chyli"
+      },
+      "correct_answer": "B",
+      "explanation": "The jugulodigastric node lies where the posterior belly of digastric crosses the internal jugular vein and drains the tonsils; deep cervical nodes on the left form the left jugular trunk which empties into the thoracic duct."
+    },
+    {
+      "question_number": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "During surgical dissection of the external carotid artery superior to the posterior belly of the digastric muscle, which combination of structures crosses the artery superficially at this level?",
+      "options": {
+        "A": "Hypoglossal nerve and lingual veins",
+        "B": "Common facial vein and hypoglossal nerve",
+        "C": "Stylohyoid muscle and retromandibular vein",
+        "D": "Anterior jugular vein and middle thyroid vein",
+        "E": "Stylopharyngeus muscle and glossopharyngeal nerve"
+      },
+      "correct_answer": "C",
+      "explanation": "Above the posterior belly of digastric, the external carotid artery is crossed superficially by the stylohyoid muscle and retromandibular vein (whereas the hypoglossal nerve, common facial vein, and lingual veins cross below it)."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "exam_title": "Structures of Midline of the Neck and Thyroid Gland",
+  "lecturer": "Dr. Rasha Abdelaziz Abd Ellatif",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order_thinking": 2
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "difficulty": "Easy",
+      "question": "Which structure connects the two lateral lobes of the thyroid gland?",
+      "options": {
+        "A": "Pyramidal lobe",
+        "B": "Isthmus",
+        "C": "Cricothyroid ligament",
+        "D": "Thyrohyoid membrane",
+        "E": "Jugular arch"
+      },
+      "correct_answer": "B",
+      "explanation": "The thyroid gland consists of two lateral lobes connected across the midline by an isthmus."
+    },
+    {
+      "question_number": 2,
+      "difficulty": "Easy",
+      "question": "Which of the following structures represents the uppermost landmark in the midline of the neck?",
+      "options": {
+        "A": "Body of the hyoid bone",
+        "B": "Mylohyoid raphe",
+        "C": "Symphysis menti",
+        "D": "Thyroid cartilage",
+        "E": "Cricoid cartilage"
+      },
+      "correct_answer": "C",
+      "explanation": "Tracing the structures in the midline of the neck from above downwards begins at the symphysis menti."
+    },
+    {
+      "question_number": 3,
+      "difficulty": "Medium",
+      "question": "Anterior to which tracheal cartilages does the isthmus of the thyroid gland cross?",
+      "options": {
+        "A": "First and second tracheal cartilages",
+        "B": "Second and third tracheal cartilages",
+        "C": "Third and fourth tracheal cartilages",
+        "D": "Fourth and fifth tracheal cartilages",
+        "E": "Fifth and sixth tracheal cartilages"
+      },
+      "correct_answer": "B",
+      "explanation": "The isthmus of the thyroid gland crosses the anterior surfaces of the second and third tracheal cartilages."
+    },
+    {
+      "question_number": 4,
+      "difficulty": "Medium",
+      "question": "From which artery does the superior thyroid artery arise?",
+      "options": {
+        "A": "Subclavian artery",
+        "B": "Thyrocervical trunk",
+        "C": "Internal carotid artery",
+        "D": "External carotid artery",
+        "E": "Brachiocephalic trunk"
+      },
+      "correct_answer": "D",
+      "explanation": "The superior thyroid artery is the first branch of the external carotid artery and descends to the superior pole of the lateral lobe."
+    },
+    {
+      "question_number": 5,
+      "difficulty": "Medium",
+      "question": "Into which veins do the superior and middle thyroid veins drain?",
+      "options": {
+        "A": "External jugular vein",
+        "B": "Internal jugular vein",
+        "C": "Brachiocephalic veins",
+        "D": "Subclavian vein",
+        "E": "Anterior jugular vein"
+      },
+      "correct_answer": "B",
+      "explanation": "Both the superior and middle thyroid veins drain directly into the internal jugular vein, whereas the inferior thyroid veins drain into the brachiocephalic veins."
+    },
+    {
+      "question_number": 6,
+      "difficulty": "Hard",
+      "question": "Which fascial layer surrounds the thyroid gland within the visceral compartment of the neck?",
+      "options": {
+        "A": "Prevertebral layer of deep cervical fascia",
+        "B": "Investing layer of deep cervical fascia",
+        "C": "Pretracheal layer of deep cervical fascia",
+        "D": "Carotid sheath",
+        "E": "Superficial cervical fascia"
+      },
+      "correct_answer": "C",
+      "explanation": "The thyroid gland lies in the visceral compartment of the neck alongside the pharynx, trachea, and esophagus, and is surrounded by the pretracheal layer of deep cervical fascia."
+    },
+    {
+      "question_number": 7,
+      "difficulty": "Hard",
+      "question": "What is the correct anatomical sequence of structures encountered in the midline of the neck from the cricoid cartilage downwards to the thyroid isthmus?",
+      "options": {
+        "A": "Cricothyroid ligament -> 1st tracheal ring -> Isthmus",
+        "B": "Cricotracheal ligament -> 1st tracheal ring -> Isthmus",
+        "C": "1st tracheal ring -> Cricotracheal ligament -> Isthmus",
+        "D": "Thyrohyoid membrane -> Cricotracheal ligament -> Isthmus",
+        "E": "Cricotracheal ligament -> Superior thyroid arteries -> Isthmus"
+      },
+      "correct_answer": "B",
+      "explanation": "Moving from above downwards below the cricoid cartilage (7), one encounters the cricotracheal ligament (8), the 1st ring of the trachea (9), and then the isthmus of the thyroid gland (10)."
+    },
+    {
+      "question_number": 8,
+      "difficulty": "Hard",
+      "question": "Which nerve lies medially in the groove between the trachea and the esophagus in close relation to the thyroid gland?",
+      "options": {
+        "A": "Superior laryngeal nerve",
+        "B": "Vagus nerve",
+        "C": "Phrenic nerve",
+        "D": "Recurrent laryngeal nerve",
+        "E": "Hypoglossal nerve"
+      },
+      "correct_answer": "D",
+      "explanation": "Medially, the thyroid gland is related to the trachea and esophagus, with the recurrent laryngeal nerve situated in the tracheoesophageal groove."
+    },
+    {
+      "question_number": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "During an emergency cricothyroidotomy performed in the midline of the neck, a surgeon incises the cricothyroid ligament. Which structure lies immediately superior to this incision site?",
+      "options": {
+        "A": "Cricoid cartilage",
+        "B": "Thyroid cartilage",
+        "C": "Thyrohyoid membrane",
+        "D": "First tracheal ring",
+        "E": "Body of the hyoid bone"
+      },
+      "correct_answer": "B",
+      "explanation": "In the midline order from above downwards, the thyroid cartilage (5) is located immediately above the cricothyroid ligament (6), while the cricoid cartilage (7) lies immediately below it."
+    },
+    {
+      "question_number": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A surgeon performing a low tracheostomy below the thyroid isthmus encounters unexpected arterial bleeding on the anterior surface of the trachea. Which anatomical variant originating from the brachiocephalic trunk or aortic arch is most likely responsible?",
+      "options": {
+        "A": "Inferior thyroid artery",
+        "B": "Superior thyroid artery",
+        "C": "Thyroidea ima artery",
+        "D": "Jugular arch",
+        "E": "Ascending pharyngeal artery"
+      },
+      "correct_answer": "C",
+      "explanation": "The thyroidea ima artery arises from the innominate (brachiocephalic) artery or the arch of the aorta and ascends on the anterior surface of the trachea below the isthmus to supply it."
+    }
+  ]
+}
