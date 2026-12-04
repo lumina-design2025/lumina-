@@ -1,0 +1,153 @@
+{
+    "exam_title": "Anatomy Exam: Carotid Triangle",
+    "lecture": "L14 Carotid Triangle",
+    "total_questions": 10,
+    "difficulty_distribution": {
+        "Easy": 2,
+        "Medium": 3,
+        "Hard": 3,
+        "Higher-Order Thinking (HOTS)": 2
+    },
+    "questions": [
+        {
+            "question_number": 1,
+            "difficulty": "Easy",
+            "question": "Which of the following muscles forms the posterior boundary of the carotid triangle?",
+            "options": [
+                "A. Superior belly of omohyoid muscle",
+                "B. Posterior belly of digastric muscle",
+                "C. Anterior border of sternocleidomastoid muscle",
+                "D. Thyrohyoid muscle",
+                "E. Hyoglossus muscle"
+            ],
+            "correct_answer": "C. Anterior border of sternocleidomastoid muscle",
+            "explanation": "The carotid triangle is bounded posteriorly (behind) by the anterior border of the sternocleidomastoid muscle, superiorly by the posterior belly of the digastric, and inferiorly by the superior belly of the omohyoid."
+        },
+        {
+            "question_number": 2,
+            "difficulty": "Easy",
+            "question": "Which triad of clinical signs characterizes Horner syndrome, a condition associated with applied anatomy of the carotid triangle?",
+            "options": [
+                "A. Tachycardia, mydriasis, and hyperhidrosis",
+                "B. Anhidrosis, ptosis, and miosis",
+                "C. Bradycardia, exophthalmos, and dysphagia",
+                "D. Ptosis, mydriasis, and facial paralysis",
+                "E. Miosis, hypertension, and hoarseness"
+            ],
+            "correct_answer": "B. Anhidrosis, ptosis, and miosis",
+            "explanation": "Horner syndrome results from damage to the cervical sympathetic chain (which lies posterior to the carotid sheath) and classically presents with anhidrosis (lack of sweating), ptosis (drooping eyelid), and miosis (pupillary constriction)."
+        },
+        {
+            "question_number": 3,
+            "difficulty": "Medium",
+            "question": "Which of the following structures is located in the superficial fascia forming the roof of the carotid triangle?",
+            "options": [
+                "A. Internal jugular vein",
+                "B. Ansa cervicalis",
+                "C. Cervical branch of the facial nerve",
+                "D. Middle constrictor muscle of the pharynx",
+                "E. Hypoglossal nerve"
+            ],
+            "correct_answer": "C. Cervical branch of the facial nerve",
+            "explanation": "The roof of the carotid triangle consists of skin, deep fascia, and superficial fascia containing the platysma muscle, common facial vein, and the cervical branch of the facial nerve."
+        },
+        {
+            "question_number": 4,
+            "difficulty": "Medium",
+            "question": "Which of the following branches of the external carotid artery is NOT found within the carotid triangle?",
+            "options": [
+                "A. Superior thyroid artery",
+                "B. Lingual artery",
+                "C. Facial artery",
+                "D. Posterior auricular artery",
+                "E. Ascending pharyngeal artery"
+            ],
+            "correct_answer": "D. Posterior auricular artery",
+            "explanation": "The carotid triangle contains all branches of the external carotid artery EXCEPT the posterior auricular artery and its two terminal branches (superficial temporal and maxillary arteries)."
+        },
+        {
+            "question_number": 5,
+            "difficulty": "Medium",
+            "question": "What are the three primary structures enclosed inside the carotid sheath?",
+            "options": [
+                "A. Common/internal carotid arteries, internal jugular vein, and vagus nerve",
+                "B. External carotid artery, external jugular vein, and hypoglossal nerve",
+                "C. Common carotid artery, internal jugular vein, and sympathetic chain",
+                "D. Internal carotid artery, common facial vein, and spinal accessory nerve",
+                "E. Common carotid artery, internal jugular vein, and ansa cervicalis"
+            ],
+            "correct_answer": "A. Common/internal carotid arteries, internal jugular vein, and vagus nerve",
+            "explanation": "The carotid sheath encloses the common and internal carotid arteries, the internal jugular vein, and the vagus nerve (CN X). The ansa cervicalis and sympathetic chain lie outside the sheath (on its anterior and posterior walls, respectively)."
+        },
+        {
+            "question_number": 6,
+            "difficulty": "Hard",
+            "question": "Which combination of muscles accurately forms the anterior and posterior parts of the floor of the carotid triangle?",
+            "options": [
+                "A. Anterior: Sternohyoid & omohyoid; Posterior: Middle & inferior constrictors",
+                "B. Anterior: Thyrohyoid & hyoglossus; Posterior: Middle & inferior constrictors",
+                "C. Anterior: Mylohyoid & geniohyoid; Posterior: Superior & middle constrictors",
+                "D. Anterior: Thyrohyoid & sternothyroid; Posterior: Anterior & middle scalenes",
+                "E. Anterior: Hyoglossus & digastric; Posterior: Levator scapulae & middle constrictor"
+            ],
+            "correct_answer": "B. Anterior: Thyrohyoid & hyoglossus; Posterior: Middle & inferior constrictors",
+            "explanation": "The floor of the carotid triangle is formed anteriorly by the thyrohyoid and hyoglossus muscles, and posteriorly by the middle and inferior constrictor muscles of the pharynx."
+        },
+        {
+            "question_number": 7,
+            "difficulty": "Hard",
+            "question": "Regarding the venous and lymphatic contents of the carotid triangle, which of the following statements is most accurate?",
+            "options": [
+                "A. The external jugular vein receives the lingual, facial, and superior thyroid veins here",
+                "B. The jugulodigastric and jugulo-omohyoid nodes lie along the internal jugular vein",
+                "C. The internal jugular vein receives four main tributaries within the triangle",
+                "D. Superficial cervical lymph nodes are situated along the external carotid artery",
+                "E. The common facial vein drains directly into the subclavian vein within the triangle"
+            ],
+            "correct_answer": "B. The jugulodigastric and jugulo-omohyoid nodes lie along the internal jugular vein",
+            "explanation": "Deep cervical lymph nodes—specifically the jugulodigastric and jugulo-omohyoid nodes—are situated along the internal jugular vein (IJV) inside the carotid triangle. Additionally, the IJV receives three tributaries here: common facial, lingual, and superior thyroid veins."
+        },
+        {
+            "question_number": 8,
+            "difficulty": "Hard",
+            "question": "How is the ansa cervicalis formed and what is its anatomical relationship to the carotid sheath?",
+            "options": [
+                "A. Formed by C1 and C2; embedded within the posterior wall of the carotid sheath",
+                "B. Formed by descendens hypoglossi (C1) and descendens cervicalis (C2, C3); lies on the anterior wall of the carotid sheath",
+                "C. Formed by the vagus and hypoglossal nerves; runs inside the carotid sheath",
+                "D. Formed by C2, C3, and C4; lies posterior to the sympathetic chain",
+                "E. Formed by the nerve to mylohyoid and C1; pierces the roof of the carotid triangle"
+            ],
+            "correct_answer": "B. Formed by descendens hypoglossi (C1) and descendens cervicalis (C2, C3); lies on the anterior wall of the carotid sheath",
+            "explanation": "The ansa cervicalis is a nerve loop formed by the superior root (descendens hypoglossi from C1) and inferior root (descendens cervicalis from C2 and C3), and it is embedded in/located on the anterior wall of the carotid sheath."
+        },
+        {
+            "question_number": 9,
+            "difficulty": "Higher-Order Thinking (HOTS)",
+            "question": "During a surgical dissection along the posterior wall of the carotid sheath inside the carotid triangle, a surgeon inadvertently injures a longitudinal neural structure lying directly behind the sheath. Which postoperative clinical presentation is most expected in this patient?",
+            "options": [
+                "A. Paralysis of the infrahyoid strap muscles due to ansa cervicalis injury",
+                "B. Ipsilateral pupillary constriction, upper eyelid drooping, and loss of facial sweating",
+                "C. Deviation of the tongue toward the injured side due to hypoglossal nerve damage",
+                "D. Loss of sensation over the anterior neck due to transverse cervical nerve injury",
+                "E. Hoarseness of voice and loss of cough reflex due to vagus nerve transection"
+            ],
+            "correct_answer": "B. Ipsilateral pupillary constriction, upper eyelid drooping, and loss of facial sweating",
+            "explanation": "The cervical sympathetic chain is directly related to the posterior wall of the carotid sheath. Injury to this chain interrupts sympathetic innervation to the head and neck, resulting in Horner syndrome (miosis, ptosis, and anhidrosis)."
+        },
+        {
+            "question_number": 10,
+            "difficulty": "Higher-Order Thinking (HOTS)",
+            "question": "An elderly patient wearing a tight shirt collar suddenly experiences dizziness and fainting when turning their head rapidly. Palpation over the carotid bifurcation reproduces these symptoms. Which anatomical structure and adjacent cranial nerve are primarily involved in this condition?",
+            "options": [
+                "A. Carotid body and hypoglossal nerve (CN XII)",
+                "B. Carotid sinus and vagus nerve (CN X)",
+                "C. Internal jugular vein and spinal accessory nerve (CN XI)",
+                "D. Superior thyroid artery and ansa cervicalis",
+                "E. Jugulodigastric lymph node and cervical branch of facial nerve (CN VII)"
+            ],
+            "correct_answer": "B. Carotid sinus and vagus nerve (CN X)",
+            "explanation": "This clinical scenario describes Carotid Sinus Syndrome, where external pressure or hypersensitivity at the carotid sinus (near the bifurcation of the common carotid artery, adjacent to the vagus nerve) triggers an exaggerated baroreceptor reflex causing bradycardia, hypotension, and syncope."
+        }
+    ]
+}

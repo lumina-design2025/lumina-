@@ -1,0 +1,153 @@
+{
+  "exam_title": "Muscular Triangle Anatomy Exam",
+  "lecture_source": "L15 Muscular Triangle - Dr. Marwa Alanany",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "difficulty": "Easy",
+      "question": "Which of the following is an alternative anatomical name for the muscular triangle?",
+      "options": {
+        "A": "Superior carotid triangle",
+        "B": "Inferior carotid triangle",
+        "C": "Submental triangle",
+        "D": "Occipital triangle",
+        "E": "Supraclavicular triangle"
+      },
+      "correct_answer": "B",
+      "explanation": "The muscular triangle is also referred to as the inferior carotid triangle."
+    },
+    {
+      "question_number": 2,
+      "difficulty": "Easy",
+      "question": "Which of the following structures forms the anterior boundary of the muscular triangle?",
+      "options": {
+        "A": "Anterior border of the sternocleidomastoid muscle",
+        "B": "Superior belly of the omohyoid muscle",
+        "C": "Posterior belly of the digastric muscle",
+        "D": "Midline (middle) of the neck",
+        "E": "Inferior border of the mandible"
+      },
+      "correct_answer": "D",
+      "explanation": "The muscular triangle is bounded anteriorly (in front) by the midline of the neck."
+    },
+    {
+      "question_number": 3,
+      "difficulty": "Medium",
+      "question": "All of the following structures are considered contents of the muscular triangle EXCEPT:",
+      "options": {
+        "A": "Thyroid gland",
+        "B": "Parathyroid glands",
+        "C": "Sternothyroid muscle",
+        "D": "Submandibular gland",
+        "E": "Superior belly of the omohyoid muscle"
+      },
+      "correct_answer": "D",
+      "explanation": "The contents of the muscular triangle include the infrahyoid muscles (including the superior belly of omohyoid and sternothyroid), the thyroid gland, and the parathyroid glands, whereas the submandibular gland is located in the submandibular triangle."
+    },
+    {
+      "question_number": 4,
+      "difficulty": "Medium",
+      "question": "Which infrahyoid muscle originates from the back of the manubrium sterni and the first costal cartilage, and inserts into the oblique line of the thyroid cartilage?",
+      "options": {
+        "A": "Sternohyoid",
+        "B": "Thyrohyoid",
+        "C": "Sternothyroid",
+        "D": "Superior belly of omohyoid",
+        "E": "Inferior belly of omohyoid"
+      },
+      "correct_answer": "C",
+      "explanation": "The sternothyroid muscle arises from the posterior surface of the manubrium sterni and 1st costal cartilage and inserts onto the oblique line of the thyroid cartilage."
+    },
+    {
+      "question_number": 5,
+      "difficulty": "Medium",
+      "question": "How are the superior and inferior bellies of the omohyoid muscle connected and maintained in their anatomical position?",
+      "options": {
+        "A": "By a fibrous raphe attached to the hyoid bone",
+        "B": "By an intermediate tendon held by a fascial sling connected to the clavicle",
+        "C": "By a cartilaginous bridge attached to the thyroid cartilage",
+        "D": "By a ligamentous band anchored to the manubrium sterni",
+        "E": "By direct muscular fusion to the sternocleidomastoid muscle"
+      },
+      "correct_answer": "B",
+      "explanation": "The two bellies of the omohyoid muscle are united by an intermediate tendon that is held in position by a fascial sling attached to the clavicle."
+    },
+    {
+      "question_number": 6,
+      "difficulty": "Hard",
+      "question": "Which of the following actions is uniquely performed by the thyrohyoid muscle in addition to depressing the hyoid bone?",
+      "options": {
+        "A": "Retraction of the hyoid bone",
+        "B": "Depression of the thyroid cartilage",
+        "C": "Elevation of the thyroid cartilage",
+        "D": "Protrusion of the mandible",
+        "E": "Lateral flexion of the neck"
+      },
+      "correct_answer": "C",
+      "explanation": "While most infrahyoid muscles depress the hyoid or thyroid cartilage, the thyrohyoid muscle specifically elevates the thyroid cartilage (larynx) when the hyoid bone is fixed."
+    },
+    {
+      "question_number": 7,
+      "difficulty": "Hard",
+      "question": "Regarding the nerve supply of the infrahyoid muscles, which statement accurately describes the innervation pattern?",
+      "options": {
+        "A": "All four infrahyoid muscles are directly innervated by the ansa cervicalis",
+        "B": "Sternohyoid and sternothyroid are supplied by C1 via the hypoglossal nerve",
+        "C": "All infrahyoid muscles are supplied by the ansa cervicalis except thyrohyoid, which is supplied by C1",
+        "D": "Omohyoid is supplied by the spinal accessory nerve, while the others receive ansa cervicalis",
+        "E": "Thyrohyoid and sternohyoid are innervated by the superior laryngeal nerve"
+      },
+      "correct_answer": "C",
+      "explanation": "The ansa cervicalis innervates sternohyoid, sternothyroid, and omohyoid, whereas the thyrohyoid muscle is uniquely supplied by the nerve to thyrohyoid carrying fibers from C1."
+    },
+    {
+      "question_number": 8,
+      "difficulty": "Hard",
+      "question": "A patient develops torticollis following an acute infection and suppuration of the cervical lymph nodes that irritates the spinal accessory nerve. Which specific classification of torticollis does this represent?",
+      "options": {
+        "A": "Congenital muscular torticollis",
+        "B": "Rheumatic torticollis",
+        "C": "Reflex torticollis",
+        "D": "Ocular torticollis",
+        "E": "Psychogenic torticollis"
+      },
+      "correct_answer": "C",
+      "explanation": "Reflex torticollis occurs when inflamed or suppurating cervical lymph nodes irritate the spinal accessory nerve, causing spasm of the sternocleidomastoid and trapezius muscles."
+    },
+    {
+      "question_number": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "During a radical thyroidectomy, a surgeon inadvertently injures the loop of the ansa cervicalis embedded in the anterior wall of the carotid sheath. Which of the following muscles would retain completely intact motor function postoperatively?",
+      "options": {
+        "A": "Sternohyoid muscle",
+        "B": "Sternothyroid muscle",
+        "C": "Superior belly of the omohyoid muscle",
+        "D": "Inferior belly of the omohyoid muscle",
+        "E": "Thyrohyoid muscle"
+      },
+      "correct_answer": "E",
+      "explanation": "Injury to the loop of the ansa cervicalis denervates sternohyoid, sternothyroid, and both bellies of omohyoid, but spares the thyrohyoid muscle because its C1 fibers travel directly with the hypoglossal nerve rather than entering the ansa cervicalis loop."
+    },
+    {
+      "question_number": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 45-year-old patient presents after anterior neck trauma with dysphagia (swallowing difficulties), noticeable voice changes, and reduced assistance in neck flexion. Based on the applied anatomy of the muscular triangle, damage to which structure best explains this triad of clinical findings?",
+      "options": {
+        "A": "Spinal accessory nerve",
+        "B": "Ansa cervicalis",
+        "C": "Great auricular nerve",
+        "D": "Phrenic nerve",
+        "E": "Lesser occipital nerve"
+      },
+      "correct_answer": "B",
+      "explanation": "Iatrogenic or traumatic injury to the ansa cervicalis paralyzes the strap muscles, resulting in the characteristic triad of swallowing difficulties (dysphagia), voice changes, and neck muscle weakness with reduced neck flexion assistance."
+    }
+  ]
+}
