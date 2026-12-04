@@ -1,0 +1,163 @@
+{
+  "exam_title": "Virology I - Comprehensive Assessment (Lecture 16)",
+  "course": "Microbiology (2301233)",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher_Order_Thinking": 2
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "difficulty": "Easy",
+      "topic": "General Virus Properties & Size",
+      "question": "Which of the following is the ONLY virus group large enough to be observed using a standard light microscope (LM) rather than an electron microscope?",
+      "options": [
+        "A) Herpesviruses",
+        "B) Poxviruses",
+        "C) Adenoviruses",
+        "D) Polioviruses",
+        "E) Influenza viruses"
+      ],
+      "correct_answer": "B) Poxviruses",
+      "explanation": "Most viruses are ultramicroscopic (20–750 nm) and require an electron microscope (EM), whereas Poxviruses (around 400 nm) are the only viruses large enough to be viewed under a light microscope."
+    },
+    {
+      "question_number": 2,
+      "difficulty": "Easy",
+      "topic": "Viral Structure & Taxonomy",
+      "question": "What is the term for a complete, fully assembled infectious viral particle located outside of a host cell?",
+      "options": [
+        "A) Capsomer",
+        "B) Nucleocapsid",
+        "C) Virion",
+        "D) Matrix",
+        "E) Tegument"
+      ],
+      "correct_answer": "C) Virion",
+      "explanation": "A virion is defined as a complete infectious viral particle outside a host cell, whereas a capsomer is a protein subunit of the capsid and a nucleocapsid is solely the genome plus its protein coat."
+    },
+    {
+      "question_number": 3,
+      "difficulty": "Medium",
+      "topic": "Viral Symmetry & Capsid Structure",
+      "question": "Which of the following viruses exhibits complex symmetry characterized by a polyhedral head attached to a helical tail and tail fibers?",
+      "options": [
+        "A) Rabies virus",
+        "B) Bacteriophage",
+        "C) Poliovirus",
+        "D) Ebolavirus",
+        "E) Herpes simplex virus"
+      ],
+      "correct_answer": "B) Bacteriophage",
+      "explanation": "Bacteriophages (such as T4) display complex symmetry consisting of a polyhedral nucleocapsid head combined with a helical tail and attachment fibers, unlike helical (Rabies, Ebola) or icosahedral (Polio, HSV) viruses."
+    },
+    {
+      "question_number": 4,
+      "difficulty": "Medium",
+      "topic": "Tissue Tropism & Receptors",
+      "question": "Tissue tropism of the Influenza virus toward the upper respiratory tract (nose, throat, and bronchial tubes) is primarily determined by its ability to bind to which cellular receptor?",
+      "options": [
+        "A) ACE2 receptors",
+        "B) CD4 receptors",
+        "C) CCR5 co-receptors",
+        "D) Sialic acid receptors",
+        "E) CXCR4 co-receptors"
+      ],
+      "correct_answer": "D) Sialic acid receptors",
+      "explanation": "Influenza virus specifically binds to sialic acid receptors, which are abundant on cells lining the upper respiratory tract, whereas SARS-CoV-2 binds ACE2 and HIV binds CD4 with CCR5/CXCR4."
+    },
+    {
+      "question_number": 5,
+      "difficulty": "Medium",
+      "topic": "Viral Taxonomy Suffixes",
+      "question": "According to standard viral classification nomenclature, what suffix is universally used to designate a viral Order?",
+      "options": [
+        "A) -viridae",
+        "B) -virus",
+        "C) -virales",
+        "D) -virinae",
+        "E) -viroid"
+      ],
+      "correct_answer": "C) -virales",
+      "explanation": "In viral taxonomy, Order names end in -virales (e.g., Picornavirales), Family names end in -viridae (e.g., Herpesviridae), and Genus names end in -virus (e.g., Simplexvirus)."
+    },
+    {
+      "question_number": 6,
+      "difficulty": "Hard",
+      "topic": "Enveloped vs. Nonenveloped Viruses",
+      "question": "A nonenveloped virus such as Norovirus or Adenovirus differs from an enveloped virus like HIV in all of the following ways EXCEPT:",
+      "options": [
+        "A) It relies directly on capsid proteins rather than envelope spikes for host-cell attachment.",
+        "B) It demonstrates higher resistance to drying and harsh environmental conditions.",
+        "C) It typically exits infected host cells by inducing cell lysis.",
+        "D) It lacks an outer lipid bilayer, making it resistant to lipid solvents and detergents.",
+        "E) It lacks antigenic proteins capable of being recognized by the host immune system."
+      ],
+      "correct_answer": "E) It lacks antigenic proteins capable of being recognized by the host immune system.",
+      "explanation": "Nonenveloped viruses still possess viral capsids that contain antigenic proteins recognized by the host immune system; all other statements accurately describe differences between naked and enveloped viruses."
+    },
+    {
+      "question_number": 7,
+      "difficulty": "Hard",
+      "topic": "Baltimore Classification (Groups I–V)",
+      "question": "Why must negative-sense single-stranded RNA viruses (Baltimore Group V, such as Rabies and Measles viruses) carry their own RNA-dependent RNA polymerase inside the virion?",
+      "options": [
+        "A) Host cells lack the enzymes needed to convert viral RNA into double-stranded DNA for nuclear integration.",
+        "B) Their RNA genome is complementary to mRNA and cannot be directly translated by host-cell ribosomes.",
+        "C) Their genome consists of double-stranded RNA that must be unwound before translation.",
+        "D) Host-cell ribosomes can only translate circular DNA templates into viral proteins.",
+        "E) They require reverse transcriptase to synthesize positive-sense mRNA immediately upon entry."
+      ],
+      "correct_answer": "B) Their RNA genome is complementary to mRNA and cannot be directly translated by host-cell ribosomes.",
+      "explanation": "Group V negative-sense ssRNA is complementary to mRNA, so host ribosomes cannot translate it directly; the virus must supply RNA-dependent RNA polymerase to transcribe positive-sense mRNA first."
+    },
+    {
+      "question_number": 8,
+      "difficulty": "Hard",
+      "topic": "Baltimore Classification (Groups VI & VII)",
+      "question": "How does the replication strategy of Hepatitis B virus (Baltimore Group VII) fundamentally differ from that of Human Immunodeficiency Virus (Baltimore Group VI)?",
+      "options": [
+        "A) Hepatitis B virus does not utilize the enzyme reverse transcriptase during its replication cycle.",
+        "B) Hepatitis B virus contains a DNA genome and replicates via an RNA intermediate, whereas HIV contains an RNA genome and synthesizes a DNA intermediate.",
+        "C) Hepatitis B virus translates its genome directly on host ribosomes without forming any nucleic acid intermediates.",
+        "D) HIV replicates exclusively using host DNA-dependent RNA polymerase without integrating into the host genome.",
+        "E) Hepatitis B virus contains a segmented double-stranded RNA genome, while HIV contains single-stranded DNA."
+      ],
+      "correct_answer": "B) Hepatitis B virus contains a DNA genome and replicates via an RNA intermediate, whereas HIV contains an RNA genome and synthesizes a DNA intermediate.",
+      "explanation": "Both groups use reverse transcriptase, but Group VII (HBV) starts with a DNA genome that passes through an RNA intermediate, whereas Group VI (HIV) starts with an RNA genome that is reverse-transcribed into DNA."
+    },
+    {
+      "question_number": 9,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Viral Replication & Antiviral Mechanisms",
+      "question": "A newly isolated respiratory virus is resistant to lipid-disrupting detergents, lacks pre-packaged polymerase enzymes in its virion, and begins synthesizing viral proteins immediately after uncoating in the host cytoplasm. Based on these findings, which classification and characteristics best describe this pathogen?",
+      "options": [
+        "A) An enveloped Group V negative-sense ssRNA virus similar to Influenza virus",
+        "B) A nonenveloped Group IV positive-sense ssRNA virus similar to Poliovirus",
+        "C) An enveloped Group VI retrovirus similar to Human Immunodeficiency Virus",
+        "D) A nonenveloped Group III double-stranded RNA virus similar to Rotavirus",
+        "E) A complex Group I double-stranded DNA virus similar to Poxvirus"
+      ],
+      "correct_answer": "B) A nonenveloped Group IV positive-sense ssRNA virus similar to Poliovirus",
+      "explanation": "Detergent resistance indicates a nonenveloped (naked) capsid, while immediate protein translation without pre-packaged virion polymerase indicates a positive-sense ssRNA genome (Group IV, like Poliovirus) that acts directly as mRNA."
+    },
+    {
+      "question_number": 10,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Clinical Virology & Therapeutic Targets",
+      "question": "A patient has a genetic mutation that eliminates functional CCR5 chemokine receptors on helper T cells while leaving CD4 receptors intact. How would this mutation affect HIV entry and what clinical principle does it illustrate?",
+      "options": [
+        "A) HIV would still enter normally because binding to the primary CD4 receptor alone triggers membrane fusion.",
+        "B) HIV entry would be impaired because successful fusion requires both primary CD4 binding and a chemokine co-receptor (CCR5 or CXCR4).",
+        "C) HIV would switch to binding ACE2 receptors on helper T cells to bypass the missing co-receptor.",
+        "D) HIV would enter via cell lysis instead of receptor-mediated fusion, increasing viral replication.",
+        "E) Neutralizing antibodies would no longer recognize HIV envelope glycoproteins due to the host mutation."
+      ],
+      "correct_answer": "B) HIV entry would be impaired because successful fusion requires both primary CD4 binding and a chemokine co-receptor (CCR5 or CXCR4).",
+      "explanation": "HIV entry follows a multi-step infection cascade requiring primary recognition of CD4 followed by binding to a chemokine co-receptor (CCR5 or CXCR4) to trigger entry/fusion, demonstrating how blocking co-receptors serves as an antiviral target."
+    }
+  ]
+}
