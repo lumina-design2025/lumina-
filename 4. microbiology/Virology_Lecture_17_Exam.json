@@ -1,0 +1,163 @@
+{
+    "exam_title": "Virology II - Lecture 17 Comprehensive Exam",
+    "course": "Microbiology (2301233)",
+    "total_questions": 10,
+    "difficulty_distribution": {
+        "Easy": 2,
+        "Medium": 3,
+        "Hard": 3,
+        "Higher_Order_Thinking": 2
+    },
+    "questions": [
+        {
+            "question_number": 1,
+            "difficulty": "Easy",
+            "topic": "Modes of Viral Multiplication",
+            "question": "Which of the following represents the correct chronological sequence of the general phases in an animal virus multiplication cycle?",
+            "options": {
+                "A": "Penetration → Adsorption → Uncoating → Eclipse → Synthesis → Assembly → Release",
+                "B": "Adsorption → Penetration → Uncoating → Eclipse → Synthesis → Assembly → Release",
+                "C": "Adsorption → Uncoating → Penetration → Synthesis → Eclipse → Release → Assembly",
+                "D": "Uncoating → Adsorption → Penetration → Eclipse → Assembly → Synthesis → Release",
+                "E": "Adsorption → Penetration → Synthesis → Uncoating → Eclipse → Assembly → Release"
+            },
+            "correct_answer": "B",
+            "explanation": "The animal virus multiplication cycle begins with adsorption (attachment to host receptors), followed by penetration into the cell, uncoating of the nucleic acid, the eclipse period, synthesis of viral components, assembly of new virions, and finally release."
+        },
+        {
+            "question_number": 2,
+            "difficulty": "Easy",
+            "topic": "Prions and Other Infectious Particles",
+            "question": "Which infectious agent consists solely of misfolded proteins without any nucleic acid and causes fatal neurodegenerative diseases such as Creutzfeldt-Jakob Syndrome?",
+            "options": {
+                "A": "Viroids",
+                "B": "Satellite viruses",
+                "C": "Prions",
+                "D": "Bacteriophages",
+                "E": "Retroviruses"
+            },
+            "correct_answer": "C",
+            "explanation": "Prions are infectious misfolded proteins lacking nucleic acid that resist standard sterilization and cause fatal transmissible spongiform encephalopathies like BSE in cattle and Creutzfeldt-Jakob Syndrome in humans."
+        },
+        {
+            "question_number": 3,
+            "difficulty": "Medium",
+            "topic": "Viral Entry and Release Mechanisms",
+            "question": "How do enveloped viruses most commonly enter and exit host cells without causing immediate cell destruction?",
+            "options": {
+                "A": "Direct injection of nucleic acid and cell lysis",
+                "B": "Membrane fusion during entry and budding during release",
+                "C": "Receptor-mediated endocytosis and cell rupture",
+                "D": "Phagocytosis and binary fission",
+                "E": "Membrane fusion during entry and cell lysis during release"
+            },
+            "correct_answer": "B",
+            "explanation": "Enveloped viruses typically enter host cells by fusing their lipid envelope with the host plasma membrane and exit gradually by budding off the host membrane, acquiring their envelope without immediately lysing the cell."
+        },
+        {
+            "question_number": 4,
+            "difficulty": "Medium",
+            "topic": "DNA Virus Replication",
+            "question": "Which of the following is a notable exception among double-stranded DNA (dsDNA) viruses because it replicates its DNA in the host cytoplasm rather than the nucleus?",
+            "options": {
+                "A": "Herpesviruses",
+                "B": "Adenoviruses",
+                "C": "Parvovirus B19",
+                "D": "Poxviruses",
+                "E": "Hepatitis B virus"
+            },
+            "correct_answer": "D",
+            "explanation": "While almost all DNA viruses replicate and assemble inside the host cell nucleus using nuclear machinery, Poxviruses are the primary exception that replicate entirely within the cytoplasm."
+        },
+        {
+            "question_number": 5,
+            "difficulty": "Medium",
+            "topic": "Cultivating and Identifying Animal Viruses",
+            "question": "Which of the following is NOT listed as a viral cytopathic effect (CPE) observed in infected host cells?",
+            "options": {
+                "A": "Formation of multinucleated giant cells (syncytia)",
+                "B": "Appearance of cytoplasmic or nuclear inclusion bodies",
+                "C": "Transformation of normal cells into cancerous cells",
+                "D": "Formation of bacterial endospores within the cytoplasm",
+                "E": "Changes in host cell size and shape"
+            },
+            "correct_answer": "D",
+            "explanation": "Viral cytopathic effects include changes in cell size/shape, inclusion bodies, syncytium formation, cell lysis, DNA alteration, and oncogenic transformation. Endospore formation is a bacterial survival mechanism, not a viral CPE."
+        },
+        {
+            "question_number": 6,
+            "difficulty": "Hard",
+            "topic": "RNA Virus Replication Strategies",
+            "question": "Why must negative-sense single-stranded RNA ((-) ssRNA) viruses carry their own RNA-dependent RNA polymerase (RdRp) inside the viral particle, whereas positive-sense ((+) ssRNA) viruses do not?",
+            "options": {
+                "A": "Host cells lack DNA-dependent RNA polymerase to transcribe (-) ssRNA",
+                "B": "(-) ssRNA is complementary to mRNA and cannot be directly translated by host ribosomes before RdRp synthesizes a (+) ssRNA strand",
+                "C": "(+) ssRNA viruses integrate directly into the host genome using host integrase",
+                "D": "(-) ssRNA viruses replicate exclusively in the nucleus where host RdRp is absent",
+                "E": "Host ribosomes translate (-) ssRNA backward, producing non-functional proteins"
+            },
+            "correct_answer": "B",
+            "explanation": "Host cells lack RdRp, and host ribosomes can only translate (+) sense RNA. Because (-) ssRNA is complementary to mRNA, the virion must bring pre-formed RdRp to transcribe (-) ssRNA into (+) mRNA first, whereas (+) ssRNA is immediately translated upon entry to produce viral RdRp."
+        },
+        {
+            "question_number": 7,
+            "difficulty": "Hard",
+            "topic": "Hepatitis B Virus (dsDNA-RT) Replication",
+            "question": "During the replication cycle of Hepatitis B virus (HBV), what is the exact role of reverse transcriptase?",
+            "options": {
+                "A": "It converts the incoming partially dsDNA directly into cccDNA inside the nucleus",
+                "B": "It transcribes cccDNA into pre-genomic RNA (pgRNA) in the nucleus",
+                "C": "It converts packaged pre-genomic RNA (pgRNA) into partially double-stranded DNA inside newly formed nucleocapsids",
+                "D": "It integrates the viral cccDNA permanently into the hepatocyte chromosome",
+                "E": "It synthesizes HBsAg and HBcAg directly from the viral DNA template"
+            },
+            "correct_answer": "C",
+            "explanation": "In HBV, host enzymes repair rcDNA into cccDNA, and host RNA polymerase II transcribes cccDNA into pgRNA. Viral reverse transcriptase then acts inside new nucleocapsids to reverse-transcribe pgRNA back into a partially dsDNA genome."
+        },
+        {
+            "question_number": 8,
+            "difficulty": "Hard",
+            "topic": "Subviral Agents and Satellite Viruses",
+            "question": "Which comparison accurately distinguishes Hepatitis D virus (Delta agent) from Viroids?",
+            "options": {
+                "A": "HDV is a misfolded protein infecting animals, whereas viroids are dsDNA particles infecting bacteria",
+                "B": "HDV is a naked ssRNA satellite virus requiring Hepatitis B virus as a helper in humans, whereas viroids are short naked RNA molecules infecting only plants",
+                "C": "HDV replicates independently in hepatocytes, whereas viroids require adenovirus co-infection",
+                "D": "Both HDV and viroids possess complex icosahedral capsids and infect only plants",
+                "E": "HDV requires adenovirus to supply RdRp, whereas viroids encode their own reverse transcriptase"
+            },
+            "correct_answer": "B",
+            "explanation": "Hepatitis D virus (HDV) is a subviral satellite agent consisting of naked ssRNA that depends on Hepatitis B virus (HBV) for replication/packaging, whereas viroids are short, unencapsidated RNA pieces identified exclusively in plants."
+        },
+        {
+            "question_number": 9,
+            "difficulty": "Higher-Order Thinking",
+            "topic": "Viral Genetics and Reassortment",
+            "question": "A patient is co-infected with two non-segmented positive-sense ssRNA viruses (such as Poliovirus and Rubella virus) in the same host cell. Why will this co-infection NOT result in genetic reassortment?",
+            "options": {
+                "A": "Reassortment occurs exclusively between DNA viruses replicating in the nucleus",
+                "B": "Non-segmented viruses lack multiple discrete genome segments, and reassortment only occurs between related viruses of the same type that possess segmented genomes",
+                "C": "Positive-sense RNA viruses destroy the host cell immediately before replication begins",
+                "D": "Reassortment requires reverse transcriptase to form a provirus intermediate first",
+                "E": "Co-infection of a single cell by two RNA viruses is biologically impossible due to receptor blockade"
+            },
+            "correct_answer": "B",
+            "explanation": "Genetic reassortment is the shuffling and packaging of discrete genome segments during co-infection and occurs strictly between viruses of the same type with segmented genomes (such as Influenza A viruses, which have 8 (-) ssRNA segments), not between distinct non-segmented viruses."
+        },
+        {
+            "question_number": 10,
+            "difficulty": "Higher-Order Thinking",
+            "topic": "Retrovirus Replication and Antiviral Targets",
+            "question": "A researcher designs a novel antiviral drug that specifically blocks RNase H activity during HIV infection. Which step in the retroviral replication cycle will be directly arrested by this drug?",
+            "options": {
+                "A": "Binding of HIV gp120 to the CD4 receptor and CCR5 co-receptor",
+                "B": "Initial synthesis of the first negative-sense DNA strand from the viral (+) ssRNA template",
+                "C": "Degradation of the original viral RNA template strand from the RNA-DNA hybrid prior to second-strand DNA synthesis",
+                "D": "Insertion of double-stranded viral DNA into the host cell chromosome to form a provirus",
+                "E": "Transcription of integrated proviral DNA into viral mRNA by host RNA polymerase II"
+            },
+            "correct_answer": "C",
+            "explanation": "During retroviral reverse transcription, after reverse transcriptase synthesizes the first DNA strand using the viral RNA as a template, RNase H degrades the RNA template strand so that the second DNA strand can be synthesized to form dsDNA."
+        }
+    ]
+}
