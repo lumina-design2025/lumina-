@@ -1,0 +1,153 @@
+{
+    "exam_title": "Microbiology Lecture 15: Sterilization and Disinfection",
+    "course_code": "2301233",
+    "total_questions": 10,
+    "difficulty_distribution": {
+        "Easy": 2,
+        "Medium": 3,
+        "Hard": 3,
+        "Higher_Order_Thinking": 2
+    },
+    "questions": [
+        {
+            "id": 1,
+            "difficulty": "Easy",
+            "question": "Which process is defined as the complete destruction or removal of all forms of microbial life, including bacterial spores?",
+            "options": [
+                "A. Disinfection",
+                "B. Antisepsis",
+                "C. Sterilization",
+                "D. Cleaning",
+                "E. Pasteurization"
+            ],
+            "correct_answer": "C. Sterilization",
+            "explanation": "Sterilization completely destroys or removes all forms of microbial life including resistant bacterial spores, whereas disinfection, antisepsis, and pasteurization reduce pathogens without reliably eliminating spores."
+        },
+        {
+            "id": 2,
+            "difficulty": "Easy",
+            "question": "Which of the following is a chemical agent specifically intended for application on living tissues to reduce microorganisms?",
+            "options": [
+                "A. Disinfectant",
+                "B. Sporicide",
+                "C. Antiseptic",
+                "D. Autoclave",
+                "E. Incinerator"
+            ],
+            "correct_answer": "C. Antiseptic",
+            "explanation": "An antiseptic is formulated to be safe enough for use on living tissues (such as skin or mucous membranes), whereas disinfectants are typically too toxic for living tissue and are used on inanimate objects."
+        },
+        {
+            "id": 3,
+            "difficulty": "Medium",
+            "question": "What is the primary mechanism by which moist heat (such as autoclaving) destroys microorganisms?",
+            "options": [
+                "A. Oxidative damage to cellular components",
+                "B. Protein denaturation and coagulation",
+                "C. Alkylation of DNA molecules",
+                "D. Formation of thymine dimers in nucleic acids",
+                "E. Physical entrapment through membrane pores"
+            ],
+            "correct_answer": "B. Protein denaturation and coagulation",
+            "explanation": "Moist heat transfers heat efficiently via saturated steam, causing microbial proteins to denature and coagulate, whereas dry heat acts primarily through oxidative damage."
+        },
+        {
+            "id": 4,
+            "difficulty": "Medium",
+            "question": "Which standard temperature and holding time combination is required to achieve sterilization in a hot air oven?",
+            "options": [
+                "A. 121°C for 15 minutes",
+                "B. 72°C for 15 seconds",
+                "C. 160°C for 2 hours",
+                "D. 100°C for 30 minutes",
+                "E. 55°C for 4 hours"
+            ],
+            "correct_answer": "C. 160°C for 2 hours",
+            "explanation": "Dry heat in a hot air oven requires higher temperatures and longer exposure times than moist heat, specifically 160°C for 2 hours (or 170°C for 1 hour, or 180°C for 30 minutes)."
+        },
+        {
+            "id": 5,
+            "difficulty": "Medium",
+            "question": "Which bacterial spores are specifically used as biological indicators to monitor and confirm the effectiveness of autoclave sterilization?",
+            "options": [
+                "A. Bacillus anthracis spores",
+                "B. Clostridium tetani spores",
+                "C. Geobacillus stearothermophilus spores",
+                "D. Mycobacterium tuberculosis cells",
+                "E. Mycoplasma pneumoniae cells"
+            ],
+            "correct_answer": "C. Geobacillus stearothermophilus spores",
+            "explanation": "Biological indicators for autoclaves contain highly heat-resistant spores of Geobacillus stearothermophilus; if the cycle kills these spores, sterilization is confirmed."
+        },
+        {
+            "id": 6,
+            "difficulty": "Hard",
+            "question": "When sterilizing heat-sensitive aqueous solutions (such as sera or vaccines) using a standard 0.22 µm membrane filter, which of the following agents may still pass through into the filtrate?",
+            "options": [
+                "A. Bacterial endospores",
+                "B. Vegetative Staphylococcus aureus",
+                "C. Yeast and fungal spores",
+                "D. Viruses, Mycoplasma, and endotoxins",
+                "E. Mycobacterium tuberculosis"
+            ],
+            "correct_answer": "D. Viruses, Mycoplasma, and endotoxins",
+            "explanation": "A 0.22 µm pore size traps standard bacteria and fungi, but smaller entities such as viruses, wall-less bacteria (Mycoplasma), Chlamydia, and molecular endotoxins can pass through."
+        },
+        {
+            "id": 7,
+            "difficulty": "Hard",
+            "question": "Why must pure ethylene oxide gas be mixed with an inert gas and used under controlled humidity (50–60%) during chemical sterilization?",
+            "options": [
+                "A. Pure ethylene oxide is non-toxic and ineffective without a carrier",
+                "B. Pure ethylene oxide is explosive, and moisture is required to facilitate alkylation",
+                "C. Inert gas lowers the boiling point of water to below 55°C",
+                "D. Humidity prevents the formation of thymine dimers on plastic surfaces",
+                "E. Inert gas acts as a catalyst to oxidize cell wall peptidoglycan"
+            ],
+            "correct_answer": "B. Pure ethylene oxide is explosive, and moisture is required to facilitate alkylation",
+            "explanation": "Ethylene oxide poses an explosion hazard when pure, so it is diluted with an inert gas, and 50–60% relative humidity is essential for the gas to penetrate and alkylate microbial DNA and proteins."
+        },
+        {
+            "id": 8,
+            "difficulty": "Hard",
+            "question": "How does 2% activated alkaline glutaraldehyde achieve chemical sterilization of heat-sensitive lensed endoscopes?",
+            "options": [
+                "A. By generating reactive oxygen species that break lipid membranes",
+                "B. By dissolving cell membranes using cationic detergent action",
+                "C. By cross-linking proteins within the cell wall and modifying nucleic acids",
+                "D. By dehydrating bacterial cytoplasm and precipitating intracellular salts",
+                "E. By inducing single- and double-strand breaks via ionizing energy"
+            ],
+            "correct_answer": "C. By cross-linking proteins within the cell wall and modifying nucleic acids",
+            "explanation": "Glutaraldehyde is an aldehyde sterilant that forms permanent covalent cross-links between proteins and nucleic acids, rendering microbial structures non-functional and killing spores after 2–3 hours of immersion."
+        },
+        {
+            "id": 9,
+            "difficulty": "Higher_Order_Thinking",
+            "question": "A dental technician places freshly used, blood-stained surgical forceps directly into a tray of sodium hypochlorite without prior washing, and also attempts to sterilize an opaque plastic container by placing it inside a UV-C cabinet. Which pair of principles best explains why BOTH procedures will fail?",
+            "options": [
+                "A. Sodium hypochlorite requires 134°C to activate, and UV-C causes explosions in plastic",
+                "B. Organic matter inactivates the disinfectant, and UV-C has poor penetration into shadowed/opaque areas",
+                "C. Sodium hypochlorite only kills spores, and UV-C is strictly a low-level liquid disinfectant",
+                "D. Blood increases water hardness, and UV-C generates free radicals that corrode surgical steel",
+                "E. Sodium hypochlorite is an antiseptic for living tissue, and UV-C requires 60% humidity to work"
+            ],
+            "correct_answer": "B. Organic matter inactivates the disinfectant, and UV-C has poor penetration into shadowed/opaque areas",
+            "explanation": "Organic debris (such as blood) chemically reacts with and reduces the antimicrobial activity of disinfectants like sodium hypochlorite (making pre-cleaning mandatory), while UV-C radiation has very poor penetrating power and cannot sterilize surfaces inside opaque or shadowed objects."
+        },
+        {
+            "id": 10,
+            "difficulty": "Higher_Order_Thinking",
+            "question": "A hospital water line develops a mature bacterial biofilm, and a technician attempts to eradicate it using a standard concentration of a quaternary ammonium compound (Quat) for a brief contact time. Considering the factors affecting disinfection efficacy, what is the most appropriate corrective action?",
+            "options": [
+                "A. Increase the concentration of the Quat, as Quats show a dramatic spike in sporicidal power at higher concentrations",
+                "B. Switch to chlorine or monochloramines and increase exposure duration, as biofilms increase bacterial resistance up to 1,000-fold",
+                "C. Use UV-C radiation directly on the outer pipe wall to penetrate and destroy the internal biofilm",
+                "D. Flush the line with 70% ethyl alcohol for 15 seconds, which penetrates biofilms and destroys all spores",
+                "E. Add hard water minerals to precipitate the biofilm bacteria out of the tubing"
+            ],
+            "correct_answer": "B. Switch to chlorine or monochloramines and increase exposure duration, as biofilms increase bacterial resistance up to 1,000-fold",
+            "explanation": "Biofilms protect embedded bacteria and can increase their resistance up to 1,000 times; Quats are low-level disinfectants not strongly enhanced by concentration changes, whereas chlorine and monochloramines are specifically effective against biofilm bacteria when given sufficient contact time."
+        }
+    ]
+}
