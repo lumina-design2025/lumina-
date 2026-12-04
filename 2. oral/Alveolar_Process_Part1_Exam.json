@@ -1,0 +1,153 @@
+{
+    "exam_title": "Bone & Alveolar Process (Part 1) - Comprehensive Exam",
+    "lecturer": "Ass. Prof. Noura Bakr",
+    "total_questions": 10,
+    "difficulty_distribution": {
+        "Easy": 2,
+        "Medium": 3,
+        "Hard": 3,
+        "Higher_Order_Thinking": 2
+    },
+    "questions": [
+        {
+            "question_number": 1,
+            "difficulty": "Easy",
+            "question": "Which of the following constitutes the primary inorganic component of the bone matrix?",
+            "options": {
+                "A": "Collagen fibers",
+                "B": "Proteoglycans",
+                "C": "Hydroxyapatite crystals",
+                "D": "Ground substance",
+                "E": "Acid phosphatase"
+            },
+            "correct_answer": "C",
+            "explanation": "Bone matrix consists of an organic component (collagen fibers and ground substance) and an inorganic component composed mainly of hydroxyapatite crystals (Ca10(PO4)6(OH)2)."
+        },
+        {
+            "question_number": 2,
+            "difficulty": "Easy",
+            "question": "Which type of bone cell is responsible for bone resorption through the action of acid phosphatase enzyme?",
+            "options": {
+                "A": "Osteoblasts",
+                "B": "Osteocytes",
+                "C": "Osteoprogenitor cells",
+                "D": "Osteoclasts",
+                "E": "Bone-lining cells"
+            },
+            "correct_answer": "D",
+            "explanation": "Osteoclasts break down and resorb bone tissue using acid phosphatase enzymes, releasing calcium into the blood during the remodeling cycle."
+        },
+        {
+            "question_number": 3,
+            "difficulty": "Medium",
+            "question": "Histologically, how do reversal lines differ from resting lines in bone tissue?",
+            "options": {
+                "A": "Reversal lines are smooth and represent periods of osteoblastic rest.",
+                "B": "Reversal lines are blue scalloped lines indicating post-osteoclastic activity.",
+                "C": "Reversal lines are only visible when stained with silver stain.",
+                "D": "Reversal lines represent an abrupt change in collagen fiber direction.",
+                "E": "Reversal lines are formed exclusively by osteoprogenitor cell mitosis."
+            },
+            "correct_answer": "B",
+            "explanation": "Reversal lines appear as blue scalloped lines marking the boundary where bone resorption (osteoclastic activity) stopped and new bone formation began, whereas resting lines are smooth dark blue lines."
+        },
+        {
+            "question_number": 4,
+            "difficulty": "Medium",
+            "question": "Which anatomical structure separates the roots of two adjacent teeth from one another?",
+            "options": {
+                "A": "Inter-radicular septum",
+                "B": "Inter-dental septum",
+                "C": "Haversian canal",
+                "D": "Volkmann's canal",
+                "E": "Circumferential lamellae"
+            },
+            "correct_answer": "B",
+            "explanation": "Roots of adjacent teeth are separated by the inter-dental septum, whereas roots of the same multi-rooted tooth are separated by the inter-radicular septum."
+        },
+        {
+            "question_number": 5,
+            "difficulty": "Medium",
+            "question": "How are the coarse intrinsic collagen fibers of bundle bone arranged relative to Sharpey's fibers?",
+            "options": {
+                "A": "Parallel to Sharpey's fibers and perpendicular to the socket wall",
+                "B": "Randomly interwoven in all directions like woven bone",
+                "C": "Parallel to each other and perpendicular to Sharpey's fibers",
+                "D": "Concentrically around a central Haversian canal",
+                "E": "Obliquely at a 45-degree angle to the periosteum"
+            },
+            "correct_answer": "C",
+            "explanation": "Bundle bone forms the inner wall of the alveolar socket adjacent to the PDL and contains coarse intrinsic collagen fibers arranged parallel to each other and perpendicular to the inserting Sharpey's fibers."
+        },
+        {
+            "question_number": 6,
+            "difficulty": "Hard",
+            "question": "Which of the following is a characteristic histological and radiographic feature of woven (non-lamellar) bone?",
+            "options": {
+                "A": "Decreased organic substance and increased inorganic mineral content",
+                "B": "Smaller, fewer osteocytes arranged in regular concentric lamellae",
+                "C": "Lower proteoglycan content and higher radiopacity on X-ray",
+                "D": "Larger, more numerous irregularly arranged osteocytes and increased radiolucency",
+                "E": "Direct maturation into lamellar bone without prior osteoclastic resorption"
+            },
+            "correct_answer": "D",
+            "explanation": "Woven bone has a high number of large, irregularly arranged osteocytes, higher organic/proteoglycan content, lower inorganic mineral content, and consequently appears more radiolucent on radiographs."
+        },
+        {
+            "question_number": 7,
+            "difficulty": "Hard",
+            "question": "In compact bone, which structures transmit blood vessels transversely from the periosteum to connect with central Haversian canals?",
+            "options": {
+                "A": "Interstitial lamellae",
+                "B": "Perforating (Volkmann's) canals",
+                "C": "Concentric lamellae",
+                "D": "Circumferential lamellae",
+                "E": "Howship's lacunae"
+            },
+            "correct_answer": "B",
+            "explanation": "Perforating (Volkmann's) canals run transversely/obliquely to carry blood vessels from the periosteum into the bone and link adjacent central (Haversian) canals."
+        },
+        {
+            "question_number": 8,
+            "difficulty": "Hard",
+            "question": "What is the role of the functional syncytium formed between osteocytes and osteoblasts via gap junctions and hemichannels?",
+            "options": {
+                "A": "To accelerate osteoclastic acid phosphatase secretion",
+                "B": "To maintain bone matrix and prevent hypermineralization (sclerosis)",
+                "C": "To convert lamellar bone directly into embryonic woven bone",
+                "D": "To stimulate mitotic division of mature osteocytes",
+                "E": "To dissolve hydroxyapatite crystals during alkaline phosphatase activation"
+            },
+            "correct_answer": "B",
+            "explanation": "Entrapped osteocytes communicate with surface osteoblasts to form a functional syncytium that maintains the bone matrix, regulates remodeling, and prevents hypermineralization (sclerosis)."
+        },
+        {
+            "question_number": 9,
+            "difficulty": "Higher-Order Thinking",
+            "question": "A patient returns 3 days after a mandibular molar extraction complaining of severe, throbbing pain and exposed bone in the socket. Based on the lecture, what histological sequence failed to occur, and how is it managed?",
+            "options": {
+                "A": "Premature lamellar bone formation compressed nerves; treated by surgical alveoloplasty",
+                "B": "Loss of the blood clot prevented woven bone formation, exposing nerves; treated by cleaning and placing Alveogel",
+                "C": "Excessive osteoblast alkaline phosphatase caused bone sclerosis; treated with systemic antibiotics",
+                "D": "Failure of bundle bone resorption trapped Sharpey's fibers; treated by root planing",
+                "E": "Rapid conversion of woven bone into compact bone blocked blood supply; treated by drilling"
+            },
+            "correct_answer": "B",
+            "explanation": "Failure or early loss of the post-extraction blood clot prevents initial woven bone formation, resulting in a painful 'dry socket' with exposed nerves that requires wound cleaning and an Alveogel dressing."
+        },
+        {
+            "question_number": 10,
+            "difficulty": "Higher-Order Thinking",
+            "question": "During fracture healing, a temporary callus of 'bone of emergency' forms rapidly to stabilize the fragments. How does this tissue eventually transition into mature, load-bearing cortical bone?",
+            "options": {
+                "A": "Its irregular collagen fibers gradually realign themselves into concentric Haversian lamellae",
+                "B": "Osteocytes inside the callus divide mitotically to secrete new circumferential lamellae",
+                "C": "The woven bone must first be resorbed by osteoclasts and subsequently replaced by newly formed lamellar bone",
+                "D": "Alkaline phosphatase converts its high proteoglycan matrix directly into hydroxyapatite crystals",
+                "E": "Sharpey's fibers invade the callus and transform it directly into bundle bone"
+            },
+            "correct_answer": "C",
+            "explanation": "Woven bone ('bone of emergency') never transforms directly into lamellar bone; it must undergo osteoclastic resorption followed by osteoblastic deposition of organized lamellar bone."
+        }
+    ]
+}

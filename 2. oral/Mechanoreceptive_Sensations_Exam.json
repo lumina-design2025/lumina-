@@ -1,0 +1,153 @@
+{
+    "exam_title": "Physiology of the Somatic Sensations (Mechanoreceptive Sensations) - Comprehensive Exam",
+    "lecturer": "Prof. Khaled Abdel-Sater M.D",
+    "total_questions": 10,
+    "difficulty_distribution": {
+        "Easy": 2,
+        "Medium": 3,
+        "Hard": 3,
+        "Higher_Order_Thinking": 2
+    },
+    "questions": [
+        {
+            "question_number": 1,
+            "difficulty": "Easy",
+            "question": "At which level of the central nervous system are epicritic (fine) sensations primarily perceived?",
+            "options": {
+                "A": "Spinal cord dorsal horn",
+                "B": "Medulla oblongata",
+                "C": "Thalamus",
+                "D": "Cerebral cortex",
+                "E": "Cerebellum"
+            },
+            "correct_answer": "D",
+            "explanation": "Epicritic (fine) sensations—such as fine touch, deep pressure, vibration, and proprioception—are well localized and perceived at the level of the cerebral cortex, whereas protopathic sensations are perceived at the thalamus."
+        },
+        {
+            "question_number": 2,
+            "difficulty": "Easy",
+            "question": "Which clinical instrument is standardly used to test tactile discrimination (two-point discrimination)?",
+            "options": {
+                "A": "Tuning fork",
+                "B": "Cotton roll",
+                "C": "Weber's compass",
+                "D": "Cold spray",
+                "E": "Periodontal probe"
+            },
+            "correct_answer": "C",
+            "explanation": "Tactile discrimination (the ability to perceive two simultaneous stimuli as separate points without vision) is clinically tested using Weber's compass."
+        },
+        {
+            "question_number": 3,
+            "difficulty": "Medium",
+            "question": "Why is the base of a vibrating tuning fork placed over a bony prominence when clinically testing vibration sense?",
+            "options": {
+                "A": "Bone tissue contains the highest concentration of Pacinian corpuscles",
+                "B": "Bones are hypersensitive to low-frequency mechanical oscillations",
+                "C": "Bone conducts vibrations to a greater number of mechanoreceptors in surrounding tissues",
+                "D": "Periosteal osteocytes directly generate action potentials upon vibration",
+                "E": "Bony prominences block deep pressure receptors from interfering with the test"
+            },
+            "correct_answer": "C",
+            "explanation": "Bones themselves are not sensitive to vibration, but they are preferred during testing because they effectively conduct vibrations to a large number of mechanoreceptors in the surrounding tissues."
+        },
+        {
+            "question_number": 4,
+            "difficulty": "Medium",
+            "question": "Which of the following sensations is classified as a protopathic (crude) somatic sensation?",
+            "options": {
+                "A": "Two-point discrimination",
+                "B": "Sense of position (static proprioception)",
+                "C": "Vibration sense",
+                "D": "Slow pain",
+                "E": "Deep pressure"
+            },
+            "correct_answer": "D",
+            "explanation": "Protopathic (crude) sensations include slow pain, temperature, and crude touch; they are poorly localized and perceived at the thalamic level."
+        },
+        {
+            "question_number": 5,
+            "difficulty": "Medium",
+            "question": "Which of the following oral and maxillofacial structures contain mechanoreceptors essential for mastication and speech?",
+            "options": {
+                "A": "Enamel, dentin, and dental pulp",
+                "B": "Periodontal ligament, temporomandibular joint, and tongue",
+                "C": "Salivary gland acini and hard palate periosteum only",
+                "D": "Cementum and alveolar bone marrow spaces",
+                "E": "Uvula and posterior pharyngeal wall exclusively"
+            },
+            "correct_answer": "B",
+            "explanation": "Oral mechanoreceptors are located in the lip mucosa, tongue, gingiva, muscle spindles, temporomandibular joint (TMJ), and periodontal ligament (PDL), playing a vital functional role in mastication and speech."
+        },
+        {
+            "question_number": 6,
+            "difficulty": "Hard",
+            "question": "Which neurophysiological combination explains why tactile discrimination is exceptionally acute (1–3 mm minimal distance) on the lips and tongue?",
+            "options": {
+                "A": "Low receptor density, high neuronal convergence, and small cortical representation",
+                "B": "High receptor density, low neuronal convergence, and large cortical representation",
+                "C": "Large overlapping receptive fields and thalamic amplification",
+                "D": "High convergence onto secondary sensory neurons and rapid receptor adaptation",
+                "E": "Absence of primary afferent branching and minimal cortical homunculus area"
+            },
+            "correct_answer": "B",
+            "explanation": "High tactile acuity (1–3 mm) on the lips, tongue, and fingertips is due to a large number of receptors, minimal convergence in the ascending pathway (small receptive fields), and a large area of representation in the somatosensory cortex."
+        },
+        {
+            "question_number": 7,
+            "difficulty": "Hard",
+            "question": "How is 'static proprioception' differentiated from 'dynamic proprioception' within kinesthetic sensations?",
+            "options": {
+                "A": "Static proprioception detects skin vibration, while dynamic detects deep weight",
+                "B": "Static proprioception is perceived in the thalamus, while dynamic reaches the cortex",
+                "C": "Static proprioception is the conscious sense of body part position, while dynamic is the sense of movement",
+                "D": "Static proprioception relies on cutaneous receptors, while dynamic relies solely on the PDL",
+                "E": "Static proprioception is protopathic, while dynamic proprioception is epicritic"
+            },
+            "correct_answer": "C",
+            "explanation": "Kinesthetic (proprioceptive) sensations are divided into static proprioception (sense of position of body parts relative to each other and space) and dynamic proprioception (sense of movement)."
+        },
+        {
+            "question_number": 8,
+            "difficulty": "Hard",
+            "question": "According to the thermoceptive sensation temperature scale, at which approximate temperature thresholds are cold pain and hot pain receptors activated?",
+            "options": {
+                "A": "Cold pain below 25°C and hot pain above 35°C",
+                "B": "Cold pain below 10°C and hot pain above 45°C",
+                "C": "Cold pain below 0°C and hot pain above 60°C",
+                "D": "Cold pain below 20°C and hot pain above 40°C",
+                "E": "Cold pain below 15°C and hot pain above 37°C"
+            },
+            "correct_answer": "B",
+            "explanation": "Based on the lecture's thermoceptive chart, cold receptors respond primarily between ~10°C and 35°C while cold pain receptors activate below ~10°C; warm receptors operate between ~30°C and 45°C while hot pain receptors activate above ~45°C."
+        },
+        {
+            "question_number": 9,
+            "difficulty": "Higher-Order Thinking",
+            "question": "During a neurological exam, a patient with eyes closed can feel a light cotton stroke on the tongue (crude touch) and feels burning pain, but cannot identify two separate points 2 mm apart on the lip or recognize the position of their jaw. Which lesion site best explains these findings?",
+            "options": {
+                "A": "Peripheral destruction of periodontal ligament mechanoreceptors",
+                "B": "Selective damage to the primary somatosensory cerebral cortex with an intact thalamus",
+                "C": "Complete transection of the trigeminal nerve root",
+                "D": "Bilateral thalamic infarction with an intact cerebral cortex",
+                "E": "Loss of muscle spindles in the muscles of mastication only"
+            },
+            "correct_answer": "B",
+            "explanation": "Protopathic sensations (crude touch, slow pain) are perceived at the thalamic level and remain intact, whereas epicritic sensations (two-point discrimination, proprioception) require an intact cerebral cortex for conscious perception."
+        },
+        {
+            "question_number": 10,
+            "difficulty": "Higher-Order Thinking",
+            "question": "In a skin region where multiple primary sensory neurons with overlapping receptive fields converge heavily onto a single secondary sensory neuron, what happens when Weber's compass is applied at a 3 mm distance?",
+            "options": {
+                "A": "The two points are perceived with heightened spatial resolution",
+                "B": "The two stimuli merge into a single large secondary receptive field and are felt as one point",
+                "C": "The stimuli bypass the thalamus and project directly to the motor cortex",
+                "D": "Lateral inhibition sharpens the signal so it is felt as three distinct points",
+                "E": "The secondary neuron fails to reach threshold due to receptor adaptation"
+            },
+            "correct_answer": "B",
+            "explanation": "High convergence of overlapping primary sensory neurons onto one secondary sensory neuron creates a very large secondary receptive field, causing two closely spaced points (3 mm) to fall within the same field and be perceived as a single touch."
+        }
+    ]
+}
