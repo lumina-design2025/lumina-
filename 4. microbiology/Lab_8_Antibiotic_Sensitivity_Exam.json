@@ -1,0 +1,152 @@
+{
+  "exam_title": "General Microbiology Lab - Lab 8: Antibiotic Sensitivity Tests",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "difficulty": "Easy",
+      "question": "Which agar medium is standardly used in the Kirby-Bauer disk diffusion method?",
+      "options": [
+        "A) MacConkey agar",
+        "B) Blood agar",
+        "C) Mueller-Hinton agar",
+        "D) Sabouraud dextrose agar",
+        "E) Mannitol salt agar"
+      ],
+      "correct_answer": "C) Mueller-Hinton agar",
+      "explanation": "Mueller-Hinton agar is used for the Kirby-Bauer method because of its loose texture for good antibiotic diffusion, low inhibitor content, starch to absorb toxins, and ability to support nonfastidious pathogens."
+    },
+    {
+      "question_number": 2,
+      "difficulty": "Easy",
+      "question": "What is the standard bacterial suspension turbidity used to inoculate plates in the Kirby-Bauer test, and what approximate bacterial concentration does it represent?",
+      "options": [
+        "A) 0.5 McFarland standard (~1.5 x 10^8 CFU/mL)",
+        "B) 1.0 McFarland standard (~3.0 x 10^6 CFU/mL)",
+        "C) 2.0 McFarland standard (~6.0 x 10^8 CFU/mL)",
+        "D) 0.5 McFarland standard (~1.5 x 10^5 CFU/mL)",
+        "E) 5.0 McFarland standard (~1.5 x 10^10 CFU/mL)"
+      ],
+      "correct_answer": "A) 0.5 McFarland standard (~1.5 x 10^8 CFU/mL)",
+      "explanation": "The 0.5 McFarland turbidity standard is used to visually standardize bacterial suspensions to approximately 1.5 x 10^8 CFU/mL before inoculating the agar surface."
+    },
+    {
+      "question_number": 3,
+      "difficulty": "Medium",
+      "question": "In the broth microdilution assay shown in the lab slide (serial two-fold dilutions from 128 mg/L down to 0.25 mg/L), what is the correct interpretation for row B (point B)?",
+      "options": [
+        "A) MIC = 64 mg/L",
+        "B) MIC > 128 mg/L",
+        "C) MIC <= 0.25 mg/L",
+        "D) MIC = 1 mg/L; single spot indicates contamination",
+        "E) Repeat test; organism did not grow in the growth control"
+      ],
+      "correct_answer": "B) MIC > 128 mg/L",
+      "explanation": "In the broth microdilution slide, row B shows bacterial growth across all tested antibiotic concentrations up to the highest well (128 mg/L), meaning the Minimum Inhibitory Concentration (MIC) is greater than 128 mg/L (B: MIC > 128 mg/L)."
+    },
+    {
+      "question_number": 4,
+      "difficulty": "Medium",
+      "question": "How is the Minimum Inhibitory Concentration (MIC) read when performing an Epsilometer Test (E-Test)?",
+      "options": [
+        "A) By measuring the total diameter of a circular zone in millimeters",
+        "B) By observing turbidity in the lowest dilution tube",
+        "C) At the point where the elliptical zone of inhibition intersects the scale on the strip",
+        "D) By comparing the zone edge against a black and white template circle",
+        "E) At the top edge of the plastic strip where concentration is highest"
+      ],
+      "correct_answer": "C) At the point where the elliptical zone of inhibition intersects the scale on the strip",
+      "explanation": "The E-Test combines diffusion and dilution principles using a strip with a continuous antibiotic gradient; after incubation, an elliptical inhibition zone forms and the MIC is read directly where the ellipse intersects the printed scale."
+    },
+    {
+      "question_number": 5,
+      "difficulty": "Medium",
+      "question": "According to the interpretative chart of zone sizes in the lab, a bacterial isolate tested against Tetracycline produces an inhibition zone diameter of 17 mm. How should this result be interpreted?",
+      "options": [
+        "A) Resistant",
+        "B) Intermediate",
+        "C) Susceptible",
+        "D) Invalid due to inoculum overload",
+        "E) Contaminated culture"
+      ],
+      "correct_answer": "B) Intermediate",
+      "explanation": "According to the interpretative chart for Tetracycline, a zone diameter of <14 mm is Resistant, 15–18 mm is Intermediate, and >19 mm is Susceptible. Therefore, 17 mm falls into the Intermediate category."
+    },
+    {
+      "question_number": 6,
+      "difficulty": "Hard",
+      "question": "Why are antibiotic disk containers stored at -20 °C left at room temperature for about 1 hour before opening?",
+      "options": [
+        "A) To activate heat-dependent antibiotic enzymes inside the paper disk",
+        "B) To allow the temperature to equilibrate and prevent condensation from moistening the disks",
+        "C) To sterilize the outer surface of the plastic dispenser",
+        "D) To accelerate antibiotic diffusion rate before placement on agar",
+        "E) To evaporate excess solvent from the freshly impregnated disks"
+      ],
+      "correct_answer": "B) To allow the temperature to equilibrate and prevent condensation from moistening the disks",
+      "explanation": "The lab protocol specifies leaving refrigerated/frozen (-20 °C) disk containers at room temperature for about 1 hour to allow temperature equilibration (preventing moisture condensation that would degrade the antibiotics)."
+    },
+    {
+      "question_number": 7,
+      "difficulty": "Hard",
+      "question": "When using a circular result interpretation template for disk diffusion, how is a bacterial strain classified if the edge of the zone of inhibition lies directly ON the black circle?",
+      "options": [
+        "A) Susceptible",
+        "B) Resistant",
+        "C) Intermediate",
+        "D) Indeterminate — repeat with E-test",
+        "E) Hyper-susceptible"
+      ],
+      "correct_answer": "C) Intermediate",
+      "explanation": "Using the circular template, a zone edge outside the black circle indicates Susceptible, within the white circle/no zone indicates Resistant, and directly ON the black circle indicates Intermediate susceptibility."
+    },
+    {
+      "question_number": 8,
+      "difficulty": "Hard",
+      "question": "What is the proper storage and preparation protocol for Mueller-Hinton agar plates after autoclaving?",
+      "options": [
+        "A) Cool to 45–50 °C, pour into plates, dry solidified plates for 10–30 minutes at 35 °C, and store at 2–8 °C for up to 2 weeks",
+        "B) Cool to 25 °C, pour into plates, dry for 2 hours at 50 °C, and store at -20 °C for 1 month",
+        "C) Pour while boiling at 100 °C, immediately inoculate, and store at room temperature for 4 weeks",
+        "D) Cool to 37 °C, add selective dyes, dry at 4 °C, and use within 24 hours",
+        "E) Cool to 45–50 °C, pour into plates, and store inverted at 37 °C for up to 2 weeks"
+      ],
+      "correct_answer": "A) Cool to 45–50 °C, pour into plates, dry solidified plates for 10–30 minutes at 35 °C, and store at 2–8 °C for up to 2 weeks",
+      "explanation": "Mueller-Hinton agar is cooled to 45–50 °C after autoclaving before pouring; once solidified, plates are dried for 10–30 minutes at 35 °C and can be stored at 2–8 °C for up to 2 weeks."
+    },
+    {
+      "question_number": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A technician accidentally prepares a bacterial inoculum that is much lighter (less turbid) than the 0.5 McFarland standard before performing a Kirby-Bauer test on a moderately resistant MRSA strain. What clinical reporting error is most likely to occur?",
+      "options": [
+        "A) Inhibition zones will be smaller, falsely reporting the strain as susceptible",
+        "B) Inhibition zones will be larger, falsely reporting a relatively resistant strain as susceptible",
+        "C) Inhibition zones will be larger, falsely reporting a susceptible strain as resistant",
+        "D) No bacterial growth will occur in the growth control well",
+        "E) The antibiotic will fail to diffuse out of the paper disk"
+      ],
+      "correct_answer": "B) Inhibition zones will be larger, falsely reporting a relatively resistant strain as susceptible",
+      "explanation": "If the inoculum density is too light, the bacteria take longer to reach critical cell mass, resulting in larger inhibition zones and causing relatively resistant strains to be falsely reported as susceptible."
+    },
+    {
+      "question_number": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "During a broth microdilution assay, row G shows bacterial growth across all wells including the sterility control well, while row H shows no growth in any well including the growth control well. What is the correct troubleshooting action for rows G and H respectively?",
+      "options": [
+        "A) Report row G as MIC > 128 mg/L; report row H as MIC <= 0.25 mg/L",
+        "B) Repeat row G due to possible medium contamination; repeat row H because the test organism failed to grow under test conditions",
+        "C) Ignore skipped wells in row G; repeat row H due to single-well contamination",
+        "D) Repeat row G due to organism non-growth; report row H as highly susceptible",
+        "E) Both rows are valid if the 0.5 McFarland standard was used"
+      ],
+      "correct_answer": "B) Repeat row G due to possible medium contamination; repeat row H because the test organism failed to grow under test conditions",
+      "explanation": "In the broth microdilution troubleshooting guide, row G requires repeating the test because growth in the sterility control indicates the medium might have been contaminated, while row H requires repeating because the organism failed to grow even in the growth control."
+    }
+  ]
+}

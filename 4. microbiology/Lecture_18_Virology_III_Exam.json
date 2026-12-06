@@ -1,0 +1,152 @@
+{
+  "exam_title": "Microbiology (2301233) - Lecture 18: Virology III (Viral Pathogenesis, Transmission, and Human Viral Diseases)",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "difficulty": "Easy",
+      "question": "What is the medical term defined as the presence of viruses in the bloodstream?",
+      "options": [
+        "A) Bacteremia",
+        "B) Viremia",
+        "C) Latency",
+        "D) Cytopathic effect",
+        "E) Oncogenesis"
+      ],
+      "correct_answer": "B) Viremia",
+      "explanation": "Viremia is explicitly defined in the lecture as the presence of viruses in the bloodstream, which facilitates viral dissemination to secondary target organs."
+    },
+    {
+      "question_number": 2,
+      "difficulty": "Easy",
+      "question": "Which of the following is the only major DNA virus family that replicates in the cytoplasm rather than the host cell nucleus?",
+      "options": [
+        "A) Herpesviridae",
+        "B) Adenoviridae",
+        "C) Poxviridae",
+        "D) Papillomaviridae",
+        "E) Parvoviridae"
+      ],
+      "correct_answer": "C) Poxviridae",
+      "explanation": "Poxviruses (such as Variola and Vaccinia viruses) are unusual DNA viruses because they replicate outside the nucleus in the cytoplasm, carrying their own enzymes like DNA-dependent RNA polymerase."
+    },
+    {
+      "question_number": 3,
+      "difficulty": "Medium",
+      "question": "Which antiviral drug prevents viral replication by blocking viral DNA polymerase?",
+      "options": [
+        "A) Rimantadine",
+        "B) Tamiflu",
+        "C) Ribavirin",
+        "D) Acyclovir",
+        "E) Interferon-alpha"
+      ],
+      "correct_answer": "D) Acyclovir",
+      "explanation": "Acyclovir prevents viral replication by blocking viral DNA polymerase (specifically effective against Herpesviruses), whereas Rimantadine prevents uncoating, Ribavirin inhibits mRNA translation, and Tamiflu prevents viral release."
+    },
+    {
+      "question_number": 4,
+      "difficulty": "Medium",
+      "question": "Which of the following viruses is correctly paired with its primary site of latency?",
+      "options": [
+        "A) HSV-1 — Sacral sensory ganglia",
+        "B) HSV-2 — Trigeminal ganglion",
+        "C) Epstein-Barr virus (EBV) — B lymphocytes",
+        "D) Cytomegalovirus (CMV) — Sensory nerve ganglia",
+        "E) Varicella-Zoster virus (VZV) — Monocytes and salivary glands"
+      ],
+      "correct_answer": "C) Epstein-Barr virus (EBV) — B lymphocytes",
+      "explanation": "EBV (a Gammaherpesvirus) establishes latency in B lymphocytes. In contrast, HSV-1 establishes latency in the trigeminal ganglion, HSV-2 in sacral sensory ganglia, VZV in sensory ganglia, and CMV in myeloid lineage cells/monocytes and glands."
+    },
+    {
+      "question_number": 5,
+      "difficulty": "Medium",
+      "question": "Which Hepatitis B virus (HBV) antigen is directly associated with active viral replication and high infectivity?",
+      "options": [
+        "A) HBsAg",
+        "B) HBcAg",
+        "C) HBeAg",
+        "D) Anti-HBs",
+        "E) p53 antigen"
+      ],
+      "correct_answer": "C) HBeAg",
+      "explanation": "HBeAg (Hepatitis B e antigen) is a marker associated with active viral replication and increased infectivity, whereas HBsAg is the surface antigen and HBcAg is the core antigen."
+    },
+    {
+      "question_number": 6,
+      "difficulty": "Hard",
+      "question": "High-risk Human Papillomavirus (HPV) types contribute to cellular transformation and malignancy primarily through which two viral oncoproteins and their respective host targets?",
+      "options": [
+        "A) E6 inhibits Rb, and E7 inhibits p53",
+        "B) E6 inhibits p53, and E7 inhibits retinoblastoma protein (Rb)",
+        "C) HBsAg inhibits p53, and HBcAg inhibits MHC class I",
+        "D) E6 activates interferons, and E7 inhibits DNA polymerase",
+        "E) E6 degrades viral RNA, and E7 stimulates CD8+ T cells"
+      ],
+      "correct_answer": "B) E6 inhibits p53, and E7 inhibits retinoblastoma protein (Rb)",
+      "explanation": "In Papillomaviruses, the viral protein E6 inhibits the host tumor suppressor protein p53, while E7 inhibits the retinoblastoma tumor suppressor protein (Rb), leading to uncontrolled cell proliferation."
+    },
+    {
+      "question_number": 7,
+      "difficulty": "Hard",
+      "question": "How does Parvovirus B19 differ structurally from all other major DNA virus families covered in the lecture?",
+      "options": [
+        "A) It has a double-stranded circular DNA genome and an envelope",
+        "B) It has a partially double-stranded DNA genome with reverse transcriptase",
+        "C) It has a linear, single-stranded DNA genome",
+        "D) It has a complex brick-shaped morphology and replicates in the cytoplasm",
+        "E) It has a double-stranded linear DNA genome with an icosahedral envelope"
+      ],
+      "correct_answer": "C) It has a linear, single-stranded DNA genome",
+      "explanation": "Parvoviridae (such as Parvovirus B19, which causes erythema infectiosum) is unique among the major DNA virus families for possessing a linear, single-stranded DNA (ssDNA) genome within a naked icosahedral capsid."
+    },
+    {
+      "question_number": 8,
+      "difficulty": "Hard",
+      "question": "In the transmission cycle of certain arthropod-borne viruses (arboviruses) involving Culex mosquitoes, what role do humans play?",
+      "options": [
+        "A) Amplifying hosts that maintain high viremia to infect new vectors",
+        "B) Enzootic vectors that transmit the virus directly to birds",
+        "C) Dead-end hosts that do not transmit the virus back to vectors",
+        "D) Primary reservoirs required for viral overwintering",
+        "E) Intermediate hosts for vertical transovarial transmission"
+      ],
+      "correct_answer": "C) Dead-end hosts that do not transmit the virus back to vectors",
+      "explanation": "According to the arbovirus transmission cycle diagram in the lecture, birds act as amplifying hosts, Culex mosquitoes act as enzootic vectors, and humans serve as dead-end hosts."
+    },
+    {
+      "question_number": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 45-year-old immunocompromised patient develops progressive neurological deficits, and brain biopsy reveals demyelination caused by lytic infection of oligodendrocytes following viral reactivation from the kidney and bone marrow. Which virus and family are responsible for this condition?",
+      "options": [
+        "A) BK virus — Papillomaviridae",
+        "B) JC virus — Polyomaviridae",
+        "C) HHV-6 — Betaherpesvirinae",
+        "D) Adenovirus — Adenoviridae",
+        "E) Rabies virus — Rhabdoviridae"
+      ],
+      "correct_answer": "B) JC virus — Polyomaviridae",
+      "explanation": "JC virus (a member of Polyomaviridae) can reactivate in immunocompromised hosts, disseminate via the circulation, and cause lytic infection of oligodendrocytes with demyelination, resulting in Progressive Multifocal Leukoencephalopathy (PML)."
+    },
+    {
+      "question_number": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A patient presents with acute viral hepatitis. Laboratory findings show significant hepatocyte destruction driven primarily by CD8+ cytotoxic T lymphocytes and inflammatory mediators rather than direct viral cell lysis. Which mechanism of virus-induced cell injury and adaptive immune response best explains this presentation?",
+      "options": [
+        "A) Direct cytopathic effect mediated by neutralizing B-cell antibodies",
+        "B) Immune-mediated injury where CD8+ T cells recognize viral peptides on MHC class I molecules",
+        "C) Alteration of cellular regulation via inhibition of p53 and Rb proteins",
+        "D) Type I interferon-induced apoptosis triggered by NK cells",
+        "E) Direct viral membrane fusion causing syncytia formation"
+      ],
+      "correct_answer": "B) Immune-mediated injury where CD8+ T cells recognize viral peptides on MHC class I molecules",
+      "explanation": "Hepatitis viruses classically cause immune-mediated liver injury in which CD8+ cytotoxic T lymphocytes recognize viral peptides presented on MHC class I molecules of infected hepatocytes and destroy them alongside inflammatory mediators."
+    }
+  ]
+}
