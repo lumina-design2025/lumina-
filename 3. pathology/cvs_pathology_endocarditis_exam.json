@@ -1,0 +1,147 @@
+{
+  "title": "CVS Pathology II: Endocarditis Exam",
+  "lecture": "17. CVS PATHO - ENDO",
+  "total_questions": 10,
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which type of non-infective endocarditis is classically associated with Systemic Lupus Erythematosus (SLE)?",
+      "options": [
+        "A) Marantic endocarditis",
+        "B) Rheumatic endocarditis",
+        "C) Libman-Sacks (atypical verrucous) endocarditis",
+        "D) Subacute infective endocarditis",
+        "E) Acute infective endocarditis"
+      ],
+      "correct_answer": "C) Libman-Sacks (atypical verrucous) endocarditis",
+      "explanation": "Non-infective endocarditis includes Rheumatic, Marantic (associated with cancer/uremia), and Libman-Sacks (atypical verrucous) endocarditis, which specifically occurs in patients with Systemic Lupus Erythematosus (SLE)."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which microorganism accounts for approximately 95% of subacute infective endocarditis cases?",
+      "options": [
+        "A) Staphylococcus aureus",
+        "B) Streptococcus viridans",
+        "C) Streptococcus hemolyticus",
+        "D) Neisseria gonorrhoeae",
+        "E) Escherichia coli"
+      ],
+      "correct_answer": "B) Streptococcus viridans",
+      "explanation": "Streptococcus viridans, a normal commensal of the throat of low virulence, is the causative organism in 95% of subacute infective endocarditis cases, typically entering the bloodstream after dental extractions or tonsillectomy."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "In intravenous (IV) drug abusers, which heart valve is the most commonly affected in acute infective endocarditis?",
+      "options": [
+        "A) Mitral valve",
+        "B) Aortic valve",
+        "C) Pulmonary valve",
+        "D) Tricuspid valve",
+        "E) Bicuspid aortic valve"
+      ],
+      "correct_answer": "D) Tricuspid valve",
+      "explanation": "While the mitral and aortic valves are most commonly affected overall in infective endocarditis, the tricuspid valve is the primary target in intravenous drug addicts due to direct entry of pathogens into the venous circulation."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which of the following accurately describes the gross and microscopic appearance of vegetations in acute infective endocarditis?",
+      "options": [
+        "A) Small, flat, firmly adherent, aseptic vegetations located strictly along lines of closure",
+        "B) Bulky, yellowish-grayish, friable vegetations containing neutrophils, pus cells, bacteria, fibrin, and platelets",
+        "C) Large, grayish, friable vegetations composed predominantly of histiocytes without neutrophils",
+        "D) Single, firm, calcified nodules confined exclusively to the mural endocardium",
+        "E) Microscopic fibrin strands without bacterial colonies or inflammatory infiltrate"
+      ],
+      "correct_answer": "B) Bulky, yellowish-grayish, friable vegetations containing neutrophils, pus cells, bacteria, fibrin, and platelets",
+      "explanation": "Acute infective endocarditis causes acute suppurative inflammation, producing bulky, yellowish-grayish, friable (detachable) vegetations anywhere on the cusps that microscopically consist of platelets, fibrin, bacteria, neutrophils, and pus cells."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "How do Osler's nodes differ clinically from Janeway lesions in subacute infective endocarditis?",
+      "options": [
+        "A) Osler's nodes are painless macules on the palms, whereas Janeway lesions are painful nodules on the fingers",
+        "B) Osler's nodes are small tender nodules in the pulps of fingers and toes, whereas Janeway lesions are painless red/brown macules on the palms and soles",
+        "C) Osler's nodes occur in the retina with pale centers, whereas Janeway lesions occur beneath the nail beds",
+        "D) Osler's nodes are caused by systemic pyemia, whereas Janeway lesions result from acute adrenal insufficiency",
+        "E) Osler's nodes are exclusively seen in rheumatic endocarditis, whereas Janeway lesions occur only in marantic endocarditis"
+      ],
+      "correct_answer": "B) Osler's nodes are small tender nodules in the pulps of fingers and toes, whereas Janeway lesions are painless red/brown macules on the palms and soles",
+      "explanation": "In subacute infective endocarditis, Osler's nodes present as small, painful (tender) nodules in the finger and toe pulps, while Janeway lesions present as painless, small red or brown macules on the palms and soles."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "What is the exact pathogenic sequence leading to the formation of a mycotic aneurysm in subacute infective endocarditis?",
+      "options": [
+        "A) Septic embolus occlusion -> acute suppurative necrosis -> immediate arterial rupture",
+        "B) Impacted embolus -> mild inflammation of the vascular wall -> fibrosis (weakening) -> dilatation under arterial pressure",
+        "C) Immune complex deposition -> allergic capillaritis -> petechial hemorrhage -> vessel dilatation",
+        "D) Direct fungal invasion of the tunica intima -> smooth muscle hypertrophy -> luminal narrowing",
+        "E) Endotoxic shock -> disseminated intravascular coagulation (DIC) -> venous thrombosis"
+      ],
+      "correct_answer": "B) Impacted embolus -> mild inflammation of the vascular wall -> fibrosis (weakening) -> dilatation under arterial pressure",
+      "explanation": "In subacute infective endocarditis, an impacted embolus containing low-virulence bacteria induces mild vascular wall inflammation followed by fibrosis (weakening), which subsequently dilates under arterial pressure to form a mycotic aneurysm (most commonly in cerebral and mesenteric arteries)."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Which statement correctly contrasts the embolic and toxic complications of acute versus subacute infective endocarditis?",
+      "options": [
+        "A) Acute infective endocarditis causes systemic pyemia and DIC, whereas subacute infective endocarditis causes bland infarcts and allergic capillaritis",
+        "B) Subacute infective endocarditis leads to diffuse alveolar damage (DAD) and ARDS, whereas acute infective endocarditis causes finger clubbing",
+        "C) Acute infective endocarditis produces Roth spots and splenomegaly, whereas subacute infective endocarditis causes acute adrenal insufficiency",
+        "D) Both acute and subacute forms result in pyemic abscesses due to high-virulence bacterial emboli",
+        "E) Subacute infective endocarditis causes severe bone marrow depression, whereas acute infective endocarditis spares the myocardium"
+      ],
+      "correct_answer": "A) Acute infective endocarditis causes systemic pyemia and DIC, whereas subacute infective endocarditis causes bland infarcts and allergic capillaritis",
+      "explanation": "High-virulence septic emboli in acute infective endocarditis cause systemic pyemia, septic endotoxic shock with DIC, and ARDS, whereas low-virulence emboli in subacute infective endocarditis do not cause pyemia, leading instead to non-suppurative infarctions and hypersensitivity-mediated focal glomerulonephritis (allergic capillaritis)."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which comparison accurately distinguishes rheumatic endocarditis vegetations from those of subacute infective endocarditis?",
+      "options": [
+        "A) Rheumatic vegetations are bulky and detachable, whereas subacute vegetations are small and firmly adherent",
+        "B) Rheumatic vegetations are small, flat, aseptic, and firmly adherent along the lines of valve closure without cusp perforation",
+        "C) Rheumatic vegetations contain abundant neutrophils and cause frequent cusp perforation",
+        "D) Rheumatic vegetations develop randomly across the mural endocardium and contain low-virulence bacteria",
+        "E) Rheumatic vegetations are composed of pus cells and fibrin, leading to rapid acute heart failure"
+      ],
+      "correct_answer": "B) Rheumatic vegetations are small, flat, aseptic, and firmly adherent along the lines of valve closure without cusp perforation",
+      "explanation": "Unlike subacute infective endocarditis (where bulky, detachable, bacteria-laden vegetations form anywhere on the cusps or MacCallum's patch), rheumatic endocarditis features small, flat, sterile (aseptic), firmly adherent fibrin vegetations strictly along the lines of closure with no perforation."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 24-year-old patient with a history of a congenital bicuspid aortic valve undergoes a routine tooth extraction without antibiotic prophylaxis. Three weeks later, he develops low-grade fever, pallor, hematuria, and a new heart murmur. Renal biopsy reveals focal glomerulonephritis with a 'flea-bitten' gross appearance. Which underlying mechanism best explains his renal pathology?",
+      "options": [
+        "A) Impaction of high-virulence Staphylococcus aureus emboli forming multiple renal pyemic abscesses",
+        "B) Hypersensitivity reaction (allergic capillaritis) triggered by bacterial antigens from Streptococcus viridans",
+        "C) Severe septic endotoxic shock leading to disseminated intravascular coagulation (DIC) in glomerular capillaries",
+        "D) Direct perforation of the aortic valve cusps causing acute renal hypoperfusion and tubular necrosis",
+        "E) Nonbacterial thrombotic embolization secondary to underlying occult malignancy"
+      ],
+      "correct_answer": "B) Hypersensitivity reaction (allergic capillaritis) triggered by bacterial antigens from Streptococcus viridans",
+      "explanation": "Tooth extraction in a patient with a predisposed valve (bicuspid aortic valve) allows oral commensal Streptococcus viridans to cause subacute infective endocarditis. The resulting focal glomerulonephritis ('flea-bitten kidney' with hematuria) is driven by a hypersensitivity reaction to bacterial antigens (allergic capillaritis) rather than direct septic emboli."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 28-year-old male presents with acute high fever, rigors, severe dyspnea, hypotension, and petechiae. Echocardiography reveals bulky, friable vegetations on a previously normal tricuspid valve with acute cusp perforation. If untreated, what is the primary mechanism responsible for his rapid clinical deterioration and high risk of early mortality?",
+      "options": [
+        "A) Progressive valvular fibrosis leading to chronic congestive heart failure over several years",
+        "B) Severe toxemia/septicemia combined with acute valvular incompetence causing acute heart failure (AHF)",
+        "C) Gradual dilatation of cerebral mycotic aneurysms resulting in subarachnoid hemorrhage",
+        "D) Chronic immune-complex deposition causing progressive renal failure and finger clubbing",
+        "E) Mural endocardial scarring over MacCallum's patch leading to ventricular septal defect"
+      ],
+      "correct_answer": "B) Severe toxemia/septicemia combined with acute valvular incompetence causing acute heart failure (AHF)",
+      "explanation": "Infection of a healthy tricuspid valve by a virulent organism indicates acute infective endocarditis, which follows a rapidly fatal course due to severe toxemia/septicemia (causing endotoxic shock, DIC, and ARDS) and acute cusp perforation leading to sudden valvular incompetence and acute heart failure (AHF)."
+    }
+  ]
+}
