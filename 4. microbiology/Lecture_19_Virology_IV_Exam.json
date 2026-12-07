@@ -1,0 +1,153 @@
+{
+  "exam_title": "Virology IV: DNA & RNA Viruses Families (Lecture 19)",
+  "course": "Microbiology (2301233) - Faculty of Dentistry",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which human herpesvirus (HHV) is primarily associated with oral and facial herpes as well as primary herpetic gingivostomatitis?",
+      "options": [
+        "A) HSV-1 (HHV-1)",
+        "B) VZV (HHV-3)",
+        "C) EBV (HHV-4)",
+        "D) CMV (HHV-5)",
+        "E) HHV-8"
+      ],
+      "correct_answer": "A) HSV-1 (HHV-1)",
+      "explanation": "HSV-1 (HHV-1) belongs to the Alphaherpesvirinae subfamily and is the primary causative agent of oral and facial herpes (herpes labialis) and primary herpetic gingivostomatitis."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which virus in the Picornaviridae family is recognized as the major causative agent of the common cold?",
+      "options": [
+        "A) Poliovirus",
+        "B) Coxsackievirus B",
+        "C) Rhinovirus",
+        "D) Hepatitis A virus (HAV)",
+        "E) Echovirus"
+      ],
+      "correct_answer": "C) Rhinovirus",
+      "explanation": "Rhinovirus is a positive-sense, non-enveloped ssRNA virus in the Picornaviridae family that serves as the major causative agent of the common cold (sneezing, runny nose, sore throat, cough)."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Which characteristic uniquely distinguishes Poxviridae from most other DNA virus families?",
+      "options": [
+        "A) They possess a single-stranded circular RNA genome",
+        "B) They replicate entirely in the host cell cytoplasm using their own DNA-dependent RNA polymerase",
+        "C) They establish lifelong latency inside sensory nerve ganglia",
+        "D) They are small, non-enveloped icosahedral viruses",
+        "E) They require a DNA intermediate via reverse transcriptase for replication"
+      ],
+      "correct_answer": "B) They replicate entirely in the host cell cytoplasm using their own DNA-dependent RNA polymerase",
+      "explanation": "Unlike most DNA viruses that replicate in the nucleus, Poxviruses are large, complex, brick-shaped DNA viruses that carry their own enzymes (including DNA-dependent RNA polymerase) to replicate outside the nucleus in the cytoplasm."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which of the following viruses belongs to the Gammaherpesvirinae subfamily and is associated with Burkitt's lymphoma, nasopharyngeal carcinoma, and oral hairy leukoplakia?",
+      "options": [
+        "A) Cytomegalovirus (HHV-5)",
+        "B) Human Herpesvirus 6 (HHV-6)",
+        "C) Varicella-Zoster Virus (HHV-3)",
+        "D) Epstein-Barr Virus (HHV-4)",
+        "E) Human Herpesvirus 7 (HHV-7)"
+      ],
+      "correct_answer": "D) Epstein-Barr Virus (HHV-4)",
+      "explanation": "Epstein-Barr Virus (EBV / HHV-4) is a Gammaherpesvirus with a strong affinity for B lymphocytes and is linked to infectious mononucleosis, Burkitt's lymphoma, nasopharyngeal carcinoma, and oral hairy leukoplakia."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Which positive-sense, naked, icosahedral RNA virus is transmitted mainly via the fecal-oral route and is particularly known for causing severe disease during pregnancy?",
+      "options": [
+        "A) Norovirus (Caliciviridae)",
+        "B) Hepatitis E virus (Hepeviridae)",
+        "C) Rubella virus (Togaviridae)",
+        "D) Dengue virus (Flaviviridae)",
+        "E) Coxsackievirus A (Picornaviridae)"
+      ],
+      "correct_answer": "B) Hepatitis E virus (Hepeviridae)",
+      "explanation": "Hepatitis E virus (HEV), a member of the Hepeviridae family (+ssRNA, naked, icosahedral), spreads primarily through the fecal-oral route and can lead to severe disease in pregnant women."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "All of the following RNA virus families possess an enveloped, positive-sense single-stranded RNA (+ssRNA) genome EXCEPT:",
+      "options": [
+        "A) Flaviviridae",
+        "B) Togaviridae",
+        "C) Coronaviridae",
+        "D) Caliciviridae",
+        "E) Retroviridae"
+      ],
+      "correct_answer": "D) Caliciviridae",
+      "explanation": "Caliciviridae (such as Norovirus) are positive-sense ssRNA viruses, but they are naked (non-enveloped). Flaviviridae, Togaviridae, Coronaviridae, and Retroviridae are all enveloped +ssRNA families."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Reactivation of latent Varicella-Zoster Virus (VZV) specifically within the geniculate ganglion of the facial nerve (CN VII) and vestibulocochlear nerve (CN VIII) leads to:",
+      "options": [
+        "A) Primary herpetic gingivostomatitis",
+        "B) Herpangina with posterior pharyngeal vesicles",
+        "C) Ramsay Hunt syndrome (Herpes Zoster Oticus)",
+        "D) Roseola infantum with high fever",
+        "E) Kaposi's sarcoma of the hard palate"
+      ],
+      "correct_answer": "C) Ramsay Hunt syndrome (Herpes Zoster Oticus)",
+      "explanation": "Ramsay Hunt syndrome occurs when dormant VZV reactivates in the geniculate ganglion of CN VII and spiral/vestibular ganglia of CN VIII, causing ipsilateral facial paralysis, ear canal vesicles, sensorineural hearing loss, and loss of taste on the anterior two-thirds of the tongue."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which pairing accurately matches a Picornaviridae member with its distinct clinical presentation?",
+      "options": [
+        "A) Coxsackievirus B — Hand-foot-and-mouth disease and herpangina",
+        "B) Coxsackievirus A — Myocarditis and pericarditis",
+        "C) Poliovirus — Acute epidemic gastroenteritis with severe vomiting",
+        "D) Echovirus — Aseptic meningitis, febrile illness, and skin rash",
+        "E) Rhinovirus — Flaccid paralysis and loss of deep tendon reflexes"
+      ],
+      "correct_answer": "D) Echovirus — Aseptic meningitis, febrile illness, and skin rash",
+      "explanation": "Echoviruses belong to the Enterovirus genus within Picornaviridae and cause aseptic meningitis, febrile illness, skin rash, and respiratory infections. Coxsackievirus A causes HFMD/herpangina, whereas Coxsackievirus B causes myocarditis/pericarditis."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A dentist who did not wear gloves while treating a patient with active herpetic lesions later develops painful, erythematous vesicular lesions on the index finger. Which statement best explains the pathogen's classification, transmission route, and diagnostic hallmark?",
+      "options": [
+        "A) It is a Betaherpesvirus transmitted via respiratory droplets, diagnosed by detecting viral replication in the cytoplasm.",
+        "B) It is an Alphaherpesvirus transmitted by direct contact with infected saliva, diagnosed microscopically by identifying multinucleated giant cells in lesion scrapings.",
+        "C) It is a Gammaherpesvirus that infects B lymphocytes, diagnosed by heterophile antibody testing.",
+        "D) It is an Orthopoxvirus acquired through zoonotic contact, diagnosed by brick-shaped virions on electron microscopy.",
+        "E) It is a naked +ssRNA Picornavirus transmitted via the fecal-oral route, diagnosed by stool culture."
+      ],
+      "correct_answer": "B) It is an Alphaherpesvirus transmitted by direct contact with infected saliva, diagnosed microscopically by identifying multinucleated giant cells in lesion scrapings.",
+      "explanation": "The clinical scenario describes herpetic whitlow, an occupational hazard for dentists caused by HSV-1/HSV-2 (Alphaherpesvirinae) entering broken skin via direct contact with infected saliva or secretions. Microscopic examination of lesion scrapings characteristically reveals multinucleated giant cells."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 32-year-old immunocompromised patient presents with a violaceous vascular endothelial tumor on the hard palate alongside white, corrugated plaques on the lateral borders of the tongue. Which combination of viral subfamily and cellular tropism accounts for both lesions?",
+      "options": [
+        "A) Both lesions are caused by Betaherpesviruses (CMV and HHV-6) that replicate slowly inside monocytes and salivary glands.",
+        "B) Both lesions are caused by Alphaherpesviruses (HSV-1 and VZV) reactivating from the maxillary division (V2) of the trigeminal ganglion.",
+        "C) Both lesions are caused by Gammaherpesviruses (HHV-8 and EBV), which target lymphocytes and are associated with oncogenic/proliferative conditions.",
+        "D) The palatal tumor is caused by a Flavivirus (Zika virus), while the tongue lesion is caused by Coxsackievirus A.",
+        "E) Both lesions are caused by Orthopoxviruses (Mpox) replicating outside the nucleus in oral epithelial cells."
+      ],
+      "correct_answer": "C) Both lesions are caused by Gammaherpesviruses (HHV-8 and EBV), which target lymphocytes and are associated with oncogenic/proliferative conditions.",
+      "explanation": "The vascular endothelial tumor on the palate is Kaposi's sarcoma (caused by HHV-8), and the white lateral tongue lesion is oral hairy leukoplakia (caused by EBV / HHV-4). Both HHV-8 and EBV belong to the Gammaherpesvirinae subfamily, which infect lymphocytes and are linked to malignancies and proliferative disorders in immunocompromised hosts."
+    }
+  ]
+}
