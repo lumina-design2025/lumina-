@@ -175,6 +175,7 @@
     [data-theme="calm"] .pomo-pill,
     [data-theme="calm"] .bundle-card,
     [data-theme="calm"] .radar-card,
+    [data-theme="calm"] .perf-report-card,
     [data-theme="calm"] .lecture-sub-btn {
       border-width: 1.5px;
       box-shadow: none;
@@ -1552,6 +1553,158 @@
 
     .bundle-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .bundle-parts { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    /* Subject Quiz Performance Report Card */
+    .perf-report-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow), var(--rim);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .perf-report-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .perf-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    @media (max-width: 560px) {
+      .perf-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .perf-kpi-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: center;
+    }
+    .perf-kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+    .perf-kpi-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .perf-mastery-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      display: flex;
+    }
+    .perf-seg-strong { background: var(--success); height: 100%; }
+    .perf-seg-mid { background: var(--warning); height: 100%; }
+    .perf-seg-weak { background: var(--danger); height: 100%; }
+    .perf-legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .perf-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 4px;
+    }
+    .perf-focus-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    /* Quiz Question Image (Lab Spotter Support) */
+    .q-image-wrap {
+      margin: 0 0 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px;
+      text-align: center;
+    }
+    .q-image {
+      max-width: 100%;
+      max-height: 310px;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      cursor: zoom-in;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .q-image-caption {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 7px;
+      line-height: 1.5;
+      direction: auto;
+    }
+    .q-image-zoom-hint {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-image-fallback {
+      padding: 16px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .qb-img-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 7px;
+      padding: 7px 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .qb-img-thumb {
+      width: 58px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
 
     /* Weakest-First Rescue Radar Strip */
     .radar-card {
@@ -3187,7 +3340,97 @@
     .split-pane .pdf-viewport { height: 55vh; flex: none; }
     .pdf-pages-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; transition: filter 0.25s ease; }
     .pdf-pages-stack.pdf-dark-invert { filter: invert(0.89) hue-rotate(180deg) contrast(0.95); }
-    .pdf-page-slot { background: #ffffff; border-radius: 6px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pdf-page-slot { background: #ffffff; border-radius: 6px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: box-shadow 0.18s ease; }
+    .pdf-page-slot.search-hit { box-shadow: 0 0 0 3px var(--primary), 0 4px 16px rgba(15, 118, 110, 0.22); }
+    .pdf-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 7px;
+      margin-bottom: 7px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .pdf-search-input {
+      flex: 1;
+      min-width: 130px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      padding: 0 9px;
+      font-size: 12px;
+      outline: none;
+    }
+    .pdf-search-input:focus { border-color: var(--primary); }
+    .pdf-search-status {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding: 0 4px;
+    }
+    .mega-presets-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .mega-preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .mega-preset-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .mega-preset-del {
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .mega-preset-save-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-code-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cross-link-btn {
+      background: var(--primary-soft);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      color: var(--primary);
+    }
+    .cross-link-btn:hover { border-color: var(--primary); }
     .pdf-page-slot canvas { display: block; width: 100%; height: 100%; }
     .pdf-page-placeholder { color: #64748b; font-size: 12px; font-weight: 700; }
     .pdf-page-num-badge { position: absolute; bottom: 6px; left: 8px; background: rgba(11, 17, 24, 0.72); color: #fff; padding: 1px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; pointer-events: none; direction: ltr; font-variant-numeric: tabular-nums; }
@@ -3566,6 +3809,15 @@
         <div id="continueListeningCard"></div>
       </div>
 
+      <!-- Continue Reading Card -->
+      <div id="continueReadingSection" class="hidden" style="margin-bottom:12px;">
+        <div class="section-title" style="margin-top:4px;">
+          <h2>أكمل القراءة</h2>
+          <span>آخر سلايد أو تفريغ فتحته</span>
+        </div>
+        <div id="continueReadingCard"></div>
+      </div>
+
       <div class="section-title">
         <h2>مواد طب الأسنان</h2>
         <span>اختر المادة لفتح المحتوى</span>
@@ -3750,6 +4002,9 @@
         <!-- Quizzes Panel -->
         <div id="quizzesPanel" class="hidden">
           <div id="quizBrowserView">
+            <!-- Subject Quiz Performance Report -->
+            <div class="perf-report-card hidden" id="subjectQuizPerfCard"></div>
+
             <!-- Weakest-First Rescue Radar -->
             <div class="radar-card hidden" id="weakestRadarCard">
               <div style="font-size:12.5px;font-weight:800;">رادار الإنقاذ السريع (مرتب من الأضعف للأقوى)</div>
@@ -3775,6 +4030,9 @@
                 <button type="button" class="btn btn-primary btn-sm" onclick="startCustomMegaQuiz()">بدء Mega Exam</button>
               </div>
 
+              <!-- Saved Mega Exam Presets Bar -->
+              <div id="megaPresetsBar" class="mega-presets-bar hidden"></div>
+
               <div id="megaSourceSelectorBox" class="hidden" style="width:100%;margin-top:8px;padding-top:10px;border-top:1px solid var(--border);">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
                   <span style="font-size:12px;font-weight:800;">اختر المحاضرات وحدّد كم سؤال بدك من كل محاضرة (اختياري):</span>
@@ -3782,7 +4040,13 @@
                     <button type="button" class="btn btn-outline btn-sm" onclick="setAllMegaSources(true)">تحديد الكل</button>
                     <button type="button" class="btn btn-outline btn-sm" onclick="setAllMegaSources(false)">إلغاء الكل</button>
                     <button type="button" class="btn btn-outline btn-sm" onclick="clearAllMegaQuotas()">مسح الأعداد</button>
+                    <button type="button" class="btn btn-success btn-sm" onclick="toggleMegaPresetSaveRow()">+ حفظ كمفضلة</button>
                   </div>
+                </div>
+                <div id="megaPresetSaveRow" class="mega-preset-save-row hidden">
+                  <input type="text" id="megaPresetNameInput" class="form-control" style="flex:1;min-width:150px;padding:6px 10px;font-size:12px;" placeholder="اسم المجموعة (مثال: مراجعة الميد 1-8)" />
+                  <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentMegaPreset()">حفظ</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="toggleMegaPresetSaveRow(false)">إلغاء</button>
                 </div>
                 <div id="megaSelectionSummary" class="mega-selection-summary hidden"></div>
                 <div id="megaSourceChecklists" class="mega-checklist-grid"></div>
@@ -3820,6 +4084,21 @@
               <div class="form-group">
                 <label>نص السؤال</label>
                 <textarea id="qbQuestionText" class="form-control" rows="3" dir="auto" placeholder="اكتب السؤال هنا..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>صورة للسؤال (اختياري — لاختبارات اللابات والـ Spotter)</label>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <input type="text" id="qbImageUrl" class="form-control" style="flex:1;min-width:170px;" dir="ltr" placeholder="رابط صورة أو اسم ملف (مثال: spotter1.jpg)" oninput="previewQbImageInput()" />
+                  <input type="file" id="qbImageFileInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" onchange="handleQbImageUpload(event)" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('qbImageFileInput').click()">رفع صورة</button>
+                </div>
+                <input type="text" id="qbImageCaption" class="form-control" style="margin-top:6px;padding:7px 10px;font-size:12.5px;" dir="auto" placeholder="وصف الصورة (اختياري، مثال: H&amp;E Stain 40x)" />
+                <div id="qbImagePreviewBox" class="qb-img-preview-row hidden">
+                  <img id="qbImagePreviewImg" class="qb-img-thumb" src="" alt="معاينة صورة السؤال" />
+                  <span id="qbImagePreviewLabel" style="font-size:11.5px;color:var(--text-muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="clearQbQuestionImage()">إزالة</button>
+                </div>
               </div>
 
               <div class="form-group">
@@ -4120,20 +4399,35 @@
     </div>
   </div>
 
-  <!-- Backup & Restore Progress Modal -->
+  <!-- Backup & Restore Progress Modal (File + Sync Code) -->
   <div id="backupModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3>نسخ احتياطي واستعادة التقدم</h3>
+        <h3>مزامنة ونقل التقدم بين أجهزتك</h3>
         <button class="icon-btn" onclick="closeModal('backupModal')">✕</button>
       </div>
-      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;line-height:1.6;">
-        احفظ ملفاً صغيراً يحتوي على جميع إنجازاتك، ملاحظاتك الشخصية، العلامات المرجعية، سجل الأخطاء، ومواعيد الامتحانات لنقلها بين الهاتف والآيباد:
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;line-height:1.6;">
+        انقل إنجازاتك وملاحظاتك ومفضلات الاختبارات وصفحات الـ PDF بين الآيباد والهاتف بملف كامل أو عبر رمز مزامنة نصي سريع:
       </p>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <button class="btn btn-primary" onclick="exportProgressBackup()">تصدير ملف النسخة الاحتياطية (.json)</button>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn btn-primary" onclick="exportProgressBackup()">تصدير ملف النسخة الاحتياطية الكامل (.json)</button>
         <input type="file" id="restoreBackupInput" accept=".json" class="hidden" onchange="importProgressBackup(event)" />
-        <button class="btn btn-outline" onclick="document.getElementById('restoreBackupInput').click()">استعادة من ملف نسخة احتياطية</button>
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('restoreBackupInput').click()">استعادة من ملف (.json)</button>
+      </div>
+
+      <div class="sync-code-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <strong style="font-size:13px;">رمز المزامنة السريع (Sync Code)</strong>
+          <button type="button" class="btn btn-success btn-sm" onclick="generateAndCopySyncCode()">توليد ونسخ الرمز</button>
+        </div>
+        <p style="font-size:11px;color:var(--text-muted);line-height:1.5;">
+          انسخ الرمز من جهازك الأول والصقه هنا في الجهاز الثاني (ينقل كل تقدمك وملاحظاتك النصية وصفحات القراءة ومفضلات الاختبارات؛ لنقل الرسومات الحرة استخدم ملف .json).
+        </p>
+        <textarea id="syncCodeTextarea" class="form-control" rows="3" dir="ltr" placeholder="الصق رمز المزامنة هنا (يبدأ بـ LUM1: أو LUM0:)..."></textarea>
+        <div style="display:flex;gap:6px;justify-content:flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('syncCodeTextarea').value=''">مسح</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="importFromSyncCode()">استعادة من الرمز</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4397,9 +4691,10 @@
         <button class="icon-btn" onclick="closeModal('bulkQuizModal')">✕</button>
       </div>
       <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;line-height:1.6;">
-        الصق الأسئلة بأي صيغة معتادة وضع علامة <strong>*</strong> بجانب الإجابة الصحيحة أو سطر <strong>Answer: C</strong> في نهاية كل سؤال:
+        الصق الأسئلة بأي صيغة معتادة وضع علامة <strong>*</strong> بجانب الإجابة الصحيحة أو سطر <strong>Answer: C</strong>، ويمكنك إضافة سطر <strong>Image:</strong> لربط صورة بالسؤال:
       </p>
       <textarea id="bulkQuizTextarea" class="form-control" rows="10" dir="ltr" placeholder="Question text...
+Image: spotter1.jpg
 A) Option 1
 B) Option 2
 *C) Option 3
@@ -4516,6 +4811,26 @@ Explanation: Reason here"></textarea>
     </div>
   </div>
 
+  <!-- Quiz Question Image Zoom Modal -->
+  <div id="quizImageModal" class="modal-backdrop">
+    <div class="modal modal-lg" style="display:flex;flex-direction:column;gap:8px;max-height:92vh;">
+      <div class="modal-header" style="margin-bottom:0;">
+        <h3 id="quizImgModalTitle" style="font-size:14.5px;">تكبير صورة السؤال</h3>
+        <div style="display:flex;align-items:center;gap:5px;direction:ltr;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="zoomQuizImageModal(-30)" style="padding:3px 9px;">−</button>
+          <span id="quizImgZoomLbl" style="font-size:11.5px;font-weight:800;min-width:40px;text-align:center;">100%</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="zoomQuizImageModal(30)" style="padding:3px 9px;">+</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="zoomQuizImageModal(0)" style="padding:3px 8px;">ملاءمة</button>
+          <button type="button" class="icon-btn" onclick="closeModal('quizImageModal')" style="width:32px;height:32px;" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+      <div class="preview-img-wrap" style="max-height:74vh;">
+        <img id="quizImgModalEl" class="preview-img" src="" alt="صورة السؤال" />
+      </div>
+      <div id="quizImgModalCaption" class="q-image-caption hidden" style="text-align:center;margin-top:0;"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast"></div>
 
@@ -4604,6 +4919,7 @@ Explanation: Reason here"></textarea>
     let scratchpadText = '';
     let scratchpadImage = '';
     let comparisonTablesMap = {}; // subjectId -> [{ id, title, cols: [c0,c1,c2], rows: [[r0,r1,r2]] }]
+    let megaPresetsMap = {};      // subjectId -> [{ id, name, totalCount, selectedIds, quotas }]
     let pendingBookmark = null;
 
     // Study Lock & Split View State
@@ -4640,6 +4956,8 @@ Explanation: Reason here"></textarea>
 
     // Quiz Builder & Runner State
     let draftQuestions = [];
+    let draftQuestionImageData = '';
+    let quizImageZoomPct = 100;
     let activeQuiz = null;
     let activeQuizAnswers = {};
     let activeQuizFlagged = {};
@@ -4908,6 +5226,7 @@ Explanation: Reason here"></textarea>
       try { mistakeBankMap = JSON.parse(localStorage.getItem('lumina_mistakes_v1') || '{}') || {}; } catch (e) { mistakeBankMap = {}; }
       try { gpaCourses = JSON.parse(localStorage.getItem('lumina_gpa_courses_v1') || '[]') || []; } catch (e) { gpaCourses = []; }
       try { comparisonTablesMap = JSON.parse(localStorage.getItem('lumina_comp_tables_v1') || '{}') || {}; } catch (e) { comparisonTablesMap = {}; }
+      try { megaPresetsMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_mega_presets_v1') || '{}')); } catch (e) { megaPresetsMap = {}; }
       try {
         const rc = JSON.parse(safeStorageGet('lumina_recent_commits_v1', '{}') || '{}');
         if (rc && typeof rc === 'object' && rc.times && typeof rc.times === 'object') {
@@ -4954,6 +5273,7 @@ Explanation: Reason here"></textarea>
     function saveMistakeBankState() { safeStorageSet('lumina_mistakes_v1', JSON.stringify(mistakeBankMap)); }
     function saveGpaState() { safeStorageSet('lumina_gpa_courses_v1', JSON.stringify(gpaCourses)); }
     function saveCompTablesState() { safeStorageSet('lumina_comp_tables_v1', JSON.stringify(comparisonTablesMap)); }
+    function saveMegaPresetsState() { safeStorageSet('lumina_mega_presets_v1', JSON.stringify(megaPresetsMap)); }
 
     function isReviewDue(id) {
       const val = completedMap[id];
@@ -5283,19 +5603,23 @@ Explanation: Reason here"></textarea>
       openModal('revisionSheetModal');
     }
 
-    // ========= Backup & Restore Progress =========
-    function openBackupModal() { openModal('backupModal'); }
+    // ========= Backup, Sync Code & Restore Progress =========
+    function openBackupModal() {
+      const ta = document.getElementById('syncCodeTextarea');
+      if (ta) ta.value = '';
+      openModal('backupModal');
+    }
 
-    function exportProgressBackup() {
-      const backupObj = {
+    function buildBackupPayload(includeSketches = true) {
+      const payload = {
         app: 'Lumina',
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         completedMap,
         highYieldMap,
         audioProgressMap,
+        pdfPagesMemoryMap,
         notesMap,
-        sketchesMap,
         bookmarksMap,
         quizHistoryMap,
         examDatesMap,
@@ -5306,8 +5630,179 @@ Explanation: Reason here"></textarea>
           hours: safeStorageGet('lumina_prev_hours_v1', '')
         },
         comparisonTablesMap,
+        megaPresetsMap,
         scratchpadText
       };
+      if (includeSketches) payload.sketchesMap = sketchesMap;
+      return payload;
+    }
+
+    function applyImportedBackupData(data) {
+      if (!data || typeof data !== 'object' || data.app !== 'Lumina') {
+        return false;
+      }
+      if (data.completedMap && typeof data.completedMap === 'object') {
+        const rawComp = sanitizePlainObject(data.completedMap);
+        completedMap = {};
+        Object.keys(rawComp).forEach(k => {
+          const v = rawComp[k];
+          if (v === true) completedMap[k] = Date.now();
+          else if (typeof v === 'number' && isFinite(v) && v > 0) completedMap[k] = v;
+        });
+        saveCompletedState();
+      }
+      if (data.highYieldMap && typeof data.highYieldMap === 'object') {
+        const rawHy = sanitizePlainObject(data.highYieldMap);
+        highYieldMap = {};
+        Object.keys(rawHy).forEach(k => { if (rawHy[k]) highYieldMap[k] = true; });
+        saveHighYieldState();
+      }
+      if (data.audioProgressMap && typeof data.audioProgressMap === 'object') {
+        const rawAp = sanitizePlainObject(data.audioProgressMap);
+        audioProgressMap = {};
+        Object.keys(rawAp).forEach(k => {
+          const v = rawAp[k];
+          if (v && typeof v === 'object' && isFinite(Number(v.time))) {
+            audioProgressMap[k] = {
+              time: Math.max(0, Number(v.time)),
+              duration: Math.max(0, Number(v.duration) || 0),
+              updatedAt: Number(v.updatedAt) || Date.now()
+            };
+          }
+        });
+        saveAudioProgressState();
+      }
+      if (data.pdfPagesMemoryMap && typeof data.pdfPagesMemoryMap === 'object') {
+        const rawPdf = sanitizePlainObject(data.pdfPagesMemoryMap);
+        pdfPagesMemoryMap = {};
+        Object.keys(rawPdf).forEach(k => {
+          const v = rawPdf[k];
+          if (typeof v === 'number' && isFinite(v) && v >= 1) {
+            pdfPagesMemoryMap[k] = { page: Math.round(v), total: 0, updatedAt: 0 };
+          } else if (v && typeof v === 'object' && isFinite(Number(v.page)) && Number(v.page) >= 1) {
+            pdfPagesMemoryMap[k] = {
+              page: Math.round(Number(v.page)),
+              total: Math.max(0, Math.round(Number(v.total) || 0)),
+              updatedAt: isFinite(Number(v.updatedAt)) ? Number(v.updatedAt) : 0
+            };
+          }
+        });
+        safeStorageSet('lumina_pdf_pages_v1', JSON.stringify(pdfPagesMemoryMap));
+      }
+      if (data.notesMap && typeof data.notesMap === 'object') {
+        const rawN = sanitizePlainObject(data.notesMap);
+        notesMap = {};
+        Object.keys(rawN).forEach(k => { if (typeof rawN[k] === 'string') notesMap[k] = rawN[k]; });
+        saveNotesState();
+      }
+      if (data.sketchesMap && typeof data.sketchesMap === 'object') {
+        const rawS = sanitizePlainObject(data.sketchesMap);
+        sketchesMap = {};
+        Object.keys(rawS).forEach(k => { if (isSafeImageDataUrl(rawS[k])) sketchesMap[k] = rawS[k]; });
+        saveSketchesState();
+      }
+      if (data.bookmarksMap && typeof data.bookmarksMap === 'object') {
+        const rawB = sanitizePlainObject(data.bookmarksMap);
+        bookmarksMap = {};
+        Object.keys(rawB).forEach(k => {
+          if (Array.isArray(rawB[k])) {
+            bookmarksMap[k] = rawB[k]
+              .filter(b => b && typeof b === 'object' && isFinite(Number(b.time)))
+              .map(b => ({ id: String(b.id || ('bm-' + Date.now())), time: Math.max(0, Number(b.time)), note: String(b.note || '') }));
+          }
+        });
+        saveBookmarksState();
+      }
+      if (data.quizHistoryMap && typeof data.quizHistoryMap === 'object') {
+        const rawQh = sanitizePlainObject(data.quizHistoryMap);
+        quizHistoryMap = {};
+        Object.keys(rawQh).forEach(k => {
+          const h = rawQh[k];
+          if (h && typeof h === 'object' && isFinite(Number(h.total)) && Number(h.total) > 0) {
+            const tot = Math.max(1, Math.round(Number(h.total)));
+            const clampPct = (p, fb) => isFinite(Number(p)) ? Math.max(0, Math.min(100, Math.round(Number(p)))) : fb;
+            const lastSc = isFinite(Number(h.lastScore)) ? Math.max(0, Math.min(tot, Math.round(Number(h.lastScore)))) : 0;
+            const bestSc = isFinite(Number(h.bestScore)) ? Math.max(0, Math.min(tot, Math.round(Number(h.bestScore)))) : lastSc;
+            const fallbackPct = Math.round((lastSc / tot) * 100);
+            quizHistoryMap[k] = {
+              firstPct: clampPct(h.firstPct, fallbackPct),
+              lastPct: clampPct(h.lastPct, fallbackPct),
+              lastScore: lastSc,
+              bestScore: bestSc,
+              total: tot,
+              date: isFinite(Number(h.date)) ? Number(h.date) : Date.now()
+            };
+          }
+        });
+        saveQuizHistoryState();
+      }
+      if (data.examDatesMap && typeof data.examDatesMap === 'object') {
+        const rawE = sanitizePlainObject(data.examDatesMap);
+        examDatesMap = {};
+        Object.keys(rawE).forEach(k => { if (typeof rawE[k] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawE[k])) examDatesMap[k] = rawE[k]; });
+        saveExamDatesState();
+      }
+      if (data.mistakeBankMap && typeof data.mistakeBankMap === 'object') {
+        const rawM = sanitizePlainObject(data.mistakeBankMap);
+        mistakeBankMap = {};
+        Object.keys(rawM).forEach(k => { if (Array.isArray(rawM[k])) mistakeBankMap[k] = normalizeQuizData(rawM[k]); });
+        saveMistakeBankState();
+      }
+      if (Array.isArray(data.gpaCourses)) {
+        gpaCourses = data.gpaCourses
+          .filter(c => c && typeof c === 'object')
+          .map(c => ({ name: String(c.name || ''), hours: c.hours === '' ? '' : Number(c.hours) || 0, grade: c.grade === '' ? '' : Number(c.grade) || '' }));
+        saveGpaState();
+      }
+      if (data.gpaPrev && typeof data.gpaPrev === 'object') {
+        if (data.gpaPrev.gpa !== undefined) safeStorageSet('lumina_prev_gpa_v1', String(data.gpaPrev.gpa));
+        if (data.gpaPrev.hours !== undefined) safeStorageSet('lumina_prev_hours_v1', String(data.gpaPrev.hours));
+      }
+      if (data.comparisonTablesMap && typeof data.comparisonTablesMap === 'object') {
+        const rawC = sanitizePlainObject(data.comparisonTablesMap);
+        comparisonTablesMap = {};
+        Object.keys(rawC).forEach(k => {
+          if (Array.isArray(rawC[k])) {
+            comparisonTablesMap[k] = rawC[k]
+              .filter(t => t && typeof t === 'object' && Array.isArray(t.cols) && Array.isArray(t.rows))
+              .map(t => ({
+                id: String(t.id || ('ct-' + Date.now())),
+                title: String(t.title || ''),
+                cols: [String(t.cols[0] || ''), String(t.cols[1] || ''), String(t.cols[2] || '')],
+                rows: t.rows.filter(Array.isArray).map(r => [String(r[0] || ''), String(r[1] || ''), String(r[2] || '')])
+              }));
+          }
+        });
+        saveCompTablesState();
+      }
+      if (data.megaPresetsMap && typeof data.megaPresetsMap === 'object') {
+        const rawMp = sanitizePlainObject(data.megaPresetsMap);
+        megaPresetsMap = {};
+        Object.keys(rawMp).forEach(k => {
+          if (Array.isArray(rawMp[k])) {
+            megaPresetsMap[k] = rawMp[k]
+              .filter(p => p && typeof p === 'object' && typeof p.name === 'string' && Array.isArray(p.selectedIds))
+              .map(p => ({
+                id: String(p.id || ('mp-' + Date.now())),
+                name: String(p.name).trim().slice(0, 60),
+                totalCount: Math.max(1, Math.min(500, parseInt(p.totalCount, 10) || 15)),
+                selectedIds: p.selectedIds.map(String),
+                quotas: sanitizePlainObject(p.quotas)
+              }))
+              .filter(p => p.name);
+          }
+        });
+        saveMegaPresetsState();
+      }
+      if (typeof data.scratchpadText === 'string') {
+        scratchpadText = data.scratchpadText;
+        safeStorageSet('lumina_scratchpad_txt_v1', scratchpadText);
+      }
+      return true;
+    }
+
+    function exportProgressBackup() {
+      const backupObj = buildBackupPayload(true);
       const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -5333,130 +5828,9 @@ Explanation: Reason here"></textarea>
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
-          if (!data || typeof data !== 'object' || data.app !== 'Lumina') {
+          if (!applyImportedBackupData(data)) {
             showToast('ملف النسخة الاحتياطية غير صالح');
             return;
-          }
-          if (data.completedMap && typeof data.completedMap === 'object') {
-            const rawComp = sanitizePlainObject(data.completedMap);
-            completedMap = {};
-            Object.keys(rawComp).forEach(k => {
-              const v = rawComp[k];
-              if (v === true) completedMap[k] = Date.now();
-              else if (typeof v === 'number' && isFinite(v) && v > 0) completedMap[k] = v;
-            });
-            saveCompletedState();
-          }
-          if (data.highYieldMap && typeof data.highYieldMap === 'object') {
-            const rawHy = sanitizePlainObject(data.highYieldMap);
-            highYieldMap = {};
-            Object.keys(rawHy).forEach(k => { if (rawHy[k]) highYieldMap[k] = true; });
-            saveHighYieldState();
-          }
-          if (data.audioProgressMap && typeof data.audioProgressMap === 'object') {
-            const rawAp = sanitizePlainObject(data.audioProgressMap);
-            audioProgressMap = {};
-            Object.keys(rawAp).forEach(k => {
-              const v = rawAp[k];
-              if (v && typeof v === 'object' && isFinite(Number(v.time))) {
-                audioProgressMap[k] = {
-                  time: Math.max(0, Number(v.time)),
-                  duration: Math.max(0, Number(v.duration) || 0),
-                  updatedAt: Number(v.updatedAt) || Date.now()
-                };
-              }
-            });
-            saveAudioProgressState();
-          }
-          if (data.notesMap && typeof data.notesMap === 'object') {
-            const rawN = sanitizePlainObject(data.notesMap);
-            notesMap = {};
-            Object.keys(rawN).forEach(k => { if (typeof rawN[k] === 'string') notesMap[k] = rawN[k]; });
-            saveNotesState();
-          }
-          if (data.sketchesMap && typeof data.sketchesMap === 'object') {
-            const rawS = sanitizePlainObject(data.sketchesMap);
-            sketchesMap = {};
-            Object.keys(rawS).forEach(k => { if (isSafeImageDataUrl(rawS[k])) sketchesMap[k] = rawS[k]; });
-            saveSketchesState();
-          }
-          if (data.bookmarksMap && typeof data.bookmarksMap === 'object') {
-            const rawB = sanitizePlainObject(data.bookmarksMap);
-            bookmarksMap = {};
-            Object.keys(rawB).forEach(k => {
-              if (Array.isArray(rawB[k])) {
-                bookmarksMap[k] = rawB[k]
-                  .filter(b => b && typeof b === 'object' && isFinite(Number(b.time)))
-                  .map(b => ({ id: String(b.id || ('bm-' + Date.now())), time: Math.max(0, Number(b.time)), note: String(b.note || '') }));
-              }
-            });
-            saveBookmarksState();
-          }
-          if (data.quizHistoryMap && typeof data.quizHistoryMap === 'object') {
-            const rawQh = sanitizePlainObject(data.quizHistoryMap);
-            quizHistoryMap = {};
-            Object.keys(rawQh).forEach(k => {
-              const h = rawQh[k];
-              if (h && typeof h === 'object' && isFinite(Number(h.total)) && Number(h.total) > 0) {
-                const tot = Math.max(1, Math.round(Number(h.total)));
-                const clampPct = (p, fb) => isFinite(Number(p)) ? Math.max(0, Math.min(100, Math.round(Number(p)))) : fb;
-                const lastSc = isFinite(Number(h.lastScore)) ? Math.max(0, Math.min(tot, Math.round(Number(h.lastScore)))) : 0;
-                const bestSc = isFinite(Number(h.bestScore)) ? Math.max(0, Math.min(tot, Math.round(Number(h.bestScore)))) : lastSc;
-                const fallbackPct = Math.round((lastSc / tot) * 100);
-                quizHistoryMap[k] = {
-                  firstPct: clampPct(h.firstPct, fallbackPct),
-                  lastPct: clampPct(h.lastPct, fallbackPct),
-                  lastScore: lastSc,
-                  bestScore: bestSc,
-                  total: tot,
-                  date: isFinite(Number(h.date)) ? Number(h.date) : Date.now()
-                };
-              }
-            });
-            saveQuizHistoryState();
-          }
-          if (data.examDatesMap && typeof data.examDatesMap === 'object') {
-            const rawE = sanitizePlainObject(data.examDatesMap);
-            examDatesMap = {};
-            Object.keys(rawE).forEach(k => { if (typeof rawE[k] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawE[k])) examDatesMap[k] = rawE[k]; });
-            saveExamDatesState();
-          }
-          if (data.mistakeBankMap && typeof data.mistakeBankMap === 'object') {
-            const rawM = sanitizePlainObject(data.mistakeBankMap);
-            mistakeBankMap = {};
-            Object.keys(rawM).forEach(k => { if (Array.isArray(rawM[k])) mistakeBankMap[k] = normalizeQuizData(rawM[k]); });
-            saveMistakeBankState();
-          }
-          if (Array.isArray(data.gpaCourses)) {
-            gpaCourses = data.gpaCourses
-              .filter(c => c && typeof c === 'object')
-              .map(c => ({ name: String(c.name || ''), hours: c.hours === '' ? '' : Number(c.hours) || 0, grade: c.grade === '' ? '' : Number(c.grade) || '' }));
-            saveGpaState();
-          }
-          if (data.gpaPrev && typeof data.gpaPrev === 'object') {
-            if (data.gpaPrev.gpa !== undefined) safeStorageSet('lumina_prev_gpa_v1', String(data.gpaPrev.gpa));
-            if (data.gpaPrev.hours !== undefined) safeStorageSet('lumina_prev_hours_v1', String(data.gpaPrev.hours));
-          }
-          if (data.comparisonTablesMap && typeof data.comparisonTablesMap === 'object') {
-            const rawC = sanitizePlainObject(data.comparisonTablesMap);
-            comparisonTablesMap = {};
-            Object.keys(rawC).forEach(k => {
-              if (Array.isArray(rawC[k])) {
-                comparisonTablesMap[k] = rawC[k]
-                  .filter(t => t && typeof t === 'object' && Array.isArray(t.cols) && Array.isArray(t.rows))
-                  .map(t => ({
-                    id: String(t.id || ('ct-' + Date.now())),
-                    title: String(t.title || ''),
-                    cols: [String(t.cols[0] || ''), String(t.cols[1] || ''), String(t.cols[2] || '')],
-                    rows: t.rows.filter(Array.isArray).map(r => [String(r[0] || ''), String(r[1] || ''), String(r[2] || '')])
-                  }));
-              }
-            });
-            saveCompTablesState();
-          }
-          if (typeof data.scratchpadText === 'string') {
-            scratchpadText = data.scratchpadText;
-            safeStorageSet('lumina_scratchpad_txt_v1', scratchpadText);
           }
           closeModal('backupModal');
           renderDashboard();
@@ -5468,6 +5842,105 @@ Explanation: Reason here"></textarea>
         }
       };
       reader.readAsText(file);
+    }
+
+    function bytesToBase64Url(bytes) {
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    function base64UrlToBytes(b64url) {
+      const std = String(b64url || '').replace(/-/g, '+').replace(/_/g, '/');
+      const pad = std.length % 4 === 0 ? '' : '='.repeat(4 - (std.length % 4));
+      const binary = atob(std + pad);
+      const out = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+      return out;
+    }
+
+    async function generateAndCopySyncCode() {
+      try {
+        const jsonStr = JSON.stringify(buildBackupPayload(false));
+        const rawBytes = new TextEncoder().encode(jsonStr);
+        let code = '';
+        if (typeof CompressionStream !== 'undefined') {
+          try {
+            const cs = new CompressionStream('deflate-raw');
+            const writer = cs.writable.getWriter();
+            writer.write(rawBytes);
+            writer.close();
+            const compBuf = await new Response(cs.readable).arrayBuffer();
+            code = 'LUM1:' + bytesToBase64Url(new Uint8Array(compBuf));
+          } catch (ce) {
+            code = 'LUM0:' + bytesToBase64Url(rawBytes);
+          }
+        } else {
+          code = 'LUM0:' + bytesToBase64Url(rawBytes);
+        }
+
+        const ta = document.getElementById('syncCodeTextarea');
+        if (ta) { ta.value = code; ta.select(); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => showToast('تم توليد ونسخ رمز المزامنة السريع ✓')).catch(() => fallbackCopy(code, 'تم توليد ونسخ رمز المزامنة السريع ✓'));
+        } else {
+          fallbackCopy(code, 'تم توليد ونسخ رمز المزامنة السريع ✓');
+        }
+      } catch (e) {
+        showToast('تعذر توليد رمز المزامنة، جرّب التصدير بملف .json');
+      }
+    }
+
+    async function importFromSyncCode() {
+      if (guardTouchLock()) return;
+      const ta = document.getElementById('syncCodeTextarea');
+      const raw = (ta ? ta.value : '').trim().replace(/\s+/g, '');
+      if (!raw) {
+        showToast('الصق رمز المزامنة أولاً');
+        return;
+      }
+      if (raw.length > 2 * 1024 * 1024) {
+        showToast('الرمز كبير جداً — استخدم استعادة ملف .json');
+        return;
+      }
+      try {
+        let jsonStr = '';
+        if (raw.startsWith('LUM1:')) {
+          if (typeof DecompressionStream === 'undefined') {
+            showToast('متصفحك لا يدعم فك ضغط هذا الرمز — استخدم ملف .json');
+            return;
+          }
+          const compBytes = base64UrlToBytes(raw.slice(5));
+          const ds = new DecompressionStream('deflate-raw');
+          const writer = ds.writable.getWriter();
+          writer.write(compBytes);
+          writer.close();
+          const outBuf = await new Response(ds.readable).arrayBuffer();
+          jsonStr = new TextDecoder('utf-8').decode(outBuf);
+        } else if (raw.startsWith('LUM0:')) {
+          const plainBytes = base64UrlToBytes(raw.slice(5));
+          jsonStr = new TextDecoder('utf-8').decode(plainBytes);
+        } else {
+          showToast('رمز المزامنة غير صالح (يجب أن يبدأ بـ LUM1: أو LUM0:)');
+          return;
+        }
+
+        const data = JSON.parse(jsonStr);
+        if (!applyImportedBackupData(data)) {
+          showToast('بيانات رمز المزامنة غير صالحة');
+          return;
+        }
+        closeModal('backupModal');
+        renderDashboard();
+        if (currentSubject) renderSubjectView();
+        refreshSearchIfActive();
+        showToast('تمت مزامنة إنجازاتك وملاحظاتك بنجاح ✓');
+      } catch (e) {
+        showToast('تعذر قراءة رمز المزامنة — تأكد من نسخه بالكامل بدون نقص');
+      }
     }
 
     // ========= Comprehensive GPA Calculator =========
@@ -7201,6 +7674,12 @@ Explanation: Reason here"></textarea>
       setTimeout(() => togglePlayAudio(itemId), 150);
     }
 
+    function resumeSavedDocument(itemId) {
+      const targetItem = allItems.find(i => i.id === itemId);
+      if (!targetItem) return;
+      previewItem(itemId);
+    }
+
     function renderDashboard() {
       renderExamCountdown();
       const totalFiles = allItems.filter(i => i.kind === 'files').length;
@@ -7245,6 +7724,44 @@ Explanation: Reason here"></textarea>
         `;
       } else {
         contSec.classList.add('hidden');
+      }
+
+      // Continue Reading Section (last opened PDF / Transcript with saved page)
+      const readSec = document.getElementById('continueReadingSection');
+      const readCard = document.getElementById('continueReadingCard');
+      if (readSec && readCard) {
+        const validRead = Object.keys(pdfPagesMemoryMap)
+          .map(id => ({ id, meta: getSavedPdfMeta(id), item: allItems.find(i => i.id === id && i.kind === 'files' && !i.isLink) }))
+          .filter(x => x.item && x.meta.page >= 1)
+          .sort((a, b) => (b.meta.updatedAt || 0) - (a.meta.updatedAt || 0) || (b.meta.page - a.meta.page));
+
+        if (validRead.length) {
+          const top = validRead[0];
+          const sub = SUBJECTS.find(s => s.id === top.item.subject);
+          const pageInfo = top.meta.total > 0
+            ? `صفحة <strong>${top.meta.page}</strong> من ${top.meta.total}`
+            : `صفحة <strong>${top.meta.page}</strong>`;
+          const kindLbl = isTranscriptItem(top.item) ? getTranscriptSectionLabel(top.item.subject) : 'ملف PDF';
+          readSec.classList.remove('hidden');
+          readCard.innerHTML = `
+            <div class="recent-card" onclick="resumeSavedDocument('${top.item.id}')">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                <div class="item-badge-icon" style="width:36px;height:36px;">
+                  <svg class="svg-ic" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(top.item.title)}</div>
+                  <div style="font-size:11px;color:var(--text-muted);">
+                    ${sub ? sub.name : ''} • ${escapeHtml(kindLbl)} • متوقف عند ${pageInfo}
+                  </div>
+                </div>
+              </div>
+              <span class="btn btn-primary btn-sm">متابعة القراءة</span>
+            </div>
+          `;
+        } else {
+          readSec.classList.add('hidden');
+        }
       }
 
       // Subject Cards with 2.5px Rings, Ambient Icon Halo & Live Sidebar Counts
@@ -7412,9 +7929,154 @@ Explanation: Reason here"></textarea>
       const mbEl = document.getElementById('mistakeBankCount');
       if (mbEl) mbEl.textContent = mistakes.length;
 
+      renderQuizPerformanceReport();
       renderWeakestRadar();
       renderMegaSourceSelector();
       switchTab(currentTab);
+    }
+
+    function renderQuizPerformanceReport() {
+      const card = document.getElementById('subjectQuizPerfCard');
+      if (!card || !currentSubject) return;
+
+      const sub = SUBJECTS.find(s => s.id === currentSubject);
+      const subQuizzes = sortItemsSmartly(allItems.filter(i => i.subject === currentSubject && i.kind === 'quizzes'));
+      if (!subQuizzes.length) {
+        card.classList.add('hidden');
+        card.innerHTML = '';
+        return;
+      }
+
+      const attempted = [];
+      const unattempted = [];
+      subQuizzes.forEach(q => {
+        const h = quizHistoryMap[q.id];
+        if (h && h.total > 0) {
+          const lastPct = h.lastPct !== undefined ? h.lastPct : Math.round(((h.lastScore || 0) / h.total) * 100);
+          const firstPct = h.firstPct !== undefined ? h.firstPct : lastPct;
+          const bestPct = h.bestScore !== undefined ? Math.round((h.bestScore / h.total) * 100) : lastPct;
+          attempted.push({
+            id: q.id,
+            title: q.title,
+            firstPct,
+            lastPct,
+            bestPct,
+            lastScore: Number(h.lastScore) || 0,
+            total: Number(h.total) || 0
+          });
+        } else {
+          unattempted.push(q);
+        }
+      });
+
+      const mistakesCount = (mistakeBankMap[currentSubject] || []).length;
+      card.classList.remove('hidden');
+
+      if (!attempted.length) {
+        const firstQuiz = subQuizzes[0];
+        card.innerHTML = `
+          <div class="perf-report-head">
+            <div style="display:flex;align-items:center;gap:7px;">
+              <svg class="svg-ic sm" style="color:var(--primary);" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <strong style="font-size:13.5px;">تقرير أداء ${sub ? escapeHtml(sub.name) : 'المادة'} في الاختبارات</strong>
+            </div>
+            <span class="tag-pill">0 / ${subQuizzes.length} محلول</span>
+          </div>
+          <div class="perf-focus-row">
+            <span style="color:var(--text-muted);">لديك <strong>${subQuizzes.length}</strong> اختبار جاهز — حل أول اختبار ليظهر لك متوسط درجاتك ونسبة تحسّنك تلقائياً.</span>
+            ${firstQuiz ? `<button type="button" class="btn btn-primary btn-sm" onclick="startQuiz('${firstQuiz.id}')">ابدأ أول اختبار</button>` : ''}
+          </div>
+        `;
+        return;
+      }
+
+      const avgLastPct = Math.round(attempted.reduce((acc, x) => acc + x.lastPct, 0) / attempted.length);
+      const avgFirstPct = Math.round(attempted.reduce((acc, x) => acc + x.firstPct, 0) / attempted.length);
+      const avgDelta = avgLastPct - avgFirstPct;
+      const totalMastered = attempted.reduce((acc, x) => acc + x.lastScore, 0);
+      const totalTested = attempted.reduce((acc, x) => acc + x.total, 0);
+      const bestPct = Math.max(...attempted.map(x => x.bestPct));
+
+      const strongCount = attempted.filter(x => x.lastPct >= 80).length;
+      const midCount = attempted.filter(x => x.lastPct >= 60 && x.lastPct < 80).length;
+      const weakCount = attempted.filter(x => x.lastPct < 60).length;
+      const totalQ = subQuizzes.length;
+
+      const avgColor = avgLastPct >= 80 ? 'var(--success)' : (avgLastPct >= 60 ? 'var(--warning)' : 'var(--danger)');
+      const deltaStr = avgDelta > 0 ? `+${avgDelta}%` : (avgDelta < 0 ? `${avgDelta}%` : 'ثابت');
+      const deltaColor = avgDelta > 0 ? 'var(--success)' : (avgDelta < 0 ? 'var(--danger)' : 'var(--text-muted)');
+
+      const sortedByWeak = [...attempted].sort((a, b) => a.lastPct - b.lastPct);
+      const weakest = sortedByWeak[0];
+
+      let focusHtml = '';
+      if (weakest && weakest.lastPct < 80) {
+        focusHtml = `
+          <div style="min-width:0;flex:1;">
+            <strong>توصية المراجعة:</strong> ركّز على <span style="color:var(--danger);font-weight:800;">${escapeHtml(weakest.title)}</span> (درجتك الحالية ${weakest.lastPct}%).
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="startQuiz('${weakest.id}')">راجعها الآن</button>
+        `;
+      } else if (unattempted.length > 0) {
+        const nextQuiz = unattempted[0];
+        focusHtml = `
+          <div style="min-width:0;flex:1;">
+            <strong>أداء ممتاز!</strong> متبقي <strong>${unattempted.length}</strong> اختبار لم يُحل بعد — التالي: <span style="color:var(--primary);font-weight:800;">${escapeHtml(nextQuiz.title)}</span>.
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="startQuiz('${nextQuiz.id}')">ابدأ التالي</button>
+        `;
+      } else {
+        focusHtml = `
+          <div style="min-width:0;flex:1;">
+            <strong style="color:var(--success);">إتقان كامل للمادة!</strong> حللت جميع الاختبارات بمتوسط <strong>${avgLastPct}%</strong> وأعلى علامة <strong>${bestPct}%</strong>.
+          </div>
+          ${mistakesCount > 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="startMistakeBankQuiz()">تصفير الأخطاء (${mistakesCount})</button>` : ''}
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="perf-report-head">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <svg class="svg-ic sm" style="color:var(--primary);" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <strong style="font-size:13.5px;">تقرير أداء ${sub ? escapeHtml(sub.name) : 'المادة'} في الاختبارات</strong>
+          </div>
+          <span class="tag-pill">${attempted.length} / ${totalQ} اختبار محلول</span>
+        </div>
+
+        <div class="perf-kpi-grid">
+          <div class="perf-kpi-tile">
+            <div class="perf-kpi-val" style="color:${avgColor};">${avgLastPct}%</div>
+            <div class="perf-kpi-lbl">متوسط الأداء</div>
+          </div>
+          <div class="perf-kpi-tile">
+            <div class="perf-kpi-val" style="color:${deltaColor};">${deltaStr}</div>
+            <div class="perf-kpi-lbl">مقارنة بأول محاولة</div>
+          </div>
+          <div class="perf-kpi-tile">
+            <div class="perf-kpi-val" style="color:var(--primary);">${totalMastered}/${totalTested}</div>
+            <div class="perf-kpi-lbl">أسئلة متقنة</div>
+          </div>
+          <div class="perf-kpi-tile">
+            <div class="perf-kpi-val" style="color:var(--success);">${bestPct}%</div>
+            <div class="perf-kpi-lbl">أعلى نتيجة</div>
+          </div>
+        </div>
+
+        <div class="perf-mastery-bar" aria-label="توزيع مستوى الاختبارات">
+          <div class="perf-seg-strong" style="width:${(strongCount / totalQ) * 100}%;"></div>
+          <div class="perf-seg-mid" style="width:${(midCount / totalQ) * 100}%;"></div>
+          <div class="perf-seg-weak" style="width:${(weakCount / totalQ) * 100}%;"></div>
+        </div>
+
+        <div class="perf-legend-row">
+          <span><span class="perf-dot" style="background:var(--success);"></span>متقن (80%+): ${strongCount}</span>
+          <span><span class="perf-dot" style="background:var(--warning);"></span>متوسط: ${midCount}</span>
+          <span><span class="perf-dot" style="background:var(--danger);"></span>يحتاج مراجعة: ${weakCount}</span>
+          ${unattempted.length ? `<span><span class="perf-dot" style="background:var(--border-strong);"></span>غير محلول: ${unattempted.length}</span>` : ''}
+        </div>
+
+        <div class="perf-focus-row">${focusHtml}</div>
+      `;
     }
 
     function renderWeakestRadar() {
@@ -7521,11 +8183,9 @@ Explanation: Reason here"></textarea>
         ? 'لا توجد ملفات لابات حالياً'
         : (wantTranscripts ? `لا توجد ${escapeHtml(trSectionLabel)} حالياً` : 'لا توجد ملفات محاضرات حالياً');
       const filesEmptyHint = wantLabs
-        ? 'أي ملف يحتوي اسمه على Lab أو عملي أو لاب سيظهر هنا تلقائياً.'
+        ? 'ستتم إضافة ملفات اللابات هنا فور توفرها.'
         : (wantTranscripts
-            ? (currentSubject === 'pathology'
-                ? 'أي ملف يحتوي اسمه على كلمة تفريغ أو تفاريغ أو Majeda سيظهر هنا تلقائياً مرتّباً حسب الرقم.'
-                : 'أي ملف يحتوي اسمه على كلمة تفريغ أو تفاريغ سيظهر هنا تلقائياً مرتّباً حسب الرقم.')
+            ? 'ستتم إضافة التفاريغ هنا فور توفرها مرتّبة حسب الرقم.'
             : 'ستظهر هنا ملفات المحاضرات المرفوعة في مجلد المادة تلقائياً.');
       fileList.innerHTML = files.length
         ? files.map(item => renderItemCard(item, false)).join('')
@@ -8038,6 +8698,77 @@ Explanation: Reason here"></textarea>
       refreshSearchIfActive();
     }
 
+    // ========= Smart Cross-Links (Slide <-> Transcript <-> Quiz) =========
+    function getNormalizedCoreTitle(item) {
+      return String((item && item.title) || '')
+        .toLowerCase()
+        .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+        .replace(/(?:تفريغ|تفاريغ|تفريغات|تفرغ|transcripts?|majeda|by|quiz|exam|mcq|اختبار|امتحان|اسئلة|أسئلة|محاضرات|محاضرة|محاضره|lectures?|lec)/gi, ' ')
+        .replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ')
+        .trim();
+    }
+
+    function findRelatedItemsForCard(item) {
+      const out = { lecture: null, transcript: null, quiz: null };
+      if (!item || !item.subject) return out;
+      const itemIsLab = isLabItem(item);
+      const itemIsTr = isTranscriptItem(item);
+      const numA = extractTranscriptNumber(item);
+      const coreA = getNormalizedCoreTitle(item);
+      if (numA === null && coreA.length < 3) return out;
+
+      const candidates = allItems.filter(other =>
+        other.id !== item.id &&
+        other.subject === item.subject &&
+        isLabItem(other) === itemIsLab
+      );
+
+      const isMatch = (other) => {
+        const numB = extractTranscriptNumber(other);
+        if (numA !== null && numB !== null && numA.primary === numB.primary && numA.secondary === numB.secondary) {
+          return true;
+        }
+        const coreB = getNormalizedCoreTitle(other);
+        if (coreA.length >= 4 && coreB.length >= 4 && (coreA === coreB || coreA.includes(coreB) || coreB.includes(coreA))) {
+          return true;
+        }
+        return false;
+      };
+
+      for (const other of candidates) {
+        if (!isMatch(other)) continue;
+        if (other.kind === 'quizzes' && !out.quiz && item.kind !== 'quizzes') {
+          out.quiz = other;
+        } else if (other.kind === 'files' && !other.isLink) {
+          const otherIsTr = isTranscriptItem(other);
+          if (otherIsTr && !out.transcript && !(item.kind === 'files' && itemIsTr)) {
+            out.transcript = other;
+          } else if (!otherIsTr && !out.lecture && !(item.kind === 'files' && !itemIsTr)) {
+            out.lecture = other;
+          }
+        }
+        if (out.lecture && out.transcript && out.quiz) break;
+      }
+      return out;
+    }
+
+    function renderCrossLinkButtonsHtml(item) {
+      const rel = findRelatedItemsForCard(item);
+      const parts = [];
+      if (rel.transcript) {
+        const lbl = item.subject === 'pathology' ? 'تفريغ Majeda' : 'التفريغ المقابل';
+        parts.push(`<button type="button" class="btn cross-link-btn btn-sm" onclick="previewItem('${rel.transcript.id}')" title="${escapeAttr(rel.transcript.title)}">${lbl}</button>`);
+      }
+      if (rel.lecture) {
+        parts.push(`<button type="button" class="btn cross-link-btn btn-sm" onclick="previewItem('${rel.lecture.id}')" title="${escapeAttr(rel.lecture.title)}">السلايد المقابل</button>`);
+      }
+      if (rel.quiz) {
+        parts.push(`<button type="button" class="btn cross-link-btn btn-sm" onclick="startQuiz('${rel.quiz.id}')" title="${escapeAttr(rel.quiz.title)}">الاختبار المقابل</button>`);
+      }
+      return parts.join('');
+    }
+
     // ========= Clean Uncluttered Item Card =========
     function getKindSvg(kind) {
       if (kind === 'quizzes') {
@@ -8179,7 +8910,10 @@ Explanation: Reason here"></textarea>
             </div>
 
             <div class="primary-action-bar">
-              <button class="btn btn-primary btn-sm" onclick="startQuiz('${item.id}')">ابدأ الاختبار</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button class="btn btn-primary btn-sm" onclick="startQuiz('${item.id}')">ابدأ الاختبار</button>
+                ${renderCrossLinkButtonsHtml(item)}
+              </div>
             </div>
 
             <div class="secondary-drawer-actions hidden" id="moreDrawer-${item.id}">
@@ -8314,6 +9048,7 @@ Explanation: Reason here"></textarea>
                       : `<button class="btn btn-primary btn-sm" onclick="downloadItem('${item.id}')">تحميل الملف</button>`)
                 }
                 <button class="btn ${hasAnyNote ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleNoteEditor('${item.id}')">دفتر ملاحظات${hasAnyNote ? ' ✓' : ''}</button>
+                ${renderCrossLinkButtonsHtml(item)}
               </div>
             </div>
 
@@ -8328,6 +9063,199 @@ Explanation: Reason here"></textarea>
           </div>
         `;
       }
+    }
+
+    // ========= Quiz Question Image Support (Lab Spotter & Secure Resolution) =========
+    function sanitizeQuizImageRef(raw) {
+      if (typeof raw !== 'string') return '';
+      const s = raw.trim();
+      if (!s) return '';
+      if (isSafeImageDataUrl(s)) return s;
+      if (/^https?:\/\//i.test(s)) return sanitizeHttpUrl(s);
+      // Allow safe relative repo image path (no .., no leading /, no protocols, raster images only)
+      if (!s.startsWith('/') && !s.includes('..') && !s.includes('\\') && !s.includes('://')) {
+        if (/^[a-zA-Z0-9_\-\u0600-\u06FF\s\.\(\)\/]+\.(?:png|jpe?g|webp|gif)$/i.test(s)) {
+          return s;
+        }
+      }
+      return '';
+    }
+
+    function resolveQuizImageCandidates(rawImg, imgCtx) {
+      const safe = sanitizeQuizImageRef(rawImg);
+      if (!safe) return [];
+      if (safe.startsWith('data:') || /^https?:\/\//i.test(safe)) return [safe];
+
+      const ctx = imgCtx || {};
+      const subjectId = ctx.subject || currentSubject || '';
+      const ghPath = String(ctx.ghPath || '');
+      const cleanRel = safe.replace(/^\.\//, '');
+
+      // Check if relative path already starts with a subject folder name
+      const folderValues = Object.values(GITHUB_CONFIG.folders);
+      const startsWithFolder = folderValues.some(f => cleanRel.toLowerCase().startsWith(f.toLowerCase() + '/'));
+
+      let fullRepoPath = cleanRel;
+      if (!startsWithFolder) {
+        if (ghPath && ghPath.includes('/')) {
+          const dir = ghPath.slice(0, ghPath.lastIndexOf('/'));
+          fullRepoPath = dir + '/' + cleanRel;
+        } else if (subjectId && GITHUB_CONFIG.folders[subjectId]) {
+          fullRepoPath = GITHUB_CONFIG.folders[subjectId] + '/' + cleanRel;
+        }
+      }
+
+      const encPath = fullRepoPath.split('/').filter(Boolean).map(p => encodeURIComponent(p)).join('/');
+      const urls = [];
+      const isGhPages = typeof window !== 'undefined' && window.location && window.location.hostname.endsWith('github.io');
+      if (isGhPages) urls.push(`./${encPath}`);
+      urls.push(`https://cdn.jsdelivr.net/gh/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}@${GITHUB_CONFIG.branch}/${encPath}`);
+      urls.push(`https://raw.githubusercontent.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/${GITHUB_CONFIG.branch}/${encPath}`);
+      return [...new Set(urls)];
+    }
+
+    function handleQuizImgError(imgEl) {
+      if (!imgEl) return;
+      try {
+        const list = JSON.parse(imgEl.dataset.fallbacks || '[]');
+        const nextIdx = (parseInt(imgEl.dataset.fbIdx || '0', 10) || 0) + 1;
+        if (Array.isArray(list) && nextIdx < list.length) {
+          imgEl.dataset.fbIdx = String(nextIdx);
+          imgEl.src = list[nextIdx];
+          return;
+        }
+      } catch (e) {}
+      const wrap = imgEl.parentElement;
+      if (wrap) {
+        wrap.innerHTML = `<div class="q-image-fallback">تعذر تحميل صورة السؤال — تأكد من الاتصال أو مسار الصورة</div>`;
+      }
+    }
+
+    function openQuizImageZoom(imgEl, captionText = '') {
+      const src = (imgEl && (imgEl.currentSrc || imgEl.src)) ? (imgEl.currentSrc || imgEl.src) : '';
+      if (!src) return;
+      const finalCap = captionText || (imgEl && imgEl.dataset ? (imgEl.dataset.caption || '') : '');
+      quizImageZoomPct = 100;
+      const modalImg = document.getElementById('quizImgModalEl');
+      const capEl = document.getElementById('quizImgModalCaption');
+      const lblEl = document.getElementById('quizImgZoomLbl');
+      if (modalImg) {
+        modalImg.src = src;
+        modalImg.style.maxWidth = '100%';
+        modalImg.style.width = 'auto';
+      }
+      if (lblEl) lblEl.textContent = '100%';
+      if (capEl) {
+        if (finalCap) {
+          capEl.textContent = finalCap;
+          capEl.classList.remove('hidden');
+        } else {
+          capEl.textContent = '';
+          capEl.classList.add('hidden');
+        }
+      }
+      openModal('quizImageModal');
+    }
+
+    function zoomQuizImageModal(delta) {
+      quizImageZoomPct = delta === 0 ? 100 : Math.max(60, Math.min(300, quizImageZoomPct + delta));
+      const modalImg = document.getElementById('quizImgModalEl');
+      const lblEl = document.getElementById('quizImgZoomLbl');
+      if (lblEl) lblEl.textContent = quizImageZoomPct + '%';
+      if (modalImg) {
+        modalImg.style.maxWidth = quizImageZoomPct === 100 ? '100%' : 'none';
+        modalImg.style.width = quizImageZoomPct === 100 ? 'auto' : (quizImageZoomPct + '%');
+      }
+    }
+
+    function previewQbImageInput() {
+      const urlInp = document.getElementById('qbImageUrl');
+      const box = document.getElementById('qbImagePreviewBox');
+      const img = document.getElementById('qbImagePreviewImg');
+      const lbl = document.getElementById('qbImagePreviewLabel');
+      if (!urlInp || !box || !img) return;
+      const raw = urlInp.value.trim();
+      if (!raw) {
+        draftQuestionImageData = '';
+        box.classList.add('hidden');
+        return;
+      }
+      if (raw !== '[صورة مرفوعة من الجهاز]') {
+        draftQuestionImageData = '';
+      }
+      const ref = draftQuestionImageData || raw;
+      const candidates = resolveQuizImageCandidates(ref, { subject: currentSubject, ghPath: '' });
+      if (!candidates.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      img.src = candidates[0];
+      if (lbl) lbl.textContent = draftQuestionImageData ? 'صورة مضغوطة جاهزة من جهازك' : raw;
+      box.classList.remove('hidden');
+    }
+
+    function handleQbImageUpload(event) {
+      if (guardTouchLock()) { event.target.value = ''; return; }
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('اختر ملف صورة صالح (PNG / JPG / WebP)');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        showToast('حجم الصورة كبير جداً (الحد الأقصى 10MB)');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const tmpImg = new Image();
+        tmpImg.onload = () => {
+          try {
+            const maxDim = 960;
+            let w = tmpImg.width;
+            let h = tmpImg.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * ratio));
+              h = Math.max(1, Math.round(h * ratio));
+            }
+            const cvs = document.createElement('canvas');
+            cvs.width = w;
+            cvs.height = h;
+            const ctx = cvs.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(tmpImg, 0, 0, w, h);
+            let dataUrl = '';
+            try {
+              const wp = cvs.toDataURL('image/webp', 0.80);
+              if (wp && wp.startsWith('data:image/webp')) dataUrl = wp;
+            } catch (we) {}
+            if (!dataUrl) dataUrl = cvs.toDataURL('image/jpeg', 0.82);
+            draftQuestionImageData = dataUrl;
+            const urlInp = document.getElementById('qbImageUrl');
+            if (urlInp) urlInp.value = '[صورة مرفوعة من الجهاز]';
+            previewQbImageInput();
+            showToast('تم إرفاق الصورة للسؤال بنجاح');
+          } catch (e) {
+            showToast('تعذر معالجة الصورة');
+          }
+        };
+        tmpImg.onerror = () => showToast('تعذر قراءة ملف الصورة');
+        tmpImg.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearQbQuestionImage() {
+      draftQuestionImageData = '';
+      const urlInp = document.getElementById('qbImageUrl');
+      const capInp = document.getElementById('qbImageCaption');
+      const box = document.getElementById('qbImagePreviewBox');
+      if (urlInp) urlInp.value = '';
+      if (capInp) capInp.value = '';
+      if (box) box.classList.add('hidden');
     }
 
     // ========= Quiz Builder Functions =========
@@ -8357,19 +9285,33 @@ Explanation: Reason here"></textarea>
 
       if (options.length < 2) { showToast('أدخل خيارين على الأقل للسؤال'); return; }
 
-      draftQuestions.push({ question: qText, options, answer: mappedCorrect, explanation });
+      const imgInpEl = document.getElementById('qbImageUrl');
+      const capInpEl = document.getElementById('qbImageCaption');
+      const rawImgVal = draftQuestionImageData || (imgInpEl ? imgInpEl.value.trim() : '');
+      const cleanImg = rawImgVal === '[صورة مرفوعة من الجهاز]' ? '' : sanitizeQuizImageRef(rawImgVal);
+      const imgCaption = capInpEl ? capInpEl.value.trim() : '';
+      if (rawImgVal && rawImgVal !== '[صورة مرفوعة من الجهاز]' && !cleanImg) {
+        showToast('رابط أو اسم الصورة غير صالح (يدعم روابط https أو أسماء png/jpg/webp)');
+        return;
+      }
+
+      const qEntry = { question: qText, options, answer: mappedCorrect, explanation };
+      if (cleanImg) qEntry.image = cleanImg;
+      if (imgCaption) qEntry.imageCaption = imgCaption;
+      draftQuestions.push(qEntry);
 
       document.getElementById('qbQuestionText').value = '';
       for (let i = 0; i < 5; i++) document.getElementById('qbOpt' + i).value = '';
       document.getElementById('qbExplanation').value = '';
       document.querySelector('input[name="qbCorrect"][value="0"]').checked = true;
+      clearQbQuestionImage();
 
       renderDraftQuestions();
       showToast(`تمت إضافة السؤال (${draftQuestions.length})`);
     }
 
     function removeDraftQuestion(idx) { if (guardTouchLock()) return; draftQuestions.splice(idx, 1); renderDraftQuestions(); }
-    function clearQuizDraft() { if (guardTouchLock()) return; draftQuestions = []; document.getElementById('qbQuizTitle').value = ''; renderDraftQuestions(); }
+    function clearQuizDraft() { if (guardTouchLock()) return; draftQuestions = []; document.getElementById('qbQuizTitle').value = ''; clearQbQuestionImage(); renderDraftQuestions(); }
 
     function renderDraftQuestions() {
       const box = document.getElementById('qbDraftSection');
@@ -8386,7 +9328,7 @@ Explanation: Reason here"></textarea>
       list.innerHTML = draftQuestions.map((q, i) => `
         <div class="draft-q-item">
           <div style="min-width:0;flex:1;">
-            <strong>${i + 1}.</strong> ${escapeHtml(q.question.slice(0, 75))}${q.question.length > 75 ? '...' : ''}
+            <strong>${i + 1}.</strong> ${q.image ? '<span title="يحتوي على صورة" style="margin-left:4px;">🖼️</span>' : ''}${escapeHtml(q.question.slice(0, 75))}${q.question.length > 75 ? '...' : ''}
             <span style="color:var(--success);font-weight:800;margin-right:6px;">(${LETTERS[q.answer]})</span>
           </div>
           <button class="btn btn-danger btn-sm" onclick="removeDraftQuestion(${i})">✕</button>
@@ -8414,14 +9356,20 @@ Explanation: Reason here"></textarea>
         let options = [];
         let correctIdx = 0;
         let explanation = '';
+        let image = '';
+        let imageCaption = '';
 
         lines.forEach(line => {
           const ansMatch = line.match(/^(?:answer|ans|correct|الإجابة)\s*[:\-]\s*([A-Ea-e])/i);
           const expMatch = line.match(/^(?:explanation|exp|شرح|توضيح)\s*[:\-]\s*(.+)/i);
+          const imgMatch = line.match(/^(?:image|img|imageurl|photo|figure|صورة)\s*[:\-]\s*(.+)/i);
+          const capMatch = line.match(/^(?:caption|imagecaption|وصف\s*الصورة)\s*[:\-]\s*(.+)/i);
           const optMatch = line.match(/^(\*?)\s*([A-Ea-e])[\)\.\:\-]\s*(.+)$/);
 
           if (ansMatch) correctIdx = LETTERS.indexOf(ansMatch[1].toUpperCase());
           else if (expMatch) explanation = expMatch[1].trim();
+          else if (imgMatch) image = sanitizeQuizImageRef(imgMatch[1].trim());
+          else if (capMatch) imageCaption = capMatch[1].trim();
           else if (optMatch) {
             if (optMatch[1] === '*') correctIdx = options.length;
             options.push(optMatch[3].trim());
@@ -8432,7 +9380,10 @@ Explanation: Reason here"></textarea>
 
         if (qLines.length && options.length >= 2) {
           if (correctIdx < 0 || correctIdx >= options.length) correctIdx = 0;
-          draftQuestions.push({ question: qLines.join(' '), options, answer: correctIdx, explanation });
+          const qObj = { question: qLines.join(' '), options, answer: correctIdx, explanation };
+          if (image) qObj.image = image;
+          if (imageCaption) qObj.imageCaption = imageCaption;
+          draftQuestions.push(qObj);
           added++;
         }
       });
@@ -8467,7 +9418,13 @@ Explanation: Reason here"></textarea>
     }
 
     function triggerJsonDownload(title, questions) {
-      const payload = { title, questions };
+      const cleanQuestions = (questions || []).map(q => {
+        const out = { question: q.question, options: q.options, answer: q.answer, explanation: q.explanation || '' };
+        if (q.image) out.image = q.image;
+        if (q.imageCaption) out.imageCaption = q.imageCaption;
+        return out;
+      });
+      const payload = { title, questions: cleanQuestions };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const safeName = title.replace(/[^\w\u0600-\u06FF\s-]/g, '').trim() || 'lumina-quiz';
@@ -8500,12 +9457,16 @@ Explanation: Reason here"></textarea>
       if (!mistakeBankMap[subjectId]) mistakeBankMap[subjectId] = [];
       const exists = mistakeBankMap[subjectId].some(m => m.question === qObj.question);
       if (!exists) {
-        mistakeBankMap[subjectId].push({
+        const entry = {
           question: qObj.question,
           options: qObj.options,
           answer: qObj.answer,
           explanation: qObj.explanation || ''
-        });
+        };
+        if (qObj.image) entry.image = qObj.image;
+        if (qObj.imageCaption) entry.imageCaption = qObj.imageCaption;
+        if (qObj._imgCtx) entry._imgCtx = qObj._imgCtx;
+        mistakeBankMap[subjectId].push(entry);
         saveMistakeBankState();
       }
     }
@@ -8529,8 +9490,12 @@ Explanation: Reason here"></textarea>
     function prepareWorkingQuestions(questionsList) {
       const working = (questionsList || []).map(q => {
         const opts = [...(q.options || [])];
+        const baseMeta = {};
+        if (q.image) baseMeta.image = q.image;
+        if (q.imageCaption) baseMeta.imageCaption = q.imageCaption;
+        if (q._imgCtx) baseMeta._imgCtx = q._imgCtx;
         if (!quizShuffleOptions) {
-          return { question: q.question, options: opts, answer: q.answer, explanation: q.explanation || '' };
+          return { question: q.question, options: opts, answer: q.answer, explanation: q.explanation || '', ...baseMeta };
         }
         const indexed = opts.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
         for (let i = indexed.length - 1; i > 0; i--) {
@@ -8541,7 +9506,8 @@ Explanation: Reason here"></textarea>
           question: q.question,
           options: indexed.map(x => x.text),
           answer: indexed.findIndex(x => x.isCorrect),
-          explanation: q.explanation || ''
+          explanation: q.explanation || '',
+          ...baseMeta
         };
       });
       if (quizShuffleQuestions) {
@@ -8553,7 +9519,7 @@ Explanation: Reason here"></textarea>
       return working;
     }
 
-    function normalizeQuizData(raw) {
+    function normalizeQuizData(raw, srcCtx = null) {
       let list = [];
       if (Array.isArray(raw)) list = raw;
       else if (raw && typeof raw === 'object') {
@@ -8581,25 +9547,36 @@ Explanation: Reason here"></textarea>
         }
         if (typeof ans !== 'number' || ans < 0 || ans >= opts.length) ans = 0;
         const exp = q.explanation || q.exp || q.rationale || q.reason || '';
+        const rawImg = q.image || q.img || q.imageUrl || q.image_url || q.photo || q.figure || '';
+        const cleanImg = sanitizeQuizImageRef(String(rawImg || ''));
+        const imgCaption = String(q.imageCaption || q.image_caption || q.caption || '').trim();
         if (!qText || !Array.isArray(opts) || opts.length < 2) return null;
-        return { question: String(qText), options: opts.map(String), answer: ans, explanation: String(exp) };
+        const normalized = { question: String(qText), options: opts.map(String), answer: ans, explanation: String(exp) };
+        if (cleanImg) normalized.image = cleanImg;
+        if (imgCaption) normalized.imageCaption = imgCaption;
+        const effectiveCtx = srcCtx || q._imgCtx || null;
+        if (effectiveCtx && typeof effectiveCtx === 'object') {
+          normalized._imgCtx = { subject: String(effectiveCtx.subject || ''), ghPath: String(effectiveCtx.ghPath || '') };
+        }
+        return normalized;
       }).filter(Boolean);
     }
 
     async function loadQuizQuestions(item) {
+      const ctx = { subject: item.subject || currentSubject || '', ghPath: item.ghPath || '' };
       if (item.questions && Array.isArray(item.questions) && item.questions.length) {
-        item.questions = normalizeQuizData(item.questions);
+        item.questions = normalizeQuizData(item.questions, ctx);
         return item.questions;
       }
       const offlineEntry = await dbGetOfflineItem(item.id);
       if (offlineEntry && offlineEntry.questions) {
-        item.questions = normalizeQuizData(offlineEntry.questions);
+        item.questions = normalizeQuizData(offlineEntry.questions, ctx);
         return item.questions;
       }
       if (item.isGitHub) {
         const bytes = await loadItemBytesFast(item);
         const data = JSON.parse(new TextDecoder('utf-8').decode(bytes));
-        item.questions = normalizeQuizData(data);
+        item.questions = normalizeQuizData(data, ctx);
         return item.questions;
       }
       return [];
@@ -8770,6 +9747,7 @@ Explanation: Reason here"></textarea>
       const subQuizzes = sortItemsSmartly(ensureMegaSelectionInitialized(currentSubject));
       if (!subQuizzes.length) {
         container.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">لا توجد ملفات اختبارات في هذه المادة بعد.</div>`;
+        renderMegaPresetsBar();
         updateMegaSelectionSummary();
         return;
       }
@@ -8799,7 +9777,117 @@ Explanation: Reason here"></textarea>
           </div>
         `;
       }).join('');
+      renderMegaPresetsBar();
       updateMegaSelectionSummary();
+    }
+
+    function renderMegaPresetsBar() {
+      const bar = document.getElementById('megaPresetsBar');
+      if (!bar || !currentSubject) return;
+      const presets = Array.isArray(megaPresetsMap[currentSubject]) ? megaPresetsMap[currentSubject] : [];
+      if (!presets.length) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+      bar.classList.remove('hidden');
+      bar.innerHTML = `<span style="font-size:11px;font-weight:800;color:var(--text-muted);">المفضلات المحفوظة:</span>` + presets.map(p => `
+        <div class="mega-preset-chip" onclick="applyMegaPreset('${p.id}')" title="تطبيق هذه المجموعة فوراً">
+          <span>★ ${escapeHtml(p.name)}</span>
+          <span style="font-size:10px;color:var(--primary);font-variant-numeric:tabular-nums;">(${p.selectedIds.length})</span>
+          <button type="button" class="mega-preset-del" onclick="deleteMegaPreset('${p.id}', event)" title="حذف المفضلة">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleMegaPresetSaveRow(forceShow) {
+      if (guardTouchLock()) return;
+      const row = document.getElementById('megaPresetSaveRow');
+      const inp = document.getElementById('megaPresetNameInput');
+      if (!row) return;
+      const shouldShow = typeof forceShow === 'boolean' ? forceShow : row.classList.contains('hidden');
+      row.classList.toggle('hidden', !shouldShow);
+      if (shouldShow && inp) {
+        inp.value = '';
+        inp.focus();
+      }
+    }
+
+    function saveCurrentMegaPreset() {
+      if (guardTouchLock()) return;
+      if (!currentSubject) return;
+      const inp = document.getElementById('megaPresetNameInput');
+      const name = (inp ? inp.value : '').trim();
+      if (!name) {
+        showToast('اكتب اسماً للمجموعة المفضلة أولاً');
+        return;
+      }
+      const subQuizzes = ensureMegaSelectionInitialized(currentSubject);
+      const selMap = megaSelectedIdsBySubject[currentSubject] || {};
+      const quotaMap = megaPerQuizCountsBySubject[currentSubject] || {};
+      const selectedIds = subQuizzes.filter(q => selMap[q.id] !== false).map(q => q.id);
+      if (!selectedIds.length) {
+        showToast('حدّد محاضرة واحدة على الأقل قبل الحفظ');
+        return;
+      }
+      const countInp = document.getElementById('megaCustomCountInput');
+      const totalCount = Math.max(1, Math.min(500, parseInt(countInp ? countInp.value : '15', 10) || 15));
+      const cleanQuotas = {};
+      selectedIds.forEach(id => {
+        const qv = parseInt(quotaMap[id], 10);
+        if (!isNaN(qv) && qv > 0) cleanQuotas[id] = Math.min(500, qv);
+      });
+
+      if (!Array.isArray(megaPresetsMap[currentSubject])) megaPresetsMap[currentSubject] = [];
+      const existingIdx = megaPresetsMap[currentSubject].findIndex(p => p.name === name);
+      const entry = {
+        id: existingIdx >= 0 ? megaPresetsMap[currentSubject][existingIdx].id : ('mp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+        name: name.slice(0, 60),
+        totalCount,
+        selectedIds,
+        quotas: cleanQuotas
+      };
+      if (existingIdx >= 0) megaPresetsMap[currentSubject][existingIdx] = entry;
+      else megaPresetsMap[currentSubject].push(entry);
+
+      saveMegaPresetsState();
+      toggleMegaPresetSaveRow(false);
+      renderMegaPresetsBar();
+      showToast(`تم حفظ المفضلة "${entry.name}" بنجاح ★`);
+    }
+
+    function applyMegaPreset(presetId) {
+      if (!currentSubject) return;
+      const presets = Array.isArray(megaPresetsMap[currentSubject]) ? megaPresetsMap[currentSubject] : [];
+      const preset = presets.find(p => p.id === presetId);
+      if (!preset) return;
+
+      const subQuizzes = ensureMegaSelectionInitialized(currentSubject);
+      const chosenSet = new Set(preset.selectedIds || []);
+      subQuizzes.forEach(q => {
+        megaSelectedIdsBySubject[currentSubject][q.id] = chosenSet.has(q.id);
+      });
+      megaPerQuizCountsBySubject[currentSubject] = {};
+      const qMap = sanitizePlainObject(preset.quotas);
+      Object.keys(qMap).forEach(k => {
+        const n = parseInt(qMap[k], 10);
+        if (!isNaN(n) && n > 0 && chosenSet.has(k)) megaPerQuizCountsBySubject[currentSubject][k] = n;
+      });
+      const countInp = document.getElementById('megaCustomCountInput');
+      if (countInp && preset.totalCount) countInp.value = String(preset.totalCount);
+
+      renderMegaSourceSelector();
+      showToast(`تم تطبيق مفضلة "${preset.name}" — اضغط «بدء Mega Exam» للانطلاق`);
+    }
+
+    function deleteMegaPreset(presetId, event) {
+      if (event) event.stopPropagation();
+      if (guardTouchLock()) return;
+      if (!currentSubject || !Array.isArray(megaPresetsMap[currentSubject])) return;
+      megaPresetsMap[currentSubject] = megaPresetsMap[currentSubject].filter(p => p.id !== presetId);
+      saveMegaPresetsState();
+      renderMegaPresetsBar();
+      showToast('تم حذف المجموعة المفضلة');
     }
 
     function toggleMegaSourceItem(quizId, isChecked) {
@@ -9300,7 +10388,11 @@ Explanation: Reason here"></textarea>
       const wrongOnes = [];
       activeQuiz.workingQuestions.forEach((q, idx) => {
         if (activeQuizAnswers[idx] !== undefined && activeQuizAnswers[idx] !== q.answer) {
-          wrongOnes.push({ question: q.question, options: q.options, answer: q.answer, explanation: q.explanation });
+          const wObj = { question: q.question, options: q.options, answer: q.answer, explanation: q.explanation };
+          if (q.image) wObj.image = q.image;
+          if (q.imageCaption) wObj.imageCaption = q.imageCaption;
+          if (q._imgCtx) wObj._imgCtx = q._imgCtx;
+          wrongOnes.push(wObj);
         }
       });
 
@@ -9575,6 +10667,26 @@ Explanation: Reason here"></textarea>
           `;
         }).join('');
 
+        const imgCandidates = q.image ? resolveQuizImageCandidates(q.image, q._imgCtx || { subject: currentSubject }) : [];
+        const safeCap = q.imageCaption || '';
+        const qImgHtml = imgCandidates.length ? `
+          <div class="q-image-wrap">
+            <img
+              class="q-image"
+              src="${escapeAttr(imgCandidates[0])}"
+              data-fallbacks="${escapeAttr(JSON.stringify(imgCandidates))}"
+              data-fb-idx="0"
+              data-caption="${escapeAttr(safeCap)}"
+              loading="lazy"
+              alt="${escapeAttr(safeCap || ('صورة السؤال ' + (qIdx + 1)))}"
+              onclick="openQuizImageZoom(this)"
+              onerror="handleQuizImgError(this)"
+            />
+            ${safeCap ? `<div class="q-image-caption">${escapeHtml(safeCap)}</div>` : ''}
+            <span class="q-image-zoom-hint" onclick="openQuizImageZoom(this.parentElement.querySelector('img'))">اضغط على الصورة للتكبير</span>
+          </div>
+        ` : '';
+
         const expHtml = (revealGrading && quizShowExplanations && q.explanation)
           ? `<div class="q-explanation"><strong>التوضيح:</strong> ${escapeHtml(q.explanation)}</div>`
           : '';
@@ -9585,6 +10697,7 @@ Explanation: Reason here"></textarea>
               <div class="q-text">${qIdx + 1}. ${escapeHtml(q.question)}</div>
               <button class="flag-btn ${isFlagged ? 'active' : ''}" onclick="toggleQuestionFlag(${qIdx})">${isFlagged ? 'مؤشّر' : 'تأشير'}</button>
             </div>
+            ${qImgHtml}
             <div class="q-options">${optsHtml}</div>
             ${expHtml}
           </div>
@@ -10475,17 +11588,50 @@ Explanation: Reason here"></textarea>
     const RAM_CACHE_MAX_BYTES = 75 * 1024 * 1024;
 
     function loadPdfPagesMemory() {
-      try { pdfPagesMemoryMap = JSON.parse(localStorage.getItem('lumina_pdf_pages_v1') || '{}') || {}; } catch (e) { pdfPagesMemoryMap = {}; }
+      try { pdfPagesMemoryMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_pdf_pages_v1') || '{}')); } catch (e) { pdfPagesMemoryMap = {}; }
+    }
+
+    function getSavedPdfMeta(id) {
+      const entry = pdfPagesMemoryMap[id];
+      if (typeof entry === 'number' && isFinite(entry) && entry >= 1) {
+        return { page: Math.round(entry), total: 0, updatedAt: 0 };
+      }
+      if (entry && typeof entry === 'object' && isFinite(Number(entry.page)) && Number(entry.page) >= 1) {
+        return {
+          page: Math.round(Number(entry.page)),
+          total: Math.max(0, Math.round(Number(entry.total) || 0)),
+          updatedAt: isFinite(Number(entry.updatedAt)) ? Number(entry.updatedAt) : 0
+        };
+      }
+      return { page: 0, total: 0, updatedAt: 0 };
     }
 
     function getSavedPdfPage(id) {
-      return pdfPagesMemoryMap[id] || 0;
+      return getSavedPdfMeta(id).page;
     }
 
-    function savePdfPage(id, pageNum) {
+    function savePdfPage(id, pageNum, totalPages = 0) {
       if (!id || !pageNum || pageNum < 1) return;
-      pdfPagesMemoryMap[id] = pageNum;
-      try { localStorage.setItem('lumina_pdf_pages_v1', JSON.stringify(pdfPagesMemoryMap)); } catch (e) {}
+      const prev = getSavedPdfMeta(id);
+      pdfPagesMemoryMap[id] = {
+        page: Math.round(pageNum),
+        total: totalPages > 0 ? Math.round(totalPages) : prev.total,
+        updatedAt: Date.now()
+      };
+      safeStorageSet('lumina_pdf_pages_v1', JSON.stringify(pdfPagesMemoryMap));
+    }
+
+    function normalizePdfSearchText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
     function putInRamCache(id, bytes, mimeType) {
@@ -10761,12 +11907,22 @@ Explanation: Reason here"></textarea>
               <button class="btn btn-outline btn-sm" id="${uid}-next" style="padding:3px 8px;" title="الصفحة التالية">›</button>
             </div>
             <div class="pdf-toolbar-group">
+              ${!opts.compact ? `<button class="btn btn-outline btn-sm" id="${uid}-findToggle" style="padding:3px 8px;" title="البحث داخل صفحات الملف">🔍 بحث</button>` : ''}
               <button class="btn btn-outline btn-sm" id="${uid}-zout" style="padding:3px 8px;" title="تصغير">−</button>
               <span id="${uid}-zlabel" style="font-size:11px;font-weight:800;min-width:36px;text-align:center;font-variant-numeric:tabular-nums;">100%</span>
               <button class="btn btn-outline btn-sm" id="${uid}-zin" style="padding:3px 8px;" title="تكبير">+</button>
               <button class="btn btn-outline btn-sm" id="${uid}-zfit" style="padding:3px 7px;">ملاءمة</button>
             </div>
           </div>
+          ${!opts.compact ? `
+            <div class="pdf-search-bar hidden" id="${uid}-searchBar">
+              <input type="search" id="${uid}-searchInput" class="pdf-search-input" dir="auto" placeholder="ابحث عن مصطلح داخل صفحات الملف..." />
+              <button type="button" class="btn btn-primary btn-sm" id="${uid}-searchRun" style="padding:4px 9px;">بحث</button>
+              <span class="pdf-search-status" id="${uid}-searchStatus"></span>
+              <button type="button" class="btn btn-outline btn-sm hidden" id="${uid}-searchPrev" style="padding:3px 7px;" title="النتيجة السابقة">‹</button>
+              <button type="button" class="btn btn-outline btn-sm hidden" id="${uid}-searchNext" style="padding:3px 7px;" title="النتيجة التالية">›</button>
+            </div>
+          ` : ''}
           <div class="pdf-viewport" id="${uid}-viewport">
             <div class="pdf-pages-stack ${pdfDarkInvertActive ? 'pdf-dark-invert' : ''}" id="${uid}-stack"></div>
           </div>
@@ -10872,7 +12028,7 @@ Explanation: Reason here"></textarea>
           if (found !== currentPage) {
             currentPage = found;
             if (pageInputEl) pageInputEl.value = String(found);
-            savePdfPage(item.id, found);
+            savePdfPage(item.id, found, totalPages);
           }
         };
 
@@ -10901,7 +12057,7 @@ Explanation: Reason here"></textarea>
           const target = Math.max(1, Math.min(totalPages, parseInt(p, 10) || 1));
           currentPage = target;
           if (pageInputEl) pageInputEl.value = String(target);
-          savePdfPage(item.id, target);
+          savePdfPage(item.id, target, totalPages);
           const slot = slots[target - 1];
           if (slot) {
             viewportEl.scrollTo({ top: Math.max(0, slot.offsetTop - 8), behavior: 'smooth' });
@@ -10949,8 +12105,113 @@ Explanation: Reason here"></textarea>
           if (targetSlot) viewportEl.scrollTop = Math.max(0, targetSlot.offsetTop - 8);
         };
 
+        // In-PDF Text Search Engine (lazy per-page text index, Arabic/English normalized)
+        if (!opts.compact) {
+          const findToggleBtn = document.getElementById(`${uid}-findToggle`);
+          const searchBarEl = document.getElementById(`${uid}-searchBar`);
+          const searchInputEl = document.getElementById(`${uid}-searchInput`);
+          const searchRunBtn = document.getElementById(`${uid}-searchRun`);
+          const searchStatusEl = document.getElementById(`${uid}-searchStatus`);
+          const searchPrevBtn = document.getElementById(`${uid}-searchPrev`);
+          const searchNextBtn = document.getElementById(`${uid}-searchNext`);
+
+          const pageTextCache = new Array(totalPages).fill(null);
+          let matchPages = [];
+          let matchIdx = -1;
+          let searchSeq = 0;
+
+          const clearHitHighlights = () => {
+            slots.forEach(s => s.classList.remove('search-hit'));
+          };
+
+          const focusMatchAt = (idx) => {
+            if (!matchPages.length) return;
+            matchIdx = ((idx % matchPages.length) + matchPages.length) % matchPages.length;
+            const targetP = matchPages[matchIdx];
+            clearHitHighlights();
+            if (slots[targetP - 1]) slots[targetP - 1].classList.add('search-hit');
+            if (searchStatusEl) searchStatusEl.textContent = `${matchIdx + 1}/${matchPages.length} (ص ${targetP})`;
+            jumpToPage(targetP);
+          };
+
+          const runPdfSearch = async () => {
+            const qRaw = (searchInputEl ? searchInputEl.value : '').trim();
+            const qNorm = normalizePdfSearchText(qRaw);
+            const mySeq = ++searchSeq;
+            clearHitHighlights();
+            matchPages = [];
+            matchIdx = -1;
+            if (searchPrevBtn) searchPrevBtn.classList.add('hidden');
+            if (searchNextBtn) searchNextBtn.classList.add('hidden');
+
+            if (!qNorm) {
+              if (searchStatusEl) searchStatusEl.textContent = '';
+              return;
+            }
+
+            if (searchStatusEl) searchStatusEl.textContent = `جاري الفحص 0/${totalPages}...`;
+            for (let p = 1; p <= totalPages; p++) {
+              if (destroyed || mySeq !== searchSeq || !pdfDoc) return;
+              if (pageTextCache[p - 1] === null) {
+                try {
+                  const pg = await pdfDoc.getPage(p);
+                  if (destroyed || mySeq !== searchSeq) return;
+                  const tc = await pg.getTextContent();
+                  const joined = (tc && Array.isArray(tc.items)) ? tc.items.map(it => it.str || '').join(' ') : '';
+                  pageTextCache[p - 1] = normalizePdfSearchText(joined);
+                } catch (e) {
+                  pageTextCache[p - 1] = '';
+                }
+              }
+              if (pageTextCache[p - 1] && pageTextCache[p - 1].includes(qNorm)) {
+                matchPages.push(p);
+              }
+              if (p % 6 === 0 || p === totalPages) {
+                if (searchStatusEl) searchStatusEl.textContent = `فحص ${p}/${totalPages}...`;
+              }
+            }
+
+            if (destroyed || mySeq !== searchSeq) return;
+            if (!matchPages.length) {
+              if (searchStatusEl) searchStatusEl.textContent = 'لا توجد نتائج';
+              return;
+            }
+            if (searchPrevBtn) searchPrevBtn.classList.toggle('hidden', matchPages.length < 2);
+            if (searchNextBtn) searchNextBtn.classList.toggle('hidden', matchPages.length < 2);
+            focusMatchAt(0);
+          };
+
+          if (findToggleBtn && searchBarEl) {
+            findToggleBtn.onclick = () => {
+              const nowHidden = searchBarEl.classList.toggle('hidden');
+              findToggleBtn.classList.toggle('btn-primary', !nowHidden);
+              if (!nowHidden && searchInputEl) searchInputEl.focus();
+              else clearHitHighlights();
+            };
+          }
+          if (searchRunBtn) searchRunBtn.onclick = runPdfSearch;
+          if (searchInputEl) {
+            searchInputEl.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                if (matchPages.length && searchInputEl.dataset.lastQuery === searchInputEl.value.trim()) {
+                  focusMatchAt(matchIdx + 1);
+                } else {
+                  searchInputEl.dataset.lastQuery = searchInputEl.value.trim();
+                  runPdfSearch();
+                }
+              }
+            });
+          }
+          if (searchPrevBtn) searchPrevBtn.onclick = () => focusMatchAt(matchIdx - 1);
+          if (searchNextBtn) searchNextBtn.onclick = () => focusMatchAt(matchIdx + 1);
+        }
+
         // Render page 1 & 2 immediately, or jump to saved page
         const savedPage = !opts.compact ? getSavedPdfPage(item.id) : 1;
+        if (!opts.compact) {
+          savePdfPage(item.id, (savedPage >= 1 && savedPage <= totalPages) ? savedPage : 1, totalPages);
+        }
         if (savedPage > 1 && savedPage <= totalPages) {
           renderPage(savedPage);
           if (savedPage < totalPages) renderPage(savedPage + 1);
@@ -11218,6 +12479,7 @@ Explanation: Reason here"></textarea>
       document.getElementById('previewContent').innerHTML = '';
       closeModal('previewModal');
       if (currentSubject && currentTab === 'files') renderSubjectLists();
+      else if (!currentSubject) renderDashboard();
     }
 
     // Refit PDF cleanly on screen orientation change / resize
