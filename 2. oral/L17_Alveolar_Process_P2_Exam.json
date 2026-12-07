@@ -1,0 +1,153 @@
+{
+  "exam_title": "Alveolar Process (Part 2) - Comprehensive Assessment",
+  "source_lecture": "L17Alveolar process P2.pdf",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which anatomical structure is defined as the specific part of the maxilla or mandible that forms and supports the sockets of the teeth?",
+      "options": [
+        "A) Basal bone",
+        "B) Alveolar process",
+        "C) Gubernacular canal",
+        "D) Interradicular septum",
+        "E) Mandibular ramus"
+      ],
+      "correct_answer": "B) Alveolar process",
+      "explanation": "The alveolar process is defined as the portion of the jawbone (maxilla or mandible) responsible for forming and supporting the dental alveoli (sockets), with no distinct line of demarcation separating it from the basal bone."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "At what approximate distance below the cemento-enamel junction (CEJ) do the alveolar bone proper and the cortical plates normally merge to form the alveolar process crest?",
+      "options": [
+        "A) 0.1 to 0.5 mm",
+        "B) 0.5 to 1.0 mm",
+        "C) 1.5 to 2.0 mm",
+        "D) 3.0 to 4.0 mm",
+        "E) 4.5 to 5.0 mm"
+      ],
+      "correct_answer": "C) 1.5 to 2.0 mm",
+      "explanation": "In a healthy periodontium, the alveolar bone proper and outer/inner cortical plates fuse at the alveolar crest located roughly 1.5 to 2 mm apical to the cemento-enamel junction (CEJ)."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "According to the functional classification of the alveolar process, which two histological components constitute the alveolar bone proper?",
+      "options": [
+        "A) Outer cortical plate and inner cortical plate",
+        "B) Bundle bone and lamellar bone",
+        "C) Central spongiosa and basal bone",
+        "D) Interdental septum and interradicular septum",
+        "E) Periosteum and Haversian system"
+      ],
+      "correct_answer": "B) Bundle bone and lamellar bone",
+      "explanation": "Functionally, the alveolar process is divided into the alveolar bone proper (composed histologically of bundle bone and lamellar bone) and the supporting alveolar bone (composed of cortical plates and spongiosa)."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which set of four terms accurately matches the anatomical, radiographic, histological, and functional names for the bone immediately surrounding the tooth root?",
+      "options": [
+        "A) Lamina dura (anatomical), Cribriform plate (X-ray), Spongiosa (histological), Basal bone (functional)",
+        "B) Cribriform plate (anatomical), Lamina dura (X-ray), Bundle bone (histological), Attachment bone (functional)",
+        "C) Cortical plate (anatomical), Trabecular bone (X-ray), Lamellar bone (histological), Supporting bone (functional)",
+        "D) Bundle bone (anatomical), Alveolar crest (X-ray), Lamina dura (histological), Attachment bone (functional)",
+        "E) Cribriform plate (anatomical), Bundle bone (X-ray), Lamina dura (histological), Basal bone (functional)"
+      ],
+      "correct_answer": "B) Cribriform plate (anatomical), Lamina dura (X-ray), Bundle bone (histological), Attachment bone (functional)",
+      "explanation": "Alveolar bone proper is termed the cribriform plate anatomically (due to perforations), lamina dura radiographically (appearing as a radiopaque line), bundle bone histologically (housing Sharpey's fibers), and attachment bone functionally."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "How are the two main radiographic patterns of the central spongiosa (trabecular bone) classified in the alveolar process?",
+      "options": [
+        "A) Type 1: Thick trabeculae arranged in a ladder-like pattern; Type 2: Thin numerous trabeculae arranged irregularly",
+        "B) Type 1: Thin sparse trabeculae arranged radially; Type 2: Thick dense trabeculae arranged concentrically",
+        "C) Type 1: Complete absence of trabeculae; Type 2: Calcified marrow spaces with osteons",
+        "D) Type 1: Perforated cribriform trabeculae; Type 2: Smooth cortical lamellae",
+        "E) Type 1: Vertical parallel trabeculae; Type 2: Horizontal ladder-like trabeculae"
+      ],
+      "correct_answer": "A) Type 1: Thick trabeculae arranged in a ladder-like pattern; Type 2: Thin numerous trabeculae arranged irregularly",
+      "explanation": "Radiographically, alveolar spongiosa presents either as Type 1 (thick bone trabeculae arranged in a regular ladder-like fashion) or Type 2 (thin, numerous trabeculae arranged in an irregular network)."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Which structural feature characterizes the cortical plates in the region of all upper and lower anterior teeth?",
+      "options": [
+        "A) Thick and dense buccal and lingual plates separated by wide spongiosa",
+        "B) Thin outer and inner plates with no central spongiosa near the crest, and the outer plate is thinner especially in the maxilla",
+        "C) Thick outer plate with numerous perforations and absent inner cortical plate",
+        "D) Complete absence of cortical plates with direct contact between periosteum and bundle bone",
+        "E) Equal thickness of both plates in the mandible, while the palatal plate is absent in the maxilla"
+      ],
+      "correct_answer": "B) Thin outer and inner plates with no central spongiosa near the crest, and the outer plate is thinner especially in the maxilla",
+      "explanation": "In both maxillary and mandibular anterior regions, the outer and inner cortical plates are thin, fuse directly near the crest without intervening central spongiosa, and exhibit an especially thin labial (outer) plate in the maxilla."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "What anatomical passages pierce the cribriform plate of the alveolar bone proper to transmit blood vessels and nerves from the spongiosa to the periodontal ligament?",
+      "options": [
+        "A) Gubernacular canals",
+        "B) Mandibular foramina",
+        "C) Zuckerkandl and Hirschfeld canals",
+        "D) Mental foramina",
+        "E) Incisive canals"
+      ],
+      "correct_answer": "C) Zuckerkandl and Hirschfeld canals",
+      "explanation": "The alveolar bone proper is called the cribriform plate because it is perforated by numerous nutrient canals (Zuckerkandl and Hirschfeld canals) that allow neurovascular communication between the spongiosa and the PDL."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "During aging, red bone marrow in the alveolar spongiosa transforms into fatty (yellow) bone marrow, EXCEPT in specific anatomical sites where red marrow persists. Which combination represents these persistent sites?",
+      "options": [
+        "A) Anterior maxilla, mandibular symphysis, and hard palate",
+        "B) Condylar head, angle of the mandible, and maxillary tuberosity",
+        "C) Alveolar crest, interradicular septum, and mental protuberance",
+        "D) Coronoid process, canine eminence, and zygomatic process",
+        "E) Lingual cortical plate, incisive fossa, and retromolar pad"
+      ],
+      "correct_answer": "B) Condylar head, angle of the mandible, and maxillary tuberosity",
+      "explanation": "With advancing age, bone experiences decreased water content (becoming brittle), thinner trabeculae with wider marrow spaces, and conversion of red to fatty marrow—except in the condylar head, mandibular angle, and maxillary tuberosity where red marrow persists."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order",
+      "question": "A dentist plans to extract a maxillary first molar and a mandibular first molar in the same patient. Based on regional cortical plate morphology, why is local infiltration anesthesia effective next to the maxillary molar, whereas an inferior alveolar nerve block is required for the mandibular molar?",
+      "options": [
+        "A) The maxillary buccal cortical plate is thick and non-porous, trapping anesthetic locally, while the mandibular plate lacks periosteum",
+        "B) The maxillary buccal cortical plate in the molar region is thin and perforated by many openings allowing anesthetic diffusion, whereas the mandibular buccal cortical plate is thick and dense, requiring nerve block at the mandibular foramen",
+        "C) The mandibular molar roots lack bundle bone and lamina dura, preventing local anesthetic absorption near the apex",
+        "D) The maxillary molar region has no central spongiosa, whereas the mandibular molar region has Type 1 ladder-like spongiosa that blocks fluid",
+        "E) The maxillary outer cortical plate is thicker than the lingual plate, directing anesthetic toward the root apices"
+      ],
+      "correct_answer": "B) The maxillary buccal cortical plate in the molar region is thin and perforated by many openings allowing anesthetic diffusion, whereas the mandibular buccal cortical plate is thick and dense, requiring nerve block at the mandibular foramen",
+      "explanation": "In the premolar/molar region, the maxillary buccal cortical plate is thin, porous (perforated), or even absent, permitting direct infiltration beside the target tooth. Conversely, the mandibular posterior buccal plate is thick and dense, necessitating a nerve block as the inferior alveolar nerve enters the mandibular foramen."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order",
+      "question": "On a periapical radiograph, the bundle bone (lamina dura) appears as a distinct continuous radiopaque white line outlining the tooth root, contrasting sharply with the adjacent radiolucent periodontal ligament space and spongiosa. What histological and structural properties best explain this radiographic appearance?",
+      "options": [
+        "A) It consists of uncalcified Sharpey's fibers and wide yellow marrow spaces that block X-ray beams",
+        "B) It is composed of dense, highly mineralized bone tissue aligned parallel to the X-ray beam path, lying directly adjacent to the non-mineralized (radiolucent) periodontal ligament",
+        "C) It contains a high water content and numerous Zuckerkandl canals that absorb all radiation",
+        "D) It is exclusively formed by porous Type 2 trabeculae fused with the cementum",
+        "E) It lacks calcium salts compared to the central spongiosa, creating an optical illusion of radiopacity"
+      ],
+      "correct_answer": "B) It is composed of dense, highly mineralized bone tissue aligned parallel to the X-ray beam path, lying directly adjacent to the non-mineralized (radiolucent) periodontal ligament",
+      "explanation": "Radiographically, bundle bone (lamina dura) appears more radiopaque than surrounding trabecular bone because it is a dense, well-mineralized cortical-like layer lining the socket that runs tangential/parallel to the X-ray beam, bordered on one side by the unmineralized radiolucent PDL space and on the other by marrow-filled spongiosa."
+    }
+  ]
+}
