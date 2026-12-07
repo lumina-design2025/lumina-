@@ -21,7 +21,7 @@
   <link id="appleIconLink" rel="apple-touch-icon" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
       /* Spatial Graphite & Platinum — Light (Frosted Platinum) */
@@ -174,7 +174,8 @@
     [data-theme="calm"] .icon-btn,
     [data-theme="calm"] .pomo-pill,
     [data-theme="calm"] .bundle-card,
-    [data-theme="calm"] .radar-card {
+    [data-theme="calm"] .radar-card,
+    [data-theme="calm"] .lecture-sub-btn {
       border-width: 1.5px;
       box-shadow: none;
     }
@@ -778,6 +779,7 @@
     .micro-badge.is-offline { border-color: rgba(13, 148, 136, 0.28); color: var(--primary); background: var(--primary-soft); }
     .micro-badge.is-due { border-color: rgba(109, 40, 217, 0.28); color: var(--purple); background: var(--purple-soft); }
     .micro-badge.is-note { border-color: rgba(2, 132, 199, 0.28); color: var(--oral); background: rgba(2, 132, 199, 0.10); }
+    .micro-badge.is-transcript { border-color: rgba(15, 118, 110, 0.30); color: var(--primary); background: var(--primary-soft); }
 
     /* Skeleton Shimmer Cards */
     .skeleton-card {
@@ -963,6 +965,108 @@
       border-color: var(--primary);
       background: var(--primary-soft);
       color: var(--primary);
+    }
+
+    /* Prominent Lectures vs Transcripts (تفاريغ) Sub-Bar under المحاضرات */
+    .lecture-sub-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .lecture-sub-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow), var(--rim);
+      transition: all 0.16s ease;
+      min-width: 0;
+      text-align: right;
+    }
+
+    .lecture-sub-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .lecture-sub-btn:active { transform: scale(0.985); }
+
+    .lecture-sub-btn.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface-solid));
+      color: var(--text);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.12), var(--rim);
+    }
+
+    .lecture-sub-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lecture-sub-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .lecture-sub-btn.active .lecture-sub-icon {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .lecture-sub-btn.active .lecture-sub-icon {
+      color: #06080c;
+    }
+
+    .lecture-sub-text {
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lecture-sub-count {
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .lecture-sub-btn.active .lecture-sub-count {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .lecture-sub-btn.active .lecture-sub-count {
+      color: #06080c;
+    }
+
+    @media (max-width: 420px) {
+      .lecture-sub-btn { padding: 9px 9px; font-size: 12px; gap: 5px; }
+      .lecture-sub-icon { width: 24px; height: 24px; border-radius: 7px; }
+      .lecture-sub-count { font-size: 10px; padding: 2px 6px; }
     }
 
     /* Filter Chips */
@@ -1670,6 +1774,7 @@
     body.exam-focus-active .subject-header,
     body.exam-focus-active #regularSubjectContent > .tabs-bar,
     body.exam-focus-active #regularSubjectContent > .list-control-bar,
+    body.exam-focus-active #regularSubjectContent > .lecture-sub-bar,
     body.exam-focus-active #regularSubjectContent > .filter-chips,
     body.exam-focus-active #quizBrowserView {
       display: none !important;
@@ -3556,6 +3661,28 @@
           </button>
         </div>
 
+        <!-- Prominent Lectures vs Transcripts (تفاريغ) Sub-Switcher under المحاضرات -->
+        <div class="lecture-sub-bar" id="lectureSubBar" role="tablist" aria-label="اختيار المحاضرات أو التفاريغ">
+          <button type="button" class="lecture-sub-btn active" id="subLecturesBtn" onclick="setLectureSubFilter('lectures')">
+            <span class="lecture-sub-left">
+              <span class="lecture-sub-icon">
+                <svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </span>
+              <span class="lecture-sub-text">محاضرات</span>
+            </span>
+            <span class="lecture-sub-count" id="subLecturesCount">0</span>
+          </button>
+          <button type="button" class="lecture-sub-btn" id="subTranscriptsBtn" onclick="setLectureSubFilter('transcripts')">
+            <span class="lecture-sub-left">
+              <span class="lecture-sub-icon">
+                <svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </span>
+              <span class="lecture-sub-text" id="subTranscriptsLabel">تفاريغ</span>
+            </span>
+            <span class="lecture-sub-count" id="subTranscriptsCount">0</span>
+          </button>
+        </div>
+
         <!-- Optional Status Filter Chips (toggleable inside the active list) -->
         <div class="filter-chips" id="filterChips">
           <button class="chip" data-filter="مهم جداً" onclick="setTagFilter('مهم جداً')">مهم جداً ★</button>
@@ -4300,6 +4427,7 @@ Explanation: Reason here"></textarea>
         <label>التصنيف (الوسم)</label>
         <select id="metaTagSelect" class="form-control">
           <option value="محاضرة">محاضرة</option>
+          <option value="تفاريغ">تفاريغ</option>
           <option value="ملخص">ملخص</option>
           <option value="أسئلة سنوات">أسئلة سنوات</option>
           <option value="عملي">عملي</option>
@@ -4331,6 +4459,7 @@ Explanation: Reason here"></textarea>
         <label>التصنيف</label>
         <select id="linkTagSelect" class="form-control">
           <option value="محاضرة">محاضرة</option>
+          <option value="تفاريغ">تفاريغ</option>
           <option value="ملخص">ملخص</option>
           <option value="أسئلة سنوات">أسئلة سنوات</option>
           <option value="عملي">عملي</option>
@@ -4428,6 +4557,7 @@ Explanation: Reason here"></textarea>
     let currentSubject = null;
     let currentTab = 'files';
     let currentCategory = 'lectures'; // 'lectures' | 'labs' (no 'all' list)
+    let currentLectureSub = 'lectures'; // 'lectures' | 'transcripts'
     let currentTagFilter = '';
     let currentSortOrder = 'desc';    // 'desc' (newest/highest first) | 'asc' (oldest/lowest first)
     let db = null;
@@ -4435,6 +4565,10 @@ Explanation: Reason here"></textarea>
     let githubItems = [];
     let allItems = [];
     let isInitialSyncing = true;
+    let latestTreeSha = '';
+    let recentCommitTimesMap = {};
+    let seenFileTimesMap = {};
+    let isRecentSyncInFlight = false;
     let pendingItem = null;
     let linkTargetTab = 'files';
     let activeObjectUrls = [];
@@ -4446,6 +4580,9 @@ Explanation: Reason here"></textarea>
     let audioRequestSeq = 0;
     let splitRequestSeq = { left: 0, right: 0 };
     let audioWatchdogTimer = null;
+    let audioUserPaused = false;
+    let audioFocusRetryTimer = null;
+    let audioFocusRetryCount = 0;
     let isStartingQuiz = false;
     let previewRequestSeq = 0;
     let pomoEndTime = 0;
@@ -4771,6 +4908,18 @@ Explanation: Reason here"></textarea>
       try { mistakeBankMap = JSON.parse(localStorage.getItem('lumina_mistakes_v1') || '{}') || {}; } catch (e) { mistakeBankMap = {}; }
       try { gpaCourses = JSON.parse(localStorage.getItem('lumina_gpa_courses_v1') || '[]') || []; } catch (e) { gpaCourses = []; }
       try { comparisonTablesMap = JSON.parse(localStorage.getItem('lumina_comp_tables_v1') || '{}') || {}; } catch (e) { comparisonTablesMap = {}; }
+      try {
+        const rc = JSON.parse(safeStorageGet('lumina_recent_commits_v1', '{}') || '{}');
+        if (rc && typeof rc === 'object' && rc.times && typeof rc.times === 'object') {
+          recentCommitTimesMap = sanitizePlainObject(rc.times);
+        }
+      } catch (e) { recentCommitTimesMap = {}; }
+      try {
+        const rawSeen = safeStorageGet('lumina_seen_files_v1', '');
+        if (rawSeen) {
+          seenFileTimesMap = sanitizePlainObject(JSON.parse(rawSeen));
+        }
+      } catch (e) { seenFileTimesMap = {}; }
       scratchpadText = safeStorageGet('lumina_scratchpad_txt_v1', '');
       scratchpadImage = safeStorageGet('lumina_scratchpad_img_v1', '');
       const savedSort = safeStorageGet('lumina_sort_order_v1', 'desc');
@@ -6135,6 +6284,88 @@ Explanation: Reason here"></textarea>
       return false;
     }
 
+    function getTranscriptSectionLabel(subjectId) {
+      return subjectId === 'pathology' ? 'تفاريغ By Majeda' : 'تفاريغ';
+    }
+
+    function isTranscriptItem(item) {
+      if (!item || item.kind !== 'files') return false;
+      const tag = (item.tag || '').trim();
+      if (tag === 'تفاريغ' || tag === 'تفريغ') return true;
+      const combined = [item.title || '', item.fileName || '', item.ghPath || ''].join(' ').toLowerCase();
+      if (/(?:تفريغ|تفاريغ|تفريغات|تفرغ)/.test(combined)) return true;
+      if (/(?:^|[\s_\-\.\/\(\)\[\]])(transcript|transcripts)(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
+      if (item.subject === 'pathology' && /(?:^|[\s_\-\.\/\(\)\[\]])majeda(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
+      return false;
+    }
+
+    function extractTranscriptNumber(item) {
+      const raw = String((item && (item.title || item.fileName)) || '')
+        .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+
+      const isYearLike = (v) => Number.isInteger(v) && v >= 1990 && v <= 2099;
+      const parsePair = (str) => {
+        const parts = String(str).split('.');
+        const primary = parseInt(parts[0], 10);
+        const secondary = parts.length > 1 ? parseInt(parts[1], 10) : 0;
+        if (!isFinite(primary)) return null;
+        return { primary, secondary: isFinite(secondary) ? secondary : 0 };
+      };
+
+      // Priority 1: number right after transcript/lecture keywords (e.g. تفريغ 5, تفريغ محاضرة 12, Lec 3)
+      const afterKwRe = /(?:تفريغ|تفاريغ|تفريغات|تفرغ|transcripts?|محاضرات|محاضرة|محاضره|lectures?|lec|ch|chapter|part|#)\s*(?:رقم\s*)?[:\-_\.]?\s*(\d+(?:\.\d+)?)/gi;
+      let m;
+      let fallbackAfter = null;
+      while ((m = afterKwRe.exec(raw)) !== null) {
+        const pair = parsePair(m[1]);
+        if (!pair) continue;
+        if (!isYearLike(pair.primary)) return pair;
+        if (!fallbackAfter) fallbackAfter = pair;
+      }
+
+      // Priority 2: number right before transcript keywords (e.g. 7 تفريغ or 7 - تفريغ)
+      const beforeKwMatch = raw.match(/(\d+(?:\.\d+)?)\s*[:\-_\.]?\s*(?:تفريغ|تفاريغ|تفريغات|تفرغ|transcripts?)/i);
+      if (beforeKwMatch) {
+        const pair = parsePair(beforeKwMatch[1]);
+        if (pair && !isYearLike(pair.primary)) return pair;
+      }
+
+      // Priority 3: any non-year number anywhere in the title/filename
+      const allNums = raw.match(/\d+(?:\.\d+)?/g) || [];
+      for (const tok of allNums) {
+        const pair = parsePair(tok);
+        if (pair && !isYearLike(pair.primary)) return pair;
+      }
+
+      // Priority 4: fallback to year-like number if it's the only number present
+      if (fallbackAfter) return fallbackAfter;
+      if (allNums.length) return parsePair(allNums[0]);
+      return null;
+    }
+
+    function sortTranscriptsByNumber(items, orderOverride) {
+      const order = orderOverride || currentSortOrder || 'desc';
+      const dir = order === 'asc' ? 1 : -1;
+      return [...items].sort((a, b) => {
+        const numA = extractTranscriptNumber(a);
+        const numB = extractTranscriptNumber(b);
+        if (numA !== null && numB !== null) {
+          if (numA.primary !== numB.primary) return (numA.primary - numB.primary) * dir;
+          if (numA.secondary !== numB.secondary) return (numA.secondary - numB.secondary) * dir;
+        } else if (numA !== null) {
+          return -1; // Numbered transcripts always appear before unnumbered ones
+        } else if (numB !== null) {
+          return 1;
+        }
+        const rawA = a.title || a.fileName || '';
+        const rawB = b.title || b.fileName || '';
+        const cmp = naturalCollator.compare(normalizeSortKey(rawA), normalizeSortKey(rawB));
+        if (cmp !== 0) return cmp * dir;
+        return ((a.createdAt || 0) - (b.createdAt || 0)) * dir;
+      });
+    }
+
     function updateSortOrderUI() {
       const btn = document.getElementById('sortOrderBtn');
       const lbl = document.getElementById('sortOrderLabel');
@@ -6168,6 +6399,17 @@ Explanation: Reason here"></textarea>
       const labBtn = document.getElementById('catLabsBtn');
       if (lecBtn) lecBtn.classList.toggle('active', currentCategory === 'lectures');
       if (labBtn) labBtn.classList.toggle('active', currentCategory === 'labs');
+      updateSubjectControlVisibility();
+      persistNavState();
+      renderSubjectLists();
+    }
+
+    function setLectureSubFilter(sub) {
+      currentLectureSub = (sub === 'transcripts') ? 'transcripts' : 'lectures';
+      const subLecBtn = document.getElementById('subLecturesBtn');
+      const subTrBtn = document.getElementById('subTranscriptsBtn');
+      if (subLecBtn) subLecBtn.classList.toggle('active', currentLectureSub === 'lectures');
+      if (subTrBtn) subTrBtn.classList.toggle('active', currentLectureSub === 'transcripts');
       persistNavState();
       renderSubjectLists();
     }
@@ -6232,7 +6474,8 @@ Explanation: Reason here"></textarea>
 
     function inferTagFromFilename(filename) {
       const lower = (filename || '').toLowerCase();
-      if (lower.includes('ملخص') || lower.includes('summary') || lower.includes('note') || lower.includes('تفريغ')) return 'ملخص';
+      if (/(?:تفريغ|تفاريغ|تفريغات|تفرغ)/.test(lower) || /(?:^|[\s_\-\.\/\(\)\[\]])(transcript|transcripts)(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(lower)) return 'تفاريغ';
+      if (lower.includes('ملخص') || lower.includes('summary') || lower.includes('note')) return 'ملخص';
       if (lower.includes('سنوات') || lower.includes('past') || lower.includes('exam') || lower.includes('quiz') || lower.includes('اسئلة') || lower.includes('أسئلة')) return 'أسئلة سنوات';
       if (/(?:^|[\s_\-\.\/])(lab|labs|practical|prac)(?:$|[\s_\-\.\/0-9])/i.test(lower) || lower.includes('عملي') || lower.includes('لاب') || lower.includes('مختبر')) return 'عملي';
       return 'مشترك';
@@ -6308,6 +6551,7 @@ Explanation: Reason here"></textarea>
       if (!res.ok) throw new Error('GitHub Tree HTTP ' + res.status);
       const data = await res.json();
       if (data && data.truncated) throw new Error('GitHub Tree truncated');
+      if (data && typeof data.sha === 'string' && data.sha) latestTreeSha = data.sha;
       const tree = Array.isArray(data && data.tree) ? data.tree : [];
       const items = [];
       tree.forEach((entry, idx) => {
@@ -6373,6 +6617,7 @@ Explanation: Reason here"></textarea>
         const lastTs = parseInt(safeStorageGet('lumina_gh_sync_ts', '0'), 10) || 0;
         if (Date.now() - lastTs < 60 * 1000) {
           updateSyncIndicators('ok', `متصل • ${githubItems.length}`, `متصل — ${githubItems.length} عنصر مشترك`);
+          syncRecentGitHubCommits(false);
           return;
         }
       }
@@ -6423,11 +6668,13 @@ Explanation: Reason here"></textarea>
             if (prevQuestionsById[it.id]) it.questions = prevQuestionsById[it.id];
           });
           githubItems = fetched;
+          updateSeenFilesMap(githubItems);
           isInitialSyncing = false;
           safeStorageSet('lumina_gh_cache', JSON.stringify(githubItems));
           safeStorageSet('lumina_gh_sync_ts', String(Date.now()));
           mergeAndRender();
           updateSyncIndicators('ok', `متصل • ${githubItems.length}`, `متصل — ${githubItems.length} عنصر مشترك`);
+          syncRecentGitHubCommits(manual);
           if (manual) showToast(`تم التحديث بنجاح (${githubItems.length} عنصر مشترك)`);
         } else {
           isInitialSyncing = false;
@@ -6437,6 +6684,188 @@ Explanation: Reason here"></textarea>
         }
       } finally {
         isSyncInFlight = false;
+      }
+    }
+
+    function updateSeenFilesMap(items) {
+      if (!Array.isArray(items) || !items.length) return;
+      const hadExisting = safeStorageGet('lumina_seen_files_v1', '') !== '';
+      const now = Date.now();
+      const nextMap = {};
+      items.forEach(it => {
+        if (!it || !it.id) return;
+        if (Object.prototype.hasOwnProperty.call(seenFileTimesMap, it.id)) {
+          nextMap[it.id] = seenFileTimesMap[it.id];
+        } else {
+          // Brand-new file discovered since previous visit gets stamped with now; initial seed gets 0
+          nextMap[it.id] = hadExisting ? now : 0;
+        }
+      });
+      seenFileTimesMap = nextMap;
+      safeStorageSet('lumina_seen_files_v1', JSON.stringify(seenFileTimesMap));
+    }
+
+    async function syncRecentGitHubCommits(force = false) {
+      if (isRecentSyncInFlight || !githubItems.length) return;
+
+      const rlUntil = parseInt(safeStorageGet('lumina_gh_rl_until', '0'), 10) || 0;
+      if (Date.now() < rlUntil) return;
+
+      let cachedObj = null;
+      try {
+        cachedObj = JSON.parse(safeStorageGet('lumina_recent_commits_v1', 'null'));
+      } catch (e) { cachedObj = null; }
+
+      const hasCachedTimes = !!(cachedObj && cachedObj.times && Object.keys(cachedObj.times).length > 0);
+      if (!force && hasCachedTimes) {
+        const shaUnchanged = latestTreeSha && cachedObj.treeSha && latestTreeSha === cachedObj.treeSha;
+        const freshEnough = (Date.now() - (Number(cachedObj.fetchedAt) || 0)) < 5 * 60 * 1000;
+        if (shaUnchanged || freshEnough) return;
+      }
+
+      isRecentSyncInFlight = true;
+      try {
+        const listUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/commits?sha=${GITHUB_CONFIG.branch}&per_page=15`;
+        const listRes = await fetchWithTimeout(listUrl, { headers: { 'Accept': 'application/vnd.github.v3+json' } }, 10000);
+        if (listRes.status === 403 || listRes.status === 429) {
+          safeStorageSet('lumina_gh_rl_until', String(Date.now() + 10 * 60 * 1000));
+          return;
+        }
+        if (!listRes.ok) return;
+
+        const commits = await listRes.json();
+        if (!Array.isArray(commits) || !commits.length) return;
+
+        // Build lookup map of currently active GitHub files (lowercase path -> canonical ghPath)
+        const activePathsLower = {};
+        githubItems.forEach(it => {
+          if (it && it.ghPath) activePathsLower[it.ghPath.toLowerCase()] = it.ghPath;
+        });
+
+        const freshTimes = {};
+        let foundCount = 0;
+        let inspectedCommits = 0;
+        const MAX_INSPECT = 6;
+        const TARGET_FILES = 6;
+
+        for (const c of commits) {
+          if (foundCount >= TARGET_FILES || inspectedCommits >= MAX_INSPECT) break;
+          const sha = c && c.sha;
+          if (!sha) continue;
+
+          // Skip commits that are obviously index.html-only updates or pure deletions
+          const msg = String((c.commit && c.commit.message) || '').split('\n')[0].trim();
+          if (/^(?:update|edit|fix|modify)\s+index\.html$/i.test(msg) || /^delete\s+/i.test(msg)) continue;
+
+          inspectedCommits++;
+          try {
+            const detailUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/commits/${encodeURIComponent(sha)}`;
+            const detRes = await fetchWithTimeout(detailUrl, { headers: { 'Accept': 'application/vnd.github.v3+json' } }, 9000);
+            if (detRes.status === 403 || detRes.status === 429) {
+              safeStorageSet('lumina_gh_rl_until', String(Date.now() + 10 * 60 * 1000));
+              break;
+            }
+            if (!detRes.ok) continue;
+
+            const det = await detRes.json();
+            const dateStr = (det && det.commit && ((det.commit.committer && det.commit.committer.date) || (det.commit.author && det.commit.author.date)))
+              || (c.commit && c.commit.committer && c.commit.committer.date) || '';
+            const ts = Date.parse(dateStr) || Date.now();
+            const files = Array.isArray(det && det.files) ? det.files : [];
+
+            files.forEach(f => {
+              if (!f || !f.filename || f.status === 'removed') return;
+              const canon = activePathsLower[String(f.filename).toLowerCase()];
+              if (canon && !freshTimes[canon]) {
+                freshTimes[canon] = ts;
+                foundCount++;
+              }
+            });
+          } catch (e) {}
+        }
+
+        if (Object.keys(freshTimes).length > 0) {
+          // Keep previously known commit timestamps for still-existing files + update with fresher ones
+          const merged = {};
+          Object.keys(recentCommitTimesMap).forEach(k => {
+            if (activePathsLower[k.toLowerCase()]) merged[k] = recentCommitTimesMap[k];
+          });
+          Object.keys(freshTimes).forEach(k => {
+            merged[k] = Math.max(Number(merged[k]) || 0, freshTimes[k]);
+          });
+          recentCommitTimesMap = merged;
+          safeStorageSet('lumina_recent_commits_v1', JSON.stringify({
+            treeSha: latestTreeSha,
+            fetchedAt: Date.now(),
+            times: recentCommitTimesMap
+          }));
+          renderDashboard();
+        }
+      } catch (e) {
+      } finally {
+        isRecentSyncInFlight = false;
+      }
+    }
+
+    function getItemRecentTimestamp(item) {
+      if (!item) return 0;
+      if (!item.isGitHub) return Number(item.createdAt) || 0;
+      const commitTs = (item.ghPath && Number(recentCommitTimesMap[item.ghPath])) ? Number(recentCommitTimesMap[item.ghPath]) : 0;
+      const seenTs = Number(seenFileTimesMap[item.id]) || 0;
+      return Math.max(commitTs, seenTs);
+    }
+
+    function getLatestRecentItems(limit = 4) {
+      if (!allItems.length) return [];
+
+      const dated = allItems
+        .map(item => ({ item, ts: getItemRecentTimestamp(item) }))
+        .filter(x => x.ts > 0)
+        .sort((a, b) => {
+          if (b.ts !== a.ts) return b.ts - a.ts;
+          return naturalCollator.compare(
+            normalizeSortKey(b.item.title || b.item.fileName || ''),
+            normalizeSortKey(a.item.title || a.item.fileName || '')
+          );
+        });
+
+      const chosen = dated.slice(0, limit).map(x => x.item);
+      if (chosen.length >= limit) return chosen;
+
+      // Smart round-robin fallback across all 4 subjects (highest-numbered items first) if commit dates aren't loaded yet
+      const chosenIds = new Set(chosen.map(i => i.id));
+      const perSubjectQueues = SUBJECTS.map(s =>
+        sortItemsSmartly(allItems.filter(i => i.subject === s.id && !chosenIds.has(i.id)), 'desc')
+      );
+      let added = true;
+      while (chosen.length < limit && added) {
+        added = false;
+        for (const q of perSubjectQueues) {
+          if (q.length && chosen.length < limit) {
+            chosen.push(q.shift());
+            added = true;
+          }
+        }
+      }
+      return chosen;
+    }
+
+    function formatRecentRelativeDate(ts) {
+      if (!ts || !isFinite(ts) || ts <= 0) return '';
+      const diffMs = Date.now() - ts;
+      if (diffMs < 0) return 'الآن';
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 5) return 'الآن';
+      if (mins < 60) return `منذ ${mins} د`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return hours === 1 ? 'منذ ساعة' : (hours === 2 ? 'منذ ساعتين' : `منذ ${hours} س`);
+      const days = Math.floor(hours / 24);
+      if (days === 1) return 'أمس';
+      if (days <= 7) return `منذ ${days} أيام`;
+      try {
+        return new Date(ts).toLocaleDateString('ar-JO', { month: 'short', day: 'numeric' });
+      } catch (e) {
+        return '';
       }
     }
 
@@ -6643,6 +7072,7 @@ Explanation: Reason here"></textarea>
         subject: currentSubject || null,
         tab: currentTab || 'files',
         category: currentCategory || 'lectures',
+        lectureSub: currentLectureSub || 'lectures',
         tagFilter: currentTagFilter || '',
         quizId: (activeQuiz && activeQuiz.id) ? activeQuiz.id : null
       };
@@ -6662,16 +7092,22 @@ Explanation: Reason here"></textarea>
 
         const validTab = ['files', 'recordings', 'quizzes', 'paired'].includes(st.tab) ? st.tab : 'files';
         const validCat = (st.category === 'labs') ? 'labs' : 'lectures';
+        const validLecSub = (st.lectureSub === 'transcripts') ? 'transcripts' : 'lectures';
 
         currentSubject = st.subject;
         currentTab = validTab;
         currentCategory = validCat;
+        currentLectureSub = validLecSub;
         currentTagFilter = st.tagFilter || '';
 
         const lecBtn = document.getElementById('catLecturesBtn');
         const labBtn = document.getElementById('catLabsBtn');
         if (lecBtn) lecBtn.classList.toggle('active', currentCategory === 'lectures');
         if (labBtn) labBtn.classList.toggle('active', currentCategory === 'labs');
+        const subLecBtn = document.getElementById('subLecturesBtn');
+        const subTrBtn = document.getElementById('subTranscriptsBtn');
+        if (subLecBtn) subLecBtn.classList.toggle('active', currentLectureSub === 'lectures');
+        if (subTrBtn) subTrBtn.classList.toggle('active', currentLectureSub === 'transcripts');
 
         document.querySelectorAll('#filterChips .chip').forEach(c => {
           c.classList.toggle('active', currentTagFilter !== '' && c.dataset.filter === currentTagFilter);
@@ -6723,7 +7159,7 @@ Explanation: Reason here"></textarea>
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openSubject(subjectId, targetTab = 'files', targetCategory = 'lectures') {
+    function openSubject(subjectId, targetTab = 'files', targetCategory = 'lectures', targetLectureSub = 'lectures') {
       if (activeQuiz && !closeQuizRunner()) return;
       destroySplitPanes();
       splitViewActive = false;
@@ -6734,12 +7170,17 @@ Explanation: Reason here"></textarea>
       currentSubject = subjectId;
       currentTab = targetTab;
       currentCategory = (targetCategory === 'labs') ? 'labs' : 'lectures';
+      currentLectureSub = (targetLectureSub === 'transcripts') ? 'transcripts' : 'lectures';
       currentTagFilter = '';
       document.querySelectorAll('#filterChips .chip').forEach(c => c.classList.remove('active'));
       const lecBtn = document.getElementById('catLecturesBtn');
       const labBtn = document.getElementById('catLabsBtn');
       if (lecBtn) lecBtn.classList.toggle('active', currentCategory === 'lectures');
       if (labBtn) labBtn.classList.toggle('active', currentCategory === 'labs');
+      const subLecBtn = document.getElementById('subLecturesBtn');
+      const subTrBtn = document.getElementById('subTranscriptsBtn');
+      if (subLecBtn) subLecBtn.classList.toggle('active', currentLectureSub === 'lectures');
+      if (subTrBtn) subTrBtn.classList.toggle('active', currentLectureSub === 'transcripts');
       updateSortOrderUI();
 
       document.getElementById('homeView').classList.add('hidden');
@@ -6857,26 +7298,28 @@ Explanation: Reason here"></textarea>
         `;
       }).join('');
 
-      // Recent Additions Section
+      // Recent Additions Section (True Chronological Order via GitHub Commits + Local Diff + Smart Fallback)
       const recentSec = document.getElementById('recentSection');
       const recentList = document.getElementById('recentList');
-      const latestItems = [...allItems].slice(-4).reverse();
+      const latestItems = getLatestRecentItems(4);
       if (latestItems.length) {
         recentSec.classList.remove('hidden');
         recentList.innerHTML = latestItems.map(item => {
           const sub = SUBJECTS.find(s => s.id === item.subject);
+          const recentTs = getItemRecentTimestamp(item);
+          const whenStr = formatRecentRelativeDate(recentTs);
           return `
-            <div class="recent-card" onclick="openSubject('${item.subject}', '${item.kind}', '${isLabItem(item) ? 'labs' : 'lectures'}')">
+            <div class="recent-card" onclick="openSubject('${item.subject}', '${item.kind}', '${isLabItem(item) ? 'labs' : 'lectures'}', '${isTranscriptItem(item) ? 'transcripts' : 'lectures'}')">
               <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
                 <div class="item-badge-icon" style="width:34px;height:34px;">${getKindSvg(item.kind)}</div>
                 <div style="min-width:0;">
                   <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
                   <div style="font-size:11px;color:var(--text-muted);">
-                    ${sub ? sub.name : ''} • ${item.kind === 'quizzes' ? 'اختبار تفاعلي' : (item.kind === 'recordings' ? 'ريكورد صوتي' : 'ملف')}
+                    ${sub ? sub.name : ''} • ${item.kind === 'quizzes' ? 'اختبار تفاعلي' : (item.kind === 'recordings' ? 'ريكورد صوتي' : (isTranscriptItem(item) ? escapeHtml(getTranscriptSectionLabel(item.subject)) : 'ملف'))}${whenStr ? ` • ${escapeHtml(whenStr)}` : ''}
                   </div>
                 </div>
               </div>
-              <span style="font-size:12px;font-weight:700;color:var(--primary);">فتح ←</span>
+              <span style="font-size:12px;font-weight:700;color:var(--primary);flex-shrink:0;">فتح ←</span>
             </div>
           `;
         }).join('');
@@ -6889,9 +7332,14 @@ Explanation: Reason here"></textarea>
       const inQuizRunner = !!activeQuiz;
       const bar = document.getElementById('listControlBar');
       const catSeg = document.getElementById('categorySegmented');
+      const subBar = document.getElementById('lectureSubBar');
+      const subTrLbl = document.getElementById('subTranscriptsLabel');
       const chips = document.getElementById('filterChips');
       if (bar) bar.classList.toggle('hidden', inQuizRunner);
       if (catSeg) catSeg.classList.toggle('hidden', currentTab === 'paired');
+      const showSubBar = !inQuizRunner && currentTab === 'files' && currentCategory === 'lectures';
+      if (subBar) subBar.classList.toggle('hidden', !showSubBar);
+      if (subTrLbl && currentSubject) subTrLbl.textContent = getTranscriptSectionLabel(currentSubject);
       if (chips) chips.classList.toggle('hidden', inQuizRunner || currentTab === 'quizzes' || currentTab === 'paired');
     }
 
@@ -7028,7 +7476,23 @@ Explanation: Reason here"></textarea>
       if (lecCntEl) lecCntEl.textContent = lecCount;
       if (labCntEl) labCntEl.textContent = labCount;
 
+      const allLectureFiles = allItems.filter(i => i.subject === currentSubject && i.kind === 'files' && !isLabItem(i));
+      const subLecCount = allLectureFiles.filter(i => !isTranscriptItem(i)).length;
+      const subTrCount = allLectureFiles.filter(i => isTranscriptItem(i)).length;
+      const subLecCntEl = document.getElementById('subLecturesCount');
+      const subTrCntEl = document.getElementById('subTranscriptsCount');
+      const subTrLblEl = document.getElementById('subTranscriptsLabel');
+      const subLecBtn = document.getElementById('subLecturesBtn');
+      const subTrBtn = document.getElementById('subTranscriptsBtn');
+      const trSectionLabel = getTranscriptSectionLabel(currentSubject);
+      if (subLecCntEl) subLecCntEl.textContent = subLecCount;
+      if (subTrCntEl) subTrCntEl.textContent = subTrCount;
+      if (subTrLblEl) subTrLblEl.textContent = trSectionLabel;
+      if (subLecBtn) subLecBtn.classList.toggle('active', currentLectureSub === 'lectures');
+      if (subTrBtn) subTrBtn.classList.toggle('active', currentLectureSub === 'transcripts');
+
       const wantLabs = currentCategory === 'labs';
+      const wantTranscripts = !wantLabs && currentLectureSub === 'transcripts';
       const subItems = allItems.filter(i => {
         if (i.subject !== currentSubject) return false;
         // Strict separation: Lectures list shows ONLY non-lab items; Labs list shows ONLY lab items
@@ -7043,15 +7507,29 @@ Explanation: Reason here"></textarea>
         return i.tag === currentTagFilter;
       });
 
-      const files = sortItemsSmartly(subItems.filter(i => i.kind === 'files'));
+      const rawFiles = subItems.filter(i => i.kind === 'files');
+      const scopedFiles = wantLabs
+        ? rawFiles
+        : rawFiles.filter(i => wantTranscripts ? isTranscriptItem(i) : !isTranscriptItem(i));
+      const files = wantTranscripts ? sortTranscriptsByNumber(scopedFiles) : sortItemsSmartly(scopedFiles);
       const recs = sortItemsSmartly(subItems.filter(i => i.kind === 'recordings'));
       const quizzes = sortItemsSmartly(subItems.filter(i => i.kind === 'quizzes'));
       const listNoun = wantLabs ? 'لابات' : 'محاضرات';
 
       const fileList = document.getElementById('filesList');
+      const filesEmptyTitle = wantLabs
+        ? 'لا توجد ملفات لابات حالياً'
+        : (wantTranscripts ? `لا توجد ${escapeHtml(trSectionLabel)} حالياً` : 'لا توجد ملفات محاضرات حالياً');
+      const filesEmptyHint = wantLabs
+        ? 'أي ملف يحتوي اسمه على Lab أو عملي أو لاب سيظهر هنا تلقائياً.'
+        : (wantTranscripts
+            ? (currentSubject === 'pathology'
+                ? 'أي ملف يحتوي اسمه على كلمة تفريغ أو تفاريغ أو Majeda سيظهر هنا تلقائياً مرتّباً حسب الرقم.'
+                : 'أي ملف يحتوي اسمه على كلمة تفريغ أو تفاريغ سيظهر هنا تلقائياً مرتّباً حسب الرقم.')
+            : 'ستظهر هنا ملفات المحاضرات المرفوعة في مجلد المادة تلقائياً.');
       fileList.innerHTML = files.length
         ? files.map(item => renderItemCard(item, false)).join('')
-        : `<div class="empty-state"><strong>لا توجد ملفات ${listNoun} حالياً</strong><p style="font-size:12px;margin-top:4px;">${wantLabs ? 'أي ملف يحتوي اسمه على Lab أو عملي أو لاب سيظهر هنا تلقائياً.' : 'ستظهر هنا ملفات المحاضرات المرفوعة في مجلد المادة تلقائياً.'}</p></div>`;
+        : `<div class="empty-state"><strong>${filesEmptyTitle}</strong><p style="font-size:12px;margin-top:4px;">${filesEmptyHint}</p></div>`;
 
       const recList = document.getElementById('recordingsList');
       recList.innerHTML = recs.length
@@ -7817,6 +8295,7 @@ Explanation: Reason here"></textarea>
                     ${noteStatusBadge}
                     ${offlineBadge}
                     ${reviewBadge}
+                    ${isTranscriptItem(item) ? `<span class="micro-badge is-transcript">${escapeHtml(getTranscriptSectionLabel(item.subject))}</span>` : ''}
                     ${pdfPageBadge}
                     ${dateStr ? `<span>${dateStr}</span>` : ''}
                     ${sizeStr ? `<span>• ${sizeStr}</span>` : ''}
@@ -8724,8 +9203,7 @@ Explanation: Reason here"></textarea>
       const answeredCount = Object.keys(activeQuizAnswers).length;
       const unanswered = Math.max(0, total - answeredCount);
       if (unanswered > 0) {
-        if (!confirm(`متبقي ${unanswered} سؤال بدون إجابة من أصل ${total}.
-هل تريد تسليم الامتحان وعرض النتيجة الآن؟`)) return;
+        if (!confirm(`متبقي ${unanswered} سؤال بدون إجابة من أصل ${total}.\nهل تريد تسليم الامتحان وعرض النتيجة الآن؟`)) return;
       }
       submitExamMode();
       showToast('تم تسليم الامتحان بنجاح ✓');
@@ -9354,7 +9832,49 @@ Explanation: Reason here"></textarea>
       }
     }
 
+    function configureAudioSessionPlayback() {
+      try {
+        if (typeof navigator !== 'undefined' && navigator.audioSession && 'type' in navigator.audioSession) {
+          navigator.audioSession.type = 'playback';
+        }
+      } catch (e) {}
+    }
+
+    function cancelAudioFocusRetries() {
+      clearTimeout(audioFocusRetryTimer);
+      audioFocusRetryTimer = null;
+      audioFocusRetryCount = 0;
+    }
+
+    function scheduleAudioFocusRecovery(id, audio) {
+      if (audioUserPaused || !audio || audio.ended) return;
+      if (currentPlayingId !== id || currentAudioObj !== audio) return;
+      const retryDelays = [450, 1200, 2400];
+      if (audioFocusRetryCount >= retryDelays.length) return;
+      const delay = retryDelays[audioFocusRetryCount++];
+      clearTimeout(audioFocusRetryTimer);
+      audioFocusRetryTimer = setTimeout(() => {
+        if (audioUserPaused || currentPlayingId !== id || currentAudioObj !== audio || !audio.paused || audio.ended) return;
+        configureAudioSessionPlayback();
+        audio.muted = false;
+        audio.volume = 1;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (currentPlayingId === id && currentAudioObj === audio) {
+              cancelAudioFocusRetries();
+              updateMediaSessionPositionState(audio);
+            }
+          }).catch(() => {
+            scheduleAudioFocusRecovery(id, audio);
+          });
+        }
+      }, delay);
+    }
+
     function stopAnyAudio() {
+      audioUserPaused = true;
+      cancelAudioFocusRetries();
       clearTimeout(audioWatchdogTimer);
       audioWatchdogTimer = null;
       audioRequestSeq++;
@@ -9479,6 +9999,9 @@ Explanation: Reason here"></textarea>
 
       audio.onplay = () => {
         if (currentPlayingId !== id || currentAudioObj !== audio) return;
+        audioUserPaused = false;
+        cancelAudioFocusRetries();
+        configureAudioSessionPlayback();
         audio.muted = false;
         audio.volume = 1;
         if (Math.abs((audio.playbackRate || 1) - currentPlaybackRate) > 0.01) {
@@ -9506,6 +10029,10 @@ Explanation: Reason here"></textarea>
           try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
         }
         updateMediaSessionPositionState(audio);
+        // If another app (even muted) interrupted playback without user pressing Pause, reclaim audio focus
+        if (!audioUserPaused && !audio.ended) {
+          scheduleAudioFocusRecovery(id, audio);
+        }
       };
 
       audio.onratechange = () => {
@@ -9543,6 +10070,8 @@ Explanation: Reason here"></textarea>
 
       audio.onended = () => {
         if (currentPlayingId !== id || currentAudioObj !== audio) return;
+        audioUserPaused = true;
+        cancelAudioFocusRetries();
         clearTimeout(audioWatchdogTimer);
         audioWatchdogTimer = null;
         const b = document.getElementById('playBtn-' + id);
@@ -9563,6 +10092,9 @@ Explanation: Reason here"></textarea>
 
     function resumeCurrentAudioSafely(rewindSeconds = 3) {
       if (!currentAudioObj || !currentPlayingId) return;
+      audioUserPaused = false;
+      cancelAudioFocusRetries();
+      configureAudioSessionPlayback();
       const id = currentPlayingId;
       const item = allItems.find(i => i.id === id);
       const audio = currentAudioObj;
@@ -9653,8 +10185,11 @@ Explanation: Reason here"></textarea>
 
       if (currentPlayingId === id && currentAudioObj) {
         if (currentAudioObj.paused) {
+          audioUserPaused = false;
           resumeCurrentAudioSafely(3);
         } else {
+          audioUserPaused = true;
+          cancelAudioFocusRetries();
           clearTimeout(audioWatchdogTimer);
           currentAudioObj.pause();
           saveCurrentAudioSnapshot();
@@ -9663,6 +10198,8 @@ Explanation: Reason here"></textarea>
       }
 
       stopAnyAudio();
+      audioUserPaused = false;
+      configureAudioSessionPlayback();
       const reqSeq = ++audioRequestSeq;
 
       let audioCandidates = [];
@@ -9736,6 +10273,8 @@ Explanation: Reason here"></textarea>
           });
           navigator.mediaSession.setActionHandler('pause', () => {
             if (currentPlayingId === id && currentAudioObj) {
+              audioUserPaused = true;
+              cancelAudioFocusRetries();
               clearTimeout(audioWatchdogTimer);
               currentAudioObj.pause();
             }
@@ -10872,10 +11411,14 @@ Explanation: Reason here"></textarea>
       if (activeQuiz && quizExamMode && !quizExamSubmitted) syncExamModeWallClock();
       if (activeQuiz && quizSessionOpenedAt) updateQuizElapsedMinutesLabel();
       if (currentAudioObj && currentPlayingId) {
+        configureAudioSessionPlayback();
         currentAudioObj.muted = false;
         currentAudioObj.volume = 1;
         if (boostAudioCtx && boostAudioCtx.state === 'suspended') {
           boostAudioCtx.resume().catch(() => {});
+        }
+        if (!audioUserPaused && currentAudioObj.paused && !currentAudioObj.ended) {
+          resumeCurrentAudioSafely(1);
         }
         const activeItem = allItems.find(i => i.id === currentPlayingId);
         if (activeItem) updateFloatingMiniPlayer(activeItem, !currentAudioObj.paused);
@@ -10907,6 +11450,7 @@ Explanation: Reason here"></textarea>
       initVaultId();
       initWaveformBars();
       initPomodoroDial();
+      configureAudioSessionPlayback();
 
       // Instant 0ms render from local cache before waiting for IndexedDB or network
       hydrateCachedGitHubItems();
