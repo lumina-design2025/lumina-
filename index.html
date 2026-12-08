@@ -3800,7 +3800,7 @@
           </div>
           <div class="stat-box">
             <div class="num" id="statRecordings">0</div>
-            <div class="lbl">ريكورد صوتي</div>
+            <div class="lbl">ريكورد وفيديو</div>
           </div>
           <div class="stat-box">
             <div class="num" id="statQuizzes">0</div>
@@ -3991,10 +3991,10 @@
           </div>
 
           <div class="action-card hidden" id="fileActionCard">
-            <input type="file" id="docFileInput" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.txt,image/*,video/*,.mp4,.m4v,.mov,.ogv,.mkv" class="hidden" onchange="handleDocUpload(event)" />
+            <input type="file" id="docFileInput" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.txt,image/*" class="hidden" onchange="handleDocUpload(event)" />
             <div class="dropzone" id="dropzone" onclick="document.getElementById('docFileInput').click()">
               <p>اضغط هنا لإضافة ملفات شخصية على جهازك</p>
-              <small>يدعم PDF و PowerPoint و Word والصور والفيديو (MP4)</small>
+              <small>يدعم PDF و PowerPoint و Word والصور</small>
             </div>
 
             <div class="divider-or">أو إضافة رابط خارجي</div>
@@ -4029,9 +4029,9 @@
             <div class="divider-or">أو أضف ريكورد شخصي</div>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-              <input type="file" id="audioFileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.webm" class="hidden" onchange="handleAudioUpload(event)" />
-              <button class="btn btn-outline" onclick="document.getElementById('audioFileInput').click()">رفع ملف صوتي</button>
-              <button class="btn btn-outline" onclick="openLinkModal('recordings')">إضافة رابط ريكورد</button>
+              <input type="file" id="audioFileInput" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.aac,.webm,.mp4,.m4v,.mov,.ogv,.mkv,.avi,.mpeg,.mpg,.wmv,.flv,.ts" class="hidden" onchange="handleAudioUpload(event)" />
+              <button class="btn btn-outline" onclick="document.getElementById('audioFileInput').click()">رفع صوت أو فيديو</button>
+              <button class="btn btn-outline" onclick="openLinkModal('recordings')">إضافة رابط ريكورد أو فيديو</button>
             </div>
           </div>
 
@@ -4888,7 +4888,7 @@ Explanation: Reason here"></textarea>
     };
 
     const AUDIO_EXTENSIONS = ['.mp3', '.m4a', '.wav', '.ogg', '.aac', '.webm', '.opus', '.flac', '.3gp', '.amr'];
-    const VIDEO_EXTENSIONS = ['.mp4', '.m4v', '.mov', '.ogv', '.mkv', '.avi'];
+    const VIDEO_EXTENSIONS = ['.mp4', '.m4v', '.mov', '.ogv', '.mkv', '.avi', '.mpeg', '.mpg', '.wmv', '.flv', '.ts'];
     const VIDEO_PLAYBACK_SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
     const PLAYBACK_SPEEDS = [0.5, 0.75, 0.9, 1, 1.1, 1.25, 1.3, 1.5, 1.75, 2, 2.25, 2.5];
     const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -6981,6 +6981,10 @@ Explanation: Reason here"></textarea>
       if (lower.endsWith('.ogv')) return 'video/ogg';
       if (lower.endsWith('.mkv')) return 'video/x-matroska';
       if (lower.endsWith('.avi')) return 'video/x-msvideo';
+      if (lower.endsWith('.mpeg') || lower.endsWith('.mpg')) return 'video/mpeg';
+      if (lower.endsWith('.wmv')) return 'video/x-ms-wmv';
+      if (lower.endsWith('.flv')) return 'video/x-flv';
+      if (lower.endsWith('.ts')) return 'video/mp2t';
       if (lower.endsWith('.json')) return 'application/json';
       return 'application/octet-stream';
     }
@@ -7006,8 +7010,13 @@ Explanation: Reason here"></textarea>
       return m.startsWith('text/') || n.endsWith('.txt') || n.endsWith('.md');
     }
 
+    function isVideoFilename(filename) {
+      const lower = (filename || '').toLowerCase();
+      return VIDEO_EXTENSIONS.some(ext => lower.endsWith(ext));
+    }
+
     function isVideoItem(item) {
-      if (!item || item.isLink || item.kind !== 'files') return false;
+      if (!item || item.isLink || (item.kind !== 'recordings' && item.kind !== 'files')) return false;
       const m = (item.mimeType || '').toLowerCase();
       const n = (item.fileName || '').toLowerCase();
       return m.startsWith('video/') || VIDEO_EXTENSIONS.some(ext => n.endsWith(ext));
@@ -7087,6 +7096,7 @@ Explanation: Reason here"></textarea>
       if (!subjectId) return null;
 
       const isAudio = isAudioFilename(fileName);
+      const isVideo = isVideoFilename(fileName);
       const isQuiz = isQuizFilename(fileName);
       const encPath = parts.map(p => encodeURIComponent(p)).join('/');
       const rawUrl = downloadUrl || `https://raw.githubusercontent.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/${GITHUB_CONFIG.branch}/${encPath}`;
@@ -7095,7 +7105,7 @@ Explanation: Reason here"></textarea>
       return {
         id: 'gh-' + subjectId + '-' + btoa(unescape(encodeURIComponent(cleanPath))).replace(/=/g, ''),
         subject: subjectId,
-        kind: isQuiz ? 'quizzes' : (isAudio ? 'recordings' : 'files'),
+        kind: isQuiz ? 'quizzes' : ((isAudio || isVideo) ? 'recordings' : 'files'),
         title: cleanDisplayTitle(fileName),
         fileName,
         ghFolder: topFolder,
@@ -7179,13 +7189,37 @@ Explanation: Reason here"></textarea>
       if (drawerTxt) drawerTxt.textContent = longMsg || shortMsg;
     }
 
+    function normalizeMediaItem(item) {
+      if (!item || typeof item !== 'object') return item;
+      const fname = item.fileName || '';
+      const rawMime = (item.mimeType || '').toLowerCase();
+      if (!item.isLink && fname && (!rawMime || rawMime === 'application/octet-stream')) {
+        const guessed = guessMimeFromName(fname);
+        if (guessed && guessed !== 'application/octet-stream') item.mimeType = guessed;
+      }
+      const isVidFile = !item.isLink && (isVideoFilename(fname) || (item.mimeType || '').toLowerCase().startsWith('video/'));
+      const isVidLink = !!(item.isLink && extractEmbeddableVideoInfo(item.url));
+      if ((isVidFile || isVidLink) && item.kind !== 'recordings') {
+        item.kind = 'recordings';
+      }
+      return item;
+    }
+
     function hydrateCachedGitHubItems() {
       const cached = safeStorageGet('lumina_gh_cache', '');
       if (!cached) return false;
       try {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length) {
-          githubItems = parsed;
+          let migrated = false;
+          githubItems = parsed.map(it => {
+            const prevKind = it && it.kind;
+            const prevMime = it && it.mimeType;
+            const norm = normalizeMediaItem(it);
+            if (norm && (norm.kind !== prevKind || norm.mimeType !== prevMime)) migrated = true;
+            return norm;
+          });
+          if (migrated) safeStorageSet('lumina_gh_cache', JSON.stringify(githubItems));
           isInitialSyncing = false;
           mergeAndRender();
           updateSyncIndicators('ok', `متصل • ${githubItems.length}`, `جاهز — ${githubItems.length} عنصر`);
@@ -7458,6 +7492,8 @@ Explanation: Reason here"></textarea>
     }
 
     function mergeAndRender() {
+      githubItems.forEach(normalizeMediaItem);
+      localItems.forEach(normalizeMediaItem);
       allItems = [...githubItems, ...localItems];
       renderDashboard();
       if (currentSubject) renderSubjectView();
@@ -7630,8 +7666,24 @@ Explanation: Reason here"></textarea>
       if (!item) return;
 
       if (item.kind === 'recordings') {
-        body.innerHTML = renderItemCard(item, false);
-        syncActiveAudioCardUI();
+        if (isVideoItem(item)) {
+          const ctrl = await mountFastVideoPlayer(item, body, { compact: true });
+          if (reqId !== splitRequestSeq[side]) {
+            try { ctrl.destroy(); } catch (e) {}
+            return;
+          }
+          splitPdfControllers[side] = ctrl;
+        } else if (isEmbeddableVideoLink(item)) {
+          const ctrl = mountEmbeddedVideoViewer(item, body, { compact: true });
+          if (reqId !== splitRequestSeq[side]) {
+            try { ctrl.destroy(); } catch (e) {}
+            return;
+          }
+          splitPdfControllers[side] = ctrl;
+        } else {
+          body.innerHTML = renderItemCard(item, false);
+          syncActiveAudioCardUI();
+        }
       } else if (item.kind === 'files' && !item.isLink) {
         if (isPdfItem(item)) {
           const ctrl = await mountFastPdfReader(item, body, { compact: true });
@@ -7800,7 +7852,11 @@ Explanation: Reason here"></textarea>
       const targetItem = allItems.find(i => i.id === itemId);
       if (!targetItem) return;
       openSubject(subjectId, 'recordings', isLabItem(targetItem) ? 'labs' : 'lectures');
-      setTimeout(() => togglePlayAudio(itemId), 150);
+      if (isVideoItem(targetItem) || isEmbeddableVideoLink(targetItem)) {
+        setTimeout(() => previewItem(itemId), 150);
+      } else {
+        setTimeout(() => togglePlayAudio(itemId), 150);
+      }
     }
 
     function resumeSavedDocument(itemId) {
@@ -7823,15 +7879,18 @@ Explanation: Reason here"></textarea>
       document.getElementById('statQuizzes').textContent = totalQuizzes;
       document.getElementById('statCompleted').textContent = overallPct + '%';
 
-      // Continue Listening Section
+      // Continue Listening / Watching Section (Audio + Video in Recordings)
       const contSec = document.getElementById('continueListeningSection');
       const contCard = document.getElementById('continueListeningCard');
-      const validSaved = Object.entries(audioProgressMap)
-        .filter(([id, info]) => info && info.time > 3 && (!info.duration || info.time < info.duration - 3) && allItems.some(i => i.id === id))
-        .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
+      const combinedMediaSaved = [
+        ...Object.entries(audioProgressMap).map(([id, info]) => ({ id, info, isVid: false })),
+        ...Object.entries(videoProgressMap).map(([id, info]) => ({ id, info, isVid: true }))
+      ]
+        .filter(entry => entry.info && entry.info.time > 3 && (!entry.info.duration || entry.info.time < entry.info.duration - 3) && allItems.some(i => i.id === entry.id))
+        .sort((a, b) => (b.info.updatedAt || 0) - (a.info.updatedAt || 0));
 
-      if (validSaved.length) {
-        const [itemId, info] = validSaved[0];
+      if (combinedMediaSaved.length) {
+        const { id: itemId, info, isVid } = combinedMediaSaved[0];
         const item = allItems.find(i => i.id === itemId);
         const sub = SUBJECTS.find(s => s.id === item.subject);
         contSec.classList.remove('hidden');
@@ -7839,16 +7898,16 @@ Explanation: Reason here"></textarea>
           <div class="recent-card" onclick="resumeSavedRecording('${item.id}', '${item.subject}')">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
               <div class="item-badge-icon" style="width:36px;height:36px;">
-                <svg class="svg-ic" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                ${isVid ? getKindSvg('recordings', item) : '<svg class="svg-ic" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>'}
               </div>
               <div style="min-width:0;">
                 <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
                 <div style="font-size:11px;color:var(--text-muted);">
-                  ${sub ? sub.name : ''} • متوقف عند <strong>${formatSeconds(info.time)}</strong>${info.duration ? ' / ' + formatSeconds(info.duration) : ''}
+                  ${sub ? sub.name : ''}${isVid ? ' • فيديو' : ''} • متوقف عند <strong>${formatSeconds(info.time)}</strong>${info.duration ? ' / ' + formatSeconds(info.duration) : ''}
                 </div>
               </div>
             </div>
-            <span class="btn btn-primary btn-sm">متابعة</span>
+            <span class="btn btn-primary btn-sm">${isVid ? 'متابعة الفيديو' : 'متابعة'}</span>
           </div>
         `;
       } else {
@@ -7933,7 +7992,7 @@ Explanation: Reason here"></textarea>
               </div>
               <div class="count-chip">
                 <svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-                <span>${recs} صوت</span>
+                <span>${recs} ريكورد</span>
               </div>
               <div class="count-chip">
                 <svg class="svg-ic sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -7961,7 +8020,7 @@ Explanation: Reason here"></textarea>
                 <div style="min-width:0;">
                   <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
                   <div style="font-size:11px;color:var(--text-muted);">
-                    ${sub ? sub.name : ''} • ${item.kind === 'quizzes' ? 'اختبار تفاعلي' : (item.kind === 'recordings' ? 'ريكورد صوتي' : ((isVideoItem(item) || isEmbeddableVideoLink(item)) ? 'فيديو' : (isTranscriptItem(item) ? escapeHtml(getTranscriptSectionLabel(item.subject)) : 'ملف')))}${whenStr ? ` • ${escapeHtml(whenStr)}` : ''}
+                    ${sub ? sub.name : ''} • ${item.kind === 'quizzes' ? 'اختبار تفاعلي' : ((isVideoItem(item) || isEmbeddableVideoLink(item)) ? 'فيديو' : (item.kind === 'recordings' ? 'ريكورد صوتي' : (isTranscriptItem(item) ? escapeHtml(getTranscriptSectionLabel(item.subject)) : 'ملف')))}${whenStr ? ` • ${escapeHtml(whenStr)}` : ''}
                   </div>
                 </div>
               </div>
@@ -8360,7 +8419,9 @@ Explanation: Reason here"></textarea>
               </div>
               <div class="bundle-parts">
                 ${b.files.map(f => `<button class="btn btn-outline btn-sm" onclick="${(f.isLink && !isEmbeddableVideoLink(f)) ? `openExternalItem('${escapeAttr(f.id)}')` : `previewItem('${escapeAttr(f.id)}')`}">${(isVideoItem(f) || isEmbeddableVideoLink(f)) ? 'تشغيل الفيديو' : 'فتح الملف'}</button>`).join('')}
-                ${b.recordings.map(r => `<button class="btn btn-outline btn-sm" onclick="setCategoryFilter('${isLabItem(r) ? 'labs' : 'lectures'}');switchTab('recordings');setTimeout(()=>togglePlayAudio('${r.id}'),120)">تشغيل الريكورد</button>`).join('')}
+                ${b.recordings.map(r => (isVideoItem(r) || isEmbeddableVideoLink(r))
+                  ? `<button class="btn btn-outline btn-sm" onclick="previewItem('${escapeAttr(r.id)}')">▶ تشغيل الفيديو</button>`
+                  : `<button class="btn btn-outline btn-sm" onclick="setCategoryFilter('${isLabItem(r) ? 'labs' : 'lectures'}');switchTab('recordings');setTimeout(()=>togglePlayAudio('${r.id}'),120)">تشغيل الريكورد</button>`).join('')}
                 ${b.quizzes.map(q => `<button class="btn btn-primary btn-sm" onclick="switchTab('quizzes');setTimeout(()=>startQuiz('${q.id}'),100)">حل الاختبار</button>`).join('')}
               </div>
             </div>
@@ -8903,11 +8964,11 @@ Explanation: Reason here"></textarea>
       if (kind === 'quizzes') {
         return '<svg class="svg-ic" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
       }
-      if (kind === 'recordings') {
-        return '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>';
-      }
       if (item && (isVideoItem(item) || isEmbeddableVideoLink(item))) {
         return '<svg class="svg-ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><polygon points="10 9 16 12 10 15 10 9"/></svg>';
+      }
+      if (kind === 'recordings') {
+        return '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>';
       }
       return '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
     }
@@ -9061,6 +9122,59 @@ Explanation: Reason here"></textarea>
       }
 
       if (item.kind === 'recordings') {
+        const isVid = isVideoItem(item);
+        const isEmbedVid = isEmbeddableVideoLink(item);
+        if (isVid || isEmbedVid) {
+          const savedVidPos = isVid ? videoProgressMap[item.id] : null;
+          const vidPosBadge = (savedVidPos && savedVidPos.time > 3 && (!savedVidPos.duration || savedVidPos.time < savedVidPos.duration - 3))
+            ? `<span class="tag-pill" dir="ltr">▶ ${formatSeconds(savedVidPos.time)}</span>`
+            : '';
+          const videoMicroBadge = `<span class="micro-badge is-video"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>فيديو</span>`;
+          return `
+            <div class="item-card ${isDone ? 'completed' : ''} ${isHY ? 'high-yield' : ''}">
+              <div class="item-top">
+                <div class="item-info">
+                  <div class="item-badge-icon">${getKindSvg('recordings', item)}</div>
+                  <div>
+                    <div class="item-title">${escapeHtml(item.title)}</div>
+                    <div class="item-sub">
+                      ${subBadge}
+                      ${sourceBadge}
+                      ${hyBadge}
+                      ${noteStatusBadge}
+                      ${offlineBadge}
+                      ${reviewBadge}
+                      ${videoMicroBadge}
+                      ${vidPosBadge}
+                      ${dateStr ? `<span>${dateStr}</span>` : ''}
+                      ${sizeStr ? `<span>• ${sizeStr}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                ${topControlsHtml}
+              </div>
+
+              <div class="primary-action-bar">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <button class="btn btn-primary btn-sm" onclick="previewItem('${item.id}')">▶ تشغيل الفيديو</button>
+                  ${item.isLink ? `<a class="btn btn-outline btn-sm" href="${escapeAttr(sanitizeHttpUrl(item.url) || '#')}" target="_blank" rel="noopener noreferrer">فتح خارجي</a>` : ''}
+                  <button class="btn ${hasAnyNote ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleNoteEditor('${item.id}')">دفتر ملاحظات${hasAnyNote ? ' ✓' : ''}</button>
+                  ${renderCrossLinkButtonsHtml(item)}
+                </div>
+              </div>
+
+              <div class="secondary-drawer-actions hidden" id="moreDrawer-${item.id}">
+                <button class="btn ${isHY ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleItemHighYield('${item.id}', event)">${isHY ? '★ مهم جداً' : '☆ تمييز كمهم'}</button>
+                ${offlineBtnHtml}
+                <button class="btn btn-outline btn-sm" onclick="toggleNoteEditor('${item.id}')">ملاحظة</button>
+                ${!item.isLink ? `<button class="btn btn-outline btn-sm" onclick="downloadItem('${item.id}')">تحميل</button>` : ''}
+                ${!item.isGitHub ? `<button class="btn btn-danger btn-sm" onclick="deleteItem('${item.id}')">حذف</button>` : ''}
+              </div>
+              ${noteSectionHtml}
+            </div>
+          `;
+        }
+
         const savedPos = audioProgressMap[item.id];
         const savedPercent = (savedPos && savedPos.duration > 0) ? Math.min(100, (savedPos.time / savedPos.duration) * 100) : 0;
         const initialTimeText = (savedPos && savedPos.time > 2)
@@ -11615,11 +11729,14 @@ Explanation: Reason here"></textarea>
 
     // ========= Local File & Audio Upload =========
     function handleAudioUpload(e) {
-      const file = e.target.files[0];
-      e.target.value = '';
+      if (guardTouchLock()) { if (e && e.target && 'value' in e.target) e.target.value = ''; return; }
+      const file = e.target && e.target.files && e.target.files[0];
+      if (e && e.target && 'value' in e.target) e.target.value = '';
       if (!file) return;
-      pendingItem = { kind: 'recordings', blob: file, mimeType: file.type || 'audio/mpeg', size: file.size, fileName: file.name, duration: '' };
-      document.getElementById('metaModalTitle').textContent = 'حفظ ملف صوتي شخصي';
+      const mime = file.type || guessMimeFromName(file.name) || 'audio/mpeg';
+      const isVid = mime.startsWith('video/') || isVideoFilename(file.name);
+      pendingItem = { kind: 'recordings', blob: file, mimeType: mime, size: file.size, fileName: file.name, duration: '' };
+      document.getElementById('metaModalTitle').textContent = isVid ? 'حفظ فيديو في الريكوردات' : 'حفظ ملف صوتي شخصي';
       document.getElementById('metaTitleInput').value = file.name.replace(/\.[^/.]+$/, '');
       openModal('metaModal');
     }
@@ -11633,18 +11750,20 @@ Explanation: Reason here"></textarea>
       if (files.length === 1) {
         const file = files[0];
         const mime = file.type || guessMimeFromName(file.name);
-        pendingItem = { kind: 'files', blob: file, mimeType: mime, size: file.size, fileName: file.name };
-        document.getElementById('metaModalTitle').textContent = mime.startsWith('video/') ? 'حفظ فيديو شخصي' : 'حفظ الملف الشخصي';
+        const isVid = mime.startsWith('video/') || isVideoFilename(file.name);
+        pendingItem = { kind: isVid ? 'recordings' : 'files', blob: file, mimeType: mime, size: file.size, fileName: file.name };
+        document.getElementById('metaModalTitle').textContent = isVid ? 'حفظ فيديو في الريكوردات' : 'حفظ الملف الشخصي';
         document.getElementById('metaTitleInput').value = file.name.replace(/\.[^/.]+$/, '');
         openModal('metaModal');
       } else {
         for (const file of files) {
           const mime = file.type || guessMimeFromName(file.name);
+          const isVid = mime.startsWith('video/') || isVideoFilename(file.name);
           await dbAddItem({
             id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             vaultId: currentVaultId,
             subject: currentSubject,
-            kind: 'files',
+            kind: isVid ? 'recordings' : 'files',
             title: file.name.replace(/\.[^/.]+$/, ''),
             tag: 'محاضرة',
             blob: file,
@@ -11692,7 +11811,7 @@ Explanation: Reason here"></textarea>
     // ========= External Links =========
     function openLinkModal(target) {
       linkTargetTab = target;
-      document.getElementById('linkModalTitle').textContent = target === 'recordings' ? 'إضافة رابط ريكورد' : 'إضافة رابط ملف خارجي';
+      document.getElementById('linkModalTitle').textContent = target === 'recordings' ? 'إضافة رابط ريكورد أو فيديو' : 'إضافة رابط ملف خارجي';
       document.getElementById('linkTitleInput').value = '';
       document.getElementById('linkUrlInput').value = '';
       openModal('linkModal');
@@ -11709,11 +11828,12 @@ Explanation: Reason here"></textarea>
       if (!safeUrl) { showToast('الرابط غير صالح — يجب أن يبدأ بـ https:// أو http://'); return; }
       url = safeUrl;
 
+      const targetKind = extractEmbeddableVideoInfo(url) ? 'recordings' : linkTargetTab;
       await dbAddItem({
         id: 'link-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         vaultId: currentVaultId,
         subject: currentSubject,
-        kind: linkTargetTab,
+        kind: targetKind,
         title,
         tag,
         url,
@@ -12912,7 +13032,7 @@ Explanation: Reason here"></textarea>
       document.getElementById('previewModalBox').classList.remove('modal-xl');
       document.getElementById('previewContent').innerHTML = '';
       closeModal('previewModal');
-      if (currentSubject && currentTab === 'files') renderSubjectLists();
+      if (currentSubject && (currentTab === 'files' || currentTab === 'recordings')) renderSubjectLists();
       else if (!currentSubject) renderDashboard();
     }
 
