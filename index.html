@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1118" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Lumina" />
@@ -204,6 +204,7 @@
     body.has-mini-player { padding-bottom: 168px; }
 
     button, input, select, textarea { font-family: inherit; }
+    button, a, .chip, .tab-btn, .cat-seg-btn, .nav-item { touch-action: manipulation; }
 
     /* SVG Icon helper */
     .svg-ic {
@@ -3839,10 +3840,10 @@
         <button class="btn btn-primary btn-sm" onclick="triggerInstallApp()" style="flex-shrink:0;">تثبيت</button>
       </div>
 
-      <!-- Continue Listening Card -->
+      <!-- Continue Listening / Watching Card -->
       <div id="continueListeningSection" class="hidden" style="margin-bottom:12px;">
         <div class="section-title" style="margin-top:4px;">
-          <h2>أكمل الاستماع</h2>
+          <h2 id="continueListeningTitle">أكمل الاستماع</h2>
           <span>من حيث توقفت</span>
         </div>
         <div id="continueListeningCard"></div>
@@ -7893,6 +7894,8 @@ Explanation: Reason here"></textarea>
         const { id: itemId, info, isVid } = combinedMediaSaved[0];
         const item = allItems.find(i => i.id === itemId);
         const sub = SUBJECTS.find(s => s.id === item.subject);
+        const contTitleEl = document.getElementById('continueListeningTitle');
+        if (contTitleEl) contTitleEl.textContent = isVid ? 'أكمل المشاهدة' : 'أكمل الاستماع';
         contSec.classList.remove('hidden');
         contCard.innerHTML = `
           <div class="recent-card" onclick="resumeSavedRecording('${item.id}', '${item.subject}')">
@@ -9258,18 +9261,9 @@ Explanation: Reason here"></textarea>
           </div>
         `;
       } else {
-        const isVid = isVideoItem(item);
-        const isEmbedVid = isEmbeddableVideoLink(item);
-        const canPreview = (!item.isLink && (isPdfItem(item) || isVid || isImageItem(item) || isTextItem(item) || (item.isGitHub && isOfficeItem(item)))) || isEmbedVid;
+        const canPreview = !item.isLink && (isPdfItem(item) || isImageItem(item) || isTextItem(item) || (item.isGitHub && isOfficeItem(item)));
         const savedPdfPage = isPdfItem(item) ? getSavedPdfPage(item.id) : 0;
         const pdfPageBadge = savedPdfPage > 1 ? `<span class="tag-pill">ص ${savedPdfPage}</span>` : '';
-        const savedVidPos = isVid ? videoProgressMap[item.id] : null;
-        const vidPosBadge = (savedVidPos && savedVidPos.time > 3 && (!savedVidPos.duration || savedVidPos.time < savedVidPos.duration - 3))
-          ? `<span class="tag-pill" dir="ltr">▶ ${formatSeconds(savedVidPos.time)}</span>`
-          : '';
-        const videoMicroBadge = (isVid || isEmbedVid)
-          ? `<span class="micro-badge is-video"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>فيديو</span>`
-          : '';
         return `
           <div class="item-card ${isDone ? 'completed' : ''} ${isHY ? 'high-yield' : ''}">
             <div class="item-top">
@@ -9284,10 +9278,8 @@ Explanation: Reason here"></textarea>
                     ${noteStatusBadge}
                     ${offlineBadge}
                     ${reviewBadge}
-                    ${videoMicroBadge}
                     ${isTranscriptItem(item) ? `<span class="micro-badge is-transcript">${escapeHtml(getTranscriptSectionLabel(item.subject))}</span>` : ''}
                     ${pdfPageBadge}
-                    ${vidPosBadge}
                     ${dateStr ? `<span>${dateStr}</span>` : ''}
                     ${sizeStr ? `<span>• ${sizeStr}</span>` : ''}
                   </div>
@@ -9299,11 +9291,9 @@ Explanation: Reason here"></textarea>
             <div class="primary-action-bar">
               <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
                 ${item.isLink
-                  ? (isEmbedVid
-                      ? `<button class="btn btn-primary btn-sm" onclick="previewItem('${item.id}')">▶ تشغيل الفيديو</button><a class="btn btn-outline btn-sm" href="${escapeAttr(sanitizeHttpUrl(item.url) || '#')}" target="_blank" rel="noopener noreferrer">فتح خارجي</a>`
-                      : `<a class="btn btn-primary btn-sm" href="${escapeAttr(sanitizeHttpUrl(item.url) || '#')}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>`)
+                  ? `<a class="btn btn-primary btn-sm" href="${escapeAttr(sanitizeHttpUrl(item.url) || '#')}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>`
                   : (canPreview
-                      ? `<button class="btn btn-primary btn-sm" onclick="previewItem('${item.id}')">${isVid ? '▶ تشغيل الفيديو' : 'معاينة'}</button>`
+                      ? `<button class="btn btn-primary btn-sm" onclick="previewItem('${item.id}')">معاينة</button>`
                       : `<button class="btn btn-primary btn-sm" onclick="downloadItem('${item.id}')">تحميل الملف</button>`)
                 }
                 <button class="btn ${hasAnyNote ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleNoteEditor('${item.id}')">دفتر ملاحظات${hasAnyNote ? ' ✓' : ''}</button>
@@ -11941,34 +11931,63 @@ Explanation: Reason here"></textarea>
     }
 
     async function fetchBytesWithProgress(url, onProgress, signal) {
-      const res = await fetchWithTimeout(url, { signal }, 25000);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const total = parseInt(res.headers.get('content-length') || '0', 10);
-      if (!res.body || !res.body.getReader) {
-        const buf = await res.arrayBuffer();
-        if (onProgress) onProgress(100);
-        return new Uint8Array(buf);
+      const STALL_MS = 25000;
+      const ctrl = new AbortController();
+      let stallTimer = null;
+      const resetStall = () => {
+        clearTimeout(stallTimer);
+        stallTimer = setTimeout(() => ctrl.abort(), STALL_MS);
+      };
+      const onExternalAbort = () => ctrl.abort();
+      if (signal) {
+        if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+        signal.addEventListener('abort', onExternalAbort, { once: true });
       }
-      const reader = res.body.getReader();
-      const chunks = [];
-      let loaded = 0;
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value);
-        loaded += value.byteLength;
-        if (onProgress && total > 0) {
-          onProgress(Math.min(99, Math.round((loaded / total) * 100)));
+
+      let reader = null;
+      try {
+        resetStall();
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const total = parseInt(res.headers.get('content-length') || '0', 10);
+
+        if (!res.body || !res.body.getReader) {
+          // Older browsers without ReadableStream: extend timeout for large payloads
+          clearTimeout(stallTimer);
+          stallTimer = setTimeout(() => ctrl.abort(), Math.max(STALL_MS, 90000));
+          const buf = await res.arrayBuffer();
+          if (onProgress) onProgress(100);
+          return new Uint8Array(buf);
         }
+
+        reader = res.body.getReader();
+        const chunks = [];
+        let loaded = 0;
+        while (true) {
+          resetStall();
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          loaded += value.byteLength;
+          if (onProgress && total > 0) {
+            onProgress(Math.min(99, Math.round((loaded / total) * 100)));
+          }
+        }
+        const merged = new Uint8Array(loaded);
+        let offset = 0;
+        for (const c of chunks) {
+          merged.set(c, offset);
+          offset += c.byteLength;
+        }
+        if (onProgress) onProgress(100);
+        return merged;
+      } catch (err) {
+        if (reader) { try { reader.cancel().catch(() => {}); } catch (e) {} }
+        throw err;
+      } finally {
+        clearTimeout(stallTimer);
+        if (signal) signal.removeEventListener('abort', onExternalAbort);
       }
-      const merged = new Uint8Array(loaded);
-      let offset = 0;
-      for (const c of chunks) {
-        merged.set(c, offset);
-        offset += c.byteLength;
-      }
-      if (onProgress) onProgress(100);
-      return merged;
     }
 
     async function fetchFirstAvailableBytes(urls, onProgress, signal) {
