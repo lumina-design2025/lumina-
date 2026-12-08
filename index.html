@@ -781,6 +781,7 @@
     .micro-badge.is-due { border-color: rgba(109, 40, 217, 0.28); color: var(--purple); background: var(--purple-soft); }
     .micro-badge.is-note { border-color: rgba(2, 132, 199, 0.28); color: var(--oral); background: rgba(2, 132, 199, 0.10); }
     .micro-badge.is-transcript { border-color: rgba(15, 118, 110, 0.30); color: var(--primary); background: var(--primary-soft); }
+    .micro-badge.is-video { border-color: rgba(109, 40, 217, 0.30); color: var(--purple); background: var(--purple-soft); }
 
     /* Skeleton Shimmer Cards */
     .skeleton-card {
@@ -3316,6 +3317,44 @@
     .preview-img-wrap { width: 100%; flex: 1; min-height: 0; overflow: auto; border-radius: 10px; background: var(--surface-2); padding: 10px; text-align: center; -webkit-overflow-scrolling: touch; }
     .preview-img { max-width: 100%; border-radius: 9px; display: block; margin: 0 auto; transition: width 0.15s ease; }
 
+    /* Studio Video Player & Embedded Video Stage */
+    .video-stage {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      background: #06080c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .split-pane .video-stage { height: 48vh; flex: none; }
+    .studio-video-el {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      background: #000000;
+      outline: none;
+      display: block;
+    }
+    .studio-video-embed {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #000000;
+      display: block;
+    }
+    .video-status-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
     /* High-Speed Native PDF.js Reader */
     .pdf-toolbar {
       display: flex;
@@ -3952,10 +3991,10 @@
           </div>
 
           <div class="action-card hidden" id="fileActionCard">
-            <input type="file" id="docFileInput" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.txt,image/*" class="hidden" onchange="handleDocUpload(event)" />
+            <input type="file" id="docFileInput" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.txt,image/*,video/*,.mp4,.m4v,.mov,.ogv,.mkv" class="hidden" onchange="handleDocUpload(event)" />
             <div class="dropzone" id="dropzone" onclick="document.getElementById('docFileInput').click()">
               <p>اضغط هنا لإضافة ملفات شخصية على جهازك</p>
-              <small>يدعم PDF و PowerPoint و Word والصور</small>
+              <small>يدعم PDF و PowerPoint و Word والصور والفيديو (MP4)</small>
             </div>
 
             <div class="divider-or">أو إضافة رابط خارجي</div>
@@ -4849,6 +4888,8 @@ Explanation: Reason here"></textarea>
     };
 
     const AUDIO_EXTENSIONS = ['.mp3', '.m4a', '.wav', '.ogg', '.aac', '.webm', '.opus', '.flac', '.3gp', '.amr'];
+    const VIDEO_EXTENSIONS = ['.mp4', '.m4v', '.mov', '.ogv', '.mkv', '.avi'];
+    const VIDEO_PLAYBACK_SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
     const PLAYBACK_SPEEDS = [0.5, 0.75, 0.9, 1, 1.1, 1.25, 1.3, 1.5, 1.75, 2, 2.25, 2.5];
     const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
@@ -4908,6 +4949,7 @@ Explanation: Reason here"></textarea>
     let completedMap = {};
     let highYieldMap = {};
     let audioProgressMap = {};
+    let videoProgressMap = {};
     let offlineSavedIds = {};
     let notesMap = {};
     let sketchesMap = {};
@@ -5214,6 +5256,7 @@ Explanation: Reason here"></textarea>
       try { completedMap = JSON.parse(localStorage.getItem('lumina_completed_v1') || '{}') || {}; } catch (e) { completedMap = {}; }
       try { highYieldMap = JSON.parse(localStorage.getItem('lumina_high_yield_v1') || '{}') || {}; } catch (e) { highYieldMap = {}; }
       try { audioProgressMap = JSON.parse(localStorage.getItem('lumina_audio_pos_v1') || '{}') || {}; } catch (e) { audioProgressMap = {}; }
+      try { videoProgressMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_video_pos_v1') || '{}')); } catch (e) { videoProgressMap = {}; }
       try { notesMap = JSON.parse(localStorage.getItem('lumina_notes_v1') || '{}') || {}; } catch (e) { notesMap = {}; }
       try {
         const rawSk = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_sketches_v1') || '{}'));
@@ -5261,6 +5304,7 @@ Explanation: Reason here"></textarea>
     function saveCompletedState() { safeStorageSet('lumina_completed_v1', JSON.stringify(completedMap)); }
     function saveHighYieldState() { safeStorageSet('lumina_high_yield_v1', JSON.stringify(highYieldMap)); }
     function saveAudioProgressState() { safeStorageSet('lumina_audio_pos_v1', JSON.stringify(audioProgressMap)); }
+    function saveVideoProgressState() { safeStorageSet('lumina_video_pos_v1', JSON.stringify(videoProgressMap)); }
     function saveNotesState() { safeStorageSet('lumina_notes_v1', JSON.stringify(notesMap)); }
     function saveSketchesState() {
       if (!safeStorageSet('lumina_sketches_v1', JSON.stringify(sketchesMap))) {
@@ -5618,6 +5662,7 @@ Explanation: Reason here"></textarea>
         completedMap,
         highYieldMap,
         audioProgressMap,
+        videoProgressMap,
         pdfPagesMemoryMap,
         notesMap,
         bookmarksMap,
@@ -5671,6 +5716,21 @@ Explanation: Reason here"></textarea>
           }
         });
         saveAudioProgressState();
+      }
+      if (data.videoProgressMap && typeof data.videoProgressMap === 'object') {
+        const rawVp = sanitizePlainObject(data.videoProgressMap);
+        videoProgressMap = {};
+        Object.keys(rawVp).forEach(k => {
+          const v = rawVp[k];
+          if (v && typeof v === 'object' && isFinite(Number(v.time))) {
+            videoProgressMap[k] = {
+              time: Math.max(0, Number(v.time)),
+              duration: Math.max(0, Number(v.duration) || 0),
+              updatedAt: Number(v.updatedAt) || Date.now()
+            };
+          }
+        });
+        saveVideoProgressState();
       }
       if (data.pdfPagesMemoryMap && typeof data.pdfPagesMemoryMap === 'object') {
         const rawPdf = sanitizePlainObject(data.pdfPagesMemoryMap);
@@ -6172,7 +6232,7 @@ Explanation: Reason here"></textarea>
         if (item.kind === 'quizzes') {
           const bytes = await loadItemBytesFast(item);
           const jsonData = JSON.parse(new TextDecoder('utf-8').decode(bytes));
-          const questions = normalizeQuizData(jsonData);
+          const questions = normalizeQuizData(jsonData, { subject: item.subject || currentSubject || '', ghPath: item.ghPath || '' });
           await dbPutOfflineItem({ id, kind: 'quizzes', questions, savedAt: Date.now() });
         } else {
           const bytes = await loadItemBytesFast(item);
@@ -6916,6 +6976,11 @@ Explanation: Reason here"></textarea>
       if (lower.endsWith('.wav')) return 'audio/wav';
       if (lower.endsWith('.ogg') || lower.endsWith('.opus')) return 'audio/ogg';
       if (lower.endsWith('.webm')) return 'audio/webm';
+      if (lower.endsWith('.mp4') || lower.endsWith('.m4v')) return 'video/mp4';
+      if (lower.endsWith('.mov')) return 'video/quicktime';
+      if (lower.endsWith('.ogv')) return 'video/ogg';
+      if (lower.endsWith('.mkv')) return 'video/x-matroska';
+      if (lower.endsWith('.avi')) return 'video/x-msvideo';
       if (lower.endsWith('.json')) return 'application/json';
       return 'application/octet-stream';
     }
@@ -6939,6 +7004,56 @@ Explanation: Reason here"></textarea>
       const m = (item.mimeType || '').toLowerCase();
       const n = (item.fileName || '').toLowerCase();
       return m.startsWith('text/') || n.endsWith('.txt') || n.endsWith('.md');
+    }
+
+    function isVideoItem(item) {
+      if (!item || item.isLink || item.kind !== 'files') return false;
+      const m = (item.mimeType || '').toLowerCase();
+      const n = (item.fileName || '').toLowerCase();
+      return m.startsWith('video/') || VIDEO_EXTENSIONS.some(ext => n.endsWith(ext));
+    }
+
+    function extractEmbeddableVideoInfo(rawUrl) {
+      const safe = sanitizeHttpUrl(rawUrl || '');
+      if (!safe) return null;
+      try {
+        const u = new URL(safe);
+        const host = u.hostname.toLowerCase().replace(/^www\./, '');
+        if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be' || host === 'youtube-nocookie.com') {
+          let vidId = '';
+          if (host === 'youtu.be') {
+            vidId = u.pathname.replace(/^\/+/, '').split('/')[0] || '';
+          } else if (u.pathname === '/watch') {
+            vidId = u.searchParams.get('v') || '';
+          } else if (u.pathname.startsWith('/shorts/') || u.pathname.startsWith('/embed/') || u.pathname.startsWith('/live/')) {
+            vidId = u.pathname.split('/')[2] || '';
+          }
+          if (/^[a-zA-Z0-9_-]{11}$/.test(vidId)) {
+            return {
+              provider: 'youtube',
+              embedUrl: `https://www.youtube-nocookie.com/embed/${vidId}?rel=0&modestbranding=1`
+            };
+          }
+        }
+        if (host === 'drive.google.com') {
+          const m = u.pathname.match(/^\/file\/d\/([a-zA-Z0-9_-]{10,80})/);
+          if (m) {
+            return {
+              provider: 'gdrive',
+              embedUrl: `https://drive.google.com/file/d/${m[1]}/preview`
+            };
+          }
+        }
+        const pathLower = u.pathname.toLowerCase();
+        if (VIDEO_EXTENSIONS.some(ext => pathLower.endsWith(ext))) {
+          return { provider: 'direct', embedUrl: safe };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function isEmbeddableVideoLink(item) {
+      return !!(item && item.isLink && extractEmbeddableVideoInfo(item.url));
     }
 
     function cleanDisplayTitle(filename) {
@@ -7525,6 +7640,13 @@ Explanation: Reason here"></textarea>
             return;
           }
           splitPdfControllers[side] = ctrl;
+        } else if (isVideoItem(item)) {
+          const ctrl = await mountFastVideoPlayer(item, body, { compact: true });
+          if (reqId !== splitRequestSeq[side]) {
+            try { ctrl.destroy(); } catch (e) {}
+            return;
+          }
+          splitPdfControllers[side] = ctrl;
         } else if (isImageItem(item)) {
           await mountFastImageViewer(item, body, { compact: true });
         } else if (item.isGitHub && isOfficeItem(item)) {
@@ -7532,6 +7654,13 @@ Explanation: Reason here"></textarea>
         } else {
           body.innerHTML = renderItemCard(item, false);
         }
+      } else if (isEmbeddableVideoLink(item)) {
+        const ctrl = mountEmbeddedVideoViewer(item, body, { compact: true });
+        if (reqId !== splitRequestSeq[side]) {
+          try { ctrl.destroy(); } catch (e) {}
+          return;
+        }
+        splitPdfControllers[side] = ctrl;
       } else {
         body.innerHTML = renderItemCard(item, false);
       }
@@ -7828,11 +7957,11 @@ Explanation: Reason here"></textarea>
           return `
             <div class="recent-card" onclick="openSubject('${item.subject}', '${item.kind}', '${isLabItem(item) ? 'labs' : 'lectures'}', '${isTranscriptItem(item) ? 'transcripts' : 'lectures'}')">
               <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
-                <div class="item-badge-icon" style="width:34px;height:34px;">${getKindSvg(item.kind)}</div>
+                <div class="item-badge-icon" style="width:34px;height:34px;">${getKindSvg(item.kind, item)}</div>
                 <div style="min-width:0;">
                   <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
                   <div style="font-size:11px;color:var(--text-muted);">
-                    ${sub ? sub.name : ''} • ${item.kind === 'quizzes' ? 'اختبار تفاعلي' : (item.kind === 'recordings' ? 'ريكورد صوتي' : (isTranscriptItem(item) ? escapeHtml(getTranscriptSectionLabel(item.subject)) : 'ملف'))}${whenStr ? ` • ${escapeHtml(whenStr)}` : ''}
+                    ${sub ? sub.name : ''} • ${item.kind === 'quizzes' ? 'اختبار تفاعلي' : (item.kind === 'recordings' ? 'ريكورد صوتي' : ((isVideoItem(item) || isEmbeddableVideoLink(item)) ? 'فيديو' : (isTranscriptItem(item) ? escapeHtml(getTranscriptSectionLabel(item.subject)) : 'ملف')))}${whenStr ? ` • ${escapeHtml(whenStr)}` : ''}
                   </div>
                 </div>
               </div>
@@ -8230,7 +8359,7 @@ Explanation: Reason here"></textarea>
                 <span class="tag-pill">حزمة محاضرة متكاملة</span>
               </div>
               <div class="bundle-parts">
-                ${b.files.map(f => `<button class="btn btn-outline btn-sm" onclick="${f.isLink ? `openExternalItem('${escapeAttr(f.id)}')` : `previewItem('${escapeAttr(f.id)}')`}">فتح الملف</button>`).join('')}
+                ${b.files.map(f => `<button class="btn btn-outline btn-sm" onclick="${(f.isLink && !isEmbeddableVideoLink(f)) ? `openExternalItem('${escapeAttr(f.id)}')` : `previewItem('${escapeAttr(f.id)}')`}">${(isVideoItem(f) || isEmbeddableVideoLink(f)) ? 'تشغيل الفيديو' : 'فتح الملف'}</button>`).join('')}
                 ${b.recordings.map(r => `<button class="btn btn-outline btn-sm" onclick="setCategoryFilter('${isLabItem(r) ? 'labs' : 'lectures'}');switchTab('recordings');setTimeout(()=>togglePlayAudio('${r.id}'),120)">تشغيل الريكورد</button>`).join('')}
                 ${b.quizzes.map(q => `<button class="btn btn-primary btn-sm" onclick="switchTab('quizzes');setTimeout(()=>startQuiz('${q.id}'),100)">حل الاختبار</button>`).join('')}
               </div>
@@ -8770,12 +8899,15 @@ Explanation: Reason here"></textarea>
     }
 
     // ========= Clean Uncluttered Item Card =========
-    function getKindSvg(kind) {
+    function getKindSvg(kind, item = null) {
       if (kind === 'quizzes') {
         return '<svg class="svg-ic" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
       }
       if (kind === 'recordings') {
         return '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>';
+      }
+      if (item && (isVideoItem(item) || isEmbeddableVideoLink(item))) {
+        return '<svg class="svg-ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><polygon points="10 9 16 12 10 15 10 9"/></svg>';
       }
       return '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
     }
@@ -9012,14 +9144,23 @@ Explanation: Reason here"></textarea>
           </div>
         `;
       } else {
-        const canPreview = !item.isLink && (isPdfItem(item) || isImageItem(item) || isTextItem(item) || (item.isGitHub && isOfficeItem(item)));
+        const isVid = isVideoItem(item);
+        const isEmbedVid = isEmbeddableVideoLink(item);
+        const canPreview = (!item.isLink && (isPdfItem(item) || isVid || isImageItem(item) || isTextItem(item) || (item.isGitHub && isOfficeItem(item)))) || isEmbedVid;
         const savedPdfPage = isPdfItem(item) ? getSavedPdfPage(item.id) : 0;
         const pdfPageBadge = savedPdfPage > 1 ? `<span class="tag-pill">ص ${savedPdfPage}</span>` : '';
+        const savedVidPos = isVid ? videoProgressMap[item.id] : null;
+        const vidPosBadge = (savedVidPos && savedVidPos.time > 3 && (!savedVidPos.duration || savedVidPos.time < savedVidPos.duration - 3))
+          ? `<span class="tag-pill" dir="ltr">▶ ${formatSeconds(savedVidPos.time)}</span>`
+          : '';
+        const videoMicroBadge = (isVid || isEmbedVid)
+          ? `<span class="micro-badge is-video"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>فيديو</span>`
+          : '';
         return `
           <div class="item-card ${isDone ? 'completed' : ''} ${isHY ? 'high-yield' : ''}">
             <div class="item-top">
               <div class="item-info">
-                <div class="item-badge-icon">${getKindSvg('files')}</div>
+                <div class="item-badge-icon">${getKindSvg('files', item)}</div>
                 <div>
                   <div class="item-title">${escapeHtml(item.title)}</div>
                   <div class="item-sub">
@@ -9029,8 +9170,10 @@ Explanation: Reason here"></textarea>
                     ${noteStatusBadge}
                     ${offlineBadge}
                     ${reviewBadge}
+                    ${videoMicroBadge}
                     ${isTranscriptItem(item) ? `<span class="micro-badge is-transcript">${escapeHtml(getTranscriptSectionLabel(item.subject))}</span>` : ''}
                     ${pdfPageBadge}
+                    ${vidPosBadge}
                     ${dateStr ? `<span>${dateStr}</span>` : ''}
                     ${sizeStr ? `<span>• ${sizeStr}</span>` : ''}
                   </div>
@@ -9042,9 +9185,11 @@ Explanation: Reason here"></textarea>
             <div class="primary-action-bar">
               <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
                 ${item.isLink
-                  ? `<a class="btn btn-primary btn-sm" href="${escapeAttr(sanitizeHttpUrl(item.url) || '#')}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>`
+                  ? (isEmbedVid
+                      ? `<button class="btn btn-primary btn-sm" onclick="previewItem('${item.id}')">▶ تشغيل الفيديو</button><a class="btn btn-outline btn-sm" href="${escapeAttr(sanitizeHttpUrl(item.url) || '#')}" target="_blank" rel="noopener noreferrer">فتح خارجي</a>`
+                      : `<a class="btn btn-primary btn-sm" href="${escapeAttr(sanitizeHttpUrl(item.url) || '#')}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>`)
                   : (canPreview
-                      ? `<button class="btn btn-primary btn-sm" onclick="previewItem('${item.id}')">معاينة</button>`
+                      ? `<button class="btn btn-primary btn-sm" onclick="previewItem('${item.id}')">${isVid ? '▶ تشغيل الفيديو' : 'معاينة'}</button>`
                       : `<button class="btn btn-primary btn-sm" onclick="downloadItem('${item.id}')">تحميل الملف</button>`)
                 }
                 <button class="btn ${hasAnyNote ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleNoteEditor('${item.id}')">دفتر ملاحظات${hasAnyNote ? ' ✓' : ''}</button>
@@ -11295,6 +11440,8 @@ Explanation: Reason here"></textarea>
     async function togglePlayAudio(id) {
       const item = allItems.find(i => i.id === id);
       if (!item) return;
+      // Pause any active preview/split video so audio and video never overlap
+      document.querySelectorAll('video.studio-video-el').forEach(v => { try { if (!v.paused) v.pause(); } catch (e) {} });
 
       if (currentPlayingId === id && currentAudioObj) {
         if (currentAudioObj.paused) {
@@ -11478,18 +11625,21 @@ Explanation: Reason here"></textarea>
     }
 
     async function handleDocUpload(e) {
-      const files = Array.from(e.target.files || []);
-      e.target.value = '';
+      if (guardTouchLock()) { if (e && e.target && 'value' in e.target) e.target.value = ''; return; }
+      const files = Array.from((e && e.target && e.target.files) || []);
+      if (e && e.target && 'value' in e.target) e.target.value = '';
       if (!files.length) return;
 
       if (files.length === 1) {
         const file = files[0];
-        pendingItem = { kind: 'files', blob: file, mimeType: file.type || 'application/octet-stream', size: file.size, fileName: file.name };
-        document.getElementById('metaModalTitle').textContent = 'حفظ الملف الشخصي';
+        const mime = file.type || guessMimeFromName(file.name);
+        pendingItem = { kind: 'files', blob: file, mimeType: mime, size: file.size, fileName: file.name };
+        document.getElementById('metaModalTitle').textContent = mime.startsWith('video/') ? 'حفظ فيديو شخصي' : 'حفظ الملف الشخصي';
         document.getElementById('metaTitleInput').value = file.name.replace(/\.[^/.]+$/, '');
         openModal('metaModal');
       } else {
         for (const file of files) {
+          const mime = file.type || guessMimeFromName(file.name);
           await dbAddItem({
             id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             vaultId: currentVaultId,
@@ -11498,7 +11648,7 @@ Explanation: Reason here"></textarea>
             title: file.name.replace(/\.[^/.]+$/, ''),
             tag: 'محاضرة',
             blob: file,
-            mimeType: file.type || 'application/octet-stream',
+            mimeType: mime,
             size: file.size,
             fileName: file.name,
             isLink: false,
@@ -11549,6 +11699,7 @@ Explanation: Reason here"></textarea>
     }
 
     async function saveExternalLink() {
+      if (guardTouchLock()) return;
       const title = document.getElementById('linkTitleInput').value.trim();
       let url = document.getElementById('linkUrlInput').value.trim();
       const tag = document.getElementById('linkTagSelect').value;
@@ -12288,9 +12439,14 @@ Explanation: Reason here"></textarea>
       `;
 
       const safeImgEl = document.getElementById(`${uid}-el`);
-      if (safeImgEl && item.remoteUrl) {
+      if (safeImgEl && item.isGitHub) {
+        const imgCandidates = getCandidateUrlsForItem(item);
+        let imgCandIdx = Math.max(0, imgCandidates.indexOf(imgSrc));
         safeImgEl.onerror = () => {
-          if (safeImgEl.src !== item.remoteUrl) safeImgEl.src = item.remoteUrl;
+          imgCandIdx++;
+          if (imgCandIdx < imgCandidates.length) {
+            safeImgEl.src = imgCandidates[imgCandIdx];
+          }
         };
       }
       if (!opts.compact) {
@@ -12332,6 +12488,255 @@ Explanation: Reason here"></textarea>
       } catch (e) {
         container.innerHTML = `<div class="empty-state"><strong>تعذر عرض محتوى الملف النصي</strong></div>`;
       }
+    }
+
+    async function mountFastVideoPlayer(item, container, opts = {}) {
+      const uid = 'vid-' + Math.random().toString(36).slice(2, 8);
+      let destroyed = false;
+      let ownedBlobUrl = '';
+      let videoEl = null;
+      let lastSavedTick = 0;
+
+      const saveCurrentVideoProgress = () => {
+        if (!videoEl || !item || !item.id) return;
+        const t = videoEl.currentTime || 0;
+        const d = isFinite(videoEl.duration) ? videoEl.duration : 0;
+        if (t > 2 && (!d || t < d - 2)) {
+          videoProgressMap[item.id] = { time: t, duration: d, updatedAt: Date.now() };
+          saveVideoProgressState();
+        }
+      };
+
+      const controller = {
+        saveProgress: saveCurrentVideoProgress,
+        destroy() {
+          if (destroyed) return;
+          destroyed = true;
+          saveCurrentVideoProgress();
+          if (videoEl) {
+            try {
+              if (document.pictureInPictureElement === videoEl && document.exitPictureInPicture) {
+                document.exitPictureInPicture().catch(() => {});
+              }
+            } catch (e) {}
+            try { videoEl.pause(); } catch (e) {}
+            try { videoEl.removeAttribute('src'); videoEl.load(); } catch (e) {}
+            videoEl = null;
+          }
+          if (ownedBlobUrl) {
+            try { URL.revokeObjectURL(ownedBlobUrl); } catch (e) {}
+            ownedBlobUrl = '';
+          }
+        },
+        setDark: null,
+        refit: null
+      };
+
+      container.innerHTML = `<div class="preview-loader"><div style="font-size:13px;font-weight:700;">جاري تجهيز مشغّل الفيديو...</div></div>`;
+
+      let candidates = [];
+      let isOfflineOrLocal = false;
+      try {
+        const offlineEntry = await dbGetOfflineItem(item.id);
+        if (destroyed) return controller;
+        const localBlob = (offlineEntry && offlineEntry.blob) ? offlineEntry.blob : item.blob;
+        if (localBlob) {
+          ownedBlobUrl = URL.createObjectURL(localBlob);
+          candidates = [ownedBlobUrl];
+          isOfflineOrLocal = true;
+        } else if (item.isGitHub) {
+          candidates = getCandidateUrlsForItem(item);
+          if (!candidates.length && item.remoteUrl) candidates = [item.remoteUrl];
+        } else if (item.url) {
+          const safeDirect = sanitizeHttpUrl(item.url);
+          if (safeDirect) candidates = [safeDirect];
+        }
+      } catch (e) {
+        if (item.remoteUrl) candidates = [item.remoteUrl];
+      }
+
+      if (destroyed) {
+        controller.destroy();
+        return controller;
+      }
+
+      if (!candidates.length) {
+        container.innerHTML = `<div class="empty-state"><strong>تعذر العثور على مصدر الفيديو</strong></div>`;
+        return controller;
+      }
+
+      const canPiP = !!(typeof document !== 'undefined' && document.pictureInPictureEnabled);
+      container.innerHTML = `
+        <div class="pdf-toolbar">
+          <div class="pdf-toolbar-group" style="direction:ltr;">
+            <button type="button" class="btn btn-outline btn-sm" id="${uid}-back10" style="padding:3px 7px;" title="رجوع 10 ثوانٍ">-10s</button>
+            <button type="button" class="btn btn-outline btn-sm" id="${uid}-fwd10" style="padding:3px 7px;" title="تقديم 10 ثوانٍ">+10s</button>
+            ${canPiP && !opts.compact ? `<button type="button" class="btn btn-outline btn-sm" id="${uid}-pip" style="padding:3px 7px;" title="صورة داخل صورة">PiP</button>` : ''}
+          </div>
+          <div class="pdf-toolbar-group" id="${uid}-speeds" style="direction:ltr;">
+            ${VIDEO_PLAYBACK_SPEEDS.map(sp => `<button type="button" class="speed-btn ${sp === 1 ? 'active' : ''}" data-vspeed="${sp}">${sp}x</button>`).join('')}
+          </div>
+        </div>
+        <div class="video-stage">
+          <video id="${uid}-vid" class="studio-video-el" controls playsinline webkit-playsinline preload="metadata" controlsList="nodownload"></video>
+        </div>
+        <div class="video-status-note" id="${uid}-status">${isOfflineOrLocal ? 'تشغيل فوري من الذاكرة المحلية' : 'بث مباشر متدرّج • يمكنك تقديم الفيديو أو تغيير السرعة من الأعلى'}</div>
+      `;
+
+      videoEl = document.getElementById(`${uid}-vid`);
+      const statusEl = document.getElementById(`${uid}-status`);
+      if (!videoEl) return controller;
+
+      let candIdx = 0;
+      videoEl.src = candidates[0];
+
+      videoEl.onerror = () => {
+        if (destroyed || !videoEl) return;
+        candIdx++;
+        if (candIdx < candidates.length) {
+          if (statusEl) statusEl.textContent = 'جاري التبديل لخادم بديل أسرع...';
+          videoEl.src = candidates[candIdx];
+          videoEl.load();
+        } else {
+          if (statusEl) statusEl.textContent = 'تعذر تشغيل هذا التنسيق داخل المتصفح — جرّب زر "تحميل" أو "فتح خارجي".';
+        }
+      };
+
+      const savedPos = videoProgressMap[item.id];
+      videoEl.addEventListener('loadedmetadata', () => {
+        if (destroyed || !videoEl) return;
+        if (savedPos && savedPos.time > 3 && isFinite(videoEl.duration) && savedPos.time < videoEl.duration - 3) {
+          try {
+            videoEl.currentTime = savedPos.time;
+            if (!opts.compact) showToast(`تمت المتابعة من ${formatSeconds(savedPos.time)}`);
+          } catch (e) {}
+        }
+      }, { once: true });
+
+      videoEl.addEventListener('play', () => {
+        if (currentAudioObj && !currentAudioObj.paused) {
+          audioUserPaused = true;
+          cancelAudioFocusRetries();
+          try { currentAudioObj.pause(); } catch (e) {}
+        }
+      });
+
+      videoEl.addEventListener('pause', () => {
+        saveCurrentVideoProgress();
+      });
+
+      videoEl.addEventListener('timeupdate', () => {
+        if (destroyed || !videoEl) return;
+        if (Math.abs((videoEl.currentTime || 0) - lastSavedTick) >= 4) {
+          lastSavedTick = videoEl.currentTime || 0;
+          saveCurrentVideoProgress();
+        }
+      });
+
+      videoEl.addEventListener('ended', () => {
+        if (videoProgressMap[item.id]) {
+          delete videoProgressMap[item.id];
+          saveVideoProgressState();
+        }
+      });
+
+      const backBtn = document.getElementById(`${uid}-back10`);
+      const fwdBtn = document.getElementById(`${uid}-fwd10`);
+      const pipBtn = document.getElementById(`${uid}-pip`);
+      const speedsWrap = document.getElementById(`${uid}-speeds`);
+
+      if (backBtn) {
+        backBtn.onclick = () => {
+          if (!videoEl) return;
+          videoEl.currentTime = Math.max(0, (videoEl.currentTime || 0) - 10);
+        };
+      }
+      if (fwdBtn) {
+        fwdBtn.onclick = () => {
+          if (!videoEl) return;
+          const maxT = isFinite(videoEl.duration) ? videoEl.duration : 999999;
+          videoEl.currentTime = Math.min(maxT, (videoEl.currentTime || 0) + 10);
+        };
+      }
+      if (pipBtn) {
+        pipBtn.onclick = async () => {
+          if (!videoEl) return;
+          try {
+            if (document.pictureInPictureElement === videoEl) await document.exitPictureInPicture();
+            else if (videoEl.requestPictureInPicture) await videoEl.requestPictureInPicture();
+          } catch (e) {
+            showToast('ميزة PiP غير مدعومة لهذا الفيديو في متصفحك الحالي');
+          }
+        };
+      }
+      if (speedsWrap) {
+        speedsWrap.querySelectorAll('.speed-btn').forEach(btn => {
+          btn.onclick = () => {
+            if (!videoEl) return;
+            const sp = parseFloat(btn.dataset.vspeed) || 1;
+            videoEl.playbackRate = sp;
+            speedsWrap.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            showToast(`سرعة الفيديو: ${sp}x`);
+          };
+        });
+      }
+
+      return controller;
+    }
+
+    function mountEmbeddedVideoViewer(item, container, opts = {}) {
+      const info = extractEmbeddableVideoInfo(item && item.url);
+      if (!info) {
+        container.innerHTML = `<div class="empty-state"><strong>رابط الفيديو غير قابل للتشغيل المدمج</strong></div>`;
+        return { destroy() {}, setDark: null, refit: null };
+      }
+
+      if (info.provider === 'direct') {
+        const directItem = { ...item, isLink: false, isGitHub: false, url: info.embedUrl, mimeType: guessMimeFromName(info.embedUrl) };
+        let innerCtrl = null;
+        let cancelled = false;
+        mountFastVideoPlayer(directItem, container, opts).then(c => {
+          if (cancelled) { try { c.destroy(); } catch (e) {} }
+          else innerCtrl = c;
+        });
+        return {
+          saveProgress() { if (innerCtrl && innerCtrl.saveProgress) innerCtrl.saveProgress(); },
+          destroy() { cancelled = true; if (innerCtrl) { try { innerCtrl.destroy(); } catch (e) {} innerCtrl = null; } },
+          setDark: null,
+          refit: null
+        };
+      }
+
+      if (currentAudioObj && !currentAudioObj.paused) {
+        audioUserPaused = true;
+        cancelAudioFocusRetries();
+        try { currentAudioObj.pause(); } catch (e) {}
+      }
+
+      const providerLabel = info.provider === 'youtube' ? 'YouTube' : 'Google Drive';
+      container.innerHTML = `
+        <div class="video-stage">
+          <iframe
+            class="studio-video-embed"
+            src="${escapeAttr(info.embedUrl)}"
+            title="${escapeAttr(item.title)}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <div class="video-status-note">مشغّل ${providerLabel} المدمج — لو لم يبدأ التشغيل اضغط «فتح خارجي» بالأعلى.</div>
+      `;
+
+      return {
+        destroy() {
+          const ifr = container.querySelector('iframe');
+          if (ifr) { try { ifr.src = 'about:blank'; } catch (e) {} }
+        },
+        setDark: null,
+        refit: null
+      };
     }
 
     function togglePdfDarkInvert() {
@@ -12405,6 +12810,9 @@ Explanation: Reason here"></textarea>
         activePreviewController.destroy();
         activePreviewController = null;
       }
+      // Maintenance fix: always revoke any lingering preview ObjectURLs before mounting a new preview
+      previewObjectUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+      previewObjectUrls = [];
 
       activePreviewItemId = id;
       activePreviewEngine = 'fast';
@@ -12415,26 +12823,38 @@ Explanation: Reason here"></textarea>
       document.getElementById('btnPdfDarkInvert').classList.remove('btn-primary');
       document.getElementById('btnDistractionFree').classList.remove('btn-primary');
 
+      const isVid = isVideoItem(item);
+      const isEmbedVid = isEmbeddableVideoLink(item);
       const swBtn = document.getElementById('btnSwitchPreviewEngine');
       const darkBtn = document.getElementById('btnPdfDarkInvert');
       const directBtn = document.getElementById('previewDirectLink');
+      const dlBtn = document.getElementById('previewDownloadBtn');
       const typeBadge = document.getElementById('previewTypeBadge');
       swBtn.classList.add('hidden');
       directBtn.classList.add('hidden');
       darkBtn.classList.toggle('hidden', !(isPdfItem(item) || isOfficeItem(item)));
+      if (dlBtn) {
+        dlBtn.classList.toggle('hidden', !!item.isLink);
+        dlBtn.onclick = () => downloadItem(id);
+      }
 
       if (typeBadge) {
-        typeBadge.textContent = isPdfItem(item) ? 'PDF' : (isImageItem(item) ? 'IMG' : (isOfficeItem(item) ? 'DOC' : 'TXT'));
+        typeBadge.textContent = (isVid || isEmbedVid) ? 'VIDEO' : (isPdfItem(item) ? 'PDF' : (isImageItem(item) ? 'IMG' : (isOfficeItem(item) ? 'DOC' : 'TXT')));
       }
 
       document.getElementById('previewTitle').textContent = item.title;
       document.getElementById('previewTitle').title = item.title;
       const container = document.getElementById('previewContent');
-      document.getElementById('previewDownloadBtn').onclick = () => downloadItem(id);
 
       if (item.isGitHub) {
         directBtn.href = getBestPublicUrl(item);
         directBtn.classList.remove('hidden');
+      } else if (item.isLink) {
+        const safeExt = sanitizeHttpUrl(item.url || '');
+        if (safeExt) {
+          directBtn.href = safeExt;
+          directBtn.classList.remove('hidden');
+        }
       }
 
       const myReq = ++previewRequestSeq;
@@ -12445,6 +12865,20 @@ Explanation: Reason here"></textarea>
         swBtn.textContent = 'عارض بديل';
         swBtn.classList.remove('hidden');
         const ctrl = await mountFastPdfReader(item, container);
+        if (myReq !== previewRequestSeq) {
+          try { ctrl.destroy(); } catch (e) {}
+          return;
+        }
+        activePreviewController = ctrl;
+      } else if (isVid) {
+        const ctrl = await mountFastVideoPlayer(item, container);
+        if (myReq !== previewRequestSeq) {
+          try { ctrl.destroy(); } catch (e) {}
+          return;
+        }
+        activePreviewController = ctrl;
+      } else if (isEmbedVid) {
+        const ctrl = mountEmbeddedVideoViewer(item, container);
         if (myReq !== previewRequestSeq) {
           try { ctrl.destroy(); } catch (e) {}
           return;
@@ -12526,6 +12960,8 @@ Explanation: Reason here"></textarea>
       if (completedMap[id]) { delete completedMap[id]; saveCompletedState(); }
       if (highYieldMap[id]) { delete highYieldMap[id]; saveHighYieldState(); }
       if (audioProgressMap[id]) { delete audioProgressMap[id]; saveAudioProgressState(); }
+      if (videoProgressMap[id]) { delete videoProgressMap[id]; saveVideoProgressState(); }
+      if (pdfPagesMemoryMap[id]) { delete pdfPagesMemoryMap[id]; safeStorageSet('lumina_pdf_pages_v1', JSON.stringify(pdfPagesMemoryMap)); }
       if (notesMap[id]) { delete notesMap[id]; saveNotesState(); }
       if (sketchesMap[id]) { delete sketchesMap[id]; saveSketchesState(); }
       if (bookmarksMap[id]) { delete bookmarksMap[id]; saveBookmarksState(); }
@@ -12561,6 +12997,7 @@ Explanation: Reason here"></textarea>
           || (i.fileName || '').toLowerCase().includes(q)
           || (i.tag || '').toLowerCase().includes(q)
           || note.includes(q)
+          || ((isVideoItem(i) || isEmbeddableVideoLink(i)) && ('فيديو video'.includes(q)))
           || (sub && (sub.name.toLowerCase().includes(q) || sub.en.toLowerCase().includes(q)));
       }));
 
@@ -12635,9 +13072,11 @@ Explanation: Reason here"></textarea>
     }
 
     function formatSeconds(sec) {
-      const s = Math.floor(sec || 0);
-      const m = Math.floor(s / 60);
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
       const r = s % 60;
+      if (h > 0) return String(h) + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
       return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
     }
 
@@ -12663,9 +13102,21 @@ Explanation: Reason here"></textarea>
       });
     }
 
+    function saveAllActiveMediaSnapshots() {
+      saveCurrentAudioSnapshot();
+      if (activePreviewController && typeof activePreviewController.saveProgress === 'function') {
+        activePreviewController.saveProgress();
+      }
+      ['left', 'right'].forEach(side => {
+        if (splitPdfControllers[side] && typeof splitPdfControllers[side].saveProgress === 'function') {
+          splitPdfControllers[side].saveProgress();
+        }
+      });
+    }
+
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
-        saveCurrentAudioSnapshot();
+        saveAllActiveMediaSnapshots();
         return;
       }
       // Returning to foreground: resync wall-clock timers & active audio UI
@@ -12689,8 +13140,8 @@ Explanation: Reason here"></textarea>
       }
     });
 
-    window.addEventListener('pagehide', saveCurrentAudioSnapshot);
-    window.addEventListener('beforeunload', saveCurrentAudioSnapshot);
+    window.addEventListener('pagehide', saveAllActiveMediaSnapshots);
+    window.addEventListener('beforeunload', saveAllActiveMediaSnapshots);
     window.addEventListener('online', () => {
       showToast('تمت استعادة الاتصال بالإنترنت');
       syncGitHubFiles(false);
