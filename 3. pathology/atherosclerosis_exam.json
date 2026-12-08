@@ -1,0 +1,146 @@
+{
+  "exam_title": "CVS Pathology III - Atherosclerosis, Aneurysms, and Varicose Veins",
+  "total_questions": 10,
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which of the following is classified as a NON-MODIFIABLE predisposing risk factor for atherosclerosis?",
+      "options": [
+        "A) Hypertension",
+        "B) Hyperlipidemia",
+        "C) Family history",
+        "D) Heavy smoking",
+        "E) Hyperglycemia"
+      ],
+      "correct_answer": "C) Family history",
+      "explanation": "Age, sex, and family history are non-modifiable risk factors, whereas hypertension, hyperlipidemia, hyperglycemia, and heavy smoking are major modifiable risk factors (the 4H)."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which of the following is the earliest grossly visible intimal lesion in atherosclerosis that typically begins to develop during childhood?",
+      "options": [
+        "A) Atheromatous ulcer",
+        "B) Dystrophic calcification",
+        "C) Fatty streak",
+        "D) Dissecting aneurysm",
+        "E) Fibrous cap rupture"
+      ],
+      "correct_answer": "C) Fatty streak",
+      "explanation": "Fatty streaks usually start developing during childhood as soft, slightly raised yellow elevations caused by subendothelial LDL deposition and represent precursors to atheromatous plaques."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Who proposed the Insudation (Lipid Infiltration) theory of atherogenesis in 1856?",
+      "options": [
+        "A) Rokitansky",
+        "B) Virchow",
+        "C) Ross",
+        "D) Osler",
+        "E) Buerger"
+      ],
+      "correct_answer": "B) Virchow",
+      "explanation": "Rudolf Virchow proposed the Insudation (Lipid Infiltration) theory in 1856, whereas Rokitansky proposed the Thrombogenic (Encrustation) theory in 1852."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "In routine paraffin-embedded histological sections, how do dissolved cholesterol crystals appear within an atheromatous plaque?",
+      "options": [
+        "A) Dark blue granules",
+        "B) Needle-shaped clear clefts",
+        "C) Eosinophilic hyaline globules",
+        "D) Concentric laminated calcifications",
+        "E) Dense bundles of collagen fibers"
+      ],
+      "correct_answer": "B) Needle-shaped clear clefts",
+      "explanation": "During tissue processing for paraffin sections, cholesterol crystals dissolve, leaving behind characteristic empty, needle-shaped clear clefts."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Which type of aneurysm is caused by trauma and has a wall composed entirely of fibrous tissue rather than layers of the arterial wall?",
+      "options": [
+        "A) Congenital (berry) aneurysm",
+        "B) Syphilitic aneurysm",
+        "C) False aneurysm (pseudoaneurysm)",
+        "D) Atherosclerotic fusiform aneurysm",
+        "E) Mycotic aneurysm"
+      ],
+      "correct_answer": "C) False aneurysm (pseudoaneurysm)",
+      "explanation": "A false aneurysm results from traumatic arterial wall injury causing a periarterial hematoma that undergoes peripheral fibrous organization, so its wall is formed by fibrous tissue rather than the arterial wall."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "During the pathogenesis of atherosclerosis, what is the primary source of the neovascularization (capillaries) that penetrates into the atheromatous plaque?",
+      "options": [
+        "A) Direct budding from the arterial lumen endothelium",
+        "B) The vasa vasorum of the adventitia penetrating through the media",
+        "C) Proliferation of subendothelial lymphatic channels",
+        "D) Differentiation of trapped circulating monocytes",
+        "E) Invagination of the internal elastic lamina"
+      ],
+      "correct_answer": "B) The vasa vasorum of the adventitia penetrating through the media",
+      "explanation": "Microscopically, vascularization of an atheromatous plaque consists of newly formed capillaries derived from the adventitial vasa vasorum that penetrate through the media toward the plaque."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Which of the following correctly distinguishes an aneurysmal varix from a varicose aneurysm?",
+      "options": [
+        "A) An aneurysmal varix contains an intervening fibrous sac between the artery and vein",
+        "B) A varicose aneurysm involves direct arteriovenous communication without any intervening sac",
+        "C) An aneurysmal varix features a direct arteriovenous communication with aneurysm-like dilatation of the vein opposite the fistula",
+        "D) A varicose aneurysm occurs exclusively in the cerebral circle of Willis",
+        "E) An aneurysmal varix is a true aneurysm caused by syphilitic endarteritis"
+      ],
+      "correct_answer": "C) An aneurysmal varix features a direct arteriovenous communication with aneurysm-like dilatation of the vein opposite the fistula",
+      "explanation": "Both are traumatic arteriovenous fistulae: a varicose aneurysm has a fibrous-organized hematoma sac connecting the artery and vein, whereas an aneurysmal varix is a direct communication without an intervening sac, causing aneurysm-like dilatation of the adjacent vein."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "A patient with severe hepatic cirrhosis develops portal hypertension. Which of the following venous varicosities is most characteristically associated with this obstructive mechanism?",
+      "options": [
+        "A) Left-sided varicocele due to renal vein compression",
+        "B) Long saphenous vein varicosities from prolonged standing",
+        "C) Esophageal varices and caput medusae",
+        "D) Bilateral lower limb varicosities from pregnancy",
+        "E) Isolated pampiniform plexus dilatation due to congenital valve incompetence"
+      ],
+      "correct_answer": "C) Esophageal varices and caput medusae",
+      "explanation": "Portal obstruction (as in liver cirrhosis or hepatic bilharziasis) redirects blood through portosystemic collateral channels, characteristically producing esophageal varices, caput medusae, and hemorrhoids (piles)."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "Under normal physiological conditions, atherosclerosis does not affect the pulmonary arteries or systemic veins, yet atherosclerotic plaques tend to cluster specifically around the ostia of aortic branches. Which hemodynamic principle best accounts for both observations?",
+      "options": [
+        "A) High venous oxygen tension inhibits LDL oxidation, while aortic branch ostia lack an internal elastic lamina",
+        "B) High intraluminal pressure and turbulent eddy currents cause chronic endothelial injury, whereas low-pressure vessels lack sufficient mechanical stress",
+        "C) Pulmonary arteries lack smooth muscle cells in the media, preventing fibrous cap formation",
+        "D) Estrogen receptors are densely concentrated in veins and pulmonary arteries, providing complete protection",
+        "E) Vasa vasorum are absent in the pulmonary circulation, preventing lipid insudation"
+      ],
+      "correct_answer": "B) High intraluminal pressure and turbulent eddy currents cause chronic endothelial injury, whereas low-pressure vessels lack sufficient mechanical stress",
+      "explanation": "Local vascular mechanical stress is a key initiator of chronic endothelial injury: veins and normal-pressure pulmonary arteries are spared because of low pressure (though pulmonary hypertension induces pulmonary atherosclerosis), while turbulent eddy currents at aortic branch ostia amplify local endothelial injury."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 68-year-old man with long-standing hypertension develops an acute dissecting aneurysm of the ascending thoracic aorta initiated by cystic medionecrosis and vasa vasorum rupture. If the intimal-medial flap subsequently ruptures inward back into the true aortic lumen before reaching the coronary ostia, what is the expected pathological consequence?",
+      "options": [
+        "A) Immediate fatal pericardial tamponade due to external adventitial rupture",
+        "B) Amelioration of the condition due to decompression of the false lumen back into the main bloodstream",
+        "C) Complete occlusion of the coronary ostia leading to massive myocardial infarction",
+        "D) Rapid transformation into a congenital berry aneurysm of the circle of Willis",
+        "E) Immediate formation of a traumatic arteriovenous fistula with the superior vena cava"
+      ],
+      "correct_answer": "B) Amelioration of the condition due to decompression of the false lumen back into the main bloodstream",
+      "explanation": "In a dissecting aneurysm, if the inner layer ruptures back into the aortic lumen before obstructing major branches (such as the coronaries), blood re-enters the true lumen and the condition becomes ameliorated; conversely, external rupture of the entire aneurysm wall is fatal."
+    }
+  ]
+}
