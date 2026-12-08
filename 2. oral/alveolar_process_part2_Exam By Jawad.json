@@ -1,0 +1,150 @@
+{
+  "title": "Alveolar Process Part 2 – MCQs",
+  "date": "Dec 8, 2026",
+  "author": "Jawad Hiary",
+  "total_questions": 11,
+  "questions": [
+    {
+      "id": 1,
+      "question": "The alveolar crest is best defined as the meeting point between:",
+      "options": {
+        "A": "Bundle bone and the central spongiosa",
+        "B": "Cortical plate and alveolar bone proper",
+        "C": "Alveolar process and the basal bone",
+        "D": "Bundle bone and periodontal ligament",
+        "E": "Cortical plate and central spongiosa"
+      },
+      "correct_answer": "B",
+      "reason": "The crest is where the cortical plate meets the alveolar bone proper (bundle bone)"
+    },
+    {
+      "id": 2,
+      "question": "Which pairing of a name for the alveolar bone proper with its type of term is correct?",
+      "options": {
+        "A": "Cribriform plate - histological term",
+        "B": "Lamina dura - anatomical term",
+        "C": "Attachment bone - functional term",
+        "D": "Bundle bone - radiographic term",
+        "E": "Lamina dura - functional term"
+      },
+      "correct_answer": "C",
+      "reason": "Attachment bone = functional; cribriform plate = anatomical; lamina dura = radiographic; bundle bone = histological"
+    },
+    {
+      "id": 3,
+      "question": "Bundle bone differs from the adjacent lamellar bone of the alveolar bone proper in that it:",
+      "options": {
+        "A": "Appears darker due to higher mineral content",
+        "B": "Lacks osteons in its structure",
+        "C": "Is supported mainly by the spongiosa",
+        "D": "Forms by transformation of woven bone",
+        "E": "Lies between cementum and the PDL"
+      },
+      "correct_answer": "B",
+      "reason": "Bundle bone has no osteons; it is darker from condensed lamellae and backed by compact bone"
+    },
+    {
+      "id": 4,
+      "question": "Bundle bone appears more radiopaque on X-ray than the adjacent bone mainly because of its:",
+      "options": {
+        "A": "Higher mineral content than lamellar bone",
+        "B": "Condensed lamellae packed closely together",
+        "C": "Numerous osteons with Haversian canals",
+        "D": "Direct support by the central spongiosa",
+        "E": "Perforation by Zuckerkandl canals"
+      },
+      "correct_answer": "B",
+      "reason": "Condensed lamellae, not higher mineral content"
+    },
+    {
+      "id": 5,
+      "question": "According to function, the supporting alveolar bone consists of:",
+      "options": {
+        "A": "Bundle bone and lamellar bone",
+        "B": "Bundle bone and cortical plates",
+        "C": "Lamellar bone and spongiosa",
+        "D": "Cortical plates and spongiosa",
+        "E": "Cribriform plate and lamina dura"
+      },
+      "correct_answer": "D",
+      "reason": "Supporting alveolar bone = cortical plates + spongiosa; bundle + lamellar = alveolar bone proper"
+    },
+    {
+      "id": 6,
+      "question": "The area between the cervical line and the alveolar crest is covered by:",
+      "options": {
+        "A": "Attached gingiva, about 1.5-2 mm",
+        "B": "Free gingiva, about 1.5-2 mm",
+        "C": "Free gingiva, about 4-5 mm",
+        "D": "Attached gingiva, about 4-5 mm",
+        "E": "Alveolar mucosa, about 1.5-2 mm"
+      },
+      "correct_answer": "B",
+      "reason": "CEJ to crest is about 1.5-2 mm of free gingiva; below the crest is attached gingiva"
+    },
+    {
+      "id": 7,
+      "question": "With age, red bone marrow persists in all of the following sites EXCEPT the:",
+      "options": {
+        "A": "Condylar head",
+        "B": "Angle of the mandible",
+        "C": "Alveolar crest",
+        "D": "Maxillary tuberosity"
+      },
+      "correct_answer": "C",
+      "reason": "Red marrow stays only in the condylar head, angle of the mandible and maxillary tuberosity"
+    },
+    {
+      "id": 8,
+      "question": "Moving outward from the root surface, which sequence is correct?",
+      "options": {
+        "A": "Cementum -> bundle bone -> PDL -> lamellar bone -> spongiosa",
+        "B": "Cementum -> PDL -> lamellar bone -> bundle bone -> spongiosa",
+        "C": "PDL -> cementum -> bundle bone -> lamellar bone -> spongiosa",
+        "D": "Cementum -> PDL -> bundle bone -> lamellar bone -> spongiosa",
+        "E": "Cementum -> PDL -> bundle bone -> spongiosa -> lamellar bone"
+      },
+      "correct_answer": "D",
+      "reason": "Cementum -> PDL -> bundle bone -> lamellar bone -> spongiosa"
+    },
+    {
+      "id": 9,
+      "question": "Which pair of terms refers to two different structures?",
+      "options": {
+        "A": "Lamina dura and bundle bone",
+        "B": "Cribriform plate and attachment bone",
+        "C": "Cervical line and cemento-enamel junction",
+        "D": "Bundle bone and cortical plate",
+        "E": "Alveolar bone proper and lamina dura"
+      },
+      "correct_answer": "D",
+      "reason": "The other pairs are two names for one structure; bundle bone and cortical plate only meet at the crest"
+    },
+    {
+      "id": 10,
+      "question": "The mental foramen is located between the:",
+      "options": {
+        "A": "Lower canine and first premolar",
+        "B": "Lower first and second premolars",
+        "C": "Lower second premolar and first molar",
+        "D": "Upper first and second premolars",
+        "E": "Lower first and second molars"
+      },
+      "correct_answer": "B",
+      "reason": "The mental foramen is between the lower 4 and lower 5"
+    },
+    {
+      "id": 11,
+      "question": "How many of the following statements are correct?\n• Spongiosa may be absent at the crest of anterior teeth\n• Sharpey's fibers insert into the bundle bone\n• Woven bone transforms into lamellar bone after extraction\n• Bundle bone appears darker due to condensed lamellae\n• A clear line separates alveolar process from basal bone",
+      "options": {
+        "A": "One",
+        "B": "Two",
+        "C": "Three",
+        "D": "Four",
+        "E": "Five"
+      },
+      "correct_answer": "C",
+      "reason": "True: no spongiosa at anterior crest, Sharpey's fibers into bundle bone, condensed lamellae. False: woven bone is replaced (not transformed), and there is no line of demarcation"
+    }
+  ]
+}
