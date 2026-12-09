@@ -1,0 +1,153 @@
+{
+  "exam_title": "Temporomandibular Joint (TMJ) Dynamics and Histology",
+  "lecture": "L18N - TMJ DYNAMICS",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order_thinking": 2
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "difficulty": "Easy",
+      "question": "Which cranial nerve provides sensory innervation to the tissues of the temporomandibular joint (excluding the avascular intra-articular disk)?",
+      "options": [
+        "Facial nerve (CN VII)",
+        "Auriculotemporal branch of the mandibular nerve (CN V3)",
+        "Glossopharyngeal nerve (CN IX)",
+        "Maxillary nerve (CN V2)",
+        "Hypoglossal nerve (CN XII)"
+      ],
+      "correct_answer": "Auriculotemporal branch of the mandibular nerve (CN V3)",
+      "explanation": "Except for the noninnervated, avascular disk, TMJ tissues are innervated by branches of the auriculotemporal branch of the mandibular division of the trigeminal nerve (CN V)."
+    },
+    {
+      "question_number": 2,
+      "difficulty": "Easy",
+      "question": "Which muscle of mastication is primarily responsible for depression (opening) of the mandible rather than elevation?",
+      "options": [
+        "Masseter muscle",
+        "Temporalis muscle",
+        "Medial pterygoid muscle",
+        "Lateral pterygoid muscle",
+        "Buccinator muscle"
+      ],
+      "correct_answer": "Lateral pterygoid muscle",
+      "explanation": "All primary muscles of mastication act as elevators of the mandible except the lateral pterygoid muscle, which is responsible for opening (depressing) the jaw."
+    },
+    {
+      "question_number": 3,
+      "difficulty": "Medium",
+      "question": "Which type of nerve ending located in the TMJ capsule functions as a mechanoreceptor to signal the rapidity and slowness of joint movement?",
+      "options": [
+        "Ruffini's corpuscles",
+        "Pacinian corpuscles",
+        "Golgi tendon organs",
+        "Free nerve endings",
+        "Meissner's corpuscles"
+      ],
+      "correct_answer": "Pacinian corpuscles",
+      "explanation": "Pacinian corpuscles are situated in the TMJ capsule and act as mechanoreceptors that detect the speed (rapidity and slowness) of joint movement, whereas Ruffini's corpuscles sense static position."
+    },
+    {
+      "question_number": 4,
+      "difficulty": "Medium",
+      "question": "How is the outer fibrous layer covering the mandibular condyle structurally organized?",
+      "options": [
+        "Thin collagen fibers arranged perpendicular to the bony surface and rich in chondrocytes",
+        "Strong collagen fibers arranged parallel to the bony surface containing fibroblasts and variable chondrocytes",
+        "A single discontinuous layer of macrophage-like cells resting on a thick basement membrane",
+        "Elastic fibers arranged in a complex meshwork with zero cellular components",
+        "Ordered vertical columns of hypertrophic chondrocytes directly exposed to the synovial cavity"
+      ],
+      "correct_answer": "Strong collagen fibers arranged parallel to the bony surface containing fibroblasts and variable chondrocytes",
+      "explanation": "The fibrous covering of the condyle consists of two layers: an inner layer with perpendicular thin fibers rich in chondrocytes, and an outer layer with strong parallel fibers containing fibroblasts and variable chondrocytes."
+    },
+    {
+      "question_number": 5,
+      "difficulty": "Medium",
+      "question": "Which statement accurately describes the Type A cells found in the cellular intima of the TMJ synovial membrane?",
+      "options": [
+        "They are fibroblast-like cells rich in rough endoplasmic reticulum that synthesize hyaluronate",
+        "They are the predominant macrophage-like cells containing lysosomes and vesicles for phagocytosis",
+        "They form tight junctional complexes and rest on a continuous basal lamina",
+        "They produce calcified matrix to reinforce the glenoid fossa during heavy mastication",
+        "They are sensory neurons responsible for detecting excessive joint traction"
+      ],
+      "correct_answer": "They are the predominant macrophage-like cells containing lysosomes and vesicles for phagocytosis",
+      "explanation": "Type A synovial cells are the predominant cell type in the cellular intima; they are macrophage-like cells containing lysosomes and vesicles that clear debris via phagocytosis."
+    },
+    {
+      "question_number": 6,
+      "difficulty": "Hard",
+      "question": "How does the histological structure of the articular eminence differ from that of the glenoid fossa?",
+      "options": [
+        "The glenoid fossa is composed of thick spongy bone, whereas the articular eminence is purely compact bone",
+        "The articular eminence is covered by a thicker fibrous layer arranged into three distinct zones, while the glenoid fossa has a thin fibrous covering over thin compact bone",
+        "The articular eminence is fully developed at birth, whereas the glenoid fossa develops after age 20 from secondary cartilage",
+        "The glenoid fossa contains three fiber zones (inner parallel, intermediate complex, outer perpendicular), while the eminence has none",
+        "Both structures are covered by true hyaline cartilage throughout adulthood without any fibrous layer"
+      ],
+      "correct_answer": "The articular eminence is covered by a thicker fibrous layer arranged into three distinct zones, while the glenoid fossa has a thin fibrous covering over thin compact bone",
+      "explanation": "The articular eminence consists of spongy bone covered by thin compact bone and a thick three-zone fibrous layer (inner perpendicular, intermediate complex, outer parallel), whereas the glenoid fossa is thin compact bone covered by a thin fibrous layer."
+    },
+    {
+      "question_number": 7,
+      "difficulty": "Hard",
+      "question": "Which set of characteristics accurately distinguishes condylar cartilage from primary epiphyseal growth plate cartilage?",
+      "options": [
+        "It is a primary cartilage that grows unidirectionally in strictly ordered vertical columns until age 12",
+        "It is a secondary cartilage characterized by multidirectional growth and the absence of ordered columns of cartilage cells",
+        "It lacks a reserve cell zone and undergoes direct intramembranous ossification without hypertrophy",
+        "It is completely avascular and persists as an uncalcified shock absorber into late adulthood",
+        "It is formed exclusively by Type B synovial cells migrating from the vascular subintima"
+      ],
+      "correct_answer": "It is a secondary cartilage characterized by multidirectional growth and the absence of ordered columns of cartilage cells",
+      "explanation": "Condylar cartilage is a secondary cartilage serving as a growth center until about age 20; it enables multidirectional growth for optimal mandibular placement and lacks ordered columns of chondrocytes."
+    },
+    {
+      "question_number": 8,
+      "difficulty": "Hard",
+      "question": "During mandibular protrusion, where does the primary movement occur and what describes its biomechanics?",
+      "options": [
+        "Pure hinge rotation within the inferior (condylodiskal) compartment around the terminal hinge axis",
+        "Downward and forward translation within the superior (temporodiskal) compartment where all points move with the same direction and velocity",
+        "Backward and upward translation within the inferior compartment driven solely by the temporalis muscle",
+        "Pure rotation within the superior compartment between the articular disk and the mandibular condyle",
+        "Side-to-side grinding translation restricted exclusively to the bilaminar posterior zone"
+      ],
+      "correct_answer": "Downward and forward translation within the superior (temporodiskal) compartment where all points move with the same direction and velocity",
+      "explanation": "Translation occurs in the upper (temporodiskal) joint space between the superior surface of the disk and the temporal bone, moving the mandible downward and forward during protrusion with uniform velocity and direction."
+    },
+    {
+      "question_number": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A patient undergoes a prolonged endodontic procedure requiring wide, forceful mouth opening, after which they are unable to close their mouth. Based on TMJ dynamics, what has occurred mechanically?",
+      "options": [
+        "The mandibular condyle has translated past the articular eminence and become locked anterior to it, preventing normal posterior return",
+        "The condyle has fused to the glenoid fossa via bony ankylosis within the inferior joint space",
+        "The inferior joint space has lost its terminal hinge axis, trapping the condyle posteriorly in the tympanic plate",
+        "Hyaluronate overproduction by Type A cells has caused acute hydraulic locking of the condylodiskal space",
+        "Ruffini's corpuscles triggered an involuntary spasm of the lateral pterygoid that fused the bilaminar zone"
+      ],
+      "correct_answer": "The mandibular condyle has translated past the articular eminence and become locked anterior to it, preventing normal posterior return",
+      "explanation": "Acute and forceful wide opening (such as during long dental procedures or intubation) can cause anterior condylar dislocation, where the condyle moves beyond and becomes displaced anterior to the articular eminence."
+    },
+    {
+      "question_number": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "If a localized degenerative condition selectively destroys Type B synoviocytes in the TMJ capsule while sparing Type A synoviocytes, which physiological consequence is most likely to occur first?",
+      "options": [
+        "Accumulation of cellular debris due to complete loss of phagocytic activity in the joint cavity",
+        "Decreased synovial fluid viscosity and reduced articular lubrication, leading to increased friction and surface erosion",
+        "Immediate loss of pain sensation during excessive mandibular translation",
+        "Failure of secondary cartilage multidirectional growth in patients over 40 years old",
+        "Complete rupture of the outer temporomandibular ligament during terminal hinge opening"
+      ],
+      "correct_answer": "Decreased synovial fluid viscosity and reduced articular lubrication, leading to increased friction and surface erosion",
+      "explanation": "Type B fibroblast-like synoviocytes synthesize hyaluronate, which increases synovial fluid viscosity, enhances cartilage elasticity, and lubricates articular surfaces to prevent erosion; Type A cells handle phagocytosis."
+    }
+  ]
+}
