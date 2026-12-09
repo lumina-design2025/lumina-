@@ -4038,6 +4038,177 @@
       flex-wrap: wrap;
     }
 
+
+    /* Hero Corner Guide Button & Multi-Page Interactive Guide Modal */
+    .hero-guide-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(15, 118, 110, 0.32);
+      height: 27px;
+      min-width: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: var(--rim);
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .hero-guide-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    [data-theme="dark"] .hero-guide-btn:hover { color: #06080c; }
+    .hero-guide-btn:active { transform: scale(0.94); }
+    .hero-guide-btn .guide-btn-lbl { display: none; }
+    @media (min-width: 480px) {
+      .hero-guide-btn .guide-btn-lbl { display: inline; }
+    }
+
+    .guide-modal-box {
+      max-width: 640px;
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow: hidden;
+    }
+    .guide-tabs-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      flex-shrink: 0;
+    }
+    .guide-tabs-strip::-webkit-scrollbar { display: none; }
+    .guide-tab-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .guide-tab-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    [data-theme="dark"] .guide-tab-pill.active { color: #06080c; }
+
+    .guide-page-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-left: 2px;
+    }
+    .guide-hero-strip {
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .guide-hero-ic {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .guide-hero-ic { color: #06080c; }
+    .guide-item-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-item-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .guide-item-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+    .guide-item-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .guide-tip-box {
+      background: var(--warning-soft);
+      border: 1px solid rgba(217, 119, 6, 0.30);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .guide-footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .guide-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      direction: ltr;
+    }
+    .guide-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.18s ease, background 0.18s ease;
+    }
+    .guide-dot.active {
+      width: 20px;
+      background: var(--primary);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -4296,6 +4467,10 @@
             <button class="hero-share-btn" onclick="copyPrivateLink()">
               <svg class="svg-ic sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span>نسخ الرابط</span>
+            </button>
+            <button type="button" class="hero-guide-btn" onclick="openGuideModal(0)" title="دليل استخدام Lumina" aria-label="دليل استخدام الموقع">
+              <svg class="svg-ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span class="guide-btn-lbl">دليل</span>
             </button>
           </div>
         </div>
@@ -5528,6 +5703,29 @@ Explanation: Reason here"></textarea>
       <div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="resetSubjectOrder()">الترتيب الافتراضي</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('subjectOrderModal')">تم</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Multi-Page Lumina Interactive User Guide Modal -->
+  <div id="luminaGuideModal" class="modal-backdrop">
+    <div class="modal guide-modal-box">
+      <div class="modal-header" style="margin-bottom:0;flex-shrink:0;">
+        <div style="min-width:0;flex:1;">
+          <h3 style="font-size:15.5px;line-height:1.25;">دليل استخدام Lumina الشامل</h3>
+          <div id="guidePageCounter" style="font-size:11px;color:var(--text-muted);margin-top:2px;">صفحة 1 من 6</div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeModal('luminaGuideModal')" style="width:32px;height:32px;" aria-label="إغلاق الدليل">✕</button>
+      </div>
+
+      <div class="guide-tabs-strip" id="guideTabsStrip"></div>
+      <div class="guide-page-body" id="guidePageBody"></div>
+
+      <div class="guide-footer-nav">
+        <button type="button" class="btn btn-outline btn-sm" id="guidePrevBtn" onclick="stepGuidePage(-1)">→ السابق</button>
+        <div class="guide-dots" id="guideDots"></div>
+        <button type="button" class="btn btn-primary btn-sm" id="guideNextBtn" onclick="stepGuidePage(1)">التالي ←</button>
       </div>
     </div>
   </div>
@@ -15477,6 +15675,14 @@ Explanation: Reason here"></textarea>
         if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
         if (e.ctrlKey || e.metaKey || e.altKey) return;
 
+        // User Guide modal open
+        const guideOpen = document.getElementById('luminaGuideModal') && document.getElementById('luminaGuideModal').classList.contains('open');
+        if (guideOpen) {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); stepGuidePage(1); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); stepGuidePage(-1); }
+          return;
+        }
+
         // Flashcards open
         const fcOpen = document.getElementById('flashcardsModal') && document.getElementById('flashcardsModal').classList.contains('open');
         if (fcOpen) {
@@ -15521,6 +15727,240 @@ Explanation: Reason here"></textarea>
           else if (e.key === 'ArrowLeft') { e.preventDefault(); skipAudio(currentPlayingId, -audioSkipStep); }
         }
       });
+    }
+
+
+    // 16. Multi-Page Interactive User Guide Modal
+    let currentGuidePageIdx = 0;
+    let guideSwipeBound = false;
+
+    const LUMINA_GUIDE_PAGES = [
+      {
+        tab: '1. البداية',
+        title: 'البداية والتنقل في Lumina',
+        sub: 'كل محاضراتك، تفاريغك، ريكورداتك، واختباراتك في مكان واحد',
+        icon: '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+        items: [
+          {
+            t: 'التنقل بين المواد وترتيبها',
+            d: 'اختر أي مادة (Anatomy, Oral, Pathology, Microbiology) من البطاقات أو الشريط السفلي، ويمكنك الضغط على «ترتيب المواد» لرفع مادة امتحانك القادم إلى أعلى الرئيسية.'
+          },
+          {
+            t: 'تقسيم المحاضرات واللابات والتفاريغ',
+            d: 'داخل كل مادة بدّل بوضوح بين «المحاضرات» و«اللابات»، وتحت المحاضرات بين «محاضرات» و«التفاريغ» (مثل تفاريغ By Majeda)، مع زر الترتيب تنازلياً أو تصاعدياً، وشارة «جديد» لكل ما رُفع خلال آخر 48 ساعة.'
+          },
+          {
+            t: 'المتابعة السريعة والبحث الشامل',
+            d: 'تعرض لك الرئيسية بطاقات «أكمل الاستماع / المشاهدة» و«أكمل القراءة» لتعود فوراً من حيث توقفت، كما يبحث الشريط العلوي في أسماء الملفات وملاحظاتك، ومع «العد التنازلي للامتحانات» تضبط تواريخ امتحاناتك بالأيام.'
+          }
+        ],
+        tip: 'مهم لطلاب الآيفون: افتح رابط الموقع في Safari (وليس من داخل واتساب أو إنستغرام) لضمان حفظ الملفات بسلاسة وإمكانية تثبيت Lumina كتطبيق على الشاشة الرئيسية.'
+      },
+      {
+        tab: '2. الملفات والـ PDF',
+        title: 'قارئ الـ PDF ودفتر الملاحظات',
+        sub: 'معاينة فورية وأدوات تسميع ورسم فوق السلايدات',
+        icon: '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+        items: [
+          {
+            t: 'أدوات استوديو الـ PDF',
+            d: 'ابحث داخل النص («بحث»)، دوّر الصفحات المقلوبة («تدوير ↻»)، اعرض «صفحتان» معاً على الآيباد واللابتوب، تنقّل بشريط السحب السريع بالأسفل، واحفظ «علامة» لأي صفحة مهمة لتعود لها بلمسة، مع وضع «ليلي PDF» و«ملء الشاشة».'
+          },
+          {
+            t: 'شريط التسميع النشط واللقطة للرسم',
+            d: 'فعّل زر «تسميع» لإظهار شريط تغطية تسحبه فوق النقاط أو أسماء التراكيب وتضغط عليه للكشف. واضغط «للرسم» لأخذ لقطة للصفحة الحالية والكتابة والتخطيط فوقها مباشرة بأقلام وألوان متعددة.'
+          },
+          {
+            t: 'ملاحظاتك وتصديرها',
+            d: 'دوّن ملاحظاتك أثناء القراءة من زر «ملاحظاتي» داخل المعاينة بدون إغلاق الملف، أو من «دفتر ملاحظات» على البطاقة (نص + رسم حر). كما يجمع زر «ملاحظات المادة» كل ملاحظاتك ورسوماتك في ملف واحد جاهز للطباعة أو الحفظ.'
+          }
+        ],
+        tip: 'لحفظ أي PDF على الآيفون: اضغط زر «تحميل» من البطاقة أو زر «حفظ في الملفات» بالأعلى داخل المعاينة (لا تستخدم زر مشاركة المتصفح بالأسفل حتى لا يُحفظ كصفحة ويب).'
+      },
+      {
+        tab: '3. الريكوردات',
+        title: 'مشغّل الريكوردات والفيديو المتقدّم',
+        sub: 'تحكّم كامل بالسرعة، القفز، قائمة التشغيل، والدقائق التفاعلية',
+        icon: '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>',
+        items: [
+          {
+            t: 'القفز المخصّص والتسريع المؤقت (2x ⚡)',
+            d: 'اختر سرعة التشغيل من 0.5x حتى 2.5x، وبدّل خطوة التقديم والترجيع (±5s / ±10s / ±30s) بضغطة واحدة. وللتخطي السريع اضغط مطوّلاً على زر «2x ⚡» (في الريكورد أو الفيديو) فيتسارع الصوت ويرجع لسرعتك فور رفع إصبعك.'
+          },
+          {
+            t: 'قائمة التشغيل المتتالي والمشغّل المصغّر',
+            d: 'اضغط «+ التالي» على أي ريكورد ليشتغل تلقائياً بعد انتهاء الريكورد الحالي. ويبقى المشغّل المصغّر ظاهراً بالأسفل لتتصفح السلايدات وتحل الاختبارات بينما تستمع للشرح.'
+          },
+          {
+            t: 'العلامات والدقائق التفاعلية وخيارات •••',
+            d: 'احفظ أي دقيقة مهمة بزر «علامة»، وعند كتابة أي وقت داخل ملاحظة الريكورد مثل 14:20 يتحول تلقائياً لزر ينقلك لتلك الدقيقة فوراً. ومن قائمة ••• يمكنك تفعيل «وضوح الصوت»، «تكرار A-B»، و«مؤقت النوم».'
+          }
+        ],
+        tip: 'يمكنك أيضاً تسجيل ريكورد شخصي مباشر من جهازك أو رفع ملف صوت/فيديو أو رابط يوتيوب ودرايف من زر «+ تسجيل ريكورد شخصي».'
+      },
+      {
+        tab: '4. الاختبارات',
+        title: 'نظام الاختبارات، Mega Exam، والبطاقات',
+        sub: 'تدريب فوري أو امتحان مؤقّت مع تتبّع ذكي لأدائك وأخطائك',
+        icon: '<svg class="svg-ic" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        items: [
+          {
+            t: 'وضع التدريب مقابل وضع الامتحان المؤقّت',
+            d: 'قبل بدء أي اختبار اختر بين «وضع التدريب» (كشف الإجابة والتوضيح فوراً بعد كل سؤال) أو «وضع الامتحان» (مؤقّت زمني وتصحيح عند التسليم)، مع خلط الأسئلة والخيارات واختيار عدد الأسئلة بالصفحة (1 إلى 6) وتكبير الخط (A+ / A−).'
+          },
+          {
+            t: 'Mega Exam وبطاقات الاستذكار (Flashcards)',
+            d: 'اجمع أسئلة عشوائية من محاضرات تختارها وحدّد عدد الأسئلة من كل محاضرة واحفظها كمفضلة («+ حفظ كمفضلة»). واضغط زر «بطاقات» بجانب أي اختبار لمراجعة الأسئلة كبطاقات تقليب سريعة قبل الامتحان.'
+          },
+          {
+            t: 'صندوق الأخطاء، رادار الإنقاذ، وبطاقة النتيجة',
+            d: 'كل سؤال تخطئ فيه يُحفظ تلقائياً في «صندوق الأخطاء الدائم» لتعيد التدرب عليه، ويظهر لك «تقرير الأداء» و«منحنى تطور الدرجات» عبر محاولاتك، مع زر «بطاقة النتيجة» لحفظ درجتك كصورة أنيقة.'
+          }
+        ],
+        tip: 'تستطيع بناء اختبارك الخاص أو لصق أسئلة دفعة واحدة من «+ إنشاء اختبار جديد» وحفظه على جهازك أو تصديره بصيغة JSON لرفعه للدفعة.'
+      },
+      {
+        tab: '5. التركيز والأدوات',
+        title: 'مؤقت التركيز، المقارنة، وحاسبة المعدل',
+        sub: 'أدوات الاستوديو لتنظيم يومك الدراسي ومراجعة ليلة الامتحان',
+        icon: '<svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>',
+        items: [
+          {
+            t: 'بومودورو الدائري، العدّاد المفتوح، وأصوات التركيز',
+            d: 'افتح المؤقت من الأعلى واسحب النقطة على الحلقة لتحديد مدة الجلسة والاستراحة، أو بدّل لتبويب «عدّاد مفتوح» واحفظ دقائقك في إنجاز اليوم. كما يتضمن «أصوات تركيز محيطة بدون نت» (ضوضاء بنية / بيضاء / مطر خفيف).'
+          },
+          {
+            t: 'إنجاز اليوم وملخص الأسبوع',
+            d: 'يعرض الشريط في الرئيسية دقائق تركيزك وعدد الأسئلة التي حللتها اليوم؛ اضغط عليه لفتح «ملخص إنجازك الأسبوعي» برسم بياني لآخر 7 أيام.'
+          },
+          {
+            t: 'المقارنة السريعة، الجداول، المعدل، وقفل اللمس',
+            d: 'افتح سلايدين أو سلايد مع ريكورد معاً بزر «مقارنة سريعة»، أنشئ جداول مقارنة في «مجمّعة وجداول»، واطبع «ملخص ليلة الامتحان». ومن القائمة الجانبية افتح «حاسبة المعدل» و«دفتر المسودات»، واستخدم أيقونة الدرع بالأعلى لقفل اللمس العرضي.'
+          }
+        ],
+        tip: 'ميّز المحاضرات الأهم بعلامة النجمة ★ من قائمة ••• وأضف ملاحظاتك لتتجمع تلقائياً داخل «ملخص ليلة الامتحان».'
+      },
+      {
+        tab: '6. الأوفلاين والتخصيص',
+        title: 'الأوفلاين، المزامنة، راحة العين، والاختصارات',
+        sub: 'ادرس بدون إنترنت وانقل تقدمك بين الآيباد والهاتف بثوانٍ',
+        icon: '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+        items: [
+          {
+            t: 'الحفظ أوفلاين وإدارة المساحة',
+            d: 'احفظ أي ملف أو اختبار للعمل بدون إنترنت من قائمة •••، أو احفظ القسم الحالي كاملاً دفعة واحدة بزر «حفظ أوفلاين» أعلى المادة. وللتحكم بالمساحة افتح القائمة الجانبية ← «نسخ» ← «مدير مساحة الأوفلاين».'
+          },
+          {
+            t: 'مزامنة التقدم ومشاركة الروابط المباشرة',
+            d: 'انقل إنجازاتك وملاحظاتك وصفحات القراءة بين الآيباد والهاتف عبر «رمز المزامنة السريع (Sync Code)» أو ملف .json من القائمة الجانبية ← «نسخ». ولمشاركة محاضرة أو اختبار محدد مع زميلك اضغط ••• ← «نسخ رابط مباشر».'
+          },
+          {
+            t: 'راحة العين، التحكم باليد اليسرى، والاختصارات',
+            d: 'بدّل بين 4 مظاهر (نهاري / ورقي / هادئ / ليلي)، وفعّل من القائمة الجانبية «مُرشّح ليلي دافئ»، وتكبير الخط (A+ / A−)، وتبديل اتجاه الأزرار (يمين / يسار). وعلى الكيبورد: Space للصوت/البطاقة، الأسهم لتقليب الصفحات والقفز، R لتدوير الـ PDF، وأرقام 1–5 للإجابات.'
+          }
+        ],
+        tip: 'لضمان ظهور أحدث الملفات المرفوعة للدفعة، اضغط زر «متصل • …» في الأعلى لتحديث القائمة فوراً.'
+      }
+    ];
+
+    function openGuideModal(pageIdx = 0) {
+      currentGuidePageIdx = Math.max(0, Math.min(LUMINA_GUIDE_PAGES.length - 1, parseInt(pageIdx, 10) || 0));
+      renderGuideModalPage();
+      openModal('luminaGuideModal');
+      if (!guideSwipeBound) {
+        guideSwipeBound = true;
+        const bodyEl = document.getElementById('guidePageBody');
+        if (bodyEl) {
+          let sx = 0, sy = 0;
+          bodyEl.addEventListener('touchstart', (e) => {
+            if (!e.touches || !e.touches.length) return;
+            sx = e.touches[0].clientX;
+            sy = e.touches[0].clientY;
+          }, { passive: true });
+          bodyEl.addEventListener('touchend', (e) => {
+            if (!e.changedTouches || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - sx;
+            const dy = e.changedTouches[0].clientY - sy;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              // In RTL: swipe right -> next page, swipe left -> previous page
+              if (dx > 0) stepGuidePage(1);
+              else stepGuidePage(-1);
+            }
+          }, { passive: true });
+        }
+      }
+    }
+
+    function stepGuidePage(delta) {
+      const next = currentGuidePageIdx + delta;
+      if (next < 0) return;
+      if (next >= LUMINA_GUIDE_PAGES.length) {
+        closeModal('luminaGuideModal');
+        return;
+      }
+      currentGuidePageIdx = next;
+      renderGuideModalPage();
+    }
+
+    function jumpGuidePage(idx) {
+      currentGuidePageIdx = Math.max(0, Math.min(LUMINA_GUIDE_PAGES.length - 1, idx));
+      renderGuideModalPage();
+    }
+
+    function renderGuideModalPage() {
+      const total = LUMINA_GUIDE_PAGES.length;
+      const page = LUMINA_GUIDE_PAGES[currentGuidePageIdx];
+      if (!page) return;
+
+      const counterEl = document.getElementById('guidePageCounter');
+      const tabsEl = document.getElementById('guideTabsStrip');
+      const bodyEl = document.getElementById('guidePageBody');
+      const dotsEl = document.getElementById('guideDots');
+      const prevBtn = document.getElementById('guidePrevBtn');
+      const nextBtn = document.getElementById('guideNextBtn');
+
+      if (counterEl) counterEl.textContent = `صفحة ${currentGuidePageIdx + 1} من ${total} • اسحب أو اضغط للتنقل`;
+
+      if (tabsEl) {
+        tabsEl.innerHTML = LUMINA_GUIDE_PAGES.map((p, i) => `
+          <button type="button" class="guide-tab-pill ${i === currentGuidePageIdx ? 'active' : ''}" onclick="jumpGuidePage(${i})">${escapeHtml(p.tab)}</button>
+        `).join('');
+        const activeTab = tabsEl.querySelector('.guide-tab-pill.active');
+        if (activeTab && activeTab.scrollIntoView) {
+          activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          <div class="guide-hero-strip">
+            <div class="guide-hero-ic">${page.icon}</div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:14px;font-weight:800;line-height:1.3;">${escapeHtml(page.title)}</div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${escapeHtml(page.sub)}</div>
+            </div>
+          </div>
+          ${page.items.map(it => `
+            <div class="guide-item-card">
+              <div class="guide-item-title"><span class="guide-item-dot"></span><span>${escapeHtml(it.t)}</span></div>
+              <div class="guide-item-desc">${escapeHtml(it.d)}</div>
+            </div>
+          `).join('')}
+          ${page.tip ? `<div class="guide-tip-box"><strong>تلميح سريع:</strong> ${escapeHtml(page.tip)}</div>` : ''}
+        `;
+        bodyEl.scrollTop = 0;
+      }
+
+      if (dotsEl) {
+        dotsEl.innerHTML = LUMINA_GUIDE_PAGES.map((_, i) => `
+          <button type="button" class="guide-dot ${i === currentGuidePageIdx ? 'active' : ''}" onclick="jumpGuidePage(${i})" aria-label="صفحة ${i + 1}"></button>
+        `).join('');
+      }
+
+      if (prevBtn) prevBtn.disabled = currentGuidePageIdx === 0;
+      if (nextBtn) {
+        nextBtn.textContent = currentGuidePageIdx === total - 1 ? 'فهمت ✓' : 'التالي ←';
+      }
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
