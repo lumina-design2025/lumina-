@@ -4256,54 +4256,98 @@
       .hero-support-btn .support-btn-lbl { display: inline; }
     }
 
-    /* Embedded Google Form Modal */
+    /* Support & Suggestions Direct-Link Modal */
     .support-modal-box {
-      width: 96vw;
-      max-width: 700px;
-      height: 88vh;
-      height: 88dvh;
-      max-height: 88vh;
-      max-height: 88dvh;
-      padding: 14px 14px 12px;
+      max-width: 470px;
+      padding: 18px 18px 16px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      overflow: hidden;
+      gap: 13px;
     }
-    .support-frame-stage {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      border-radius: 12px;
+    .support-hero-card {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.10), var(--primary-soft));
       border: 1px solid var(--border);
-      background: #ffffff;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .support-form-iframe {
-      width: 100%;
-      height: 100%;
-      flex: 1;
-      border: none;
-      display: block;
-      background: #ffffff;
-    }
-    .support-frame-loader {
-      position: absolute;
-      inset: 0;
-      background: var(--surface-solid);
+      border-radius: 14px;
+      padding: 15px 14px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 7px;
+    }
+    .support-hero-ic {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--oral);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 8px;
-      z-index: 2;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-align: center;
-      padding: 18px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+    }
+    [data-theme="dark"] .support-hero-ic {
+      background: #38bdf8;
+      color: #06080c;
+    }
+    [data-theme="calm"] .support-hero-ic {
+      background: var(--primary);
+      box-shadow: none;
+    }
+    .support-link-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .support-link-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .support-link-input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      direction: ltr;
+      text-align: left;
+      outline: none;
+    }
+    .support-go-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      background: var(--oral);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.26);
+      transition: transform 0.14s ease, opacity 0.15s ease;
+    }
+    .support-go-btn:hover { opacity: 0.94; }
+    .support-go-btn:active { transform: scale(0.985); }
+    [data-theme="dark"] .support-go-btn {
+      background: #38bdf8;
+      color: #06080c;
+    }
+    [data-theme="calm"] .support-go-btn {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: none;
     }
 
     /* Prominent Mandatory One-Time What's New Announcement Modal */
@@ -6004,26 +6048,36 @@ Explanation: Reason here"></textarea>
   </div>
 
 
-  <!-- Embedded Support & Suggestions Google Form Modal -->
+  <!-- Support & Suggestions Direct-Link Modal -->
   <div id="supportFormModal" class="modal-backdrop">
     <div class="modal support-modal-box">
-      <div class="modal-header" style="margin-bottom:0;flex-shrink:0;">
-        <div style="min-width:0;flex:1;">
-          <h3 style="font-size:15.5px;line-height:1.25;">الدعم والمقترحات</h3>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">واجهت مشكلة، خطأ في سؤال، أو لديك فكرة تطوّر Lumina؟ شاركنا هنا</div>
+      <div class="modal-header" style="margin-bottom:0;">
+        <h3 style="font-size:16px;line-height:1.25;">الدعم والمقترحات</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('supportFormModal')" style="width:32px;height:32px;" aria-label="إغلاق نافذة الدعم">✕</button>
+      </div>
+
+      <div class="support-hero-card">
+        <div class="support-hero-ic" aria-hidden="true">
+          <svg class="svg-ic lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
         </div>
-        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLScggnEStojsPyqlWOxe3oNlAzFzp3nKLxLGyhwk_cyPxci5mg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:11px;">صفحة مستقلة</a>
-          <button type="button" class="icon-btn" onclick="closeModal('supportFormModal')" style="width:32px;height:32px;" aria-label="إغلاق نافذة الدعم">✕</button>
+        <div style="font-size:15px;font-weight:800;color:var(--text);">نرحّب بملاحظاتك ومقترحاتك</div>
+        <p style="font-size:12.5px;color:var(--text-muted);line-height:1.65;">
+          واجهت مشكلة تقنية، لاحظت خطأ في سؤال، أو لديك فكرة تطوّر Lumina؟ انتقل إلى رابط النموذج الرسمي أدناه لإرسال ملاحظتك مع إمكانية إرفاق صورة للمشكلة.
+        </p>
+      </div>
+
+      <div class="support-link-box">
+        <label for="supportFormUrlInput" style="font-size:11px;font-weight:800;color:var(--text-muted);">رابط نموذج الدعم والمقترحات:</label>
+        <div class="support-link-row">
+          <input type="text" id="supportFormUrlInput" class="support-link-input" readonly value="https://docs.google.com/forms/d/e/1FAIpQLScggnEStojsPyqlWOxe3oNlAzFzp3nKLxLGyhwk_cyPxci5mg/viewform?usp=publish-editor" />
+          <button type="button" class="btn btn-outline btn-sm" onclick="copySupportFormLink()">نسخ</button>
         </div>
       </div>
-      <div class="support-frame-stage">
-        <div id="supportFormLoader" class="support-frame-loader">
-          <span>جاري تحميل نموذج الدعم والمقترحات...</span>
-          <span style="font-size:11px;opacity:0.8;">إذا لم يظهر النموذج أو أردت إرفاق صورة على الآيفون، اضغط «صفحة مستقلة» بالأعلى</span>
-        </div>
-        <iframe id="supportFormIframe" class="support-form-iframe" title="نموذج الدعم والمقترحات لـ Lumina" loading="lazy"></iframe>
-      </div>
+
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScggnEStojsPyqlWOxe3oNlAzFzp3nKLxLGyhwk_cyPxci5mg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="support-go-btn" onclick="closeModal('supportFormModal')">
+        <span>الانتقال إلى النموذج الآن</span>
+        <svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
     </div>
   </div>
 
@@ -6053,7 +6107,7 @@ Explanation: Reason here"></textarea>
           </div>
           <div style="min-width:0;flex:1;">
             <div class="wn-feature-title">الدعم والمقترحات (بجانب علامة ؟)</div>
-            <div class="wn-feature-desc">مساحة مباشرة ومرتّبة داخل الموقع نفسه لإرسال أي ملاحظة، مشكلة تقنية، أو اقتراح لتطوير Lumina خلال ثوانٍ.</div>
+            <div class="wn-feature-desc">قناة مباشرة ومرتّبة تنقلك لنموذج الدعم لإرسال أي ملاحظة، مشكلة تقنية، أو اقتراح لتطوير Lumina خلال ثوانٍ.</div>
           </div>
         </div>
       </div>
@@ -16303,24 +16357,23 @@ Explanation: Reason here"></textarea>
     }
 
 
-    // 17. Embedded Support & Suggestions Google Form Modal + Mandatory One-Time What's New Announcement
-    const SUPPORT_FORM_EMBED_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScggnEStojsPyqlWOxe3oNlAzFzp3nKLxLGyhwk_cyPxci5mg/viewform?embedded=true';
+    // 17. Support & Suggestions Direct-Link Modal + Mandatory One-Time What's New Announcement
+    const SUPPORT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScggnEStojsPyqlWOxe3oNlAzFzp3nKLxLGyhwk_cyPxci5mg/viewform?usp=publish-editor';
     const WHATS_NEW_STORAGE_KEY = 'lumina_whats_new_v10_ack';
-    let supportIframeLoaded = false;
 
     function openSupportModal() {
-      const iframe = document.getElementById('supportFormIframe');
-      const loader = document.getElementById('supportFormLoader');
+      const inp = document.getElementById('supportFormUrlInput');
+      if (inp) inp.value = SUPPORT_FORM_URL;
       openModal('supportFormModal');
-      if (iframe && !supportIframeLoaded) {
-        if (loader) loader.classList.remove('hidden');
-        iframe.onload = () => {
-          if (loader) loader.classList.add('hidden');
-        };
-        iframe.src = SUPPORT_FORM_EMBED_URL;
-        supportIframeLoaded = true;
-        // Fallback hide loader in case mobile Safari suppresses cross-origin onload
-        setTimeout(() => { if (loader) loader.classList.add('hidden'); }, 4500);
+    }
+
+    function copySupportFormLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SUPPORT_FORM_URL)
+          .then(() => showToast('تم نسخ رابط نموذج الدعم والمقترحات'))
+          .catch(() => fallbackCopy(SUPPORT_FORM_URL, 'تم نسخ رابط نموذج الدعم والمقترحات'));
+      } else {
+        fallbackCopy(SUPPORT_FORM_URL, 'تم نسخ رابط نموذج الدعم والمقترحات');
       }
     }
 
