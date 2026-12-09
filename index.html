@@ -4209,6 +4209,275 @@
       background: var(--primary);
     }
 
+
+    /* Hero Support & Suggestions Button (next to Guide ?) */
+    .hero-support-btn {
+      background: rgba(2, 132, 199, 0.11);
+      color: var(--oral);
+      border: 1px solid rgba(2, 132, 199, 0.30);
+      height: 27px;
+      min-width: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: var(--rim);
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .hero-support-btn:hover {
+      background: var(--oral);
+      border-color: var(--oral);
+      color: #fff;
+    }
+    [data-theme="dark"] .hero-support-btn {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.13);
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+    [data-theme="dark"] .hero-support-btn:hover {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #06080c;
+    }
+    [data-theme="calm"] .hero-support-btn {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--border-strong);
+    }
+    .hero-support-btn:active { transform: scale(0.94); }
+    .hero-support-btn .support-btn-lbl { display: none; }
+    @media (min-width: 480px) {
+      .hero-support-btn .support-btn-lbl { display: inline; }
+    }
+
+    /* Embedded Google Form Modal */
+    .support-modal-box {
+      width: 96vw;
+      max-width: 700px;
+      height: 88vh;
+      height: 88dvh;
+      max-height: 88vh;
+      max-height: 88dvh;
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow: hidden;
+    }
+    .support-frame-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .support-form-iframe {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      border: none;
+      display: block;
+      background: #ffffff;
+    }
+    .support-frame-loader {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-solid);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      z-index: 2;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 18px;
+    }
+
+    /* Prominent Mandatory One-Time What's New Announcement Modal */
+    #whatsNewModal {
+      z-index: 95;
+      background: rgba(6, 8, 12, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 14px;
+    }
+    .wn-modal-box {
+      width: min(94vw, 560px);
+      max-width: 560px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      padding: 22px 20px 18px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border-strong);
+      position: relative;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48), var(--rim);
+      animation: wnPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes wnPopIn {
+      from { opacity: 0; transform: scale(0.93) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .wn-hero-banner {
+      background: linear-gradient(135deg, var(--primary-soft), rgba(2, 132, 199, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 15px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .wn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    [data-theme="dark"] .wn-badge { color: #06080c; }
+    .wn-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .wn-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 440px;
+    }
+    .wn-features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wn-feature-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+    .wn-feature-ic {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--rim);
+    }
+    .wn-feature-ic.is-guide {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(15, 118, 110, 0.30);
+    }
+    .wn-feature-ic.is-support {
+      background: rgba(2, 132, 199, 0.12);
+      color: var(--oral);
+      border: 1px solid rgba(2, 132, 199, 0.30);
+    }
+    [data-theme="dark"] .wn-feature-ic.is-support { color: #38bdf8; }
+    .wn-feature-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .wn-feature-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .wn-check-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+    }
+    .wn-check-box.is-checked {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .wn-check-box.is-nudge {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+      animation: wnShake 0.32s ease;
+    }
+    @keyframes wnShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .wn-check-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .wn-check-text {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .wn-confirm-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.28);
+      transition: opacity 0.18s ease, transform 0.14s ease, filter 0.18s ease;
+    }
+    [data-theme="dark"] .wn-confirm-btn { color: #06080c; }
+    .wn-confirm-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+      filter: grayscale(0.4);
+    }
+    .wn-confirm-btn:not(:disabled):active { transform: scale(0.985); }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -4471,6 +4740,10 @@
             <button type="button" class="hero-guide-btn" onclick="openGuideModal(0)" title="دليل استخدام Lumina" aria-label="دليل استخدام الموقع">
               <svg class="svg-ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               <span class="guide-btn-lbl">دليل</span>
+            </button>
+            <button type="button" class="hero-support-btn" onclick="openSupportModal()" title="الدعم والمقترحات" aria-label="الدعم والمقترحات">
+              <svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
+              <span class="support-btn-lbl">الدعم</span>
             </button>
           </div>
         </div>
@@ -5727,6 +6000,70 @@ Explanation: Reason here"></textarea>
         <div class="guide-dots" id="guideDots"></div>
         <button type="button" class="btn btn-primary btn-sm" id="guideNextBtn" onclick="stepGuidePage(1)">التالي ←</button>
       </div>
+    </div>
+  </div>
+
+
+  <!-- Embedded Support & Suggestions Google Form Modal -->
+  <div id="supportFormModal" class="modal-backdrop">
+    <div class="modal support-modal-box">
+      <div class="modal-header" style="margin-bottom:0;flex-shrink:0;">
+        <div style="min-width:0;flex:1;">
+          <h3 style="font-size:15.5px;line-height:1.25;">الدعم والمقترحات</h3>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">واجهت مشكلة، خطأ في سؤال، أو لديك فكرة تطوّر Lumina؟ شاركنا هنا</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScggnEStojsPyqlWOxe3oNlAzFzp3nKLxLGyhwk_cyPxci5mg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:11px;">صفحة مستقلة</a>
+          <button type="button" class="icon-btn" onclick="closeModal('supportFormModal')" style="width:32px;height:32px;" aria-label="إغلاق نافذة الدعم">✕</button>
+        </div>
+      </div>
+      <div class="support-frame-stage">
+        <div id="supportFormLoader" class="support-frame-loader">
+          <span>جاري تحميل نموذج الدعم والمقترحات...</span>
+          <span style="font-size:11px;opacity:0.8;">إذا لم يظهر النموذج أو أردت إرفاق صورة على الآيفون، اضغط «صفحة مستقلة» بالأعلى</span>
+        </div>
+        <iframe id="supportFormIframe" class="support-form-iframe" title="نموذج الدعم والمقترحات لـ Lumina" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Large Mandatory One-Time Announcement Modal (What's New) -->
+  <div id="whatsNewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="whatsNewTitle">
+    <div class="modal wn-modal-box">
+      <div class="wn-hero-banner">
+        <span class="wn-badge">جديد في Lumina</span>
+        <h2 id="whatsNewTitle" class="wn-title">إضافتان جديدتان لتجربة أسهل</h2>
+        <p class="wn-subtitle">أضفنا لك أيقونتين جديدتين في الزاوية العلوية للبطاقة الرئيسية بجانب زر «نسخ الرابط»:</p>
+      </div>
+
+      <div class="wn-features-list">
+        <div class="wn-feature-card">
+          <div class="wn-feature-ic is-guide" aria-hidden="true">
+            <svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div style="min-width:0;flex:1;">
+            <div class="wn-feature-title">دليل استخدام الموقع (علامة ؟)</div>
+            <div class="wn-feature-desc">ملخّص تفاعلي مرتّب يشرح لك كل ميزات Lumina بخطوات سريعة: قارئ الـ PDF، مشغّل الريكوردات، الاختبارات والبطاقات، والعمل أوفلاين.</div>
+          </div>
+        </div>
+
+        <div class="wn-feature-card">
+          <div class="wn-feature-ic is-support" aria-hidden="true">
+            <svg class="svg-ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
+          </div>
+          <div style="min-width:0;flex:1;">
+            <div class="wn-feature-title">الدعم والمقترحات (بجانب علامة ؟)</div>
+            <div class="wn-feature-desc">مساحة مباشرة ومرتّبة داخل الموقع نفسه لإرسال أي ملاحظة، مشكلة تقنية، أو اقتراح لتطوير Lumina خلال ثوانٍ.</div>
+          </div>
+        </div>
+      </div>
+
+      <label class="wn-check-box" id="whatsNewCheckWrap" for="whatsNewAgreeChk">
+        <input type="checkbox" id="whatsNewAgreeChk" onchange="onWhatsNewCheckToggle()" />
+        <span class="wn-check-text">قرأت الإعلان وتعرّفت على الميزتين الجديدتين</span>
+      </label>
+
+      <button type="button" id="whatsNewConfirmBtn" class="wn-confirm-btn" disabled onclick="confirmWhatsNewAnnouncement()">حسناً، فهمت ✓</button>
     </div>
   </div>
 
@@ -14691,6 +15028,7 @@ Explanation: Reason here"></textarea>
       document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
         backdrop.addEventListener('click', (e) => {
           if (e.target !== backdrop) return;
+          if (backdrop.id === 'whatsNewModal') { nudgeWhatsNewCheckbox(); return; }
           if (backdrop.id === 'previewModal') closePreview();
           else if (backdrop.id === 'quizSetupModal') cancelQuizSetup();
           else if (backdrop.id === 'metaModal') cancelPendingItem();
@@ -14707,6 +15045,7 @@ Explanation: Reason here"></textarea>
         const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
         if (openModals.length) {
           const top = openModals[openModals.length - 1];
+          if (top.id === 'whatsNewModal') { nudgeWhatsNewCheckbox(); return; }
           if (top.id === 'previewModal') closePreview();
           else if (top.id === 'quizSetupModal') cancelQuizSetup();
           else if (top.id === 'metaModal') cancelPendingItem();
@@ -15963,6 +16302,70 @@ Explanation: Reason here"></textarea>
       }
     }
 
+
+    // 17. Embedded Support & Suggestions Google Form Modal + Mandatory One-Time What's New Announcement
+    const SUPPORT_FORM_EMBED_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScggnEStojsPyqlWOxe3oNlAzFzp3nKLxLGyhwk_cyPxci5mg/viewform?embedded=true';
+    const WHATS_NEW_STORAGE_KEY = 'lumina_whats_new_v10_ack';
+    let supportIframeLoaded = false;
+
+    function openSupportModal() {
+      const iframe = document.getElementById('supportFormIframe');
+      const loader = document.getElementById('supportFormLoader');
+      openModal('supportFormModal');
+      if (iframe && !supportIframeLoaded) {
+        if (loader) loader.classList.remove('hidden');
+        iframe.onload = () => {
+          if (loader) loader.classList.add('hidden');
+        };
+        iframe.src = SUPPORT_FORM_EMBED_URL;
+        supportIframeLoaded = true;
+        // Fallback hide loader in case mobile Safari suppresses cross-origin onload
+        setTimeout(() => { if (loader) loader.classList.add('hidden'); }, 4500);
+      }
+    }
+
+    function maybeShowWhatsNewModal() {
+      if (safeStorageGet(WHATS_NEW_STORAGE_KEY, '') === '1') return;
+      const chk = document.getElementById('whatsNewAgreeChk');
+      const btn = document.getElementById('whatsNewConfirmBtn');
+      const wrap = document.getElementById('whatsNewCheckWrap');
+      if (chk) chk.checked = false;
+      if (btn) btn.disabled = true;
+      if (wrap) wrap.classList.remove('is-checked', 'is-nudge');
+      openModal('whatsNewModal');
+    }
+
+    function onWhatsNewCheckToggle() {
+      const chk = document.getElementById('whatsNewAgreeChk');
+      const btn = document.getElementById('whatsNewConfirmBtn');
+      const wrap = document.getElementById('whatsNewCheckWrap');
+      const checked = !!(chk && chk.checked);
+      if (btn) btn.disabled = !checked;
+      if (wrap) {
+        wrap.classList.toggle('is-checked', checked);
+        wrap.classList.remove('is-nudge');
+      }
+    }
+
+    function nudgeWhatsNewCheckbox() {
+      const wrap = document.getElementById('whatsNewCheckWrap');
+      if (!wrap) return;
+      wrap.classList.remove('is-nudge');
+      void wrap.offsetWidth;
+      wrap.classList.add('is-nudge');
+      showToast('ضع إشارة ✓ على المربع ثم اضغط «حسناً، فهمت» للمتابعة');
+    }
+
+    function confirmWhatsNewAnnouncement() {
+      const chk = document.getElementById('whatsNewAgreeChk');
+      if (!chk || !chk.checked) {
+        nudgeWhatsNewCheckbox();
+        return;
+      }
+      safeStorageSet(WHATS_NEW_STORAGE_KEY, '1');
+      closeModal('whatsNewModal');
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
       setupPWA();
       initModalUX();
@@ -15996,6 +16399,9 @@ Explanation: Reason here"></textarea>
           startQuiz(qId, true);
         }
       }
+
+      // Show prominent one-time update announcement on first load after update
+      maybeShowWhatsNewModal();
 
       // Silently pre-warm PDF.js engine in background so first PDF opens instantaneously
       setTimeout(() => { ensurePdfJsLoaded().catch(() => {}); }, 1000);
