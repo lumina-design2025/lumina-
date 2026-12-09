@@ -1261,9 +1261,6 @@
     }
 
     .tag-pill { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 1px 7px; border-radius: 6px; font-weight: 700; font-size: 10.5px; }
-    .cloud-pill { background: var(--success-soft); color: var(--success); padding: 1px 7px; border-radius: 6px; font-weight: 700; font-size: 10.5px; }
-    .offline-pill { background: var(--warning-soft); color: var(--warning); padding: 1px 7px; border-radius: 6px; font-weight: 700; font-size: 10.5px; }
-    .review-due-pill { background: var(--purple-soft); color: var(--purple); padding: 1px 7px; border-radius: 6px; font-weight: 700; font-size: 10.5px; }
     .delta-pill { background: var(--success-soft); color: var(--success); padding: 1px 7px; border-radius: 6px; font-weight: 800; font-size: 10.5px; direction: ltr; font-variant-numeric: tabular-nums; }
 
     /* Per-Lecture Studio Notebook (Text + Freehand Canvas) */
@@ -1457,17 +1454,7 @@
 
     .speed-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     [data-theme="dark"] .speed-btn.active { color: #06080c; }
-    .speed-btn.boost-on { background: var(--purple); border-color: var(--purple); color: #fff; }
     .speed-btn.loop-on { background: var(--warning); border-color: var(--warning); color: #fff; }
-
-    .audio-extra-bar {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      padding-top: 5px;
-      border-top: 1px dashed var(--border);
-    }
 
     .bookmarks-strip { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
 
@@ -2175,12 +2162,6 @@
       font-size: 11.5px;
       color: var(--text-muted);
       font-weight: 700;
-    }
-    .mega-custom-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
     }
     .mega-custom-input {
       width: 78px;
@@ -4928,7 +4909,7 @@ Explanation: Reason here"></textarea>
     let isRecentSyncInFlight = false;
     let pendingItem = null;
     let linkTargetTab = 'files';
-    let activeObjectUrls = [];
+    const activeDownloadIds = new Set();
     let previewObjectUrls = [];
     let currentAudioObj = null;
     let currentPlayingId = null;
@@ -8294,11 +8275,6 @@ Explanation: Reason here"></textarea>
       }).join('');
     }
 
-    function cleanupObjectUrls() {
-      activeObjectUrls.forEach(u => URL.revokeObjectURL(u));
-      activeObjectUrls = [];
-    }
-
     function renderSkeletonList() {
       return [1, 2, 3].map(() => `
         <div class="skeleton-card">
@@ -8309,7 +8285,6 @@ Explanation: Reason here"></textarea>
     }
 
     function renderSubjectLists() {
-      cleanupObjectUrls();
       Object.keys(lectureCanvasControllers).forEach(k => { lectureCanvasControllers[k].bound = false; });
 
       if (isInitialSyncing && !allItems.length) {
@@ -9160,7 +9135,10 @@ Explanation: Reason here"></textarea>
               <div class="primary-action-bar">
                 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
                   <button class="btn btn-primary btn-sm" onclick="previewItem('${item.id}')">▶ تشغيل الفيديو</button>
-                  ${item.isLink ? `<a class="btn btn-outline btn-sm" href="${escapeAttr(sanitizeHttpUrl(item.url) || '#')}" target="_blank" rel="noopener noreferrer">فتح خارجي</a>` : ''}
+                  ${item.isLink
+                    ? `<a class="btn btn-outline btn-sm" href="${escapeAttr(sanitizeHttpUrl(item.url) || '#')}" target="_blank" rel="noopener noreferrer">فتح خارجي</a>`
+                    : `<button class="btn btn-outline btn-sm" onclick="downloadItem('${item.id}')"><svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>تحميل</span></button>`
+                  }
                   <button class="btn ${hasAnyNote ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleNoteEditor('${item.id}')">دفتر ملاحظات${hasAnyNote ? ' ✓' : ''}</button>
                   ${renderCrossLinkButtonsHtml(item)}
                 </div>
@@ -9170,7 +9148,6 @@ Explanation: Reason here"></textarea>
                 <button class="btn ${isHY ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleItemHighYield('${item.id}', event)">${isHY ? '★ مهم جداً' : '☆ تمييز كمهم'}</button>
                 ${offlineBtnHtml}
                 <button class="btn btn-outline btn-sm" onclick="toggleNoteEditor('${item.id}')">ملاحظة</button>
-                ${!item.isLink ? `<button class="btn btn-outline btn-sm" onclick="downloadItem('${item.id}')">تحميل</button>` : ''}
                 ${!item.isGitHub ? `<button class="btn btn-danger btn-sm" onclick="deleteItem('${item.id}')">حذف</button>` : ''}
               </div>
               ${noteSectionHtml}
@@ -9203,6 +9180,7 @@ Explanation: Reason here"></textarea>
                   <button class="speed-btn" onclick="skipAudio('${item.id}', -10)">-10s</button>
                   <button class="speed-btn" onclick="skipAudio('${item.id}', 10)">+10s</button>
                   <button class="speed-btn ${hasAnyNote ? 'loop-on' : ''}" onclick="toggleNoteEditor('${item.id}')">ملاحظات</button>
+                  <button class="speed-btn" onclick="downloadItem('${item.id}')" title="تحميل الريكورد" aria-label="تحميل الريكورد"><svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
                 </div>
                 <div class="speed-btns" id="speeds-${item.id}">
                   ${PLAYBACK_SPEEDS.map(sp => `<button class="speed-btn ${sp === 1 ? 'active' : ''}" onclick="setAudioSpeed('${item.id}', ${sp}, this)">${sp}x</button>`).join('')}
@@ -9293,8 +9271,8 @@ Explanation: Reason here"></textarea>
                 ${item.isLink
                   ? `<a class="btn btn-primary btn-sm" href="${escapeAttr(sanitizeHttpUrl(item.url) || '#')}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>`
                   : (canPreview
-                      ? `<button class="btn btn-primary btn-sm" onclick="previewItem('${item.id}')">معاينة</button>`
-                      : `<button class="btn btn-primary btn-sm" onclick="downloadItem('${item.id}')">تحميل الملف</button>`)
+                      ? `<button class="btn btn-primary btn-sm" onclick="previewItem('${item.id}')">معاينة</button><button class="btn btn-outline btn-sm" onclick="downloadItem('${item.id}')"><svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>تحميل</span></button>`
+                      : `<button class="btn btn-primary btn-sm" onclick="downloadItem('${item.id}')"><svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>تحميل الملف</span></button>`)
                 }
                 <button class="btn ${hasAnyNote ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleNoteEditor('${item.id}')">دفتر ملاحظات${hasAnyNote ? ' ✓' : ''}</button>
                 ${renderCrossLinkButtonsHtml(item)}
@@ -9305,7 +9283,6 @@ Explanation: Reason here"></textarea>
               <button class="btn ${isHY ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleItemHighYield('${item.id}', event)">${isHY ? '★ مهم جداً' : '☆ تمييز كمهم'}</button>
               ${offlineBtnHtml}
               <button class="btn btn-outline btn-sm" onclick="toggleNoteEditor('${item.id}')">ملاحظة</button>
-              ${!item.isLink ? `<button class="btn btn-outline btn-sm" onclick="downloadItem('${item.id}')">تحميل</button>` : ''}
               ${!item.isGitHub ? `<button class="btn btn-danger btn-sm" onclick="deleteItem('${item.id}')">حذف</button>` : ''}
             </div>
             ${noteSectionHtml}
@@ -13053,6 +13030,7 @@ Explanation: Reason here"></textarea>
       closeModal('previewModal');
       if (currentSubject && (currentTab === 'files' || currentTab === 'recordings')) renderSubjectLists();
       else if (!currentSubject) renderDashboard();
+      refreshSearchIfActive();
     }
 
     // Refit PDF cleanly on screen orientation change / resize
@@ -13068,10 +13046,21 @@ Explanation: Reason here"></textarea>
     async function downloadItem(id) {
       const item = allItems.find(i => i.id === id);
       if (!item) return;
+      if (activeDownloadIds.has(id)) {
+        showToast('جاري تحميل هذا الملف بالفعل...');
+        return;
+      }
+      activeDownloadIds.add(id);
 
       try {
+        let lastToastPct = -1;
         showToast('جاري تجهيز التحميل...');
-        const bytes = await loadItemBytesFast(item);
+        const bytes = await loadItemBytesFast(item, (pct) => {
+          if (pct >= 15 && pct < 100 && pct - lastToastPct >= 25) {
+            lastToastPct = pct;
+            showToast(`جاري التحميل... ${pct}%`);
+          }
+        });
         const blob = new Blob([bytes], { type: item.mimeType || 'application/octet-stream' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -13080,10 +13069,18 @@ Explanation: Reason here"></textarea>
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('تم بدء تنزيل الملف ✓');
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 10000);
       } catch (e) {
         const pubUrl = getBestPublicUrl(item);
-        if (pubUrl) window.open(pubUrl, '_blank', 'noopener,noreferrer');
+        if (pubUrl) {
+          window.open(pubUrl, '_blank', 'noopener,noreferrer');
+          showToast('تم فتح رابط التحميل المباشر');
+        } else {
+          showToast('تعذر تحميل الملف حالياً، تحقق من الاتصال');
+        }
+      } finally {
+        activeDownloadIds.delete(id);
       }
     }
 
@@ -13095,6 +13092,7 @@ Explanation: Reason here"></textarea>
       if (currentPlayingId === id) stopAnyAudio();
       await dbDeleteItem(id);
       await dbDeleteOfflineItem(id);
+      ramFileCache.delete(id);
       delete offlineSavedIds[id];
       if (completedMap[id]) { delete completedMap[id]; saveCompletedState(); }
       if (highYieldMap[id]) { delete highYieldMap[id]; saveHighYieldState(); }
@@ -13182,7 +13180,11 @@ Explanation: Reason here"></textarea>
           if (e.target !== backdrop) return;
           if (backdrop.id === 'previewModal') closePreview();
           else if (backdrop.id === 'quizSetupModal') cancelQuizSetup();
-          else closeModal(backdrop.id);
+          else if (backdrop.id === 'metaModal') cancelPendingItem();
+          else {
+            if (backdrop.id === 'bookmarkModal') pendingBookmark = null;
+            closeModal(backdrop.id);
+          }
         });
       });
 
@@ -13193,7 +13195,11 @@ Explanation: Reason here"></textarea>
           const top = openModals[openModals.length - 1];
           if (top.id === 'previewModal') closePreview();
           else if (top.id === 'quizSetupModal') cancelQuizSetup();
-          else closeModal(top.id);
+          else if (top.id === 'metaModal') cancelPendingItem();
+          else {
+            if (top.id === 'bookmarkModal') pendingBookmark = null;
+            closeModal(top.id);
+          }
           return;
         }
         const drawer = document.getElementById('drawer');
