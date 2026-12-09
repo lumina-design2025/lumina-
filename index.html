@@ -5862,7 +5862,7 @@ Explanation: Reason here"></textarea>
 
     function exportProgressBackup() {
       const backupObj = buildBackupPayload(true);
-      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: isIOSDevice() ? 'application/octet-stream' : 'application/json' });
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -9667,7 +9667,7 @@ Explanation: Reason here"></textarea>
         return out;
       });
       const payload = { title, questions: cleanQuestions };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: isIOSDevice() ? 'application/octet-stream' : 'application/json' });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const safeName = title.replace(/[^\w\u0600-\u06FF\s-]/g, '').trim() || 'lumina-quiz';
       const a = document.createElement('a');
@@ -11914,13 +11914,37 @@ Explanation: Reason here"></textarea>
       return [...new Set(urls)];
     }
 
+    function getPagesBaseUrl() {
+      if (typeof window === 'undefined' || !window.location) return '';
+      const cleanHref = window.location.href.split('#')[0].split('?')[0];
+      if (cleanHref.endsWith('/')) return cleanHref;
+      const lastSeg = cleanHref.slice(cleanHref.lastIndexOf('/') + 1);
+      if (lastSeg.includes('.')) return cleanHref.slice(0, cleanHref.lastIndexOf('/') + 1);
+      return cleanHref + '/';
+    }
+
     function getBestPublicUrl(item) {
       const isGhPages = typeof window !== 'undefined' && window.location && window.location.hostname.endsWith('github.io');
       if (isGhPages && item.pagesUrl) {
-        try { return new URL(item.pagesUrl, window.location.href).href; } catch (e) {}
+        try { return new URL(item.pagesUrl, getPagesBaseUrl()).href; } catch (e) {}
       }
       if (item.jsdelivrUrl && (!item.size || item.size < 19 * 1024 * 1024)) return item.jsdelivrUrl;
       return item.remoteUrl || '';
+    }
+
+    function isUnexpectedHtmlPayload(url, contentType, bytes) {
+      const cleanUrl = String(url || '').split('?')[0].split('#')[0].toLowerCase();
+      if (cleanUrl.endsWith('.html') || cleanUrl.endsWith('.htm')) return false;
+      const ct = String(contentType || '').toLowerCase();
+      if (ct.includes('text/html') || ct.includes('application/xhtml')) return true;
+      if (bytes && bytes.byteLength >= 15) {
+        let head = '';
+        const lim = Math.min(64, bytes.byteLength);
+        for (let i = 0; i < lim; i++) head += String.fromCharCode(bytes[i]);
+        const trimmed = head.trimStart().toLowerCase();
+        if (trimmed.startsWith('<!doctype html') || trimmed.startsWith('<html')) return true;
+      }
+      return false;
     }
 
     async function fetchBytesWithProgress(url, onProgress, signal) {
@@ -11942,6 +11966,8 @@ Explanation: Reason here"></textarea>
         resetStall();
         const res = await fetch(url, { signal: ctrl.signal });
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        const resCt = res.headers.get('content-type') || '';
+        if (isUnexpectedHtmlPayload(url, resCt, null)) throw new Error('Unexpected HTML response');
         const total = parseInt(res.headers.get('content-length') || '0', 10);
 
         if (!res.body || !res.body.getReader) {
@@ -11949,8 +11975,10 @@ Explanation: Reason here"></textarea>
           clearTimeout(stallTimer);
           stallTimer = setTimeout(() => ctrl.abort(), Math.max(STALL_MS, 90000));
           const buf = await res.arrayBuffer();
+          const outBytes = new Uint8Array(buf);
+          if (isUnexpectedHtmlPayload(url, resCt, outBytes)) throw new Error('Unexpected HTML payload');
           if (onProgress) onProgress(100);
-          return new Uint8Array(buf);
+          return outBytes;
         }
 
         reader = res.body.getReader();
@@ -11972,6 +12000,7 @@ Explanation: Reason here"></textarea>
           merged.set(c, offset);
           offset += c.byteLength;
         }
+        if (isUnexpectedHtmlPayload(url, resCt, merged)) throw new Error('Unexpected HTML payload');
         if (onProgress) onProgress(100);
         return merged;
       } catch (err) {
@@ -12209,6 +12238,7 @@ Explanation: Reason here"></textarea>
           <div class="pdf-viewport" id="${uid}-viewport">
             <div class="pdf-pages-stack ${pdfDarkInvertActive ? 'pdf-dark-invert' : ''}" id="${uid}-stack"></div>
           </div>
+          ${(!opts.compact && isIOSDevice()) ? `<div class="video-status-note">لحفظ الـ PDF في الملفات على الآيفون: اضغط زر «حفظ في الملفات» بالأعلى (وليس زر مشاركة المتصفح).</div>` : ''}
         `;
 
         const viewportEl = document.getElementById(`${uid}-viewport`);
@@ -12967,6 +12997,8 @@ Explanation: Reason here"></textarea>
       darkBtn.classList.toggle('hidden', !(isPdfItem(item) || isOfficeItem(item)));
       if (dlBtn) {
         dlBtn.classList.toggle('hidden', !!item.isLink);
+        const dlSpan = dlBtn.querySelector('span');
+        if (dlSpan) dlSpan.textContent = isIOSDevice() ? 'حفظ في الملفات' : 'تحميل';
         dlBtn.onclick = () => downloadItem(id);
       }
 
@@ -13081,10 +13113,32 @@ Explanation: Reason here"></textarea>
       if (typeof window === 'undefined' || !window.location) return '';
       if (!window.location.hostname.endsWith('github.io')) return '';
       try {
-        const resolved = new URL(item.pagesUrl, window.location.href);
+        const resolved = new URL(item.pagesUrl, getPagesBaseUrl());
         if (resolved.origin === window.location.origin) return resolved.href;
       } catch (e) {}
       return '';
+    }
+
+    function getRealMimeForItem(item, dlName) {
+      const m = ((item && item.mimeType) || '').trim().toLowerCase();
+      if (m && m !== 'application/octet-stream') return m;
+      const guessed = guessMimeFromName(dlName || (item && item.fileName) || '');
+      return guessed || 'application/octet-stream';
+    }
+
+    function trySyncNativeFileShare(bytes, dlName, realMime, title) {
+      try {
+        if (typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+          const fileObj = new File([bytes], dlName, { type: realMime });
+          if (navigator.canShare({ files: [fileObj] })) {
+            navigator.share({ files: [fileObj], title: title || dlName }).catch(err => {
+              if (err && err.name !== 'AbortError') showToast('يمكنك أيضاً استخدام زر «فتح خارجي» ثم الحفظ في الملفات');
+            });
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
     }
 
     function getSafeDownloadFilename(item) {
@@ -13215,8 +13269,9 @@ Explanation: Reason here"></textarea>
         if (e && e.name === 'AbortError') return;
       }
 
-      // Fallback: Fresh synchronous <a download> with application/octet-stream (forces download prompt instead of inline preview)
-      const dlBlob = new Blob([p.bytes], { type: 'application/octet-stream' });
+      // Fallback: Fresh synchronous <a download> with REAL MIME type (prevents iOS .dms/.bin corruption)
+      const realMime = getRealMimeForItem({ mimeType: fileMime, fileName: p.fileName }, p.fileName);
+      const dlBlob = new Blob([p.bytes], { type: realMime });
       if (p.blobUrl) { try { URL.revokeObjectURL(p.blobUrl); } catch (e) {} }
       p.blobUrl = URL.createObjectURL(dlBlob);
       const a = document.createElement('a');
@@ -13226,7 +13281,10 @@ Explanation: Reason here"></textarea>
       a.click();
       document.body.removeChild(a);
       showToast('اضغط «تنزيل» ليُحفظ الملف في تطبيق الملفات ← التنزيلات');
-      setTimeout(() => closeIosSaveModal(), 400);
+      const keepUrl = p.blobUrl;
+      pendingIosDownload = null;
+      closeModal('iosSaveModal');
+      setTimeout(() => { try { URL.revokeObjectURL(keepUrl); } catch (e) {} }, 300000);
     }
 
     async function downloadItem(id) {
@@ -13234,9 +13292,18 @@ Explanation: Reason here"></textarea>
       if (!item) return;
 
       const dlName = getSafeDownloadFilename(item);
+      const realMime = getRealMimeForItem(item, dlName);
       const sameOriginUrl = getSameOriginDownloadUrl(item);
       const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
       const inAppIOS = isIOSInAppBrowser();
+
+      // 0. On iPhone/iPad: if verified bytes are already in RAM (e.g. opened in Preview), invoke Native iOS Share Sheet ("حفظ في الملفات") synchronously!
+      if (isIOSDevice() && ramFileCache.has(id)) {
+        const cachedBytes = ramFileCache.get(id).bytes;
+        if (cachedBytes && trySyncNativeFileShare(cachedBytes, dlName, realMime, item.title)) {
+          return;
+        }
+      }
 
       // 1. Instant Synchronous Native Download (preserves iPhone Safari/Chrome user gesture + zero RAM overhead on Android/Desktop)
       if (sameOriginUrl && isOnline && !inAppIOS) {
@@ -13257,7 +13324,7 @@ Explanation: Reason here"></textarea>
           item,
           bytes: ramFileCache.has(id) ? ramFileCache.get(id).bytes : null,
           fileName: dlName,
-          mimeType: item.mimeType || 'application/octet-stream',
+          mimeType: realMime,
           title: item.title,
           pubUrl: getBestPublicUrl(item),
           isInApp: true
@@ -13288,7 +13355,7 @@ Explanation: Reason here"></textarea>
             item,
             bytes,
             fileName: dlName,
-            mimeType: item.mimeType || 'application/octet-stream',
+            mimeType: realMime,
             title: item.title,
             pubUrl: item.isGitHub ? getBestPublicUrl(item) : '',
             isInApp: inAppIOS
@@ -13296,7 +13363,7 @@ Explanation: Reason here"></textarea>
           return;
         }
 
-        const blob = new Blob([bytes], { type: 'application/octet-stream' });
+        const blob = new Blob([bytes], { type: realMime });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -13314,7 +13381,7 @@ Explanation: Reason here"></textarea>
               item,
               bytes: null,
               fileName: dlName,
-              mimeType: item.mimeType || 'application/octet-stream',
+              mimeType: realMime,
               title: item.title,
               pubUrl,
               isInApp: inAppIOS
