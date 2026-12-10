@@ -8174,7 +8174,9 @@ Explanation: Reason here"></textarea>
     }
 
     function getTranscriptSectionLabel(subjectId) {
-      return subjectId === 'pathology' ? 'تفاريغ By Majeda' : 'تفاريغ';
+      if (subjectId === 'pathology') return 'تفاريغ By Majeda';
+      if (subjectId === 'oral' || subjectId === 'anatomy') return 'تفاريغ By Enas';
+      return 'تفاريغ';
     }
 
     function isTranscriptItem(item) {
@@ -8185,6 +8187,7 @@ Explanation: Reason here"></textarea>
       if (/(?:تفريغ|تفاريغ|تفريغات|تفرغ)/.test(combined)) return true;
       if (/(?:^|[\s_\-\.\/\(\)\[\]])(transcript|transcripts)(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
       if (item.subject === 'pathology' && /(?:^|[\s_\-\.\/\(\)\[\]])majeda(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
+      if ((item.subject === 'oral' || item.subject === 'anatomy') && /(?:^|[\s_\-\.\/\(\)\[\]])(enas|إيناس|ايناس)(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
       return false;
     }
 
@@ -10247,7 +10250,7 @@ Explanation: Reason here"></textarea>
         .toLowerCase()
         .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
         .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
-        .replace(/(?:تفريغ|تفاريغ|تفريغات|تفرغ|transcripts?|majeda|by|quiz|exam|mcq|اختبار|امتحان|اسئلة|أسئلة|محاضرات|محاضرة|محاضره|lectures?|lec)/gi, ' ')
+        .replace(/(?:تفريغ|تفاريغ|تفريغات|تفرغ|transcripts?|majeda|enas|إيناس|ايناس|by|quiz|exam|mcq|اختبار|امتحان|اسئلة|أسئلة|محاضرات|محاضرة|محاضره|lectures?|lec)/gi, ' ')
         .replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ')
         .trim();
     }
@@ -10300,7 +10303,7 @@ Explanation: Reason here"></textarea>
       const rel = findRelatedItemsForCard(item);
       const parts = [];
       if (rel.transcript) {
-        const lbl = item.subject === 'pathology' ? 'تفريغ Majeda' : 'التفريغ المقابل';
+        const lbl = item.subject === 'pathology' ? 'تفريغ Majeda' : ((item.subject === 'oral' || item.subject === 'anatomy') ? 'تفريغ Enas' : 'التفريغ المقابل');
         parts.push(`<button type="button" class="btn cross-link-btn btn-sm" onclick="previewItem('${rel.transcript.id}')" title="${escapeAttr(rel.transcript.title)}">${lbl}</button>`);
       }
       if (rel.lecture) {
@@ -16178,7 +16181,7 @@ Explanation: Reason here"></textarea>
           },
           {
             t: 'تقسيم المحاضرات واللابات والتفاريغ',
-            d: 'داخل كل مادة بدّل بوضوح بين «المحاضرات» و«اللابات»، وتحت المحاضرات بين «محاضرات» و«التفاريغ» (مثل تفاريغ By Majeda)، مع زر الترتيب تنازلياً أو تصاعدياً، وشارة «جديد» لكل ما رُفع خلال آخر 48 ساعة.'
+            d: 'داخل كل مادة بدّل بوضوح بين «المحاضرات» و«اللابات»، وتحت المحاضرات بين «محاضرات» و«التفاريغ» (مثل تفاريغ By Majeda وتفاريغ By Enas)، مع زر الترتيب تنازلياً أو تصاعدياً، وشارة «جديد» لكل ما رُفع خلال آخر 48 ساعة.'
           },
           {
             t: 'المتابعة السريعة والبحث الشامل',
