@@ -1,0 +1,174 @@
+{
+  "exam_title": "Pain Sensations - Physiology MCQ Exam",
+  "course": "Theoretical Physiology",
+  "lecturer": "Dr. Mohamed EL-Refaey",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which of the following is a chemical mediator released during tissue injury that activates or sensitizes nociceptors?",
+      "options": [
+        "Bradykinin",
+        "Acetylcholine",
+        "Insulin",
+        "Melatonin",
+        "Thyroxine"
+      ],
+      "correct_index": 0,
+      "correct_option": "A",
+      "correct_answer": "Bradykinin",
+      "explanation": "Nociceptors are free nerve endings activated by mechanical, thermal, and chemical stimuli; inflammatory mediators such as bradykinin, prostaglandins, and K+ ions are key chemical activators released during tissue injury."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which type of pain persists beyond the expected period of tissue healing and is exemplified by chronic arthritis or neuropathic pain?",
+      "options": [
+        "Acute pain",
+        "Fast pricking pain",
+        "Chronic pain",
+        "Cutaneous reflex pain",
+        "Transient somatic pain"
+      ],
+      "correct_index": 2,
+      "correct_option": "C",
+      "correct_answer": "Chronic pain",
+      "explanation": "According to duration, chronic pain persists beyond the normal healing period or accompanies chronic diseases such as arthritis, chronic back pain, and neuropathic pain."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "When testing cutaneous pain by heating the skin, what is the normal temperature threshold at which pain occurs?",
+      "options": [
+        "37°C",
+        "40°C",
+        "42°C",
+        "45°C",
+        "55°C"
+      ],
+      "correct_index": 3,
+      "correct_option": "D",
+      "correct_answer": "45°C",
+      "explanation": "Cutaneous pain can be assessed by pin-pricking or heating the skin, and the normal thermal pain threshold is 45°C."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "During muscular exercise under ischemic conditions (such as in intermittent claudication or angina pectoris), ischemic pain develops after a latent period due to accumulation of the Lewis P factor, which is most likely:",
+      "options": [
+        "Calcium ions (Ca2+)",
+        "Potassium ions (K+)",
+        "Sodium ions (Na+)",
+        "Chloride ions (Cl-)",
+        "Bicarbonate ions (HCO3-)"
+      ],
+      "correct_index": 1,
+      "correct_option": "B",
+      "correct_answer": "Potassium ions (K+)",
+      "explanation": "In ischemic pain caused by severe muscle spasm or occlusive vascular disease, the Lewis P factor—most likely K+—accumulates in the ischemic muscle during exercise and triggers pain after a latent period."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Among the three major ascending pain pathways of the anterolateral system, which pathway is specifically involved in descending pain modulation?",
+      "options": [
+        "Neospinothalamic pathway",
+        "Paleospinothalamic pathway",
+        "Spinoreticular pathway",
+        "Dorsal column-medial lemniscal pathway",
+        "Spinomesencephalic pathway"
+      ],
+      "correct_index": 4,
+      "correct_option": "E",
+      "correct_answer": "Spinomesencephalic pathway",
+      "explanation": "Within the anterolateral system, the spinothalamic pathways are the primary routes for fast and slow pain, the spinoreticular pathway contributes to arousal and affective responses, and the spinomesencephalic pathway is involved in descending pain modulation."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Slow, chronic burning pain signals conducted by Type C afferent fibers ascend via the paleospinothalamic tract through the reticular formation and project primarily to which thalamic nuclei?",
+      "options": [
+        "Ventrobasal complex",
+        "Intralaminar thalamic nuclei",
+        "Lateral geniculate nucleus",
+        "Medial geniculate nucleus",
+        "Posterior nuclear group only"
+      ],
+      "correct_index": 1,
+      "correct_option": "B",
+      "correct_answer": "Intralaminar thalamic nuclei",
+      "explanation": "While fast pain fibers (A-delta) travel via the neospinothalamic tract to the ventrobasal complex and posterior nuclear group of the thalamus, slow pain fibers (C) travel via the paleospinothalamic tract through the reticular formation to the intralaminar thalamic nuclei."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Which of the following internal structures is notably very sensitive to pain and transmits its pain impulses via somatic afferent nerves?",
+      "options": [
+        "Liver parenchyma",
+        "Lung alveoli",
+        "Visceral pleura",
+        "Parietal peritoneum",
+        "Visceral pericardium"
+      ],
+      "correct_index": 3,
+      "correct_option": "D",
+      "correct_answer": "Parietal peritoneum",
+      "explanation": "Liver tissue, lung alveoli, and the visceral layers of the pleura, peritoneum, and pericardium are pain-insensitive, whereas the parietal layers are very painful and supplied by somatic nerves."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "A focal lesion affecting the anterior cingulate cortex and limbic system would selectively impair which dimension of pain perception?",
+      "options": [
+        "Affective-motivational component",
+        "Sensory-discriminative component",
+        "Polysynaptic withdrawal reflex arc",
+        "Peripheral nociceptor sensitization",
+        "Somatic localization of fast pricking pain"
+      ],
+      "correct_index": 0,
+      "correct_option": "A",
+      "correct_answer": "Affective-motivational component",
+      "explanation": "The affective-motivational component determines the unpleasantness and emotional response to pain and relies on key structures including the anterior cingulate cortex and the limbic system."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order",
+      "question": "A patient sustains an exceptionally severe acute cutaneous injury. While mild-to-moderate cutaneous pain characteristically triggers sympathetic activation, which autonomic profile may paradoxically appear in this severe case?",
+      "options": [
+        "Cutaneous vasoconstriction, tachycardia, and arterial hypertension",
+        "Purely somatic withdrawal without any autonomic involvement",
+        "Cutaneous vasodilatation, bradycardia, and arterial hypotension",
+        "Marked sensory summation without cardiovascular changes",
+        "Complete loss of parasympathetic tone with hyperthermia"
+      ],
+      "correct_index": 2,
+      "correct_option": "C",
+      "correct_answer": "Cutaneous vasodilatation, bradycardia, and arterial hypotension",
+      "explanation": "Cutaneous pain typically induces sympathetic effects (skin vasoconstriction, tachycardia, increased arterial blood pressure), but when pain is severe, parasympathetic effects may occur instead, manifesting as skin vasodilatation, bradycardia, and hypotension."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order",
+      "question": "A patient with acute gallbladder disease initially perceives dull pain at the tip of the right shoulder (C3-C5). Later, inflammation spreads to irritate the adjacent parietal peritoneum, producing intense localized pain. Which combination best explains these two sequential phenomena?",
+      "options": [
+        "Direct A-delta activation of liver parenchyma followed by neospinothalamic summation",
+        "Sympathetic vasoconstriction of shoulder vessels followed by parasympathetic colic",
+        "Cognitive misinterpretation of cutaneous heat followed by central sensitization of C fibers",
+        "Parasympathetic afferents below the pelvic pain line followed by ischemic Lewis P factor release",
+        "Convergence of visceral and somatic fibers from the same embryonic segment onto shared spinothalamic neurons, followed by stimulation of somatic nerves in the parietal peritoneum"
+      ],
+      "correct_index": 4,
+      "correct_option": "E",
+      "correct_answer": "Convergence of visceral and somatic fibers from the same embryonic segment onto shared spinothalamic neurons, followed by stimulation of somatic nerves in the parietal peritoneum",
+      "explanation": "Gallbladder pain is referred to the right shoulder tip (C3-C5) via the convergence-projection mechanism because the viscus and somatic site share the same embryonic spinal segment and converge on the same spinothalamic neurons; subsequent irritation of the parietal peritoneum directly activates pain-sensitive somatic nerves."
+    }
+  ]
+}
