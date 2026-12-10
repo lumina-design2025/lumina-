@@ -1,0 +1,174 @@
+{
+  "exam_title": "Root of the Neck - Human Anatomy MCQ Exam",
+  "course": "Human Anatomy and Embryology",
+  "lecturer": "Dr. Rasha Abdelaziz Abd Ellatif",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "From which artery does the right subclavian artery originate?",
+      "options": [
+        "Arch of the aorta",
+        "Innominate (brachiocephalic) artery",
+        "Right common carotid artery",
+        "Axillary artery",
+        "Internal mammary artery"
+      ],
+      "correct_index": 1,
+      "correct_option": "B",
+      "correct_answer": "Innominate (brachiocephalic) artery",
+      "explanation": "The right subclavian artery arises from the innominate (brachiocephalic) artery, whereas the left subclavian artery arises directly from the arch of the aorta."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "At which anatomical landmark does the subclavian artery terminate by becoming the axillary artery?",
+      "options": [
+        "Sternoclavicular joint",
+        "Inner border of the 1st rib",
+        "Medial border of scalenus anterior",
+        "Outer border of the 1st rib",
+        "Foramen transversarium of C6"
+      ],
+      "correct_index": 3,
+      "correct_option": "D",
+      "correct_answer": "Outer border of the 1st rib",
+      "explanation": "The subclavian artery arches laterally through the root of the neck and terminates at the outer border of the 1st rib, where it continues as the axillary artery."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "What is the site of insertion of the scalenus anterior muscle?",
+      "options": [
+        "Scalene tubercle on the inner border of the 1st rib",
+        "Outer surface of the 2nd rib",
+        "Posterior tubercle of the 6th cervical vertebra",
+        "Upper surface of the clavicle",
+        "Posterior arch of the atlas (C1)"
+      ],
+      "correct_index": 0,
+      "correct_option": "A",
+      "correct_answer": "Scalene tubercle on the inner border of the 1st rib",
+      "explanation": "The scalenus anterior muscle descends to insert into the scalene tubercle located on the inner border of the 1st rib."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which group of arteries correctly lists the three branches arising from the thyrocervical trunk?",
+      "options": [
+        "Vertebral, internal mammary, and deep cervical arteries",
+        "Superior intercostal, deep cervical, and suprascapular arteries",
+        "Suprascapular, transverse cervical, and inferior thyroid arteries",
+        "Inferior thyroid, vertebral, and superior intercostal arteries",
+        "Transverse cervical, internal mammary, and suprascapular arteries"
+      ],
+      "correct_index": 2,
+      "correct_option": "C",
+      "correct_answer": "Suprascapular, transverse cervical, and inferior thyroid arteries",
+      "explanation": "The thyrocervical trunk arises from the first part of the subclavian artery and gives off the suprascapular artery, transverse cervical artery, and inferior thyroid artery."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Which vein is described as the sole tributary received by the subclavian vein?",
+      "options": [
+        "Internal jugular vein",
+        "Anterior jugular vein",
+        "Vertebral vein",
+        "Brachiocephalic vein",
+        "External jugular vein"
+      ],
+      "correct_index": 4,
+      "correct_option": "E",
+      "correct_answer": "External jugular vein",
+      "explanation": "The subclavian vein begins at the outer border of the 1st rib as a continuation of the axillary vein, ends by joining the internal jugular vein, and receives only one tributary—the external jugular vein."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Which statement accurately specifies both the origin and nerve supply of the scalenus anterior muscle?",
+      "options": [
+        "Originates from anterior tubercles of transverse processes of C3-C6; supplied by anterior rami of C4-C6",
+        "Originates from posterior tubercles of transverse processes of C3-C6; supplied by posterior rami of C4-C6",
+        "Originates from anterior tubercles of transverse processes of C1-C4; supplied by anterior rami of C3-C5",
+        "Originates from anterior tubercles of transverse processes of C4-C7; supplied by the phrenic nerve (C3-C5)",
+        "Originates from transverse processes of C3-C7; supplied by anterior rami of C5-C7"
+      ],
+      "correct_index": 0,
+      "correct_option": "A",
+      "correct_answer": "Originates from anterior tubercles of transverse processes of C3-C6; supplied by anterior rami of C4-C6",
+      "explanation": "Scalenus anterior originates from the anterior tubercles of the transverse processes of the 3rd, 4th, 5th, and 6th cervical vertebrae and is innervated by the anterior rami of the 4th, 5th, and 6th cervical nerves."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "The costocervical trunk arises from the second part of the subclavian artery and divides into the deep cervical artery and the superior intercostal artery. Which vessels are given off by the superior intercostal artery?",
+      "options": [
+        "1st and 2nd anterior intercostal arteries",
+        "1st and 2nd posterior intercostal arteries",
+        "2nd and 3rd posterior intercostal arteries",
+        "Internal mammary and suprascapular arteries",
+        "All upper six posterior intercostal arteries"
+      ],
+      "correct_index": 1,
+      "correct_option": "B",
+      "correct_answer": "1st and 2nd posterior intercostal arteries",
+      "explanation": "The second part of the subclavian artery (lying behind scalenus anterior) gives rise to the costocervical trunk, whose superior intercostal branch provides the 1st and 2nd posterior intercostal arteries."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which description correctly matches the course of the third and fourth parts of the vertebral artery?",
+      "options": [
+        "3rd part runs in foramina transversaria from C6 to C1; 4th part ends at the upper border of the pons",
+        "3rd part runs from subclavian origin to C6; 4th part runs on the posterior arch of the atlas",
+        "3rd part runs medially on the posterior arch of the atlas in the suboccipital triangle; 4th part enters the foramen magnum and unites with its fellow at the lower border of the pons to form the basilar artery",
+        "3rd part enters the foramen magnum beside the medulla; 4th part unites with the internal carotid artery at the upper border of the medulla",
+        "3rd part descends into the thorax behind the sternoclavicular joint; 4th part supplies the back of the neck"
+      ],
+      "correct_index": 2,
+      "correct_option": "C",
+      "correct_answer": "3rd part runs medially on the posterior arch of the atlas in the suboccipital triangle; 4th part enters the foramen magnum and unites with its fellow at the lower border of the pons to form the basilar artery",
+      "explanation": "The vertebral artery has four parts: 1st (origin to C6 foramen transversarium), 2nd (foramina transversaria C6-C1), 3rd (medially on posterior arch of atlas in the suboccipital triangle), and 4th (enters foramen magnum along the medulla oblongata and unites with the opposite vertebral artery at the lower border of the pons to form the basilar artery)."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order",
+      "question": "During surgical exploration of the root of the neck lateral to the scalenus anterior muscle, a surgeon exposes the third part of the subclavian artery and the nearby subclavian vein. Which combination of anatomical features is completely accurate?",
+      "options": [
+        "The 3rd part lies behind scalenus medius, gives off the costocervical trunk, and lies below the subclavian vein",
+        "The 3rd part lies behind scalenus anterior, gives off the internal mammary artery, and lies anterior to the subclavian vein",
+        "The 3rd part lies lateral to scalenus anterior, gives off the thyrocervical trunk, and forms a groove on the 2nd rib",
+        "The 3rd part lies lateral to scalenus anterior and in front of scalenus medius, grooves the upper surface of the 1st rib, gives no branches, and lies above and behind the subclavian vein",
+        "The 3rd part lies medial to scalenus anterior, enters behind the sternoclavicular joint, and lies directly behind the cervical pleura"
+      ],
+      "correct_index": 3,
+      "correct_option": "D",
+      "correct_answer": "The 3rd part lies lateral to scalenus anterior and in front of scalenus medius, grooves the upper surface of the 1st rib, gives no branches, and lies above and behind the subclavian vein",
+      "explanation": "The 3rd part of the subclavian artery lies lateral to scalenus anterior and in front of scalenus medius, forms a shallow groove on the upper surface of the 1st rib, and gives no branches; meanwhile, the subclavian vein lies below and in front of the artery (meaning the artery is above and behind the vein)."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order",
+      "question": "A patient with a suspected cervical spine injury requires central venous cannulation for long-term intravenous feeding and dialysis. Why is the subclavian vein specifically preferred here, and what vessel does it directly form at its termination?",
+      "options": [
+        "It is deep and small to prevent dislodgement, and it terminates by forming the axillary vein",
+        "It is large, central, relatively superficial, and comfortable for long-term access without needing neck manipulation; it terminates by uniting with the external jugular vein to form the superior vena cava",
+        "It runs behind the scalenus anterior muscle protecting it from trauma, and it terminates by joining the vertebral vein",
+        "It receives multiple cervical tributaries for faster infusion, and it terminates by forming the internal jugular vein",
+        "It is large, central, relatively superficial, and suitable in cervical spine injury or long-term IV needs; it terminates by uniting with the internal jugular vein to form the innominate (brachiocephalic) vein"
+      ],
+      "correct_index": 4,
+      "correct_option": "E",
+      "correct_answer": "It is large, central, relatively superficial, and suitable in cervical spine injury or long-term IV needs; it terminates by uniting with the internal jugular vein to form the innominate (brachiocephalic) vein",
+      "explanation": "Because the subclavian vein is large, central, and relatively superficial, it is preferred for central venous lines in patients with cervical spine injury or requiring comfortable long-term access (such as dialysis or feeding). Anatomically, it ends by uniting with the internal jugular vein to form the innominate (brachiocephalic) vein."
+    }
+  ]
+}
