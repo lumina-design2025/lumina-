@@ -30,10 +30,10 @@
         radial-gradient(ellipse 70% 45% at 15% -5%, rgba(14, 165, 233, 0.08), transparent 60%),
         radial-gradient(ellipse 65% 40% at 88% 8%, rgba(13, 148, 136, 0.07), transparent 60%),
         linear-gradient(180deg, #f3f6fa 0%, #eaedf3 100%);
-      --surface: rgba(255, 255, 255, 0.80);
+      --surface: rgba(255, 255, 255, 0.92);
       --surface-solid: #ffffff;
-      --surface-2: rgba(232, 237, 244, 0.78);
-      --surface-glass: rgba(248, 250, 253, 0.82);
+      --surface-2: rgba(232, 237, 244, 0.84);
+      --surface-glass: rgba(248, 250, 253, 0.90);
       --border: rgba(148, 163, 184, 0.30);
       --border-strong: rgba(100, 116, 139, 0.38);
       --rim: inset 0 1px 0 rgba(255, 255, 255, 0.92);
@@ -72,10 +72,10 @@
         radial-gradient(ellipse 75% 45% at 50% -10%, rgba(56, 189, 248, 0.08), transparent 62%),
         radial-gradient(ellipse 50% 35% at 10% 20%, rgba(20, 184, 166, 0.06), transparent 60%),
         linear-gradient(180deg, #070a0f 0%, #05070a 100%);
-      --surface: rgba(16, 21, 30, 0.78);
+      --surface: rgba(16, 21, 30, 0.90);
       --surface-solid: #10151e;
-      --surface-2: rgba(25, 32, 46, 0.76);
-      --surface-glass: rgba(11, 15, 22, 0.84);
+      --surface-2: rgba(25, 32, 46, 0.84);
+      --surface-glass: rgba(11, 15, 22, 0.90);
       --border: rgba(255, 255, 255, 0.09);
       --border-strong: rgba(255, 255, 255, 0.16);
       --rim: inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -221,7 +221,6 @@
       font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       background-image: var(--bg-mesh);
-      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       max-width: 100%;
@@ -264,8 +263,8 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       box-shadow: var(--rim);
     }
 
@@ -417,8 +416,6 @@
       margin-bottom: 12px;
       position: relative;
       overflow: hidden;
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
       box-shadow: var(--shadow), var(--rim);
     }
 
@@ -581,8 +578,6 @@
       border-radius: var(--radius);
       padding: 10px 13px;
       margin-bottom: 12px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       box-shadow: var(--shadow), var(--rim);
     }
 
@@ -682,14 +677,13 @@
       padding: 14px 15px;
       cursor: pointer;
       transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, box-shadow 0.18s ease;
-      backdrop-filter: blur(16px) saturate(150%);
-      -webkit-backdrop-filter: blur(16px) saturate(150%);
       box-shadow: var(--shadow), var(--rim);
       display: flex;
       flex-direction: column;
       gap: 12px;
       position: relative;
       overflow: hidden;
+      contain: layout style;
     }
 
     .subject-card:hover {
@@ -859,11 +853,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       box-shadow: var(--shadow), var(--rim);
       cursor: pointer;
       transition: border-color 0.15s, transform 0.15s;
+      contain: layout style;
     }
 
     .recent-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
@@ -875,8 +868,6 @@
       border-radius: var(--radius);
       padding: 14px 15px 13px;
       margin-bottom: 13px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       box-shadow: var(--shadow), var(--rim);
       display: flex;
       flex-direction: column;
@@ -1298,10 +1289,9 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 13px 14px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       box-shadow: var(--shadow), var(--rim);
       transition: border-color 0.15s ease, opacity 0.15s ease;
+      contain: layout style;
     }
 
     .item-card.completed {
@@ -2542,8 +2532,8 @@
       grid-template-columns: repeat(5, 1fr);
       padding: 5px;
       box-shadow: var(--shadow-float), var(--rim);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .nav-item {
@@ -2629,8 +2619,8 @@
       height: 100%;
       background: var(--surface-glass);
       border-left: 1px solid var(--border-strong);
-      backdrop-filter: blur(26px) saturate(170%);
-      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       z-index: 65;
       padding: 16px 14px 18px;
       transform: translateX(108%);
@@ -3765,8 +3755,6 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       box-shadow: var(--shadow), var(--rim);
     }
 
@@ -3782,8 +3770,6 @@
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       box-shadow: var(--shadow), var(--rim);
       transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -4934,7 +4920,7 @@
 
     <div class="search-box">
       <svg class="svg-ic search-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
-      <input id="globalSearch" type="search" placeholder="ابحث عن محاضرة، ريكورد، أو اختبار..." oninput="handleSearch(this.value)" />
+      <input id="globalSearch" type="search" placeholder="ابحث عن محاضرة، ريكورد، أو اختبار..." oninput="handleSearchDebounced(this.value)" />
     </div>
 
     <!-- Scratchpad / Quick Sketch Button -->
@@ -6773,8 +6759,18 @@ Explanation: Reason here"></textarea>
       return document;
     }
 
+    function hasMultiViewDuplicateIds() {
+      if (splitViewActive) return true;
+      const sv = document.getElementById('searchView');
+      return !!(sv && !sv.classList.contains('hidden'));
+    }
+
     function getAllMatchingEls(domId) {
       if (!domId) return [];
+      if (!hasMultiViewDuplicateIds()) {
+        const single = document.getElementById(domId);
+        return single ? [single] : [];
+      }
       const safeAttr = String(domId).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
       try {
         return Array.from(document.querySelectorAll(`[id="${safeAttr}"]`));
@@ -6786,6 +6782,9 @@ Explanation: Reason here"></textarea>
 
     function getScopedEl(domId) {
       if (!domId) return null;
+      if (!hasMultiViewDuplicateIds()) {
+        return document.getElementById(domId);
+      }
       const root = getActiveViewRoot();
       if (root && root !== document) {
         const safeAttr = String(domId).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
@@ -9360,10 +9359,15 @@ Explanation: Reason here"></textarea>
       }
     }
 
+    let itemsCacheVersion = 0;
+    let relatedItemsIndexCache = { version: -1, map: {} };
+    let pairedBundlesCache = { version: -1, bySubject: {} };
+
     function mergeAndRender() {
       githubItems.forEach(normalizeMediaItem);
       localItems.forEach(normalizeMediaItem);
       allItems = [...githubItems, ...localItems];
+      itemsCacheVersion++;
       renderDashboard();
       if (currentSubject) renderSubjectView();
       const q = document.getElementById('globalSearch').value.trim();
@@ -9947,6 +9951,13 @@ Explanation: Reason here"></textarea>
     }
 
     function computePairedBundles(subjectId) {
+      const cacheKey = subjectId + '|' + currentSortOrder;
+      if (pairedBundlesCache.version === itemsCacheVersion && pairedBundlesCache.bySubject[cacheKey]) {
+        return pairedBundlesCache.bySubject[cacheKey];
+      }
+      if (pairedBundlesCache.version !== itemsCacheVersion) {
+        pairedBundlesCache = { version: itemsCacheVersion, bySubject: {} };
+      }
       const subItems = allItems.filter(i => i.subject === subjectId);
       const groups = {};
       subItems.forEach(item => {
@@ -9959,7 +9970,9 @@ Explanation: Reason here"></textarea>
         const typesCount = (g.files.length > 0 ? 1 : 0) + (g.recordings.length > 0 ? 1 : 0) + (g.quizzes.length > 0 ? 1 : 0);
         return typesCount >= 2;
       });
-      return sortItemsSmartly(list);
+      const sorted = sortItemsSmartly(list);
+      pairedBundlesCache.bySubject[cacheKey] = sorted;
+      return sorted;
     }
 
     function renderSubjectView() {
@@ -9989,9 +10002,6 @@ Explanation: Reason here"></textarea>
       const mbEl = document.getElementById('mistakeBankCount');
       if (mbEl) mbEl.textContent = mistakes.length;
 
-      renderQuizPerformanceReport();
-      renderWeakestRadar();
-      renderMegaSourceSelector();
       switchTab(currentTab);
     }
 
@@ -10225,77 +10235,80 @@ Explanation: Reason here"></textarea>
         return i.tag === currentTagFilter;
       });
 
-      const rawFiles = subItems.filter(i => i.kind === 'files');
-      const scopedFiles = wantLabs
-        ? rawFiles
-        : rawFiles.filter(i => wantTranscripts ? isTranscriptItem(i) : !isTranscriptItem(i));
-      const files = wantTranscripts ? sortTranscriptsByNumber(scopedFiles) : sortItemsSmartly(scopedFiles);
-      const recs = sortItemsSmartly(subItems.filter(i => i.kind === 'recordings'));
-      const quizzes = sortItemsSmartly(subItems.filter(i => i.kind === 'quizzes'));
       const listNoun = wantLabs ? 'لابات' : 'محاضرات';
 
-      const fileList = document.getElementById('filesList');
-      const filesEmptyTitle = wantLabs
-        ? 'لا توجد ملفات لابات حالياً'
-        : (wantTranscripts ? `لا توجد ${escapeHtml(trSectionLabel)} حالياً` : 'لا توجد ملفات محاضرات حالياً');
-      const filesEmptyHint = wantLabs
-        ? 'ستتم إضافة ملفات اللابات هنا فور توفرها.'
-        : (wantTranscripts
-            ? 'ستتم إضافة التفاريغ هنا فور توفرها مرتّبة حسب الرقم.'
-            : 'ستظهر هنا ملفات المحاضرات المرفوعة في مجلد المادة تلقائياً.');
-      fileList.innerHTML = files.length
-        ? files.map(item => renderItemCard(item, false)).join('')
-        : `<div class="empty-state"><strong>${filesEmptyTitle}</strong><p style="font-size:12px;margin-top:4px;">${filesEmptyHint}</p></div>`;
-
-      const recList = document.getElementById('recordingsList');
-      recList.innerHTML = recs.length
-        ? recs.map(item => renderItemCard(item, false)).join('')
-        : `<div class="empty-state"><strong>لا توجد ريكوردات ${listNoun} حالياً</strong><p style="font-size:12px;margin-top:4px;">${wantLabs ? 'أي ريكورد يحتوي اسمه على Lab أو عملي أو لاب سيظهر هنا تلقائياً.' : 'اضغط على "تحديث" في الرئيسية أو سجّل ريكورد خاص بك.'}</p></div>`;
-
-      const quizList = document.getElementById('quizzesList');
-      quizList.innerHTML = quizzes.length
-        ? quizzes.map(item => renderItemCard(item, false)).join('')
-        : `<div class="empty-state"><strong>لا توجد اختبارات ${listNoun} حالياً</strong><p style="font-size:12px;margin-top:4px;">${wantLabs ? 'أي اختبار يحتوي اسمه على Lab أو عملي أو لاب سيظهر هنا تلقائياً.' : 'اضغط على "+ إنشاء اختبار جديد" بالأعلى لإضافة أسئلة وحلها فوراً.'}</p></div>`;
-
-      // Render Comparison Tables
-      const tables = comparisonTablesMap[currentSubject] || [];
-      const ctList = document.getElementById('comparisonTablesList');
-      ctList.innerHTML = tables.map(t => `
-        <div class="bundle-card">
-          <div class="bundle-header">
-            <strong style="font-size:14.5px;">${escapeHtml(t.title)}</strong>
-            <button class="btn btn-danger btn-sm" onclick="deleteComparisonTable('${t.id}')">حذف</button>
-          </div>
-          <div style="overflow-x:auto;">
-            <table class="comp-table">
-              <thead><tr><th>${escapeHtml(t.cols[0])}</th><th>${escapeHtml(t.cols[1])}</th><th>${escapeHtml(t.cols[2])}</th></tr></thead>
-              <tbody>${t.rows.map(r => `<tr><td><strong>${escapeHtml(r[0])}</strong></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td></tr>`).join('')}</tbody>
-            </table>
-          </div>
-        </div>
-      `).join('');
-
-      // Render Smart Paired Bundles
-      const bundles = computePairedBundles(currentSubject);
-      const pairedList = document.getElementById('pairedList');
-      pairedList.innerHTML = bundles.length
-        ? bundles.map(b => `
-            <div class="bundle-card">
-              <div class="bundle-header">
-                <div style="font-size:14.5px;font-weight:800;">${escapeHtml(b.title)}</div>
-                <span class="tag-pill">حزمة محاضرة متكاملة</span>
-              </div>
-              <div class="bundle-parts">
-                ${b.files.map(f => `<button class="btn btn-outline btn-sm" onclick="${(f.isLink && !isEmbeddableVideoLink(f)) ? `openExternalItem('${escapeAttr(f.id)}')` : `previewItem('${escapeAttr(f.id)}')`}">${(isVideoItem(f) || isEmbeddableVideoLink(f)) ? 'تشغيل الفيديو' : 'فتح الملف'}</button>`).join('')}
-                ${b.recordings.map(r => (isVideoItem(r) || isEmbeddableVideoLink(r))
-                  ? `<button class="btn btn-outline btn-sm" onclick="previewItem('${escapeAttr(r.id)}')">▶ تشغيل الفيديو</button>`
-                  : `<button class="btn btn-outline btn-sm" onclick="setCategoryFilter('${isLabItem(r) ? 'labs' : 'lectures'}');switchTab('recordings');setTimeout(()=>togglePlayAudio('${r.id}'),120)">تشغيل الريكورد</button>`).join('')}
-                ${b.quizzes.map(q => `<button class="btn btn-primary btn-sm" onclick="switchTab('quizzes');setTimeout(()=>startQuiz('${q.id}'),100)">حل الاختبار</button>`).join('')}
-              </div>
+      if (currentTab === 'files') {
+        const rawFiles = subItems.filter(i => i.kind === 'files');
+        const scopedFiles = wantLabs
+          ? rawFiles
+          : rawFiles.filter(i => wantTranscripts ? isTranscriptItem(i) : !isTranscriptItem(i));
+        const files = wantTranscripts ? sortTranscriptsByNumber(scopedFiles) : sortItemsSmartly(scopedFiles);
+        const fileList = document.getElementById('filesList');
+        const filesEmptyTitle = wantLabs
+          ? 'لا توجد ملفات لابات حالياً'
+          : (wantTranscripts ? `لا توجد ${escapeHtml(trSectionLabel)} حالياً` : 'لا توجد ملفات محاضرات حالياً');
+        const filesEmptyHint = wantLabs
+          ? 'ستتم إضافة ملفات اللابات هنا فور توفرها.'
+          : (wantTranscripts
+              ? 'ستتم إضافة التفاريغ هنا فور توفرها مرتّبة حسب الرقم.'
+              : 'ستظهر هنا ملفات المحاضرات المرفوعة في مجلد المادة تلقائياً.');
+        fileList.innerHTML = files.length
+          ? files.map(item => renderItemCard(item, false)).join('')
+          : `<div class="empty-state"><strong>${filesEmptyTitle}</strong><p style="font-size:12px;margin-top:4px;">${filesEmptyHint}</p></div>`;
+      } else if (currentTab === 'recordings') {
+        const recs = sortItemsSmartly(subItems.filter(i => i.kind === 'recordings'));
+        const recList = document.getElementById('recordingsList');
+        recList.innerHTML = recs.length
+          ? recs.map(item => renderItemCard(item, false)).join('')
+          : `<div class="empty-state"><strong>لا توجد ريكوردات ${listNoun} حالياً</strong><p style="font-size:12px;margin-top:4px;">${wantLabs ? 'أي ريكورد يحتوي اسمه على Lab أو عملي أو لاب سيظهر هنا تلقائياً.' : 'اضغط على "تحديث" في الرئيسية أو سجّل ريكورد خاص بك.'}</p></div>`;
+        syncActiveAudioCardUI();
+      } else if (currentTab === 'quizzes') {
+        renderQuizPerformanceReport();
+        renderWeakestRadar();
+        renderMegaSourceSelector();
+        const quizzes = sortItemsSmartly(subItems.filter(i => i.kind === 'quizzes'));
+        const quizList = document.getElementById('quizzesList');
+        quizList.innerHTML = quizzes.length
+          ? quizzes.map(item => renderItemCard(item, false)).join('')
+          : `<div class="empty-state"><strong>لا توجد اختبارات ${listNoun} حالياً</strong><p style="font-size:12px;margin-top:4px;">${wantLabs ? 'أي اختبار يحتوي اسمه على Lab أو عملي أو لاب سيظهر هنا تلقائياً.' : 'اضغط على "+ إنشاء اختبار جديد" بالأعلى لإضافة أسئلة وحلها فوراً.'}</p></div>`;
+      } else if (currentTab === 'paired') {
+        const tables = comparisonTablesMap[currentSubject] || [];
+        const ctList = document.getElementById('comparisonTablesList');
+        ctList.innerHTML = tables.map(t => `
+          <div class="bundle-card">
+            <div class="bundle-header">
+              <strong style="font-size:14.5px;">${escapeHtml(t.title)}</strong>
+              <button class="btn btn-danger btn-sm" onclick="deleteComparisonTable('${t.id}')">حذف</button>
             </div>
-          `).join('')
-        : `<div class="empty-state"><strong>لا توجد محاضرات مجمّعة بعد</strong><p style="font-size:12px;margin-top:4px;">عند رفع ملف وريكورد أو اختبار بنفس الاسم، ستتجمع هنا تلقائياً.</p></div>`;
-      syncActiveAudioCardUI();
+            <div style="overflow-x:auto;">
+              <table class="comp-table">
+                <thead><tr><th>${escapeHtml(t.cols[0])}</th><th>${escapeHtml(t.cols[1])}</th><th>${escapeHtml(t.cols[2])}</th></tr></thead>
+                <tbody>${t.rows.map(r => `<tr><td><strong>${escapeHtml(r[0])}</strong></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        `).join('');
+
+        const bundles = computePairedBundles(currentSubject);
+        const pairedList = document.getElementById('pairedList');
+        pairedList.innerHTML = bundles.length
+          ? bundles.map(b => `
+              <div class="bundle-card">
+                <div class="bundle-header">
+                  <div style="font-size:14.5px;font-weight:800;">${escapeHtml(b.title)}</div>
+                  <span class="tag-pill">حزمة محاضرة متكاملة</span>
+                </div>
+                <div class="bundle-parts">
+                  ${b.files.map(f => `<button class="btn btn-outline btn-sm" onclick="${(f.isLink && !isEmbeddableVideoLink(f)) ? `openExternalItem('${escapeAttr(f.id)}')` : `previewItem('${escapeAttr(f.id)}')`}">${(isVideoItem(f) || isEmbeddableVideoLink(f)) ? 'تشغيل الفيديو' : 'فتح الملف'}</button>`).join('')}
+                  ${b.recordings.map(r => (isVideoItem(r) || isEmbeddableVideoLink(r))
+                    ? `<button class="btn btn-outline btn-sm" onclick="previewItem('${escapeAttr(r.id)}')">▶ تشغيل الفيديو</button>`
+                    : `<button class="btn btn-outline btn-sm" onclick="setCategoryFilter('${isLabItem(r) ? 'labs' : 'lectures'}');switchTab('recordings');setTimeout(()=>togglePlayAudio('${r.id}'),120)">تشغيل الريكورد</button>`).join('')}
+                  ${b.quizzes.map(q => `<button class="btn btn-primary btn-sm" onclick="switchTab('quizzes');setTimeout(()=>startQuiz('${q.id}'),100)">حل الاختبار</button>`).join('')}
+                </div>
+              </div>
+            `).join('')
+          : `<div class="empty-state"><strong>لا توجد محاضرات مجمّعة بعد</strong><p style="font-size:12px;margin-top:4px;">عند رفع ملف وريكورد أو اختبار بنفس الاسم، ستتجمع هنا تلقائياً.</p></div>`;
+      }
     }
 
     function syncActiveAudioCardUI() {
@@ -10330,11 +10343,63 @@ Explanation: Reason here"></textarea>
       }
     }
 
+    function buildNoteEditorInnerHtml(id) {
+      const savedNote = notesMap[id] || '';
+      return `
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+            <div class="note-mode-tabs" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnNoteTabText-${id}" onclick="switchLectureNoteTab('${id}', 'text')">كتابة نصية</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnNoteTabDraw-${id}" onclick="switchLectureNoteTab('${id}', 'draw')">رسم بالقلم / بالإصبع</button>
+            </div>
+            <span style="font-size:10.5px;color:var(--text-muted);" id="noteAutoStatus-${id}">حفظ تلقائي</span>
+          </div>
+
+          <div id="noteTextPane-${id}">
+            <textarea id="noteInput-${id}" rows="4" dir="auto" placeholder="اكتب ملاحظاتك، النقاط المهمة، أو ما قاله الدكتور في هذه المحاضرة..." oninput="autoSaveItemNote('${id}')">${escapeHtml(savedNote)}</textarea>
+          </div>
+
+          <div id="noteDrawPane-${id}" class="hidden">
+            <div class="lecture-draw-toolbar">
+              <div class="draw-tool-row">
+                <button type="button" class="color-swatch active" style="background:#0f172a;" title="أسود" onclick="setLectureDrawColor('${id}', '#0f172a', this)"></button><button type="button" class="color-swatch " style="background:#0d9488;" title="تركواز" onclick="setLectureDrawColor('${id}', '#0d9488', this)"></button><button type="button" class="color-swatch " style="background:#0284c7;" title="أزرق" onclick="setLectureDrawColor('${id}', '#0284c7', this)"></button><button type="button" class="color-swatch " style="background:#dc2626;" title="أحمر" onclick="setLectureDrawColor('${id}', '#dc2626', this)"></button><button type="button" class="color-swatch " style="background:#059669;" title="أخضر" onclick="setLectureDrawColor('${id}', '#059669', this)"></button><button type="button" class="color-swatch " style="background:#d97706;" title="برتقالي" onclick="setLectureDrawColor('${id}', '#d97706', this)"></button><button type="button" class="color-swatch " style="background:#7c3aed;" title="بنفسجي" onclick="setLectureDrawColor('${id}', '#7c3aed', this)"></button><button type="button" class="color-swatch " style="background:#db2777;" title="وردي" onclick="setLectureDrawColor('${id}', '#db2777', this)"></button><button type="button" class="color-swatch " style="background:#78350f;" title="بني" onclick="setLectureDrawColor('${id}', '#78350f', this)"></button>
+                <input type="color" value="#0f172a" title="لون مخصّص" style="width:26px;height:26px;border:none;background:none;padding:0;cursor:pointer;" onchange="setLectureDrawColor('${id}', this.value, null)" />
+              </div>
+              <div class="draw-tool-row">
+                <button type="button" class="pen-type-btn active" data-pen="fine" onclick="setLecturePenStyle('${id}', 'fine', this)">قلم رفيع</button>
+                <button type="button" class="pen-type-btn" data-pen="gel" onclick="setLecturePenStyle('${id}', 'gel', this)">قلم حبر</button>
+                <button type="button" class="pen-type-btn" data-pen="marker" onclick="setLecturePenStyle('${id}', 'marker', this)">قلم عريض</button>
+                <button type="button" class="pen-type-btn" data-pen="highlighter" onclick="setLecturePenStyle('${id}', 'highlighter', this)">هايلايتر</button>
+                <button type="button" class="pen-type-btn" data-pen="eraser_sm" onclick="setLecturePenStyle('${id}', 'eraser_sm', this)">محاية دقيقة</button>
+                <button type="button" class="pen-type-btn" data-pen="eraser_lg" onclick="setLecturePenStyle('${id}', 'eraser_lg', this)">ممسحة عريضة</button>
+              </div>
+              <div class="draw-tool-row" style="justify-content:space-between;">
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="downloadLectureCanvas('${id}')">تنزيل الرسمة</button>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="clearLectureCanvas('${id}')">مسح اللوحة</button>
+              </div>
+            </div>
+            <canvas id="lectureCanvas-${id}" class="lecture-sketch-canvas"></canvas>
+          </div>
+
+          <div style="display:flex;gap:6px;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteItemNote('${id}', event)">حذف الملاحظة</button>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeNoteEditor('${id}', event)">إغلاق</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveItemNote('${id}', event)">حفظ وإظهار</button>
+            </div>
+          </div>`;
+    }
+
     function openNoteEditor(id, event) {
       if (event) event.stopPropagation();
       if (guardTouchLock()) return;
       const box = getScopedEl('noteEditor-' + id);
       if (!box) return;
+      if (!box.dataset.mounted) {
+        box.innerHTML = buildNoteEditorInnerHtml(id);
+        box.dataset.mounted = '1';
+      }
       const prev = getScopedEl('notePreview-' + id);
       if (prev) prev.classList.add('hidden');
       box.classList.remove('hidden');
@@ -10768,48 +10833,54 @@ Explanation: Reason here"></textarea>
         .trim();
     }
 
-    function findRelatedItemsForCard(item) {
-      const out = { lecture: null, transcript: null, quiz: null };
-      if (!item || !item.subject) return out;
-      const itemIsLab = isLabItem(item);
-      const itemIsTr = isTranscriptItem(item);
-      const numA = extractTranscriptNumber(item);
-      const coreA = getNormalizedCoreTitle(item);
-      if (numA === null && coreA.length < 3) return out;
-
-      const candidates = allItems.filter(other =>
-        other.id !== item.id &&
-        other.subject === item.subject &&
-        isLabItem(other) === itemIsLab
-      );
-
-      const isMatch = (other) => {
-        const numB = extractTranscriptNumber(other);
-        if (numA !== null && numB !== null && numA.primary === numB.primary && numA.secondary === numB.secondary) {
-          return true;
+    function ensureRelatedItemsIndex() {
+      if (relatedItemsIndexCache.version === itemsCacheVersion) return relatedItemsIndexCache.map;
+      const buckets = {};
+      const metaList = allItems.map(item => {
+        const isLab = isLabItem(item);
+        const isTr = isTranscriptItem(item);
+        const num = extractTranscriptNumber(item);
+        const core = getNormalizedCoreTitle(item);
+        const bKey = (item.subject || '') + '|' + (isLab ? '1' : '0');
+        const entry = { item, isTr, num, core, bKey };
+        if (item.subject) {
+          if (!buckets[bKey]) buckets[bKey] = [];
+          buckets[bKey].push(entry);
         }
-        const coreB = getNormalizedCoreTitle(other);
-        if (coreA.length >= 4 && coreB.length >= 4 && (coreA === coreB || coreA.includes(coreB) || coreB.includes(coreA))) {
-          return true;
-        }
-        return false;
-      };
-
-      for (const other of candidates) {
-        if (!isMatch(other)) continue;
-        if (other.kind === 'quizzes' && !out.quiz && item.kind !== 'quizzes') {
-          out.quiz = other;
-        } else if (other.kind === 'files' && !other.isLink) {
-          const otherIsTr = isTranscriptItem(other);
-          if (otherIsTr && !out.transcript && !(item.kind === 'files' && itemIsTr)) {
-            out.transcript = other;
-          } else if (!otherIsTr && !out.lecture && !(item.kind === 'files' && !itemIsTr)) {
-            out.lecture = other;
+        return entry;
+      });
+      const outMap = {};
+      for (const a of metaList) {
+        const out = { lecture: null, transcript: null, quiz: null };
+        if (a.item.subject && (a.num !== null || a.core.length >= 3)) {
+          const list = buckets[a.bKey] || [];
+          for (const b of list) {
+            if (b.item.id === a.item.id) continue;
+            const numMatch = a.num !== null && b.num !== null && a.num.primary === b.num.primary && a.num.secondary === b.num.secondary;
+            const coreMatch = !numMatch && a.core.length >= 4 && b.core.length >= 4 && (a.core === b.core || a.core.includes(b.core) || b.core.includes(a.core));
+            if (!numMatch && !coreMatch) continue;
+            if (b.item.kind === 'quizzes' && !out.quiz && a.item.kind !== 'quizzes') {
+              out.quiz = b.item;
+            } else if (b.item.kind === 'files' && !b.item.isLink) {
+              if (b.isTr && !out.transcript && !(a.item.kind === 'files' && a.isTr)) {
+                out.transcript = b.item;
+              } else if (!b.isTr && !out.lecture && !(a.item.kind === 'files' && !a.isTr)) {
+                out.lecture = b.item;
+              }
+            }
+            if (out.lecture && out.transcript && out.quiz) break;
           }
         }
-        if (out.lecture && out.transcript && out.quiz) break;
+        outMap[a.item.id] = out;
       }
-      return out;
+      relatedItemsIndexCache = { version: itemsCacheVersion, map: outMap };
+      return outMap;
+    }
+
+    function findRelatedItemsForCard(item) {
+      if (!item || !item.id) return { lecture: null, transcript: null, quiz: null };
+      const map = ensureRelatedItemsIndex();
+      return map[item.id] || { lecture: null, transcript: null, quiz: null };
     }
 
     function renderCrossLinkButtonsHtml(item) {
@@ -10892,51 +10963,7 @@ Explanation: Reason here"></textarea>
           ${savedNote ? `<div class="saved-note-body">${renderNoteBodyHtml(item, savedNote)}</div>` : ''}
           ${isSafeImageDataUrl(savedSketch) ? `<img src="${escapeAttr(savedSketch)}" class="saved-sketch-thumb" alt="رسم المحاضرة" />` : ''}
         </div>` : ''}
-        <div class="quick-note-box hidden" id="noteEditor-${item.id}">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
-            <div class="note-mode-tabs" style="margin-bottom:0;">
-              <button type="button" class="btn btn-primary btn-sm" id="btnNoteTabText-${item.id}" onclick="switchLectureNoteTab('${item.id}', 'text')">كتابة نصية</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnNoteTabDraw-${item.id}" onclick="switchLectureNoteTab('${item.id}', 'draw')">رسم بالقلم / بالإصبع</button>
-            </div>
-            <span style="font-size:10.5px;color:var(--text-muted);" id="noteAutoStatus-${item.id}">حفظ تلقائي</span>
-          </div>
-
-          <div id="noteTextPane-${item.id}">
-            <textarea id="noteInput-${item.id}" rows="4" dir="auto" placeholder="اكتب ملاحظاتك، النقاط المهمة، أو ما قاله الدكتور في هذه المحاضرة..." oninput="autoSaveItemNote('${item.id}')">${escapeHtml(savedNote)}</textarea>
-          </div>
-
-          <div id="noteDrawPane-${item.id}" class="hidden">
-            <div class="lecture-draw-toolbar">
-              <div class="draw-tool-row">
-                <button type="button" class="color-swatch active" style="background:#0f172a;" title="أسود" onclick="setLectureDrawColor('${item.id}', '#0f172a', this)"></button><button type="button" class="color-swatch " style="background:#0d9488;" title="تركواز" onclick="setLectureDrawColor('${item.id}', '#0d9488', this)"></button><button type="button" class="color-swatch " style="background:#0284c7;" title="أزرق" onclick="setLectureDrawColor('${item.id}', '#0284c7', this)"></button><button type="button" class="color-swatch " style="background:#dc2626;" title="أحمر" onclick="setLectureDrawColor('${item.id}', '#dc2626', this)"></button><button type="button" class="color-swatch " style="background:#059669;" title="أخضر" onclick="setLectureDrawColor('${item.id}', '#059669', this)"></button><button type="button" class="color-swatch " style="background:#d97706;" title="برتقالي" onclick="setLectureDrawColor('${item.id}', '#d97706', this)"></button><button type="button" class="color-swatch " style="background:#7c3aed;" title="بنفسجي" onclick="setLectureDrawColor('${item.id}', '#7c3aed', this)"></button><button type="button" class="color-swatch " style="background:#db2777;" title="وردي" onclick="setLectureDrawColor('${item.id}', '#db2777', this)"></button><button type="button" class="color-swatch " style="background:#78350f;" title="بني" onclick="setLectureDrawColor('${item.id}', '#78350f', this)"></button>
-                <input type="color" value="#0f172a" title="لون مخصّص" style="width:26px;height:26px;border:none;background:none;padding:0;cursor:pointer;" onchange="setLectureDrawColor('${item.id}', this.value, null)" />
-              </div>
-              <div class="draw-tool-row">
-                <button type="button" class="pen-type-btn active" data-pen="fine" onclick="setLecturePenStyle('${item.id}', 'fine', this)">قلم رفيع</button>
-                <button type="button" class="pen-type-btn" data-pen="gel" onclick="setLecturePenStyle('${item.id}', 'gel', this)">قلم حبر</button>
-                <button type="button" class="pen-type-btn" data-pen="marker" onclick="setLecturePenStyle('${item.id}', 'marker', this)">قلم عريض</button>
-                <button type="button" class="pen-type-btn" data-pen="highlighter" onclick="setLecturePenStyle('${item.id}', 'highlighter', this)">هايلايتر</button>
-                <button type="button" class="pen-type-btn" data-pen="eraser_sm" onclick="setLecturePenStyle('${item.id}', 'eraser_sm', this)">محاية دقيقة</button>
-                <button type="button" class="pen-type-btn" data-pen="eraser_lg" onclick="setLecturePenStyle('${item.id}', 'eraser_lg', this)">ممسحة عريضة</button>
-              </div>
-              <div class="draw-tool-row" style="justify-content:space-between;">
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="downloadLectureCanvas('${item.id}')">تنزيل الرسمة</button>
-                </div>
-                <button type="button" class="btn btn-danger btn-sm" onclick="clearLectureCanvas('${item.id}')">مسح اللوحة</button>
-              </div>
-            </div>
-            <canvas id="lectureCanvas-${item.id}" class="lecture-sketch-canvas"></canvas>
-          </div>
-
-          <div style="display:flex;gap:6px;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteItemNote('${item.id}', event)">حذف الملاحظة</button>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="closeNoteEditor('${item.id}', event)">إغلاق</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="saveItemNote('${item.id}', event)">حفظ وإظهار</button>
-            </div>
-          </div>
-        </div>
+        <div class="quick-note-box hidden" id="noteEditor-${item.id}"></div>
       `;
 
       if (item.kind === 'quizzes') {
@@ -13351,15 +13378,19 @@ Explanation: Reason here"></textarea>
 
         const dur = isFinite(audio.duration) ? audio.duration : 0;
         const pct = dur > 0 ? (audio.currentTime / dur) * 100 : 0;
-        const timeTxt = `${formatSeconds(audio.currentTime)} / ${dur ? formatSeconds(dur) : (item.duration || '--:--')}`;
+        const curSecStr = formatSeconds(audio.currentTime);
+        const timeTxt = `${curSecStr} / ${dur ? formatSeconds(dur) : (item.duration || '--:--')}`;
         if (dur > 0) getAllMatchingEls('seek-' + id).forEach(seek => { seek.value = pct; });
-        getAllMatchingEls('time-' + id).forEach(timeEl => { timeEl.textContent = timeTxt; });
+        if (audio._lastTimeTxt !== timeTxt) {
+          audio._lastTimeTxt = timeTxt;
+          getAllMatchingEls('time-' + id).forEach(timeEl => { timeEl.textContent = timeTxt; });
+          const miniTime = document.getElementById('miniTimeLabel');
+          if (miniTime) miniTime.textContent = curSecStr;
+        }
         const miniSeek = document.getElementById('miniSeekBar');
-        const miniTime = document.getElementById('miniTimeLabel');
         const miniTopFill = document.getElementById('miniTopProgressFill');
         if (dur > 0 && miniSeek) miniSeek.value = pct;
-        if (dur > 0 && miniTopFill) miniTopFill.style.width = pct + '%';
-        if (miniTime) miniTime.textContent = formatSeconds(audio.currentTime);
+        if (dur > 0 && miniTopFill) miniTopFill.style.width = pct.toFixed(2) + '%';
 
         if (Math.abs(audio.currentTime - lastSaveTick) >= 4) {
           lastSaveTick = audio.currentTime;
@@ -13675,6 +13706,7 @@ Explanation: Reason here"></textarea>
       });
     }
 
+    let mediaSessionSpeedTimer = null;
     function setAudioSpeed(id, speed) {
       const parsed = parseFloat(speed);
       const clean = isFinite(parsed) ? Math.max(0.5, Math.min(2.5, Math.round(parsed * 100) / 100)) : 1;
@@ -13682,10 +13714,16 @@ Explanation: Reason here"></textarea>
       if (currentPlayingId === id && currentAudioObj) {
         currentPlaybackRate = clean;
         currentAudioObj.defaultPlaybackRate = clean;
-        currentAudioObj.playbackRate = clean;
+        if (Math.abs(currentAudioObj.playbackRate - clean) > 0.001) {
+          currentAudioObj.playbackRate = clean;
+        }
         const msb = document.getElementById('miniSpeedBtn');
         if (msb) msb.textContent = formatPlaybackSpeedLabel(clean);
-        updateMediaSessionPositionState(currentAudioObj);
+        clearTimeout(mediaSessionSpeedTimer);
+        const audioRef = currentAudioObj;
+        mediaSessionSpeedTimer = setTimeout(() => {
+          if (currentAudioObj === audioRef) updateMediaSessionPositionState(audioRef);
+        }, 160);
       }
     }
 
@@ -15656,6 +15694,16 @@ Explanation: Reason here"></textarea>
     }
 
     // ========= Global Search =========
+    let searchDebounceTimer = null;
+    function handleSearchDebounced(query) {
+      clearTimeout(searchDebounceTimer);
+      if (!String(query || '').trim()) {
+        handleSearch('');
+        return;
+      }
+      searchDebounceTimer = setTimeout(() => handleSearch(query), 140);
+    }
+
     function handleSearch(query) {
       const q = normalizeArabicText(query.trim()).toLowerCase();
       if (!q) {
