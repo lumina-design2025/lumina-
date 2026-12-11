@@ -6408,9 +6408,47 @@ Explanation: Reason here"></textarea>
       return clean;
     }
 
+    function getActiveViewRoot() {
+      const sv = document.getElementById('searchView');
+      if (sv && !sv.classList.contains('hidden')) return sv;
+      const sp = document.getElementById('splitStudyContainer');
+      if (splitViewActive && sp && !sp.classList.contains('hidden')) return sp;
+      const sub = document.getElementById('subjectView');
+      if (sub && !sub.classList.contains('hidden')) return sub;
+      return document;
+    }
+
+    function getAllMatchingEls(domId) {
+      if (!domId) return [];
+      const safeAttr = String(domId).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      try {
+        return Array.from(document.querySelectorAll(`[id="${safeAttr}"]`));
+      } catch (e) {
+        const single = document.getElementById(domId);
+        return single ? [single] : [];
+      }
+    }
+
+    function getScopedEl(domId) {
+      if (!domId) return null;
+      const root = getActiveViewRoot();
+      if (root && root !== document) {
+        const safeAttr = String(domId).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+        try {
+          const found = root.querySelector(`[id="${safeAttr}"]`);
+          if (found) return found;
+        } catch (e) {}
+      }
+      return document.getElementById(domId);
+    }
+
     function getSpeedButtons(id) {
-      const box = document.getElementById('speeds-' + id);
-      return box ? Array.from(box.querySelectorAll('.speed-btn')) : [];
+      const boxes = getAllMatchingEls('speeds-' + id);
+      const btns = [];
+      boxes.forEach(box => {
+        box.querySelectorAll('.speed-btn').forEach(b => btns.push(b));
+      });
+      return btns;
     }
 
     function openExternalItem(id) {
@@ -6601,6 +6639,7 @@ Explanation: Reason here"></textarea>
       warmDimEnabled = safeStorageGet('lumina_warm_dim_v1', '0') === '1';
       leftHandedMode = safeStorageGet('lumina_handed_left_v1', '0') === '1';
       applyComfortPreferencesUI();
+      latestTreeSha = safeStorageGet('lumina_gh_tree_sha', '') || '';
       try {
         const rc = JSON.parse(safeStorageGet('lumina_recent_commits_v1', '{}') || '{}');
         if (rc && typeof rc === 'object' && rc.times && typeof rc.times === 'object') {
@@ -8162,11 +8201,16 @@ Explanation: Reason here"></textarea>
       });
     }
 
+    function normalizeArabicText(str) {
+      const s = String(str || '');
+      return typeof s.normalize === 'function' ? s.normalize('NFC') : s;
+    }
+
     function isLabItem(item) {
       if (!item) return false;
-      const tag = (item.tag || '').trim();
+      const tag = normalizeArabicText((item.tag || '').trim());
       if (tag === 'عملي' || tag === 'لاب') return true;
-      const combined = [item.title || '', item.fileName || '', item.ghPath || ''].join(' ').toLowerCase();
+      const combined = normalizeArabicText([item.title || '', item.fileName || '', item.ghPath || ''].join(' ')).toLowerCase();
       if (/(?:^|[\s_\-\.\/\(\)\[\]])(lab|labs|practical|prac)(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
       if (/(?:^|[\s_\-\.\/\(\)\[\]])(لاب|لابات|اللاب|اللابات|عملي|العملي|مختبر|المختبر)(?:$|[\s_\-\.\/\(\)\[\]0-9])/.test(combined)) return true;
       if (/لاب\s*\d+|عملي\s*\d+|lab\s*\d+/i.test(combined)) return true;
@@ -8181,12 +8225,12 @@ Explanation: Reason here"></textarea>
 
     function isTranscriptItem(item) {
       if (!item || item.kind !== 'files') return false;
-      const tag = (item.tag || '').trim();
+      const tag = normalizeArabicText((item.tag || '').trim());
       if (tag === 'تفاريغ' || tag === 'تفريغ') return true;
-      const combined = [item.title || '', item.fileName || '', item.ghPath || ''].join(' ').toLowerCase();
+      const combined = normalizeArabicText([item.title || '', item.fileName || '', item.ghPath || ''].join(' ')).toLowerCase();
       if (/(?:تفريغ|تفاريغ|تفريغات|تفرغ)/.test(combined)) return true;
       if (/(?:^|[\s_\-\.\/\(\)\[\]])(transcript|transcripts)(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
-      if (item.subject === 'pathology' && /(?:^|[\s_\-\.\/\(\)\[\]])majeda(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
+      if (item.subject === 'pathology' && /(?:^|[\s_\-\.\/\(\)\[\]])(majeda|ماجدة|ماجده)(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
       if ((item.subject === 'oral' || item.subject === 'anatomy') && /(?:^|[\s_\-\.\/\(\)\[\]])(enas|إيناس|ايناس)(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
       return false;
     }
@@ -8428,8 +8472,8 @@ Explanation: Reason here"></textarea>
       return (filename || '').replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
     }
 
-    function inferTagFromFilename(filename) {
-      const lower = (filename || '').toLowerCase();
+    function inferTagFromFilename(filename, fullPath = '') {
+      const lower = normalizeArabicText([filename || '', fullPath || ''].join(' ')).toLowerCase();
       if (/(?:تفريغ|تفاريغ|تفريغات|تفرغ)/.test(lower) || /(?:^|[\s_\-\.\/\(\)\[\]])(transcript|transcripts)(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(lower)) return 'تفاريغ';
       if (lower.includes('ملخص') || lower.includes('summary') || lower.includes('note')) return 'ملخص';
       if (lower.includes('سنوات') || lower.includes('past') || lower.includes('exam') || lower.includes('quiz') || lower.includes('اسئلة') || lower.includes('أسئلة')) return 'أسئلة سنوات';
@@ -8438,16 +8482,20 @@ Explanation: Reason here"></textarea>
     }
 
     function buildGitHubItemFromPath(relPath, size = 0, idx = 0, downloadUrl = '') {
-      const cleanPath = String(relPath || '').replace(/^\/+/, '');
-      const parts = cleanPath.split('/');
-      if (parts.length < 2) return null;
-      const topFolder = parts[0];
-      const fileName = parts[parts.length - 1];
-      if (!fileName || fileName.toLowerCase() === 'readme.md' || fileName.startsWith('.')) return null;
+      const exactPath = String(relPath || '').replace(/^\/+/, '');
+      const exactParts = exactPath.split('/');
+      if (exactParts.length < 2) return null;
+      const topFolderExact = exactParts[0];
+      const fileNameExact = exactParts[exactParts.length - 1];
+      if (!fileNameExact || fileNameExact.toLowerCase() === 'readme.md' || fileNameExact.startsWith('.')) return null;
+
+      const topFolder = normalizeArabicText(topFolderExact);
+      const fileName = normalizeArabicText(fileNameExact);
+      const cleanPath = normalizeArabicText(exactPath);
 
       let subjectId = null;
       for (const [sId, fName] of Object.entries(GITHUB_CONFIG.folders)) {
-        if (topFolder.toLowerCase() === fName.toLowerCase()) {
+        if (topFolder.toLowerCase() === normalizeArabicText(fName).toLowerCase()) {
           subjectId = sId;
           break;
         }
@@ -8457,19 +8505,20 @@ Explanation: Reason here"></textarea>
       const isAudio = isAudioFilename(fileName);
       const isVideo = isVideoFilename(fileName);
       const isQuiz = isQuizFilename(fileName);
-      const encPath = parts.map(p => encodeURIComponent(p)).join('/');
+      // Keep exact UTF-8 byte sequence from GitHub in URLs so macOS/iOS NFD filenames never 404
+      const encPath = exactParts.map(p => encodeURIComponent(p)).join('/');
       const rawUrl = downloadUrl || `https://raw.githubusercontent.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/${GITHUB_CONFIG.branch}/${encPath}`;
       const pagesUrl = `./${encPath}`;
       const jsdelivrUrl = `https://cdn.jsdelivr.net/gh/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}@${GITHUB_CONFIG.branch}/${encPath}`;
       return {
-        id: 'gh-' + subjectId + '-' + btoa(unescape(encodeURIComponent(cleanPath))).replace(/=/g, ''),
+        id: 'gh-' + subjectId + '-' + btoa(unescape(encodeURIComponent(exactPath))).replace(/=/g, ''),
         subject: subjectId,
         kind: isQuiz ? 'quizzes' : ((isAudio || isVideo) ? 'recordings' : 'files'),
         title: cleanDisplayTitle(fileName),
         fileName,
         ghFolder: topFolder,
         ghPath: cleanPath,
-        tag: isQuiz ? 'اختبار' : inferTagFromFilename(fileName),
+        tag: isQuiz ? 'اختبار' : inferTagFromFilename(fileName, cleanPath),
         mimeType: guessMimeFromName(fileName),
         size: size || 0,
         remoteUrl: rawUrl,
@@ -8482,7 +8531,28 @@ Explanation: Reason here"></textarea>
       };
     }
 
-    // Tier 1: Unlimited Global CDN File Tree (handles 200+ concurrent students on shared university Wi-Fi with ZERO GitHub rate limits)
+    function mergeFreshWithCachedGitHubItems(incomingList, existingList) {
+      const mergedMap = new Map();
+      const keyFor = (it) => normalizeArabicText((it && (it.ghPath || it.id)) || '').toLowerCase();
+      (Array.isArray(existingList) ? existingList : []).forEach(it => {
+        if (!it) return;
+        const k = keyFor(it);
+        if (k) mergedMap.set(k, it);
+      });
+      (Array.isArray(incomingList) ? incomingList : []).forEach(it => {
+        if (!it) return;
+        const k = keyFor(it);
+        if (!k) return;
+        const prev = mergedMap.get(k);
+        if (prev && Array.isArray(prev.questions) && prev.questions.length && !(Array.isArray(it.questions) && it.questions.length)) {
+          it.questions = prev.questions;
+        }
+        mergedMap.set(k, it);
+      });
+      return Array.from(mergedMap.values());
+    }
+
+    // Tier 2: Unlimited Global CDN File Tree (fallback during GitHub rate limits; merged safely to prevent stale wipes)
     async function fetchAllViaJsDelivr() {
       const url = `https://data.jsdelivr.com/v1/packages/gh/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}@${GITHUB_CONFIG.branch}?structure=flat`;
       const res = await fetchWithTimeout(url, { headers: { 'Accept': 'application/json' } }, 10000);
@@ -8497,18 +8567,22 @@ Explanation: Reason here"></textarea>
       return items;
     }
 
-    // Tier 1: GitHub Single-Call Recursive Git Tree API (1 request instead of 4; instant real-time updates)
+    // Tier 1: GitHub Single-Call Recursive Git Tree API (1 request total; authoritative live state)
     async function fetchAllViaGitHubTree() {
       const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/git/trees/${GITHUB_CONFIG.branch}?recursive=1`;
       const res = await fetchWithTimeout(url, { headers: { 'Accept': 'application/vnd.github.v3+json' } }, 10000);
       if (res.status === 403 || res.status === 429) {
-        safeStorageSet('lumina_gh_rl_until', String(Date.now() + 10 * 60 * 1000));
+        safeStorageSet('lumina_gh_rl_until', String(Date.now() + 8 * 60 * 1000));
         throw new Error('GitHub Rate Limit ' + res.status);
       }
       if (!res.ok) throw new Error('GitHub Tree HTTP ' + res.status);
       const data = await res.json();
       if (data && data.truncated) throw new Error('GitHub Tree truncated');
-      if (data && typeof data.sha === 'string' && data.sha) latestTreeSha = data.sha;
+      if (data && typeof data.sha === 'string' && data.sha) {
+        latestTreeSha = data.sha;
+        safeStorageSet('lumina_gh_tree_sha', latestTreeSha);
+      }
+      safeStorageRemove('lumina_gh_rl_until');
       const tree = Array.isArray(data && data.tree) ? data.tree : [];
       const items = [];
       tree.forEach((entry, idx) => {
@@ -8519,21 +8593,37 @@ Explanation: Reason here"></textarea>
       return items;
     }
 
-    // Tier 3: Legacy Per-Folder Contents Fallback
-    async function fetchFolderFromGitHub(subjectId, folderName) {
-      const encodedFolder = encodeURIComponent(folderName);
+    // Tier 3: Recursive Per-Folder Contents Fallback (reads nested subfolders such as تفاريغ By Enas / Majeda)
+    async function fetchFolderFromGitHub(subjectId, folderPath, depth = 0) {
+      if (depth > 4) return [];
+      const encodedFolder = String(folderPath || '').split('/').filter(Boolean).map(p => encodeURIComponent(p)).join('/');
       const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${encodedFolder}?ref=${GITHUB_CONFIG.branch}`;
       const res = await fetchWithTimeout(apiUrl, { headers: { 'Accept': 'application/vnd.github.v3+json' } }, 10000);
+      if (res.status === 403 || res.status === 429) {
+        safeStorageSet('lumina_gh_rl_until', String(Date.now() + 8 * 60 * 1000));
+        throw new Error('GitHub Rate Limit ' + res.status);
+      }
       if (!res.ok) {
         if (res.status === 404) return [];
         throw new Error('HTTP ' + res.status);
       }
       const data = await res.json();
       if (!Array.isArray(data)) return [];
-      return data
-        .filter(entry => entry.type === 'file')
+      const directFiles = data
+        .filter(entry => entry && entry.type === 'file')
         .map((entry, idx) => buildGitHubItemFromPath(entry.path, entry.size || 0, idx, entry.download_url || ''))
         .filter(Boolean);
+      const subDirs = data.filter(entry => entry && entry.type === 'dir' && entry.path && !String(entry.name || '').startsWith('.'));
+      if (!subDirs.length) return directFiles;
+      const nestedResults = await Promise.allSettled(
+        subDirs.map(dir => fetchFolderFromGitHub(subjectId, dir.path, depth + 1))
+      );
+      nestedResults.forEach(r => {
+        if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+          directFiles.push(...r.value);
+        }
+      });
+      return directFiles;
     }
 
     function updateSyncIndicators(state, shortMsg, longMsg) {
@@ -8607,32 +8697,50 @@ Explanation: Reason here"></textarea>
       updateSyncIndicators('loading', 'مزامنة...', 'جاري جلب الملفات...');
 
       try {
-        // Real-time GitHub Tree first (1 request total). If rate-limited on shared ISP/CGNAT, jump straight to unlimited jsDelivr CDN.
+        // Real-time GitHub Tree first (1 request total). If rate-limited on shared ISP/CGNAT, fall back to jsDelivr CDN with anti-stale merge protection.
         const rlUntil = parseInt(safeStorageGet('lumina_gh_rl_until', '0'), 10) || 0;
         const isRateLimited = !manual && (Date.now() < rlUntil);
         const strategies = isRateLimited
-          ? [fetchAllViaJsDelivr, fetchAllViaGitHubTree]
-          : [fetchAllViaGitHubTree, fetchAllViaJsDelivr];
+          ? [
+              { name: 'jsdelivr', authoritative: false, fn: fetchAllViaJsDelivr },
+              { name: 'github', authoritative: true, fn: fetchAllViaGitHubTree }
+            ]
+          : [
+              { name: 'github', authoritative: true, fn: fetchAllViaGitHubTree },
+              { name: 'jsdelivr', authoritative: false, fn: fetchAllViaJsDelivr }
+            ];
 
         let fetched = null;
+        let fetchedAuthoritative = false;
+        let fetchedSource = '';
         for (const strategy of strategies) {
           try {
-            const list = await strategy();
+            const list = await strategy.fn();
             if (Array.isArray(list) && list.length > 0) {
               fetched = list;
+              fetchedAuthoritative = strategy.authoritative;
+              fetchedSource = strategy.name;
               break;
             }
           } catch (e) {}
         }
 
-        // Final fallback: per-folder GitHub Contents API (only if not rate-limited)
+        // Final fallback: recursive per-folder GitHub Contents API (only if not rate-limited)
         if (!fetched && Date.now() >= (parseInt(safeStorageGet('lumina_gh_rl_until', '0'), 10) || 0)) {
           try {
             const entries = Object.entries(GITHUB_CONFIG.folders);
-            const results = await Promise.all(
-              entries.map(([subjectId, folderName]) => fetchFolderFromGitHub(subjectId, folderName))
+            const settled = await Promise.allSettled(
+              entries.map(([subjectId, folderName]) => fetchFolderFromGitHub(subjectId, folderName, 0))
             );
-            fetched = results.flat();
+            const allOk = settled.every(r => r.status === 'fulfilled');
+            const combined = settled
+              .filter(r => r.status === 'fulfilled' && Array.isArray(r.value))
+              .flatMap(r => r.value);
+            if (combined.length > 0) {
+              fetched = combined;
+              fetchedAuthoritative = allOk;
+              fetchedSource = 'github_folders';
+            }
           } catch (e) {
             fetched = null;
           }
@@ -8648,14 +8756,27 @@ Explanation: Reason here"></textarea>
           fetched.forEach(it => {
             if (prevQuestionsById[it.id]) it.questions = prevQuestionsById[it.id];
           });
-          githubItems = fetched;
-          updateSeenFilesMap(githubItems);
+
+          // Anti-Stale Guard: if fallback CDN (jsDelivr) or partial folder scan responded while GitHub was rate-limited,
+          // NEVER let an older CDN snapshot delete recently synced transcripts or folders from local cache!
+          if (!fetchedAuthoritative && githubItems.length > 0) {
+            githubItems = mergeFreshWithCachedGitHubItems(fetched, githubItems);
+          } else {
+            githubItems = fetched;
+          }
+
+          updateSeenFilesMap(githubItems, fetchedAuthoritative);
           isInitialSyncing = false;
           safeStorageSet('lumina_gh_cache', JSON.stringify(githubItems));
+          safeStorageSet('lumina_gh_cache_source', fetchedAuthoritative ? 'github' : (fetchedSource || 'cdn'));
           safeStorageSet('lumina_gh_sync_ts', String(Date.now()));
           mergeAndRender();
-          updateSyncIndicators('ok', `متصل • ${githubItems.length}`, `متصل — ${githubItems.length} عنصر مشترك`);
-          syncRecentGitHubCommits(manual);
+          const statusShort = fetchedAuthoritative ? `متصل • ${githubItems.length}` : `متصل (CDN) • ${githubItems.length}`;
+          const statusLong = fetchedAuthoritative
+            ? `متصل — ${githubItems.length} عنصر مشترك`
+            : `متصل عبر CDN الآمن — ${githubItems.length} عنصر`;
+          updateSyncIndicators('ok', statusShort, statusLong);
+          if (fetchedAuthoritative) syncRecentGitHubCommits(manual);
           if (manual) showToast(`تم التحديث بنجاح (${githubItems.length} عنصر مشترك)`);
         } else {
           isInitialSyncing = false;
@@ -8668,11 +8789,11 @@ Explanation: Reason here"></textarea>
       }
     }
 
-    function updateSeenFilesMap(items) {
+    function updateSeenFilesMap(items, pruneMissing = true) {
       if (!Array.isArray(items) || !items.length) return;
       const hadExisting = safeStorageGet('lumina_seen_files_v1', '') !== '';
       const now = Date.now();
-      const nextMap = {};
+      const nextMap = pruneMissing ? {} : { ...seenFileTimesMap };
       items.forEach(it => {
         if (!it || !it.id) return;
         if (Object.prototype.hasOwnProperty.call(seenFileTimesMap, it.id)) {
@@ -8689,8 +8810,9 @@ Explanation: Reason here"></textarea>
     async function syncRecentGitHubCommits(force = false) {
       if (isRecentSyncInFlight || !githubItems.length) return;
 
-      const rlUntil = parseInt(safeStorageGet('lumina_gh_rl_until', '0'), 10) || 0;
-      if (Date.now() < rlUntil) return;
+      // Dedicated cooldown for secondary commit-history lookups so they NEVER block the main file tree
+      const commitsRlUntil = parseInt(safeStorageGet('lumina_gh_commits_rl_until', '0'), 10) || 0;
+      if (Date.now() < commitsRlUntil) return;
 
       let cachedObj = null;
       try {
@@ -8698,18 +8820,18 @@ Explanation: Reason here"></textarea>
       } catch (e) { cachedObj = null; }
 
       const hasCachedTimes = !!(cachedObj && cachedObj.times && Object.keys(cachedObj.times).length > 0);
-      if (!force && hasCachedTimes) {
+      if (hasCachedTimes) {
         const shaUnchanged = latestTreeSha && cachedObj.treeSha && latestTreeSha === cachedObj.treeSha;
-        const freshEnough = (Date.now() - (Number(cachedObj.fetchedAt) || 0)) < 5 * 60 * 1000;
-        if (shaUnchanged || freshEnough) return;
+        const freshEnough = (Date.now() - (Number(cachedObj.fetchedAt) || 0)) < 15 * 60 * 1000;
+        if (shaUnchanged || (!force && freshEnough)) return;
       }
 
       isRecentSyncInFlight = true;
       try {
-        const listUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/commits?sha=${GITHUB_CONFIG.branch}&per_page=15`;
+        const listUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/commits?sha=${GITHUB_CONFIG.branch}&per_page=10`;
         const listRes = await fetchWithTimeout(listUrl, { headers: { 'Accept': 'application/vnd.github.v3+json' } }, 10000);
         if (listRes.status === 403 || listRes.status === 429) {
-          safeStorageSet('lumina_gh_rl_until', String(Date.now() + 10 * 60 * 1000));
+          safeStorageSet('lumina_gh_commits_rl_until', String(Date.now() + 20 * 60 * 1000));
           return;
         }
         if (!listRes.ok) return;
@@ -8717,17 +8839,17 @@ Explanation: Reason here"></textarea>
         const commits = await listRes.json();
         if (!Array.isArray(commits) || !commits.length) return;
 
-        // Build lookup map of currently active GitHub files (lowercase path -> canonical ghPath)
+        // Build lookup map of currently active GitHub files (NFC lowercase path -> canonical ghPath)
         const activePathsLower = {};
         githubItems.forEach(it => {
-          if (it && it.ghPath) activePathsLower[it.ghPath.toLowerCase()] = it.ghPath;
+          if (it && it.ghPath) activePathsLower[normalizeArabicText(it.ghPath).toLowerCase()] = it.ghPath;
         });
 
         const freshTimes = {};
         let foundCount = 0;
         let inspectedCommits = 0;
-        const MAX_INSPECT = 6;
-        const TARGET_FILES = 6;
+        const MAX_INSPECT = 3;
+        const TARGET_FILES = 5;
 
         for (const c of commits) {
           if (foundCount >= TARGET_FILES || inspectedCommits >= MAX_INSPECT) break;
@@ -8743,7 +8865,7 @@ Explanation: Reason here"></textarea>
             const detailUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/commits/${encodeURIComponent(sha)}`;
             const detRes = await fetchWithTimeout(detailUrl, { headers: { 'Accept': 'application/vnd.github.v3+json' } }, 9000);
             if (detRes.status === 403 || detRes.status === 429) {
-              safeStorageSet('lumina_gh_rl_until', String(Date.now() + 10 * 60 * 1000));
+              safeStorageSet('lumina_gh_commits_rl_until', String(Date.now() + 20 * 60 * 1000));
               break;
             }
             if (!detRes.ok) continue;
@@ -8756,7 +8878,7 @@ Explanation: Reason here"></textarea>
 
             files.forEach(f => {
               if (!f || !f.filename || f.status === 'removed') return;
-              const canon = activePathsLower[String(f.filename).toLowerCase()];
+              const canon = activePathsLower[normalizeArabicText(f.filename).toLowerCase()];
               if (canon && !freshTimes[canon]) {
                 freshTimes[canon] = ts;
                 foundCount++;
@@ -9789,11 +9911,14 @@ Explanation: Reason here"></textarea>
     function syncActiveAudioCardUI() {
       if (!currentPlayingId || !currentAudioObj) return;
       const id = currentPlayingId;
-      const btn = document.getElementById('playBtn-' + id);
-      if (btn) btn.textContent = currentAudioObj.paused ? '▶' : '⏸';
+      getAllMatchingEls('playBtn-' + id).forEach(btn => {
+        btn.textContent = currentAudioObj.paused ? '▶' : '⏸';
+      });
       const dur = isFinite(currentAudioObj.duration) ? currentAudioObj.duration : 0;
-      const seek = document.getElementById('seek-' + id);
-      if (seek && dur > 0) seek.value = (currentAudioObj.currentTime / dur) * 100;
+      if (dur > 0) {
+        const pct = (currentAudioObj.currentTime / dur) * 100;
+        getAllMatchingEls('seek-' + id).forEach(seek => { seek.value = pct; });
+      }
       const curSpeed = currentAudioObj.playbackRate || 1;
       getSpeedButtons(id).forEach(b => {
         b.classList.toggle('active', Math.abs(parseFloat(b.textContent) - curSpeed) < 0.01);
@@ -9802,7 +9927,7 @@ Explanation: Reason here"></textarea>
 
     // ========= Overflow Menu (•••) & Quick Study Notes =========
     function toggleMoreMenu(id) {
-      const el = document.getElementById('moreDrawer-' + id);
+      const el = getScopedEl('moreDrawer-' + id);
       if (el) el.classList.toggle('hidden');
     }
 
@@ -9820,13 +9945,13 @@ Explanation: Reason here"></textarea>
     function openNoteEditor(id, event) {
       if (event) event.stopPropagation();
       if (guardTouchLock()) return;
-      const box = document.getElementById('noteEditor-' + id);
+      const box = getScopedEl('noteEditor-' + id);
       if (!box) return;
-      const prev = document.getElementById('notePreview-' + id);
+      const prev = getScopedEl('notePreview-' + id);
       if (prev) prev.classList.add('hidden');
       box.classList.remove('hidden');
 
-      const ta = document.getElementById('noteInput-' + id);
+      const ta = getScopedEl('noteInput-' + id);
       if (ta) ta.value = notesMap[id] || '';
 
       const hasOnlySketch = !notesMap[id] && !!sketchesMap[id];
@@ -9843,14 +9968,14 @@ Explanation: Reason here"></textarea>
 
     function closeNoteEditor(id, event) {
       if (event) event.stopPropagation();
-      const ta = document.getElementById('noteInput-' + id);
+      const ta = getScopedEl('noteInput-' + id);
       if (ta) {
         const val = ta.value.trim();
         if (val) notesMap[id] = val;
         else delete notesMap[id];
         saveNotesState();
       }
-      const box = document.getElementById('noteEditor-' + id);
+      const box = getScopedEl('noteEditor-' + id);
       if (box) box.classList.add('hidden');
       refreshNoteViews(id);
     }
@@ -9858,15 +9983,15 @@ Explanation: Reason here"></textarea>
     function toggleNoteEditor(id, event) {
       if (event) event.stopPropagation();
       if (guardTouchLock()) return;
-      const box = document.getElementById('noteEditor-' + id);
+      const box = getScopedEl('noteEditor-' + id);
       if (!box) return;
       if (box.classList.contains('hidden')) openNoteEditor(id);
       else closeNoteEditor(id);
     }
 
     function autoSaveItemNote(id) {
-      const ta = document.getElementById('noteInput-' + id);
-      const st = document.getElementById('noteAutoStatus-' + id);
+      const ta = getScopedEl('noteInput-' + id);
+      const st = getScopedEl('noteAutoStatus-' + id);
       if (!ta) return;
       const val = ta.value;
       if (val.trim()) notesMap[id] = val;
@@ -9878,7 +10003,7 @@ Explanation: Reason here"></textarea>
     function saveItemNote(id, event) {
       if (event) event.stopPropagation();
       if (guardTouchLock()) return;
-      const ta = document.getElementById('noteInput-' + id);
+      const ta = getScopedEl('noteInput-' + id);
       if (!ta) return;
       const val = ta.value.trim();
       if (val) notesMap[id] = val;
@@ -9905,7 +10030,7 @@ Explanation: Reason here"></textarea>
     function deleteItemNote(id, event) {
       if (event) event.stopPropagation();
       if (guardTouchLock()) return;
-      const ta = document.getElementById('noteInput-' + id);
+      const ta = getScopedEl('noteInput-' + id);
       const hasContent = !!(notesMap[id] || sketchesMap[id] || (ta && ta.value.trim()));
       if (!hasContent) {
         closeNoteEditor(id);
@@ -9927,10 +10052,10 @@ Explanation: Reason here"></textarea>
     const lectureCanvasControllers = {};
 
     function switchLectureNoteTab(id, mode) {
-      const textPane = document.getElementById('noteTextPane-' + id);
-      const drawPane = document.getElementById('noteDrawPane-' + id);
-      const btnText = document.getElementById('btnNoteTabText-' + id);
-      const btnDraw = document.getElementById('btnNoteTabDraw-' + id);
+      const textPane = getScopedEl('noteTextPane-' + id);
+      const drawPane = getScopedEl('noteDrawPane-' + id);
+      const btnText = getScopedEl('btnNoteTabText-' + id);
+      const btnDraw = getScopedEl('btnNoteTabDraw-' + id);
       if (!textPane || !drawPane) return;
 
       const isText = mode === 'text';
@@ -9945,7 +10070,7 @@ Explanation: Reason here"></textarea>
     }
 
     function initOrResizeLectureCanvas(id) {
-      const canvas = document.getElementById('lectureCanvas-' + id);
+      const canvas = getScopedEl('lectureCanvas-' + id);
       if (!canvas) return;
 
       if (!lectureCanvasControllers[id]) {
@@ -9978,7 +10103,8 @@ Explanation: Reason here"></textarea>
         }
       }
 
-      if (state.bound) return;
+      if (canvas.dataset.luminaBound === '1') return;
+      canvas.dataset.luminaBound = '1';
       state.bound = true;
 
       const getCoords = (e) => {
@@ -10110,7 +10236,7 @@ Explanation: Reason here"></textarea>
 
     function clearLectureCanvas(id) {
       if (guardTouchLock()) return;
-      const canvas = document.getElementById('lectureCanvas-' + id);
+      const canvas = getScopedEl('lectureCanvas-' + id);
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       ctx.globalAlpha = 1.0;
@@ -10118,13 +10244,13 @@ Explanation: Reason here"></textarea>
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       delete sketchesMap[id];
       saveSketchesState();
-      const st = document.getElementById('noteAutoStatus-' + id);
+      const st = getScopedEl('noteAutoStatus-' + id);
       if (st) st.textContent = 'تم مسح الرسم';
       showToast('تم مسح لوحة رسم المحاضرة');
     }
 
     function downloadLectureCanvas(id) {
-      const canvas = document.getElementById('lectureCanvas-' + id);
+      const canvas = getScopedEl('lectureCanvas-' + id);
       if (!canvas) return;
       const item = allItems.find(i => i.id === id);
       const name = (item ? item.title : 'lecture-note').replace(/[^\w؀-ۿ\s-]/g, '').trim() || 'lecture-sketch';
@@ -12229,7 +12355,7 @@ Explanation: Reason here"></textarea>
         // Record history & attempt timeline once per completed full attempt
         if (!activeQuiz.isRetrySubset && !activeQuiz.historyRecorded) {
           activeQuiz.historyRecorded = true;
-          if (quizExamMode) recordDailyQuestionSolved(total);
+          if (quizExamMode && answeredCount > 0) recordDailyQuestionSolved(answeredCount);
           const prevAttempts = (prev && Array.isArray(prev.attempts))
             ? prev.attempts.slice(-7)
             : (prev && prev.lastPct !== undefined ? [prev.lastPct] : []);
@@ -12634,8 +12760,7 @@ Explanation: Reason here"></textarea>
         saveCurrentAudioSnapshot();
         try { currentAudioObj.pause(); } catch (e) {}
         if (currentPlayingId) {
-          const btn = document.getElementById('playBtn-' + currentPlayingId);
-          if (btn) btn.textContent = '▶';
+          getAllMatchingEls('playBtn-' + currentPlayingId).forEach(btn => { btn.textContent = '▶'; });
         }
         currentAudioObj = null;
         currentPlayingId = null;
@@ -12762,8 +12887,7 @@ Explanation: Reason here"></textarea>
         if (boostAudioCtx && boostAudioCtx.state === 'suspended') {
           boostAudioCtx.resume().catch(() => {});
         }
-        const b = document.getElementById('playBtn-' + id);
-        if (b) b.textContent = '⏸';
+        getAllMatchingEls('playBtn-' + id).forEach(b => { b.textContent = '⏸'; });
         updateFloatingMiniPlayer(item, true);
         if ('mediaSession' in navigator) {
           try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
@@ -12774,8 +12898,7 @@ Explanation: Reason here"></textarea>
       audio.onpause = () => {
         if (currentPlayingId !== id || currentAudioObj !== audio) return;
         saveCurrentAudioSnapshot();
-        const b = document.getElementById('playBtn-' + id);
-        if (b) b.textContent = '▶';
+        getAllMatchingEls('playBtn-' + id).forEach(b => { b.textContent = '▶'; });
         updateFloatingMiniPlayer(item, false);
         if ('mediaSession' in navigator) {
           try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
@@ -12800,14 +12923,12 @@ Explanation: Reason here"></textarea>
 
         const dur = isFinite(audio.duration) ? audio.duration : 0;
         const pct = dur > 0 ? (audio.currentTime / dur) * 100 : 0;
-        const seek = document.getElementById('seek-' + id);
-        const timeEl = document.getElementById('time-' + id);
+        const timeTxt = `${formatSeconds(audio.currentTime)} / ${dur ? formatSeconds(dur) : (item.duration || '--:--')}`;
+        if (dur > 0) getAllMatchingEls('seek-' + id).forEach(seek => { seek.value = pct; });
+        getAllMatchingEls('time-' + id).forEach(timeEl => { timeEl.textContent = timeTxt; });
         const miniSeek = document.getElementById('miniSeekBar');
         const miniTime = document.getElementById('miniTimeLabel');
         const miniTopFill = document.getElementById('miniTopProgressFill');
-
-        if (dur > 0 && seek) seek.value = pct;
-        if (timeEl) timeEl.textContent = `${formatSeconds(audio.currentTime)} / ${dur ? formatSeconds(dur) : (item.duration || '--:--')}`;
         if (dur > 0 && miniSeek) miniSeek.value = pct;
         if (dur > 0 && miniTopFill) miniTopFill.style.width = pct + '%';
         if (miniTime) miniTime.textContent = formatSeconds(audio.currentTime);
@@ -12826,10 +12947,8 @@ Explanation: Reason here"></textarea>
         cancelAudioFocusRetries();
         clearTimeout(audioWatchdogTimer);
         audioWatchdogTimer = null;
-        const b = document.getElementById('playBtn-' + id);
-        const s = document.getElementById('seek-' + id);
-        if (b) b.textContent = '▶';
-        if (s) s.value = 0;
+        getAllMatchingEls('playBtn-' + id).forEach(b => { b.textContent = '▶'; });
+        getAllMatchingEls('seek-' + id).forEach(s => { s.value = 0; });
         delete audioProgressMap[id];
         saveAudioProgressState();
         currentPlayingId = null;
@@ -15055,7 +15174,7 @@ Explanation: Reason here"></textarea>
 
     // ========= Global Search =========
     function handleSearch(query) {
-      const q = query.trim().toLowerCase();
+      const q = normalizeArabicText(query.trim()).toLowerCase();
       if (!q) {
         document.getElementById('searchView').classList.add('hidden');
         document.getElementById('searchResults').innerHTML = '';
@@ -15074,10 +15193,13 @@ Explanation: Reason here"></textarea>
 
       const matched = sortItemsSmartly(allItems.filter(i => {
         const sub = SUBJECTS.find(s => s.id === i.subject);
-        const note = (notesMap[i.id] || '').toLowerCase();
-        return (i.title || '').toLowerCase().includes(q)
-          || (i.fileName || '').toLowerCase().includes(q)
-          || (i.tag || '').toLowerCase().includes(q)
+        const note = normalizeArabicText(notesMap[i.id] || '').toLowerCase();
+        const trLbl = isTranscriptItem(i) ? normalizeArabicText(getTranscriptSectionLabel(i.subject)).toLowerCase() : '';
+        return normalizeArabicText(i.title || '').toLowerCase().includes(q)
+          || normalizeArabicText(i.fileName || '').toLowerCase().includes(q)
+          || normalizeArabicText(i.ghPath || '').toLowerCase().includes(q)
+          || normalizeArabicText(i.tag || '').toLowerCase().includes(q)
+          || (trLbl && trLbl.includes(q))
           || note.includes(q)
           || ((isVideoItem(i) || isEmbeddableVideoLink(i)) && ('فيديو video'.includes(q)))
           || (sub && (sub.name.toLowerCase().includes(q) || sub.en.toLowerCase().includes(q)));
@@ -15215,6 +15337,7 @@ Explanation: Reason here"></textarea>
       }
       // Returning to foreground: resync wall-clock timers & active audio UI
       if (pomoRunning) syncPomodoroWallClock();
+      if (swRunning) updateStopwatchUI();
       if (activeQuiz && quizExamMode && !quizExamSubmitted) syncExamModeWallClock();
       if (activeQuiz && quizSessionOpenedAt) updateQuizElapsedMinutesLabel();
       if (currentAudioObj && currentPlayingId) {
@@ -15285,7 +15408,7 @@ Explanation: Reason here"></textarea>
       setTimeout(() => {
         if (item.kind === 'quizzes') {
           startQuiz(item.id);
-        } else if (item.kind === 'files' && !item.isLink) {
+        } else if ((item.kind === 'files' && !item.isLink) || isVideoItem(item) || isEmbeddableVideoLink(item)) {
           previewItem(item.id);
         } else {
           const cardEl = document.getElementById('card-' + item.id);
@@ -15552,10 +15675,11 @@ Explanation: Reason here"></textarea>
 
       if (imgSlot) {
         if (cur.image) {
-          const urls = resolveQuizImageCandidates(cur);
+          const urls = resolveQuizImageCandidates(cur.image, cur._imgCtx || { subject: fcState.subject || currentSubject });
           if (urls.length) {
+            const safeCap = cur.imageCaption || '';
             imgSlot.classList.remove('hidden');
-            imgSlot.innerHTML = `<img class="q-image" style="max-height:200px;" src="${escapeAttr(urls[0])}" alt="صورة البطاقة" onclick="event.stopPropagation();openQuizImageZoom(this.src, '${escapeAttr(cur.imageCaption || '')}')" />`;
+            imgSlot.innerHTML = `<img class="q-image" style="max-height:200px;" src="${escapeAttr(urls[0])}" data-fallbacks="${escapeAttr(JSON.stringify(urls))}" data-fb-idx="0" data-caption="${escapeAttr(safeCap)}" alt="${escapeAttr(safeCap || 'صورة البطاقة')}" onclick="event.stopPropagation();openQuizImageZoom(this)" onerror="handleQuizImgError(this)" />`;
           } else {
             imgSlot.classList.add('hidden');
             imgSlot.innerHTML = '';
