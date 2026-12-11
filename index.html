@@ -195,7 +195,11 @@
     [data-theme="calm"] .comfort-toggle-btn,
     [data-theme="calm"] .drawer-font-bar,
     [data-theme="calm"] .reorder-row,
-    [data-theme="calm"] .weekly-bars-grid {
+    [data-theme="calm"] .weekly-bars-grid,
+    [data-theme="calm"] .yt-speed-box,
+    [data-theme="calm"] .yt-speed-badge,
+    [data-theme="calm"] .yt-speed-step,
+    [data-theme="calm"] .yt-speed-preset {
       border-width: 1.5px;
       box-shadow: none;
       background-image: none;
@@ -1567,10 +1571,6 @@
 
     .seek-bar { flex: 1; accent-color: var(--primary); cursor: pointer; height: 5px; }
     .time-label { font-size: 11px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 76px; text-align: left; direction: ltr; }
-    .speed-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .skip-btns { display: flex; gap: 4px; flex-shrink: 0; }
-    .speed-btns { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; direction: ltr; }
-    .speed-btns::-webkit-scrollbar { display: none; }
 
     .speed-btn {
       border: 1px solid var(--border);
@@ -1588,7 +1588,6 @@
 
     .speed-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     [data-theme="dark"] .speed-btn.active { color: #06080c; }
-    .speed-btn.loop-on { background: var(--warning); border-color: var(--warning); color: #fff; }
 
     .bookmarks-strip { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
 
@@ -3914,18 +3913,170 @@
       transform: scale(1.03);
     }
     [data-theme="dark"] .audio-pill-btn.is-hold-active { color: #06080c; }
-    .audio-speeds-wrap {
+    /* YouTube-Style Interactive Speed Slider Box for Audio Recordings */
+    .yt-speed-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim);
+    }
+    .yt-speed-head {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding-top: 4px;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .audio-speeds-lbl {
-      font-size: 10.5px;
+    .yt-speed-title {
+      font-size: 11px;
       font-weight: 800;
       color: var(--text-muted);
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .yt-speed-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 50px;
+      height: 23px;
+      padding: 0 8px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      border: 1px solid var(--logo-border);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+    }
+    .yt-speed-badge:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    [data-theme="dark"] .yt-speed-badge:hover { color: #06080c; }
+    .yt-speed-badge:active { transform: scale(0.95); }
+    .yt-speed-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      direction: ltr;
+    }
+    .yt-speed-step {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      box-shadow: var(--rim);
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+    }
+    .yt-speed-step:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-solid);
+    }
+    .yt-speed-step:active { transform: scale(0.93); }
+    .yt-speed-track-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .yt-speed-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary) var(--sp-pct, 25%), var(--border-strong) var(--sp-pct, 25%));
+      outline: none;
+      cursor: pointer;
+      margin: 4px 0 2px;
+    }
+    .yt-speed-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      border: 2.5px solid var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .yt-speed-range::-webkit-slider-thumb:hover { transform: scale(1.14); }
+    .yt-speed-range::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      border: 2.5px solid var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    .yt-speed-ticks {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      padding: 0 1px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .yt-speed-presets {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      direction: ltr;
+    }
+    .yt-speed-preset {
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .yt-speed-preset:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .yt-speed-preset.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--surface-solid);
+    }
+    [data-theme="dark"] .yt-speed-preset.active {
+      background: #e2e8f0;
+      border-color: #e2e8f0;
+      color: #06080c;
     }
 
     /* Interactive Timestamps Inside Notes */
@@ -6384,7 +6535,6 @@ Explanation: Reason here"></textarea>
     const AUDIO_EXTENSIONS = ['.mp3', '.m4a', '.wav', '.ogg', '.aac', '.webm', '.opus', '.flac', '.3gp', '.amr'];
     const VIDEO_EXTENSIONS = ['.mp4', '.m4v', '.mov', '.ogv', '.mkv', '.avi', '.mpeg', '.mpg', '.wmv', '.flv', '.ts'];
     const VIDEO_PLAYBACK_SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
-    const PLAYBACK_SPEEDS = [0.5, 0.75, 0.9, 1, 1.1, 1.25, 1.3, 1.5, 1.75, 2, 2.25, 2.5];
     const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
     // Vector SVG Icons per Subject
@@ -6645,15 +6795,6 @@ Explanation: Reason here"></textarea>
         } catch (e) {}
       }
       return document.getElementById(domId);
-    }
-
-    function getSpeedButtons(id) {
-      const boxes = getAllMatchingEls('speeds-' + id);
-      const btns = [];
-      boxes.forEach(box => {
-        box.querySelectorAll('.speed-btn').forEach(b => btns.push(b));
-      });
-      return btns;
     }
 
     function openExternalItem(id) {
@@ -10169,9 +10310,7 @@ Explanation: Reason here"></textarea>
         getAllMatchingEls('seek-' + id).forEach(seek => { seek.value = pct; });
       }
       const curSpeed = currentAudioObj.playbackRate || 1;
-      getSpeedButtons(id).forEach(b => {
-        b.classList.toggle('active', Math.abs(parseFloat(b.textContent) - curSpeed) < 0.01);
-      });
+      syncAudioSpeedControlsUI(id, curSpeed);
     }
 
     // ========= Overflow Menu (•••) & Quick Study Notes =========
@@ -10958,10 +11097,30 @@ Explanation: Reason here"></textarea>
                   ${renderDirectDownloadBtnHtml(item, '', 'audio-pill-btn', 'تحميل الريكورد')}
                 </div>
               </div>
-              <div class="audio-speeds-wrap">
-                <span class="audio-speeds-lbl">السرعة:</span>
-                <div class="speed-btns" id="speeds-${item.id}">
-                  ${PLAYBACK_SPEEDS.map(sp => `<button class="speed-btn ${sp === 1 ? 'active' : ''}" onclick="setAudioSpeed('${item.id}', ${sp}, this)">${sp}x</button>`).join('')}
+              <div class="yt-speed-box" id="speeds-${item.id}" data-selected-speed="1">
+                <div class="yt-speed-head">
+                  <span class="yt-speed-title">
+                    <svg class="svg-ic sm" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                    <span>سرعة التشغيل</span>
+                  </span>
+                  <button type="button" class="yt-speed-badge" id="speedVal-${item.id}" onclick="setAudioSpeed('${item.id}', 1)" title="اضغط لإعادة السرعة إلى 1x">1x</button>
+                </div>
+                <div class="yt-speed-slider-row">
+                  <button type="button" class="yt-speed-step" onclick="stepAudioSpeed('${item.id}', -0.05)" title="تقليل السرعة 0.05x" aria-label="تقليل السرعة">−</button>
+                  <div class="yt-speed-track-wrap">
+                    <input type="range" class="yt-speed-range" id="speedSlider-${item.id}" min="0.5" max="2.5" step="0.05" value="1" style="--sp-pct:25%;" aria-label="شريط سرعة التشغيل" oninput="setAudioSpeed('${item.id}', this.value)" />
+                    <div class="yt-speed-ticks">
+                      <span>0.5x</span>
+                      <span>1x</span>
+                      <span>1.5x</span>
+                      <span>2x</span>
+                      <span>2.5x</span>
+                    </div>
+                  </div>
+                  <button type="button" class="yt-speed-step" onclick="stepAudioSpeed('${item.id}', 0.05)" title="زيادة السرعة 0.05x" aria-label="زيادة السرعة">+</button>
+                </div>
+                <div class="yt-speed-presets">
+                  ${[0.75, 1, 1.25, 1.5, 2].map(sp => `<button type="button" class="yt-speed-preset ${sp === 1 ? 'active' : ''}" data-sp="${sp}" onclick="setAudioSpeed('${item.id}', ${sp})">${sp}x</button>`).join('')}
                 </div>
               </div>
               ${itemBookmarks.length ? `
@@ -12929,7 +13088,7 @@ Explanation: Reason here"></textarea>
       document.getElementById('miniPlayerTitle').textContent = item.title;
       document.getElementById('miniPlayBtn').textContent = isPlaying ? '⏸' : '▶';
       if (currentAudioObj) {
-        document.getElementById('miniSpeedBtn').textContent = (currentAudioObj.playbackRate || 1) + 'x';
+        document.getElementById('miniSpeedBtn').textContent = formatPlaybackSpeedLabel(currentAudioObj.playbackRate || 1);
       }
     }
 
@@ -12950,10 +13109,8 @@ Explanation: Reason here"></textarea>
       currentAudioObj.defaultPlaybackRate = next;
       currentAudioObj.playbackRate = next;
       const msb = document.getElementById('miniSpeedBtn');
-      if (msb) msb.textContent = next + 'x';
-      getSpeedButtons(currentPlayingId).forEach(b => {
-        b.classList.toggle('active', Math.abs(parseFloat(b.textContent) - next) < 0.01);
-      });
+      if (msb) msb.textContent = formatPlaybackSpeedLabel(next);
+      syncAudioSpeedControlsUI(currentPlayingId, next);
       updateMediaSessionPositionState(currentAudioObj);
     }
 
@@ -13395,8 +13552,9 @@ Explanation: Reason here"></textarea>
 
       if (voiceBoostEnabled) attachVoiceBoostChain(audio);
 
-      const activeSpeedBtn = getSpeedButtons(id).find(b => b.classList.contains('active'));
-      currentPlaybackRate = activeSpeedBtn ? (parseFloat(activeSpeedBtn.textContent) || 1) : 1;
+      const speedBoxEl = getAllMatchingEls('speeds-' + id)[0];
+      const boxSpeed = speedBoxEl ? parseFloat(speedBoxEl.dataset.selectedSpeed || '1') : 1;
+      currentPlaybackRate = (isFinite(boxSpeed) && boxSpeed >= 0.5 && boxSpeed <= 2.5) ? boxSpeed : 1;
       audio.defaultPlaybackRate = currentPlaybackRate;
       audio.playbackRate = currentPlaybackRate;
 
@@ -13493,17 +13651,51 @@ Explanation: Reason here"></textarea>
       }
     }
 
-    function setAudioSpeed(id, speed, btnEl) {
-      getSpeedButtons(id).forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
+    function formatPlaybackSpeedLabel(speed) {
+      const clean = Math.round(Number(speed) * 100) / 100;
+      return clean + 'x';
+    }
+
+    function syncAudioSpeedControlsUI(id, speed) {
+      const clean = Math.max(0.5, Math.min(2.5, Math.round(Number(speed) * 100) / 100));
+      const pct = (((clean - 0.5) / 2.0) * 100).toFixed(1) + '%';
+      const label = formatPlaybackSpeedLabel(clean);
+      getAllMatchingEls('speeds-' + id).forEach(box => {
+        box.dataset.selectedSpeed = String(clean);
+        box.querySelectorAll('.yt-speed-preset').forEach(b => {
+          b.classList.toggle('active', Math.abs(parseFloat(b.dataset.sp) - clean) < 0.01);
+        });
+      });
+      getAllMatchingEls('speedVal-' + id).forEach(badge => {
+        badge.textContent = label;
+      });
+      getAllMatchingEls('speedSlider-' + id).forEach(slider => {
+        slider.value = String(clean);
+        slider.style.setProperty('--sp-pct', pct);
+      });
+    }
+
+    function setAudioSpeed(id, speed) {
+      const parsed = parseFloat(speed);
+      const clean = isFinite(parsed) ? Math.max(0.5, Math.min(2.5, Math.round(parsed * 100) / 100)) : 1;
+      syncAudioSpeedControlsUI(id, clean);
       if (currentPlayingId === id && currentAudioObj) {
-        currentPlaybackRate = speed;
-        currentAudioObj.defaultPlaybackRate = speed;
-        currentAudioObj.playbackRate = speed;
+        currentPlaybackRate = clean;
+        currentAudioObj.defaultPlaybackRate = clean;
+        currentAudioObj.playbackRate = clean;
         const msb = document.getElementById('miniSpeedBtn');
-        if (msb) msb.textContent = speed + 'x';
+        if (msb) msb.textContent = formatPlaybackSpeedLabel(clean);
         updateMediaSessionPositionState(currentAudioObj);
       }
+    }
+
+    function stepAudioSpeed(id, delta) {
+      const box = getAllMatchingEls('speeds-' + id)[0];
+      const cur = (currentPlayingId === id && currentAudioObj)
+        ? (currentAudioObj.playbackRate || currentPlaybackRate || 1)
+        : (box ? parseFloat(box.dataset.selectedSpeed || '1') : 1);
+      const next = Math.max(0.5, Math.min(2.5, Math.round((cur + delta) * 100) / 100));
+      setAudioSpeed(id, next);
     }
 
     // ========= Local File & Audio Upload =========
@@ -16637,8 +16829,8 @@ Explanation: Reason here"></textarea>
         icon: '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>',
         items: [
           {
-            t: 'القفز المخصّص والتسريع المؤقت (2x)',
-            d: 'اختر سرعة التشغيل من 0.5x حتى 2.5x، وبدّل خطوة التقديم والترجيع (±5s / ±10s / ±30s) بضغطة واحدة. وللتخطي السريع اضغط مطوّلاً على زر «2x ▸▸» (في الريكورد أو الفيديو) فيتسارع الصوت ويرجع لسرعتك فور رفع إصبعك.'
+            t: 'شريط السرعة الذكي والتسريع المؤقت (2x)',
+            d: 'اسحب شريط السرعة الدقيق من 0.5x حتى 2.5x (بخطوات 0.05x أو الأزرار السريعة، واضغط على رقم السرعة لإعادتها إلى 1x)، وبدّل خطوة القفز (±5s / ±10s / ±30s) بضغطة واحدة. وللتخطي السريع اضغط مطوّلاً على زر «2x ▸▸» فيتسارع الصوت ويرجع لسرعتك فور رفع إصبعك.'
           },
           {
             t: 'قائمة التشغيل المتتالي والمشغّل المصغّر',
