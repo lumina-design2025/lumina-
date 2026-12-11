@@ -1,1 +1,124 @@
+name: Lumina Catalog & Quiz Validator
 
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'catalog.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lumina-catalog
+  cancel-in-progress: true
+
+jobs:
+  build-catalog-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (full history for file timestamps)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate Quiz JSONs & Generate catalog.json
+        run: |
+          python3 - << 'PYEOF'
+          import os, json, subprocess, sys
+
+          FOLDERS = ['1. anatomy', '2. oral', '3. pathology', '4. microbiology']
+          files = []
+          quiz_errors = []
+          quiz_checked = 0
+
+          def git_last_ts_ms(rel_path):
+              try:
+                  out = subprocess.check_output(
+                      ['git', 'log', '-1', '--format=%ct', '--', rel_path],
+                      stderr=subprocess.DEVNULL
+                  ).decode('utf-8').strip()
+                  return int(out) * 1000 if out.isdigit() else 0
+              except Exception:
+                  return 0
+
+          for folder in FOLDERS:
+              if not os.path.isdir(folder):
+                  continue
+              for root, dirs, fnames in os.walk(folder):
+                  dirs[:] = sorted([d for d in dirs if not d.startswith('.')])
+                  for fn in sorted(fnames):
+                      if fn.startswith('.') or fn.lower() == 'readme.md':
+                          continue
+                      rel_path = os.path.join(root, fn).replace('\\', '/')
+                      size = os.path.getsize(rel_path)
+                      ts_ms = git_last_ts_ms(rel_path)
+                      files.append({
+                          'path': rel_path,
+                          'size': size,
+                          'updatedAt': ts_ms
+                      })
+
+                      if fn.lower().endswith('.json'):
+                          quiz_checked += 1
+                          try:
+                              with open(rel_path, 'r', encoding='utf-8-sig') as qf:
+                                  raw = json.load(qf)
+                              qlist = raw if isinstance(raw, list) else (
+                                  raw.get('questions') or raw.get('exam') or raw.get('mcqs') or raw.get('items') or raw.get('quiz')
+                                  if isinstance(raw, dict) else None
+                              )
+                              if not isinstance(qlist, list) or len(qlist) == 0:
+                                  quiz_errors.append(f"{rel_path}: No valid questions array found")
+                              else:
+                                  for idx, q in enumerate(qlist, 1):
+                                      if not isinstance(q, dict):
+                                          quiz_errors.append(f"{rel_path} Q#{idx}: Entry is not an object")
+                                          continue
+                                      qt = q.get('question') or q.get('q') or q.get('text') or q.get('prompt')
+                                      opts = q.get('options') or q.get('choices') or q.get('answers')
+                                      if isinstance(opts, dict):
+                                          opts = list(opts.values())
+                                      if not qt or not isinstance(opts, list) or len(opts) < 2:
+                                          quiz_errors.append(f"{rel_path} Q#{idx}: Missing question text or <2 options")
+                          except Exception as e:
+                              quiz_errors.append(f"{rel_path}: Invalid JSON -> {e}")
+
+          try:
+              head_sha = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD']).decode('utf-8').strip()
+          except Exception:
+              head_sha = ''
+
+          catalog = {
+              'version': 1,
+              'sha': head_sha,
+              'count': len(files),
+              'files': files
+          }
+
+          with open('catalog.json', 'w', encoding='utf-8') as out_f:
+              json.dump(catalog, out_f, ensure_ascii=False, separators=(',', ':'))
+
+          print(f"Generated catalog.json with {len(files)} files. Checked {quiz_checked} quiz JSONs.")
+          if quiz_errors:
+              print("::warning::Found quiz JSON issues:")
+              for err in quiz_errors:
+                  print("  - " + err)
+              sys.exit(1)
+          PYEOF
+
+      - name: Commit updated catalog.json if changed
+        if: always()
+        run: |
+          if [ -f catalog.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add catalog.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update catalog.json [skip ci]"
+              git push
+            else
+              echo "catalog.json is already up to date."
+            fi
+          fi
