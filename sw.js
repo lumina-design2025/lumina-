@@ -1,6 +1,6 @@
-/* Lumina Offline & Instant-Update Service Worker (v20) */
-const LUMINA_SHELL_CACHE = 'lumina-shell-v20';
-const LUMINA_CDN_CACHE = 'lumina-cdn-v20';
+/* Lumina Offline & Instant-Update Service Worker (v21) */
+const LUMINA_SHELL_CACHE = 'lumina-shell-v21';
+const LUMINA_CDN_CACHE = 'lumina-cdn-v21';
 const SHELL_URLS = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
@@ -30,6 +30,10 @@ function isNavigationOrShell(request, url) {
     return p.endsWith('/') || p.endsWith('/index.html');
   }
   return false;
+}
+
+function isCatalogJson(url) {
+  return url.origin === self.location.origin && url.pathname.endsWith('/catalog.json');
 }
 
 function isCacheableStaticCdn(url) {
@@ -90,7 +94,29 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. PDF.js engine, worker, cmaps & fonts: Cache-First with background refresh so offline PDFs work without internet
+  // 2. Static catalog.json: Network-First so new lectures appear immediately, with offline cache fallback
+  if (isCatalogJson(url)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(LUMINA_SHELL_CACHE);
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 5000);
+          const fresh = await fetch(new Request(req.url, { cache: 'no-cache' }), { signal: ctrl.signal });
+          clearTimeout(timer);
+          if (fresh && fresh.ok && fresh.status === 200) {
+            cache.put('./catalog.json', fresh.clone()).catch(() => {});
+            return fresh;
+          }
+        } catch (e) {}
+        const cached = await cache.match('./catalog.json');
+        return cached || new Response('', { status: 404 });
+      })()
+    );
+    return;
+  }
+
+  // 3. PDF.js engine, worker, cmaps & fonts: Cache-First with background refresh so offline PDFs work without internet
   if (isCacheableStaticCdn(url)) {
     event.respondWith(
       (async () => {

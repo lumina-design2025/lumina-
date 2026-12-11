@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Lumina" />
   <meta name="application-name" content="Lumina" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https:; worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src 'self' blob: https://view.officeapps.live.com https://docs.google.com https://drive.google.com https://www.youtube-nocookie.com https://www.youtube.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com;" />
   <title>Lumina | خزنة طب الأسنان الدراسية</title>
   <!-- Google Tag Manager (GTM-KMPKK2R9) -->
   <script>
@@ -5133,6 +5135,18 @@
         </div>
       </div>
 
+      <!-- Smart Periodic Backup Reminder Banner (protects iOS/Mobile progress) -->
+      <div id="backupReminderBanner" class="inapp-ios-banner hidden" style="border-right-color:var(--primary);">
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:12.5px;font-weight:800;color:var(--primary);">احفظ نسخة احتياطية لتقدّمك وملاحظاتك</div>
+          <div id="backupReminderDesc" style="font-size:11px;color:var(--text-muted);">لتجنّب فقدان إنجازاتك عند تنظيف المتصفح أو تبديل الجهاز، احفظ نسخة بضغطة واحدة.</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openBackupModal()">نسخ الآن</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="snoozeBackupReminder()">لاحقاً</button>
+        </div>
+      </div>
+
       <div class="hero">
         <div class="hero-top-row">
           <div class="lumina-brand-mark">
@@ -5864,10 +5878,19 @@
 
       <div class="offline-mgr-box">
         <div style="min-width:0;flex:1;">
-          <strong style="font-size:12.5px;display:block;">مدير مساحة الأوفلاين</strong>
-          <span id="offlineStorageSummary" style="font-size:11px;color:var(--text-muted);">جاري حساب المساحة...</span>
+          <strong style="font-size:12.5px;display:block;">مدير مساحة الأوفلاين والتخزين</strong>
+          <span id="offlineStorageSummary" style="font-size:11px;color:var(--text-muted);display:block;">جاري حساب المساحة...</span>
+          <span id="browserQuotaSummary" style="font-size:10.5px;color:var(--text-muted);display:block;margin-top:2px;"></span>
         </div>
         <button type="button" class="btn btn-danger btn-sm" onclick="clearAllOfflineCache()">تفريغ الكل</button>
+      </div>
+
+      <div class="offline-mgr-box" style="margin-top:8px;">
+        <div style="min-width:0;flex:1;">
+          <strong style="font-size:12.5px;display:block;">إصلاح وتحديث كاش الموقع</strong>
+          <span style="font-size:11px;color:var(--text-muted);">يحدّث النسخة المخزّنة ويعيد تحميل الموقع بدون مسح ملاحظاتك أو إنجازاتك.</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="repairAppCacheSafely(true)">إصلاح الكاش</button>
       </div>
 
       <div class="sync-code-box">
@@ -7703,6 +7726,7 @@ Explanation: Reason here"></textarea>
       a.click();
       document.body.removeChild(a);
       setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+      markBackupCompletedNow();
       showToast(isIOSDevice() ? 'اضغط «تنزيل» لحفظ النسخة الاحتياطية في الملفات' : 'تم تنزيل ملف النسخة الاحتياطية');
     }
 
@@ -7773,6 +7797,7 @@ Explanation: Reason here"></textarea>
           code = 'LUM0:' + bytesToBase64Url(rawBytes);
         }
 
+        markBackupCompletedNow();
         const ta = document.getElementById('syncCodeTextarea');
         if (ta) { ta.value = code; ta.select(); }
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -9097,6 +9122,43 @@ Explanation: Reason here"></textarea>
       return Array.from(mergedMap.values());
     }
 
+    // Tier 0: Same-Origin Static catalog.json generated automatically by GitHub Actions (0 rate limit, instant timestamps)
+    async function fetchAllViaStaticCatalog() {
+      const proto = typeof window !== 'undefined' && window.location ? window.location.protocol : '';
+      if (proto !== 'https:' && proto !== 'http:') throw new Error('Static catalog requires http/https');
+      const res = await fetchWithTimeout('./catalog.json', { cache: 'no-cache', headers: { 'Accept': 'application/json' } }, 7000);
+      if (!res.ok) throw new Error('Catalog HTTP ' + res.status);
+      const data = await res.json();
+      const files = Array.isArray(data && data.files) ? data.files : [];
+      if (!files.length) throw new Error('Catalog empty');
+
+      const items = [];
+      const catalogTimes = {};
+      files.forEach((entry, idx) => {
+        if (!entry || !entry.path) return;
+        const built = buildGitHubItemFromPath(entry.path, Number(entry.size) || 0, idx);
+        if (built) {
+          items.push(built);
+          const ts = Number(entry.updatedAt) || 0;
+          if (ts > 0 && built.ghPath) catalogTimes[built.ghPath] = ts;
+        }
+      });
+      if (!items.length) throw new Error('Catalog had no recognized subject items');
+      if (Object.keys(catalogTimes).length > 0) {
+        recentCommitTimesMap = { ...recentCommitTimesMap, ...catalogTimes };
+        safeStorageSet('lumina_recent_commits_v1', JSON.stringify({
+          treeSha: String(data.sha || latestTreeSha || ''),
+          fetchedAt: Date.now(),
+          times: recentCommitTimesMap
+        }));
+      }
+      if (data.sha) {
+        latestTreeSha = String(data.sha);
+        safeStorageSet('lumina_gh_tree_sha', latestTreeSha);
+      }
+      return items;
+    }
+
     // Tier 2: Unlimited Global CDN File Tree (fallback during GitHub rate limits; merged safely to prevent stale wipes)
     async function fetchAllViaJsDelivr() {
       const url = `https://data.jsdelivr.com/v1/packages/gh/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}@${GITHUB_CONFIG.branch}?structure=flat`;
@@ -9242,15 +9304,17 @@ Explanation: Reason here"></textarea>
       updateSyncIndicators('loading', 'مزامنة...', 'جاري جلب الملفات...');
 
       try {
-        // Real-time GitHub Tree first (1 request total). If rate-limited on shared ISP/CGNAT, fall back to jsDelivr CDN with anti-stale merge protection.
+        // Tier 0: Static catalog.json (zero rate-limit, same-origin GitHub Pages CDN), then GitHub Tree API, then jsDelivr CDN fallback.
         const rlUntil = parseInt(safeStorageGet('lumina_gh_rl_until', '0'), 10) || 0;
         const isRateLimited = !manual && (Date.now() < rlUntil);
         const strategies = isRateLimited
           ? [
+              { name: 'catalog', authoritative: true, fn: fetchAllViaStaticCatalog },
               { name: 'jsdelivr', authoritative: false, fn: fetchAllViaJsDelivr },
               { name: 'github', authoritative: true, fn: fetchAllViaGitHubTree }
             ]
           : [
+              { name: 'catalog', authoritative: true, fn: fetchAllViaStaticCatalog },
               { name: 'github', authoritative: true, fn: fetchAllViaGitHubTree },
               { name: 'jsdelivr', authoritative: false, fn: fetchAllViaJsDelivr }
             ];
@@ -9321,7 +9385,7 @@ Explanation: Reason here"></textarea>
             ? `متصل — ${githubItems.length} عنصر مشترك`
             : `متصل عبر CDN الآمن — ${githubItems.length} عنصر`;
           updateSyncIndicators('ok', statusShort, statusLong);
-          if (fetchedAuthoritative) syncRecentGitHubCommits(manual);
+          if (fetchedAuthoritative && fetchedSource !== 'catalog') syncRecentGitHubCommits(manual);
           if (manual) showToast(`تم التحديث بنجاح (${githubItems.length} عنصر مشترك)`);
         } else {
           isInitialSyncing = false;
@@ -12650,6 +12714,7 @@ Explanation: Reason here"></textarea>
       quizSessionOpenedAt = Date.now();
       startQuizElapsedTicker();
       document.body.classList.add('exam-focus-active');
+      syncStudyWakeLock();
       const subObj = SUBJECTS.find(s => s.id === currentSubject);
       const focusBadge = document.getElementById('examFocusSubBadge');
       if (focusBadge && subObj) focusBadge.textContent = `تبويب الامتحان • ${subObj.name}`;
@@ -12762,6 +12827,7 @@ Explanation: Reason here"></textarea>
 
         startQuizElapsedTicker();
         document.body.classList.add('exam-focus-active');
+        syncStudyWakeLock();
         const subObj = SUBJECTS.find(s => s.id === currentSubject);
         const focusBadge = document.getElementById('examFocusSubBadge');
         if (focusBadge && subObj) focusBadge.textContent = `تبويب الامتحان • ${subObj.name}`;
@@ -12957,6 +13023,7 @@ Explanation: Reason here"></textarea>
       quizExamSubmitted = false;
       quizFilterFlaggedOnly = false;
       document.body.classList.remove('exam-focus-active');
+      syncStudyWakeLock();
       clearActiveQuizSession();
       document.getElementById('quizRunnerView').classList.add('hidden');
       document.getElementById('quizBrowserView').classList.remove('hidden');
@@ -13540,6 +13607,10 @@ Explanation: Reason here"></textarea>
         currentAudioObj = null;
         currentPlayingId = null;
         currentAudioUrl = '';
+      }
+      if (window._activeAudioBlobUrl) {
+        try { URL.revokeObjectURL(window._activeAudioBlobUrl); } catch (e) {}
+        window._activeAudioBlobUrl = null;
       }
       endAudioHold2x();
       if (abLoopState.itemId) abLoopState = { itemId: null, a: null, b: null };
@@ -14541,6 +14612,9 @@ Explanation: Reason here"></textarea>
             try { if (entry.renderTask) entry.renderTask.cancel(); } catch (e) {}
           });
           renderedPages.clear();
+          try {
+            container.querySelectorAll('canvas').forEach(c => { c.width = 0; c.height = 0; });
+          } catch (e) {}
           if (pdfDoc) { pdfDoc.destroy().catch(() => {}); pdfDoc = null; }
         },
         setDark(isDark) {
@@ -14699,8 +14773,8 @@ Explanation: Reason here"></textarea>
             badge.textContent = String(pageNum);
             slot.appendChild(badge);
 
-            // Virtual canvas eviction: keep max 12 canvases in GPU RAM so 200+ page PDFs never crash mobile tabs
-            const MAX_RENDERED_PDF_PAGES = 12;
+            // Virtual canvas eviction: adaptive mobile/high-zoom cap so 200+ page PDFs never OOM-crash mobile tabs
+            const MAX_RENDERED_PDF_PAGES = (window.innerWidth <= 640 || zoomScale > 1.6) ? 8 : 12;
             if (renderedPages.size > MAX_RENDERED_PDF_PAGES) {
               const sortedByDist = Array.from(renderedPages.keys())
                 .filter(p => Math.abs(p - currentPage) > 4)
@@ -15567,6 +15641,7 @@ Explanation: Reason here"></textarea>
       previewObjectUrls = [];
 
       activePreviewItemId = id;
+      syncStudyWakeLock();
       activePreviewEngine = 'fast';
       pdfDarkInvertActive = false;
       distractionFreeActive = false;
@@ -15666,6 +15741,7 @@ Explanation: Reason here"></textarea>
       previewObjectUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
       previewObjectUrls = [];
       activePreviewItemId = null;
+      syncStudyWakeLock();
       document.getElementById('previewModal').classList.remove('is-fullscreen');
       document.getElementById('previewModalBox').classList.remove('modal-xl');
       document.getElementById('previewContent').innerHTML = '';
@@ -16197,9 +16273,11 @@ Explanation: Reason here"></textarea>
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         saveAllActiveMediaSnapshots();
+        releaseStudyWakeLock();
         return;
       }
-      // Returning to foreground: resync wall-clock timers & active audio UI
+      // Returning to foreground: resync wall-clock timers, wake lock & active audio UI
+      syncStudyWakeLock();
       if (pomoRunning) syncPomodoroWallClock();
       if (swRunning) updateStopwatchUI();
       if (activeQuiz && quizExamMode && !quizExamSubmitted) syncExamModeWallClock();
@@ -16746,6 +16824,29 @@ Explanation: Reason here"></textarea>
           : 'لا توجد ملفات محفوظة أوفلاين حالياً (0 MB)';
       } catch (e) {
         el.textContent = 'غير متاح في هذا المتصفح';
+      }
+      const qEl = document.getElementById('browserQuotaSummary');
+      if (qEl) {
+        try {
+          if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+            const est = await navigator.storage.estimate();
+            const used = Number(est && est.usage) || 0;
+            const quota = Number(est && est.quota) || 0;
+            let persistedTag = '';
+            if (typeof navigator.storage.persisted === 'function') {
+              const p = await navigator.storage.persisted().catch(() => false);
+              persistedTag = p ? ' • تخزين محمي ✓' : '';
+            }
+            if (quota > 0) {
+              const pct = Math.min(100, Math.round((used / quota) * 100));
+              qEl.textContent = `مساحة المتصفح: ${formatBytes(used) || '0 KB'} من ${formatBytes(quota)} (${pct}%)${persistedTag}`;
+            } else {
+              qEl.textContent = persistedTag ? 'التخزين الدائم مفعّل ✓' : '';
+            }
+          }
+        } catch (qe) {
+          qEl.textContent = '';
+        }
       }
     }
 
@@ -17468,6 +17569,7 @@ Explanation: Reason here"></textarea>
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
+      if (await checkEmergencyCacheResetParam()) return;
       setupPWA();
       initModalUX();
       loadUserStorage();
@@ -17509,6 +17611,8 @@ Explanation: Reason here"></textarea>
 
       // Show prominent one-time update announcement on first load after update
       maybeShowWhatsNewModal();
+      maybeShowBackupReminderBanner();
+      initMultiTabStorageSync();
 
       // Silently pre-warm PDF.js engine in background so first PDF opens instantaneously
       setTimeout(() => { ensurePdfJsLoaded().catch(() => {}); }, 1000);
@@ -17544,6 +17648,138 @@ Explanation: Reason here"></textarea>
           }).catch(() => {});
         }
       } catch (e) {}
+    }
+
+    // ========= Screen Wake Lock (Exams & Document Reader) =========
+    let studyWakeLockSentinel = null;
+
+    function shouldHoldStudyWakeLock() {
+      return !!(activeQuiz || activePreviewItemId);
+    }
+
+    async function acquireStudyWakeLock() {
+      if (studyWakeLockSentinel || document.hidden) return;
+      if (typeof navigator === 'undefined' || !('wakeLock' in navigator) || !navigator.wakeLock) return;
+      try {
+        studyWakeLockSentinel = await navigator.wakeLock.request('screen');
+        studyWakeLockSentinel.addEventListener('release', () => { studyWakeLockSentinel = null; });
+      } catch (e) {}
+    }
+
+    function releaseStudyWakeLock() {
+      if (!studyWakeLockSentinel) return;
+      const ref = studyWakeLockSentinel;
+      studyWakeLockSentinel = null;
+      try { ref.release().catch(() => {}); } catch (e) {}
+    }
+
+    function syncStudyWakeLock() {
+      if (shouldHoldStudyWakeLock()) acquireStudyWakeLock();
+      else releaseStudyWakeLock();
+    }
+
+    // ========= Smart Periodic Backup Reminder (iOS & Mobile Data Protection) =========
+    function markBackupCompletedNow() {
+      safeStorageSet('lumina_last_backup_ts_v1', String(Date.now()));
+      safeStorageRemove('lumina_backup_snooze_until_v1');
+      const b = document.getElementById('backupReminderBanner');
+      if (b) b.classList.add('hidden');
+    }
+
+    function snoozeBackupReminder() {
+      safeStorageSet('lumina_backup_snooze_until_v1', String(Date.now() + 7 * 86400000));
+      const b = document.getElementById('backupReminderBanner');
+      if (b) b.classList.add('hidden');
+      showToast('سنذكّرك بالنسخ الاحتياطي بعد أسبوع');
+    }
+
+    function maybeShowBackupReminderBanner() {
+      const banner = document.getElementById('backupReminderBanner');
+      if (!banner || !isLocalStorageWritable()) return;
+      const snoozeUntil = parseInt(safeStorageGet('lumina_backup_snooze_until_v1', '0'), 10) || 0;
+      if (Date.now() < snoozeUntil) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const completedCount = Object.keys(completedMap || {}).length;
+      const notesCount = Object.keys(notesMap || {}).length + Object.keys(sketchesMap || {}).length;
+      const quizCount = Object.keys(quizHistoryMap || {}).length;
+      const hasMeaningfulProgress = completedCount >= 5 || notesCount >= 3 || quizCount >= 2;
+      if (!hasMeaningfulProgress) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const lastBackup = parseInt(safeStorageGet('lumina_last_backup_ts_v1', '0'), 10) || 0;
+      const thresholdDays = isIOSDevice() ? 5 : 14;
+      const isDue = !lastBackup || ((Date.now() - lastBackup) >= thresholdDays * 86400000);
+      if (isDue) {
+        const desc = document.getElementById('backupReminderDesc');
+        if (desc && isIOSDevice()) {
+          desc.textContent = 'متصفح Safari قد يحذف البيانات بعد 7 أيام خمول — احفظ نسخة أو انسخ رمز المزامنة السريع.';
+        }
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // ========= Emergency Cache Repair (?reset-cache=1 or System Button — Preserves All User Data) =========
+    async function repairAppCacheSafely(reloadAfter = true) {
+      try {
+        if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister().catch(() => {})));
+        }
+      } catch (e) {}
+      try {
+        if (typeof caches !== 'undefined' && caches.keys) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k).catch(() => {})));
+        }
+      } catch (e) {}
+      ['lumina_gh_cache', 'lumina_gh_sync_ts', 'lumina_gh_rl_until', 'lumina_gh_commits_rl_until', 'lumina_recent_commits_v1', 'lumina_gh_tree_sha']
+        .forEach(k => safeStorageRemove(k));
+      if (reloadAfter) {
+        showToast('تم تنظيف الكاش بنجاح — جاري تحميل أحدث نسخة...');
+        setTimeout(() => { window.location.reload(); }, 450);
+      }
+    }
+
+    async function checkEmergencyCacheResetParam() {
+      try {
+        const params = new URLSearchParams(window.location.search || '');
+        const hash = String(window.location.hash || '');
+        if (params.get('reset-cache') === '1' || hash === '#reset-cache') {
+          await repairAppCacheSafely(false);
+          const cleanUrl = window.location.pathname;
+          try { window.history.replaceState(null, '', cleanUrl); } catch (e) {}
+          window.location.replace(cleanUrl);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    // ========= Multi-Tab Live State Sync (Prevents Stale-Tab Overwrites) =========
+    function initMultiTabStorageSync() {
+      const watchedKeys = new Set([
+        'lumina_completed_v1', 'lumina_high_yield_v1', 'lumina_notes_v1',
+        'lumina_bookmarks_v1', 'lumina_quiz_hist_v1', 'lumina_exam_dates_v1',
+        'lumina_mistakes_v1', 'lumina_comp_tables_v1', 'lumina_mega_presets_v1',
+        'lumina_pdf_bm_v1', 'lumina_pdf_pages_v1', 'lumina_daily_activity_v1',
+        'lumina_subject_order_v1', 'lumina_theme'
+      ]);
+      window.addEventListener('storage', (e) => {
+        if (!e || !e.key || !watchedKeys.has(e.key)) return;
+        if (e.key === 'lumina_theme') {
+          initTheme();
+          return;
+        }
+        loadUserStorage();
+        loadPdfPagesMemory();
+        renderDashboard();
+        if (currentSubject && !activeQuiz) renderSubjectView();
+      });
     }
   </script>
 </body>
