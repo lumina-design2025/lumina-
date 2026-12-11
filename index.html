@@ -6712,15 +6712,56 @@ Explanation: Reason here"></textarea>
       } catch (e) { return fallback; }
     }
 
-    function safeStorageSet(key, val) {
+    function isLocalStorageWritable() {
       try {
-        localStorage.setItem(key, val);
+        const probe = '__lumina_probe__';
+        localStorage.setItem(probe, '1');
+        localStorage.removeItem(probe);
         return true;
       } catch (e) { return false; }
     }
 
+    function pruneDisposableLocalCaches(preserveKey) {
+      const disposable = ['lumina_recent_commits_v1', 'lumina_seen_files_v1', 'lumina_gh_cache'];
+      if (db) {
+        disposable.push('lumina_sketches_v1', 'lumina_scratchpad_img_v1');
+      }
+      disposable.forEach(k => {
+        if (k !== preserveKey) {
+          try { localStorage.removeItem(k); } catch (e) {}
+        }
+      });
+    }
+
+    function safeStorageSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+        return true;
+      } catch (e) {
+        // Self-healing QuotaExceededError recovery: free disposable caches and retry once
+        pruneDisposableLocalCaches(key);
+        try {
+          localStorage.setItem(key, val);
+          return true;
+        } catch (e2) {
+          return false;
+        }
+      }
+    }
+
     function safeStorageRemove(key) {
       try { localStorage.removeItem(key); } catch (e) {}
+    }
+
+    function parseLenientJson(rawText) {
+      const cleaned = String(rawText || '').replace(/^\uFEFF/, '').trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (firstErr) {
+        // Safely tolerate accidental trailing commas before } or ] in hand-edited quiz JSON
+        const fixed = cleaned.replace(/,\s*([}\]])/g, '$1');
+        return JSON.parse(fixed);
+      }
     }
 
     function isSafeImageDataUrl(str) {
@@ -7021,10 +7062,34 @@ Explanation: Reason here"></textarea>
     function saveAudioProgressState() { safeStorageSet('lumina_audio_pos_v1', JSON.stringify(audioProgressMap)); }
     function saveVideoProgressState() { safeStorageSet('lumina_video_pos_v1', JSON.stringify(videoProgressMap)); }
     function saveNotesState() { safeStorageSet('lumina_notes_v1', JSON.stringify(notesMap)); }
-    function saveSketchesState() {
+    function saveSketchesState(changedId = null) {
+      if (db) {
+        if (changedId !== null && typeof changedId === 'string') {
+          if (sketchesMap[changedId]) dbPutSketch(changedId, sketchesMap[changedId]).catch(() => {});
+          else dbDeleteSketch(changedId).catch(() => {});
+        } else {
+          dbSyncAllSketchesFromMap().catch(() => {});
+        }
+        safeStorageRemove('lumina_sketches_v1');
+        return;
+      }
       if (!safeStorageSet('lumina_sketches_v1', JSON.stringify(sketchesMap))) {
         showToast('تنبيه: مساحة التخزين المحلية ممتلئة لحفظ رسومات إضافية');
       }
+    }
+
+    function saveScratchpadImageState() {
+      if (db) {
+        if (scratchpadImage && isSafeImageDataUrl(scratchpadImage)) {
+          dbPutSketch('__scratchpad__', scratchpadImage).catch(() => {});
+        } else {
+          dbDeleteSketch('__scratchpad__').catch(() => {});
+        }
+        safeStorageRemove('lumina_scratchpad_img_v1');
+        return;
+      }
+      if (scratchpadImage) safeStorageSet('lumina_scratchpad_img_v1', scratchpadImage);
+      else safeStorageRemove('lumina_scratchpad_img_v1');
     }
     function saveBookmarksState() { safeStorageSet('lumina_bookmarks_v1', JSON.stringify(bookmarksMap)); }
     function saveQuizHistoryState() { safeStorageSet('lumina_quiz_hist_v1', JSON.stringify(quizHistoryMap)); }
@@ -7186,7 +7251,7 @@ Explanation: Reason here"></textarea>
           } catch (we) {}
           if (!snap) snap = canvas.toDataURL('image/png');
           scratchpadImage = snap;
-          safeStorageSet('lumina_scratchpad_img_v1', scratchpadImage);
+          saveScratchpadImageState();
         } catch (err) {}
       };
 
@@ -7228,7 +7293,7 @@ Explanation: Reason here"></textarea>
       sketchCtx.fillStyle = '#ffffff';
       sketchCtx.fillRect(0, 0, canvas.width, canvas.height);
       scratchpadImage = '';
-      safeStorageRemove('lumina_scratchpad_img_v1');
+      saveScratchpadImageState();
       showToast('تم مسح سبورة الرسم');
     }
 
@@ -7870,7 +7935,7 @@ Explanation: Reason here"></textarea>
       return new Promise((resolve) => {
         try {
           if (!('indexedDB' in window) || !window.indexedDB) { db = null; resolve(null); return; }
-          const req = indexedDB.open('LuminaDentalVaultDB_v2', 2);
+          const req = indexedDB.open('LuminaDentalVaultDB_v2', 3);
           req.onupgradeneeded = (e) => {
             const d = e.target.result;
             if (!d.objectStoreNames.contains('items')) {
@@ -7879,6 +7944,9 @@ Explanation: Reason here"></textarea>
             }
             if (!d.objectStoreNames.contains('offlineCache')) {
               d.createObjectStore('offlineCache', { keyPath: 'id' });
+            }
+            if (!d.objectStoreNames.contains('sketches')) {
+              d.createObjectStore('sketches', { keyPath: 'id' });
             }
           };
           req.onsuccess = (e) => { db = e.target.result; resolve(db); };
@@ -7973,6 +8041,99 @@ Explanation: Reason here"></textarea>
       });
     }
 
+    function dbGetAllSketches() {
+      if (!db || !db.objectStoreNames.contains('sketches')) return Promise.resolve([]);
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('sketches', 'readonly');
+          const req = tx.objectStore('sketches').getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch (e) { resolve([]); }
+      });
+    }
+
+    function dbPutSketch(id, dataUrl) {
+      if (!db || !db.objectStoreNames.contains('sketches')) return Promise.resolve();
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('sketches', 'readwrite');
+          tx.objectStore('sketches').put({ id: String(id), dataUrl, updatedAt: Date.now() });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+
+    function dbDeleteSketch(id) {
+      if (!db || !db.objectStoreNames.contains('sketches')) return Promise.resolve();
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('sketches', 'readwrite');
+          tx.objectStore('sketches').delete(String(id));
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+
+    function dbSyncAllSketchesFromMap() {
+      if (!db || !db.objectStoreNames.contains('sketches')) return Promise.resolve();
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('sketches', 'readwrite');
+          const store = tx.objectStore('sketches');
+          store.clear();
+          Object.keys(sketchesMap).forEach(k => {
+            if (isSafeImageDataUrl(sketchesMap[k])) {
+              store.put({ id: String(k), dataUrl: sketchesMap[k], updatedAt: Date.now() });
+            }
+          });
+          if (scratchpadImage && isSafeImageDataUrl(scratchpadImage)) {
+            store.put({ id: '__scratchpad__', dataUrl: scratchpadImage, updatedAt: Date.now() });
+          }
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+
+    async function hydrateAndMigrateSketchesFromDB() {
+      if (!db || !db.objectStoreNames.contains('sketches')) return;
+      try {
+        const stored = await dbGetAllSketches();
+        const dbMap = {};
+        let dbScratch = '';
+        stored.forEach(row => {
+          if (!row || !row.id || !isSafeImageDataUrl(row.dataUrl)) return;
+          if (row.id === '__scratchpad__') dbScratch = row.dataUrl;
+          else dbMap[row.id] = row.dataUrl;
+        });
+
+        // Merge any legacy localStorage sketches into IndexedDB and free localStorage space
+        let hadLegacy = false;
+        Object.keys(sketchesMap).forEach(k => {
+          if (isSafeImageDataUrl(sketchesMap[k]) && !dbMap[k]) {
+            dbMap[k] = sketchesMap[k];
+            hadLegacy = true;
+          }
+        });
+        if (!dbScratch && isSafeImageDataUrl(scratchpadImage)) {
+          dbScratch = scratchpadImage;
+          hadLegacy = true;
+        }
+
+        sketchesMap = dbMap;
+        if (dbScratch) scratchpadImage = dbScratch;
+
+        if (hadLegacy) {
+          await dbSyncAllSketchesFromMap();
+        }
+        if (safeStorageGet('lumina_sketches_v1', '') !== '') safeStorageRemove('lumina_sketches_v1');
+        if (safeStorageGet('lumina_scratchpad_img_v1', '') !== '') safeStorageRemove('lumina_scratchpad_img_v1');
+      } catch (e) {}
+    }
+
     async function refreshOfflineIndex() {
       const list = await dbGetAllOffline();
       offlineSavedIds = {};
@@ -7997,7 +8158,7 @@ Explanation: Reason here"></textarea>
       try {
         if (item.kind === 'quizzes') {
           const bytes = await loadItemBytesFast(item);
-          const jsonData = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+          const jsonData = parseLenientJson(new TextDecoder('utf-8').decode(bytes));
           const questions = normalizeQuizData(jsonData, { subject: item.subject || currentSubject || '', ghPath: item.ghPath || '' });
           await dbPutOfflineItem({ id, kind: 'quizzes', questions, savedAt: Date.now() });
         } else {
@@ -10494,7 +10655,7 @@ Explanation: Reason here"></textarea>
       delete sketchesMap[id];
       delete lectureCanvasControllers[id];
       saveNotesState();
-      saveSketchesState();
+      saveSketchesState(id);
       if (ta) ta.value = '';
       showToast('تم حذف الملاحظة بنجاح');
       refreshNoteViews(id);
@@ -10636,7 +10797,7 @@ Explanation: Reason here"></textarea>
         ctx.globalAlpha = 1.0;
         const snap = encodeSketchCompact(canvas);
         sketchesMap[id] = snap;
-        saveSketchesState();
+        saveSketchesState(id);
         const st = getScopedEl('noteAutoStatus-' + id);
         if (st) st.textContent = 'تم حفظ الرسم تلقائياً';
       };
@@ -10695,7 +10856,7 @@ Explanation: Reason here"></textarea>
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       delete sketchesMap[id];
-      saveSketchesState();
+      saveSketchesState(id);
       const st = getScopedEl('noteAutoStatus-' + id);
       if (st) st.textContent = 'تم مسح الرسم';
       showToast('تم مسح لوحة رسم المحاضرة');
@@ -11297,12 +11458,37 @@ Explanation: Reason here"></textarea>
         }
       }
 
-      const encPath = fullRepoPath.split('/').filter(Boolean).map(p => encodeURIComponent(p)).join('/');
+      // Case-insensitive match against synced GitHub items to auto-heal .JPG vs .jpg or folder case mismatches
+      const targetLower = normalizeArabicText(fullRepoPath).toLowerCase();
+      const baseNameLower = normalizeArabicText(cleanRel.split('/').pop() || '').toLowerCase();
+      const matchedItem = allItems.find(it => {
+        if (!it || !it.isGitHub) return false;
+        const pLow = normalizeArabicText(it.ghPath || '').toLowerCase();
+        if (pLow === targetLower) return true;
+        if (it.subject === subjectId && normalizeArabicText(it.fileName || '').toLowerCase() === baseNameLower) return true;
+        return false;
+      });
+      if (matchedItem) {
+        return getCandidateUrlsForItem(matchedItem);
+      }
+
+      const pathVariants = [fullRepoPath];
+      const extMatch = fullRepoPath.match(/(\.[a-zA-Z0-9]+)$/);
+      if (extMatch) {
+        const lowerExt = fullRepoPath.slice(0, -extMatch[1].length) + extMatch[1].toLowerCase();
+        const upperExt = fullRepoPath.slice(0, -extMatch[1].length) + extMatch[1].toUpperCase();
+        if (lowerExt !== fullRepoPath) pathVariants.push(lowerExt);
+        if (upperExt !== fullRepoPath) pathVariants.push(upperExt);
+      }
+
       const urls = [];
       const isGhPages = typeof window !== 'undefined' && window.location && window.location.hostname.endsWith('github.io');
-      if (isGhPages) urls.push(`./${encPath}`);
-      urls.push(`https://cdn.jsdelivr.net/gh/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}@${GITHUB_CONFIG.branch}/${encPath}`);
-      urls.push(`https://raw.githubusercontent.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/${GITHUB_CONFIG.branch}/${encPath}`);
+      pathVariants.forEach(pv => {
+        const encPath = pv.split('/').filter(Boolean).map(p => encodeURIComponent(p)).join('/');
+        if (isGhPages) urls.push(`./${encPath}`);
+        urls.push(`https://cdn.jsdelivr.net/gh/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}@${GITHUB_CONFIG.branch}/${encPath}`);
+        urls.push(`https://raw.githubusercontent.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/${GITHUB_CONFIG.branch}/${encPath}`);
+      });
       return [...new Set(urls)];
     }
 
@@ -11769,7 +11955,7 @@ Explanation: Reason here"></textarea>
       }
       if (item.isGitHub) {
         const bytes = await loadItemBytesFast(item);
-        const data = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+        const data = parseLenientJson(new TextDecoder('utf-8').decode(bytes));
         item.questions = normalizeQuizData(data, ctx);
         return item.questions;
       }
@@ -12205,17 +12391,23 @@ Explanation: Reason here"></textarea>
       }
 
       const loadedSources = [];
+      let failedQuizCount = 0;
       results.forEach((r, idx) => {
         if (r.status === 'fulfilled' && Array.isArray(r.value) && r.value.length) {
           const item = chosenQuizzes[idx];
           const quota = Math.max(0, parseInt(quotaMap[item.id], 10) || 0);
           loadedSources.push({ item, questions: shuffleArrayCopy(r.value), quota });
+        } else {
+          failedQuizCount++;
         }
       });
 
       if (!loadedSources.length) {
         showToast('تعذر قراءة الأسئلة من الامتحانات المحددة');
         return;
+      }
+      if (failedQuizCount > 0) {
+        showToast(`تم استبعاد ${failedQuizCount} ملف اختبار غير قابل للقراءة تلقائياً`);
       }
 
       const hasAnyQuota = loadedSources.some(s => s.quota > 0);
@@ -12464,12 +12656,134 @@ Explanation: Reason here"></textarea>
       document.getElementById('quizBrowserView').classList.add('hidden');
       document.getElementById('quizRunnerView').classList.remove('hidden');
       persistNavState();
+      saveActiveQuizSession();
       updateSubjectControlVisibility();
       document.getElementById('activeQuizTitle').textContent = activeQuiz.title;
       document.getElementById('quizScoreBanner').classList.add('hidden');
       updateQuizControlButtons();
       renderActiveQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const LUMINA_ACTIVE_QUIZ_KEY = 'lumina_active_quiz_session_v1';
+
+    function saveActiveQuizSession() {
+      if (!activeQuiz || !activeQuiz.workingQuestions || !activeQuiz.workingQuestions.length) {
+        safeStorageRemove(LUMINA_ACTIVE_QUIZ_KEY);
+        return;
+      }
+      try {
+        const stripHugeDataImg = (q) => {
+          const out = { question: q.question, options: q.options, answer: q.answer, explanation: q.explanation };
+          if (q.image && (!String(q.image).startsWith('data:') || String(q.image).length < 180000)) out.image = q.image;
+          if (q.imageCaption) out.imageCaption = q.imageCaption;
+          if (q._imgCtx) out._imgCtx = q._imgCtx;
+          return out;
+        };
+        const payload = {
+          id: activeQuiz.id,
+          subject: currentSubject || '',
+          title: activeQuiz.title,
+          workingQuestions: activeQuiz.workingQuestions.map(stripHugeDataImg),
+          isRetrySubset: !!activeQuiz.isRetrySubset,
+          historyRecorded: !!activeQuiz.historyRecorded,
+          answers: activeQuizAnswers,
+          flagged: activeQuizFlagged,
+          examMode: !!quizExamMode,
+          examSubmitted: !!quizExamSubmitted,
+          examEndTime: quizExamEndTime || 0,
+          examTimerSec: quizExamTimerSec || 0,
+          currentQuizPage: currentQuizPage || 1,
+          sessionOpenedAt: quizSessionOpenedAt || Date.now(),
+          savedAt: Date.now()
+        };
+        safeStorageSet(LUMINA_ACTIVE_QUIZ_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function clearActiveQuizSession() {
+      safeStorageRemove(LUMINA_ACTIVE_QUIZ_KEY);
+    }
+
+    function tryRestoreSavedQuizSession() {
+      const raw = safeStorageGet(LUMINA_ACTIVE_QUIZ_KEY, '');
+      if (!raw) return false;
+      try {
+        const snap = JSON.parse(raw);
+        if (!snap || !Array.isArray(snap.workingQuestions) || !snap.workingQuestions.length) {
+          clearActiveQuizSession();
+          return false;
+        }
+        // Expire stale snapshots older than 24 hours
+        if (!snap.savedAt || (Date.now() - Number(snap.savedAt)) > 24 * 60 * 60 * 1000) {
+          clearActiveQuizSession();
+          return false;
+        }
+        const subId = snap.subject && SUBJECTS.some(s => s.id === snap.subject) ? snap.subject : currentSubject;
+        if (!subId) return false;
+
+        currentSubject = subId;
+        currentTab = 'quizzes';
+        document.getElementById('homeView').classList.add('hidden');
+        document.getElementById('searchView').classList.add('hidden');
+        document.getElementById('subjectView').classList.remove('hidden');
+        setBottomNavActive(currentSubject);
+        renderSubjectView();
+
+        clearInterval(quizExamInterval);
+        quizExamInterval = null;
+        quizExamMode = !!snap.examMode;
+        quizExamSubmitted = !!snap.examSubmitted;
+        activeQuiz = {
+          id: String(snap.id || ('restored-' + Date.now())),
+          title: String(snap.title || 'اختبار'),
+          baseQuestions: snap.workingQuestions,
+          workingQuestions: snap.workingQuestions,
+          isRetrySubset: !!snap.isRetrySubset,
+          historyRecorded: !!snap.historyRecorded
+        };
+        activeQuizAnswers = sanitizePlainObject(snap.answers);
+        activeQuizFlagged = sanitizePlainObject(snap.flagged);
+        quizFilterFlaggedOnly = false;
+        currentQuizPage = Math.max(1, parseInt(snap.currentQuizPage, 10) || 1);
+        quizSessionOpenedAt = Number(snap.sessionOpenedAt) || Date.now();
+
+        if (quizExamMode && !quizExamSubmitted) {
+          const remaining = snap.examEndTime
+            ? Math.max(0, Math.ceil((Number(snap.examEndTime) - Date.now()) / 1000))
+            : Math.max(0, parseInt(snap.examTimerSec, 10) || (snap.workingQuestions.length * 60));
+          quizExamTimerSec = remaining;
+          if (remaining <= 0) {
+            quizExamEndTime = 0;
+          } else {
+            startExamModeCountdown();
+          }
+        }
+
+        startQuizElapsedTicker();
+        document.body.classList.add('exam-focus-active');
+        const subObj = SUBJECTS.find(s => s.id === currentSubject);
+        const focusBadge = document.getElementById('examFocusSubBadge');
+        if (focusBadge && subObj) focusBadge.textContent = `تبويب الامتحان • ${subObj.name}`;
+        document.getElementById('quizBrowserView').classList.add('hidden');
+        document.getElementById('quizRunnerView').classList.remove('hidden');
+        document.getElementById('activeQuizTitle').textContent = activeQuiz.title;
+        document.getElementById('quizScoreBanner').classList.add('hidden');
+        updateSubjectControlVisibility();
+        updateQuizControlButtons();
+        renderActiveQuiz();
+
+        if (quizExamMode && !quizExamSubmitted && quizExamTimerSec <= 0) {
+          submitExamMode();
+          showToast('انتهى وقت الامتحان أثناء الإغلاق وتم تسليم إجاباتك المحفوظة');
+        } else if (Object.keys(activeQuizAnswers).length > 0) {
+          showToast(`تمت استعادة إجاباتك المحفوظة (${Object.keys(activeQuizAnswers).length}/${activeQuiz.workingQuestions.length}) ✓`);
+        }
+        return true;
+      } catch (e) {
+        clearActiveQuizSession();
+        return false;
+      }
     }
 
     function syncExamModeWallClock() {
@@ -12515,6 +12829,7 @@ Explanation: Reason here"></textarea>
           recordMistakeInBank(currentSubject, q);
         }
       });
+      saveActiveQuizSession();
       updateQuizControlButtons();
       renderActiveQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -12549,6 +12864,7 @@ Explanation: Reason here"></textarea>
     function toggleQuestionFlag(qIdx) {
       if (activeQuizFlagged[qIdx]) delete activeQuizFlagged[qIdx];
       else activeQuizFlagged[qIdx] = true;
+      saveActiveQuizSession();
       updateQuizControlButtons();
       renderActiveQuiz();
     }
@@ -12576,6 +12892,7 @@ Explanation: Reason here"></textarea>
     function goToQuizPage(pageNum, totalPages) {
       const target = Math.max(1, Math.min(totalPages || 1, parseInt(pageNum, 10) || 1));
       currentQuizPage = target;
+      saveActiveQuizSession();
       renderActiveQuiz();
       const hdr = document.querySelector('.quiz-runner-header');
       if (hdr) {
@@ -12640,6 +12957,7 @@ Explanation: Reason here"></textarea>
       quizExamSubmitted = false;
       quizFilterFlaggedOnly = false;
       document.body.classList.remove('exam-focus-active');
+      clearActiveQuizSession();
       document.getElementById('quizRunnerView').classList.add('hidden');
       document.getElementById('quizBrowserView').classList.remove('hidden');
       persistNavState();
@@ -12668,6 +12986,7 @@ Explanation: Reason here"></textarea>
         quizExamTimerSec = mins * 60;
         startExamModeCountdown();
       }
+      saveActiveQuizSession();
       document.getElementById('quizScoreBanner').classList.add('hidden');
       updateQuizControlButtons();
       renderActiveQuiz();
@@ -12679,6 +12998,7 @@ Explanation: Reason here"></textarea>
       if (quizExamMode) {
         if (quizExamSubmitted) return;
         activeQuizAnswers[qIdx] = optIdx;
+        saveActiveQuizSession();
         renderActiveQuiz();
       } else {
         if (activeQuizAnswers[qIdx] !== undefined) return;
@@ -12686,6 +13006,7 @@ Explanation: Reason here"></textarea>
         recordDailyQuestionSolved(1);
         const q = activeQuiz.workingQuestions[qIdx];
         if (q && optIdx !== q.answer) recordMistakeInBank(currentSubject, q);
+        saveActiveQuizSession();
         renderActiveQuiz();
       }
     }
@@ -13266,7 +13587,16 @@ Explanation: Reason here"></textarea>
           showToast('وضوح الصوت يعمل مع الريكوردات المحفوظة أوفلاين أو المحلية');
           return;
         }
-        if (!boostAudioCtx) boostAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (!boostAudioCtx) {
+          boostAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          boostAudioCtx.onstatechange = () => {
+            // If iOS suspends WebAudio on screen lock while audio is playing, detach to native audio so sound never mutes
+            if (boostAudioCtx && boostAudioCtx.state === 'interrupted' && currentAudioObj && !currentAudioObj.paused) {
+              voiceBoostEnabled = false;
+              detachVoiceBoostToNative();
+            }
+          };
+        }
         if (boostAudioCtx.state === 'suspended') boostAudioCtx.resume().catch(() => {});
         if (boostConnectedToEl !== audioEl) {
           const srcNode = boostAudioCtx.createMediaElementSource(audioEl);
@@ -14628,7 +14958,7 @@ Explanation: Reason here"></textarea>
               if (!snapUrl) snapUrl = outCvs.toDataURL('image/png');
               sketchesMap[item.id] = snapUrl;
               delete lectureCanvasControllers[item.id];
-              saveSketchesState();
+              saveSketchesState(item.id);
               const snappedPage = currentPage;
               closePreview();
               if (!getScopedEl('noteEditor-' + item.id) && item.subject) {
@@ -15853,6 +16183,7 @@ Explanation: Reason here"></textarea>
 
     function saveAllActiveMediaSnapshots() {
       saveCurrentAudioSnapshot();
+      if (activeQuiz) saveActiveQuizSession();
       if (activePreviewController && typeof activePreviewController.saveProgress === 'function') {
         activePreviewController.saveProgress();
       }
@@ -15899,7 +16230,23 @@ Explanation: Reason here"></textarea>
     window.addEventListener('offline', () => {
       updateSyncIndicators('error', 'أوفلاين', 'لا يوجد اتصال — وضع عدم الاتصال');
     });
+    function releaseTransientLocksOnError() {
+      isStartingQuiz = false;
+      isSyncInFlight = false;
+      isRecentSyncInFlight = false;
+      if (isBatchOfflineRunning) {
+        isBatchOfflineRunning = false;
+        batchOfflineCancel = false;
+      }
+      activeDownloadIds.clear();
+    }
+
+    window.addEventListener('error', () => {
+      releaseTransientLocksOnError();
+    });
+
     window.addEventListener('unhandledrejection', (e) => {
+      releaseTransientLocksOnError();
       if (e && e.reason && e.reason.name === 'AbortError') e.preventDefault();
     });
 
@@ -17078,6 +17425,7 @@ Explanation: Reason here"></textarea>
     }
 
     function maybeShowWhatsNewModal() {
+      if (!isLocalStorageWritable()) return;
       if (safeStorageGet(WHATS_NEW_STORAGE_KEY, '') === '1') return;
       const chk = document.getElementById('whatsNewAgreeChk');
       const btn = document.getElementById('whatsNewConfirmBtn');
@@ -17135,22 +17483,28 @@ Explanation: Reason here"></textarea>
 
       try {
         await initDB();
+        await hydrateAndMigrateSketchesFromDB();
         await refreshOfflineIndex();
         await refreshLocalData();
       } catch (e) {}
 
+      registerLuminaServiceWorker();
+      requestPersistentStorageSafe();
       initIosInAppBanner();
       initKeyboardShortcuts();
       const handledDeepLinkEarly = handleDeepLinkHash();
       if (!handledDeepLinkEarly) restoreSavedNavState();
       await syncGitHubFiles(false);
       if (!handledDeepLinkEarly) handleDeepLinkHash();
-      if (pendingRestoreQuizId && currentSubject && currentTab === 'quizzes') {
+      const restoredQuiz = !handledDeepLinkEarly && tryRestoreSavedQuizSession();
+      if (!restoredQuiz && pendingRestoreQuizId && currentSubject && currentTab === 'quizzes') {
         const qId = pendingRestoreQuizId;
         pendingRestoreQuizId = null;
         if (allItems.some(i => i.id === qId && i.subject === currentSubject)) {
           startQuiz(qId, true);
         }
+      } else {
+        pendingRestoreQuizId = null;
       }
 
       // Show prominent one-time update announcement on first load after update
@@ -17159,6 +17513,38 @@ Explanation: Reason here"></textarea>
       // Silently pre-warm PDF.js engine in background so first PDF opens instantaneously
       setTimeout(() => { ensurePdfJsLoaded().catch(() => {}); }, 1000);
     });
+
+    // ========= Offline Service Worker Registration & Persistent Storage =========
+    function registerLuminaServiceWorker() {
+      if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+      const proto = window.location && window.location.protocol;
+      if (proto !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') return;
+      try {
+        let hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+          if (reg && typeof reg.update === 'function') {
+            setTimeout(() => { reg.update().catch(() => {}); }, 4000);
+          }
+        }).catch(() => {});
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadController) {
+            hadController = true;
+            return;
+          }
+          showToast('تم تحديث Lumina في الخلفية لأحدث نسخة ✓');
+        });
+      } catch (e) {}
+    }
+
+    function requestPersistentStorageSafe() {
+      try {
+        if (navigator.storage && typeof navigator.storage.persist === 'function') {
+          navigator.storage.persisted().then(already => {
+            if (!already) navigator.storage.persist().catch(() => {});
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    }
   </script>
 </body>
 </html>
