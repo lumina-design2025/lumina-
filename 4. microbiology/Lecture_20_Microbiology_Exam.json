@@ -1,0 +1,163 @@
+{
+  "exam_title": "Virology V: RNA Viruses Families & Viral Hepatitis (Lecture 20)",
+  "course": "Microbiology (2301233) - Faculty of Dentistry, Mutah University",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "topic": "Viral Hepatitis - Transmission Routes",
+      "question": "Which pair of major hepatitis viruses is primarily transmitted via the enteric (fecal-oral) route?",
+      "options": {
+        "A": "HBV and HCV",
+        "B": "HBV and HDV",
+        "C": "HAV and HEV",
+        "D": "HCV and HEV",
+        "E": "HAV and HDV"
+      },
+      "correct_answer": "C",
+      "explanation": "HAV and HEV are enterically transmitted hepatitis viruses spread mainly through contaminated food or water (fecal-oral route), whereas HBV, HCV, and HDV are primarily transmitted through blood and body fluids."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "topic": "Rhabdoviridae - Rabies Virus",
+      "question": "Which negative-stranded RNA virus is characterized by a bullet-shaped morphology and clinical manifestations including hydrophobia and aerophobia?",
+      "options": {
+        "A": "Rabies virus",
+        "B": "Ebola virus",
+        "C": "Measles virus",
+        "D": "Influenza virus",
+        "E": "Lassa virus"
+      },
+      "correct_answer": "A",
+      "explanation": "Rabies virus (family Rhabdoviridae) is an enveloped, helical, negative-sense ssRNA virus with a distinctive bullet-shaped morphology that affects the central nervous system, causing spasms triggered by water (hydrophobia) and drafts of air (aerophobia)."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "topic": "Orthomyxoviridae - Influenza Virus",
+      "question": "Which statement accurately describes the structure and antigenic variation of the Influenza virus (Orthomyxoviridae)?",
+      "options": {
+        "A": "It has a non-segmented genome and replicates exclusively in the cytoplasm.",
+        "B": "Hemagglutinin (HA) facilitates viral release, while neuraminidase (NA) mediates host cell attachment.",
+        "C": "Antigenic drift results from the reassortment of whole genome segments between two different viruses.",
+        "D": "It possesses eight negative-sense RNA segments, replicates in both the nucleus and cytoplasm, and undergoes antigenic shift via genome reassortment.",
+        "E": "It is a naked icosahedral virus that relies on host RNA polymerase inside the nucleus."
+      },
+      "correct_answer": "D",
+      "explanation": "Influenza virus is an enveloped virus with eight negative-sense RNA genome segments that uniquely replicates in both the nucleus and cytoplasm. HA mediates attachment/entry, NA facilitates release, antigenic drift is gradual mutation accumulation, and antigenic shift is a major change caused by reassortment of genome segments."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "topic": "Retroviridae - HIV and HTLV",
+      "question": "Which statement is TRUE regarding members of the family Retroviridae?",
+      "options": {
+        "A": "They contain a single copy of negative-sense RNA and lack a lipid envelope.",
+        "B": "HIV carries two copies of positive-stranded RNA along with reverse transcriptase, targets CD4+ T cells, macrophages, and dendritic cells, and predisposes patients to oral candidiasis and Kaposi's sarcoma.",
+        "C": "HTLV-1 and HTLV-2 are transmitted exclusively via respiratory droplets and cause acute bronchiolitis.",
+        "D": "HIV primarily causes inflammation of the parotid salivary glands and Koplik spots in the oral mucosa.",
+        "E": "Retroviruses do not carry integrase or protease inside the virion."
+      },
+      "correct_answer": "B",
+      "explanation": "Retroviruses are enveloped viruses containing two copies of positive-stranded RNA plus reverse transcriptase, integrase, and protease. HIV infects CD4+ T lymphocytes, macrophages, and dendritic cells, causing progressive immunosuppression with oral lesions such as oral candidiasis, linear gingival erythema, and Kaposi's sarcoma."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "topic": "Reoviridae - Rotavirus",
+      "question": "Which combination of virological and clinical features accurately characterizes Rotavirus (family Reoviridae)?",
+      "options": {
+        "A": "Enveloped, positive-sense ssRNA virus transmitted by blood; causes chronic hepatitis.",
+        "B": "Enveloped, helical, negative-sense ssRNA virus; causes croup and pneumonia in children.",
+        "C": "Naked, non-segmented ssRNA virus; transmitted via air droplets and causes pulmonary syndrome.",
+        "D": "Enveloped, double-stranded RNA virus replicating in the nucleus; causes hemorrhagic fever.",
+        "E": "Naked, icosahedral, segmented double-stranded RNA virus with a wheel-like shape; causes acute gastroenteritis in infants and young children via the fecal-oral route."
+      },
+      "correct_answer": "E",
+      "explanation": "Reoviridae is the major family of medically important double-stranded RNA viruses. Rotavirus is naked, icosahedral, segmented, wheel-shaped, replicates in the cytoplasm using its virion-associated RNA-dependent RNA polymerase, and spreads via the fecal-oral route to cause acute gastroenteritis in infants and young children."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "topic": "Comparison of RNA Virus Families",
+      "question": "Which pairing of a viral family, its structural or transmission property, and its clinical manifestation is COMPLETELY accurate?",
+      "options": {
+        "A": "Coronaviridae (SARS-CoV-2) — negative-sense ssRNA replicating in the nucleus; causes COVID-19 with dry mouth and oral ulceration.",
+        "B": "Filoviridae (Ebola virus) — non-enveloped filamentous virus; causes severe weakness, diarrhea, and hemorrhagic manifestations.",
+        "C": "Hantaviridae (Hantaan virus) — enveloped negative-sense ssRNA virus commonly transmitted via air droplets; causes hantavirus pulmonary syndrome.",
+        "D": "Arenaviridae (Lassa virus) — double-stranded RNA virus spread by infected rodent excreta; causes systemic or neurological disease.",
+        "E": "Paramyxoviridae (Parainfluenza virus) — segmented negative-sense ssRNA virus; causes croup (laryngotracheobronchitis) and bronchiolitis."
+      },
+      "correct_answer": "C",
+      "explanation": "Hantaviridae (Hantaan virus) is an enveloped, helical, negative-sense ssRNA zoonotic virus commonly transmitted through air droplets and associated with hantavirus pulmonary syndrome. Coronaviridae is +ssRNA in the cytoplasm; Filoviridae is enveloped; Arenaviridae is -ssRNA; and Paramyxoviridae has a non-segmented genome."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "topic": "Liver Damage Mechanisms & HAV Pathogenesis",
+      "question": "In chronic viral hepatitis (such as HBV and HCV), how does persistent inflammation progress to liver fibrosis and cirrhosis, and how does this contrast with Hepatitis A virus (HAV) infection?",
+      "options": {
+        "A": "Persistent inflammation activates hepatic stellate cells to deposit excessive collagen and extracellular matrix; in contrast, HAV does not cause chronic infection or hepatocellular carcinoma and induces long-lasting immunity.",
+        "B": "Hepatocytes directly transform into collagen fibers during the prodromal phase; in contrast, HAV frequently progresses to cirrhosis within six months.",
+        "C": "Marked ALT elevation alone confirms the specific viral etiology of cirrhosis; in contrast, HAV does not elevate ALT or AST levels.",
+        "D": "Activation of intestinal Peyer's patches produces extracellular matrix in the liver; in contrast, HAV replicates exclusively in the bloodstream without infecting hepatocytes.",
+        "E": "HBV and HCV damage the liver exclusively via direct viral lysis without immune involvement; in contrast, HAV causes chronic hepatitis in 20% of patients."
+      },
+      "correct_answer": "A",
+      "explanation": "In HBV and HCV, immune-mediated persistent inflammation activates hepatic stellate cells, which produce collagen and extracellular matrix, leading to fibrosis and cirrhosis. By contrast, HAV causes acute self-limiting infection with long-lasting immunity, no chronic carrier state, and no hepatocellular carcinoma."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "topic": "HBV Serology & HCV Management",
+      "question": "A patient with persistent hepatitis B surface antigen (HBsAg) for 9 months also tests positive for HBeAg. How are these findings interpreted, and how does Hepatitis C virus (HCV) compare in terms of prevention and treatment?",
+      "options": {
+        "A": "The patient has resolved past HBV infection; HCV is prevented with an effective routine vaccine.",
+        "B": "The patient has acute HBV acquired via contaminated drinking water; HCV has no antiviral treatment available.",
+        "C": "HBeAg indicates natural immunity against HBV; HCV is a DNA virus replicating in the nucleus.",
+        "D": "HBsAg persistence for over 6 months excludes chronicity; HCV is transmitted primarily via the fecal-oral route.",
+        "E": "The patient has chronic HBV infection with active viral replication; unlike HBV, HCV (Flaviviridae) has no available vaccine and is treated with direct-acting antiviral (DAA) drugs."
+      },
+      "correct_answer": "E",
+      "explanation": "Chronic HBV infection is defined by HBsAg persistence for more than 6 months, and HBeAg often correlates with active viral replication. HCV (family Flaviviridae, enveloped +ssRNA) is mainly blood-borne, lacks a vaccine, and is effectively treated with direct-acting antiviral drugs."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Clinical Case Analysis - Enteric Hepatitis (HAV vs. HEV)",
+      "question": "A 27-year-old pregnant woman presents during the icteric phase with scleral icterus, dark urine, pale stools, and an ALT of 1,350 IU/L two weeks after drinking untreated water. Her serum tests non-reactive for IgM anti-HAV and negative for HBsAg. Which pathogen is most likely responsible, and what unique features characterize its biology and clinical risk?",
+      "options": {
+        "A": "HAV (Picornaviridae); although IgM anti-HAV is negative during acute illness, HAV causes a 20% mortality rate specifically during pregnancy.",
+        "B": "HEV (Hepeviridae); a +ssRNA virus that is non-enveloped in feces but quasi-enveloped (eHEV) in blood, carries a high risk of fulminant hepatitis in pregnancy (20% mortality), and has no vaccine.",
+        "C": "HEV (Hepeviridae); genotypes 3 and 4 exclusively infect humans via blood transfusion and are prevented by passive IgG immunization.",
+        "D": "HCV (Flaviviridae); a waterborne virus with a 10-day incubation period that never progresses to chronic liver disease.",
+        "E": "HDV (Delta virus); an independent enteric virus that causes severe acute jaundice in pregnancy without requiring HBV co-infection."
+      },
+      "correct_answer": "B",
+      "explanation": "A non-reactive IgM anti-HAV rules out acute HAV, while negative HBsAg rules out HBV (and therefore HDV). Acute waterborne hepatitis with severe risk in pregnancy (20% mortality from fulminant hepatitis) and a short (~10-day) incubation points to HEV (Hepeviridae), which is +ssRNA, non-enveloped in stool, quasi-enveloped (eHEV) in blood, and lacks a vaccine."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Clinical Reasoning - HDV Co-infection vs. Superinfection",
+      "question": "Two patients acquire acute Hepatitis D virus (HDV) infection: Patient 1 is simultaneously infected with acute HBV (IgM anti-HBc positive), whereas Patient 2 has chronic HBV (HBsAg positive for 4 years). Which statement accurately explains HDV's biology and contrasts the expected prognosis of both patients?",
+      "options": {
+        "A": "HDV is a +ssRNA virus replicating in the cytoplasm using HBeAg as its envelope; Patient 1 has a 95% risk of chronicity, while Patient 2 has a 95% chance of recovery.",
+        "B": "HDV is a naked dsRNA virus independent of HBV; both patients will recover completely within 4 weeks with no risk of fulminant hepatitis.",
+        "C": "HDV requires HCV glycoproteins to form its envelope; Patient 1 will progress to adult T-cell leukemia, while Patient 2 will develop hantavirus pulmonary syndrome.",
+        "D": "HDV is a small circular negative-sense ssRNA satellite virus that replicates in the nucleus and uses HBV surface antigen (HBsAg) for its envelope; Patient 1 (co-infection) has a ~95% recovery rate though frequently fulminant, whereas Patient 2 (superinfection) has a ~95% risk of chronic, more severe disease.",
+        "E": "HDV integrates into host DNA via reverse transcriptase; co-infection always causes asymptomatic carriage, whereas superinfection confers lifelong immunity against cirrhosis."
+      },
+      "correct_answer": "D",
+      "explanation": "HDV is a defective, small circular negative-sense ssRNA satellite virus that replicates in the nucleus and requires HBV's surface antigen (HBsAg) to complete its infectious cycle. Simultaneous acute HBV + acute HDV (co-infection) results in about 95% recovery (though frequently fulminant), whereas acute HDV in a chronic HBV carrier (superinfection) leads to ~95% chronic infection and more severe progression to fibrosis, cirrhosis, liver failure, or HCC."
+    }
+  ]
+}
