@@ -1,13 +1,28 @@
-/* Lumina Offline & Auto-Fresh Service Worker (v22) */
-const LUMINA_SHELL_CACHE = 'lumina-shell-v22';
-const LUMINA_CDN_CACHE = 'lumina-cdn-v22';
-const SHELL_URLS = ['./', './index.html'];
+/* Lumina Turbo Instant-Boot (0ms SWR + Strict Document Routing) Service Worker (v26) */
+const LUMINA_SW_VERSION = 'v26';
+const LUMINA_SHELL_CACHE = 'lumina-shell-v26';
+const LUMINA_CDN_CACHE = 'lumina-cdn-v26';
+let lastShellRevalidateTs = 0;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(LUMINA_SHELL_CACHE)
-      .then((cache) => cache.addAll(SHELL_URLS).catch(() => {}))
-      .then(() => self.skipWaiting())
+    (async () => {
+      try {
+        const cache = await caches.open(LUMINA_SHELL_CACHE);
+        const [htmlRes, catRes] = await Promise.allSettled([
+          fetch('./index.html', { cache: 'no-cache' }),
+          fetch('./catalog.json', { cache: 'no-cache' })
+        ]);
+        if (htmlRes.status === 'fulfilled' && htmlRes.value && htmlRes.value.ok && htmlRes.value.status === 200) {
+          await cache.put('./index.html', htmlRes.value.clone());
+          await cache.put('./', htmlRes.value.clone());
+        }
+        if (catRes.status === 'fulfilled' && catRes.value && catRes.value.ok && catRes.value.status === 200) {
+          await cache.put('./catalog.json', catRes.value.clone());
+        }
+      } catch (e) {}
+      await self.skipWaiting();
+    })()
   );
 });
 
@@ -23,34 +38,76 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+async function revalidateAppShell(cache, cachedResp, force = false) {
+  const now = Date.now();
+  if (!force && cachedResp && (now - lastShellRevalidateTs) < 15000) {
+    return null;
+  }
+  lastShellRevalidateTs = now;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    const fresh = await fetch('./index.html', { cache: 'no-cache', signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!fresh || !fresh.ok || fresh.status !== 200) return null;
+
+    const oldSig = cachedResp
+      ? (cachedResp.headers.get('etag') || cachedResp.headers.get('last-modified') || cachedResp.headers.get('content-length') || '')
+      : '';
+    const newSig = fresh.headers.get('etag') || fresh.headers.get('last-modified') || fresh.headers.get('content-length') || '';
+
+    await cache.put('./index.html', fresh.clone()).catch(() => {});
+    await cache.put('./', fresh.clone()).catch(() => {});
+
+    if (cachedResp && oldSig && newSig && oldSig !== newSig) {
+      const clientsList = await self.clients.matchAll({ type: 'window', includeUncontrolled: false });
+      clientsList.forEach((c) => {
+        try { c.postMessage({ type: 'LUMINA_SHELL_UPDATED', version: LUMINA_SW_VERSION }); } catch (e) {}
+      });
+    }
+    return fresh;
+  } catch (e) {
+    return null;
+  }
+}
+
 self.addEventListener('message', (event) => {
-  if (!event || !event.data || event.data.type !== 'LUMINA_REFRESH_CACHE') return;
+  if (!event || !event.data) return;
+  if (event.data.type === 'LUMINA_PING') {
+    const reply = { type: 'LUMINA_PONG', version: LUMINA_SW_VERSION, shellCache: LUMINA_SHELL_CACHE };
+    if (event.ports && event.ports[0]) {
+      try { event.ports[0].postMessage(reply); } catch (e) {}
+    } else if (event.source && typeof event.source.postMessage === 'function') {
+      try { event.source.postMessage(reply); } catch (e) {}
+    }
+    return;
+  }
+  if (event.data.type !== 'LUMINA_REFRESH_CACHE') return;
   event.waitUntil(
     (async () => {
       try {
         const cache = await caches.open(LUMINA_SHELL_CACHE);
-        const bust = Date.now();
-        const [freshHtml, freshCat] = await Promise.allSettled([
-          fetch(`./index.html?t=${bust}`, { cache: 'no-store' }),
-          fetch(`./catalog.json?t=${bust}`, { cache: 'no-store' })
+        const cachedShell = (await cache.match('./index.html')) || (await cache.match('./'));
+        await Promise.allSettled([
+          revalidateAppShell(cache, cachedShell, true),
+          fetch('./catalog.json', { cache: 'no-cache' }).then((res) => {
+            if (res && res.ok && res.status === 200) {
+              return cache.put('./catalog.json', res.clone());
+            }
+          })
         ]);
-        if (freshHtml.status === 'fulfilled' && freshHtml.value && freshHtml.value.ok) {
-          await cache.put('./index.html', freshHtml.value.clone()).catch(() => {});
-          await cache.put('./', freshHtml.value.clone()).catch(() => {});
-        }
-        if (freshCat.status === 'fulfilled' && freshCat.value && freshCat.value.ok) {
-          await cache.put('./catalog.json', freshCat.value.clone()).catch(() => {});
-        }
       } catch (e) {}
     })()
   );
 });
 
 function isNavigationOrShell(request, url) {
-  if (request.mode === 'navigate') return true;
+  if (request.mode === 'navigate' || request.destination === 'document') return true;
+  if (request.destination && request.destination !== 'document') return false;
   if (url.origin === self.location.origin) {
     const p = url.pathname;
-    return p.endsWith('/') || p.endsWith('/index.html');
+    const acc = (request.headers && request.headers.get('accept')) || '';
+    return (p.endsWith('/') || p.endsWith('/index.html')) && acc.includes('text/html');
   }
   return false;
 }
@@ -80,6 +137,9 @@ self.addEventListener('fetch', (event) => {
 
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
+  // Bypass SW entirely during emergency cache reset
+  if (url.searchParams.get('reset-cache') === '1') return;
+
   // Never intercept GitHub API, Raw GitHub, jsDelivr file tree, GTM, or external viewers
   if (
     url.hostname === 'api.github.com' ||
@@ -91,24 +151,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 1. App Shell (index.html): Network-First (no-store so updates arrive immediately) + Cache Fallback (100% offline boot)
+  // 1. App Shell (index.html): Instant 0ms Stale-While-Revalidate + 15s background revalidation cooldown
   if (isNavigationOrShell(req, url)) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(LUMINA_SHELL_CACHE);
-        try {
-          const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 5000);
-          const fresh = await fetch(new Request(req.url, { cache: 'no-store' }), { signal: ctrl.signal });
-          clearTimeout(timer);
-          if (fresh && fresh.ok && fresh.status === 200) {
-            cache.put('./index.html', fresh.clone()).catch(() => {});
-            cache.put('./', fresh.clone()).catch(() => {});
-            return fresh;
-          }
-        } catch (e) {}
         const cached = (await cache.match('./index.html')) || (await cache.match('./')) || (await cache.match(req));
-        if (cached) return cached;
+        if (cached) {
+          event.waitUntil(revalidateAppShell(cache, cached, false));
+          return cached;
+        }
+        const net = await revalidateAppShell(cache, null, true);
+        if (net) return net;
         return new Response('Lumina offline cache not ready yet. Please reconnect once.', {
           status: 503,
           headers: { 'Content-Type': 'text/plain; charset=utf-8' }
@@ -118,15 +172,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Static catalog.json: Network-First (no-store) so new lectures appear immediately, with offline cache fallback
+  // 2. Static catalog.json (~15KB): Fast 2s Network-First (ETag no-cache) + Instant Offline Fallback
   if (isCatalogJson(url)) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(LUMINA_SHELL_CACHE);
         try {
           const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 5000);
-          const fresh = await fetch(new Request(req.url, { cache: 'no-store' }), { signal: ctrl.signal });
+          const timer = setTimeout(() => ctrl.abort(), 2000);
+          const fresh = await fetch(new Request(req.url, { cache: 'no-cache' }), { signal: ctrl.signal });
           clearTimeout(timer);
           if (fresh && fresh.ok && fresh.status === 200) {
             cache.put('./catalog.json', fresh.clone()).catch(() => {});
