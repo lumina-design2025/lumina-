@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: lumina-catalog
@@ -26,7 +27,7 @@ jobs:
       - name: Validate Quiz JSONs & Generate catalog.json
         run: |
           python3 - << 'PYEOF'
-          import os, json, subprocess, sys
+          import os, json, subprocess, sys, time
 
           FOLDERS = ['1. anatomy', '2. oral', '3. pathology', '4. microbiology']
           files = []
@@ -91,8 +92,9 @@ jobs:
               head_sha = ''
 
           catalog = {
-              'version': 1,
+              'version': 2,
               'sha': head_sha,
+              'generatedAt': int(time.time() * 1000),
               'count': len(files),
               'files': files
           }
@@ -108,16 +110,19 @@ jobs:
               sys.exit(1)
           PYEOF
 
-      - name: Commit updated catalog.json if changed
+      - name: Commit updated catalog.json & trigger Pages refresh
         if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f catalog.json ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add catalog.json
             if ! git diff --cached --quiet; then
-              git commit -m "chore: update catalog.json [skip ci]"
+              git commit -m "chore: update catalog.json"
               git push
+              gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null 2>&1 || true
             else
               echo "catalog.json is already up to date."
             fi
