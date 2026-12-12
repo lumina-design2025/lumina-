@@ -1,6 +1,6 @@
-/* Lumina Offline & Instant-Update Service Worker (v21) */
-const LUMINA_SHELL_CACHE = 'lumina-shell-v21';
-const LUMINA_CDN_CACHE = 'lumina-cdn-v21';
+/* Lumina Offline & Auto-Fresh Service Worker (v22) */
+const LUMINA_SHELL_CACHE = 'lumina-shell-v22';
+const LUMINA_CDN_CACHE = 'lumina-cdn-v22';
 const SHELL_URLS = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
@@ -20,6 +20,29 @@ self.addEventListener('activate', (event) => {
           .map((k) => caches.delete(k))
       )
     ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (!event || !event.data || event.data.type !== 'LUMINA_REFRESH_CACHE') return;
+  event.waitUntil(
+    (async () => {
+      try {
+        const cache = await caches.open(LUMINA_SHELL_CACHE);
+        const bust = Date.now();
+        const [freshHtml, freshCat] = await Promise.allSettled([
+          fetch(`./index.html?t=${bust}`, { cache: 'no-store' }),
+          fetch(`./catalog.json?t=${bust}`, { cache: 'no-store' })
+        ]);
+        if (freshHtml.status === 'fulfilled' && freshHtml.value && freshHtml.value.ok) {
+          await cache.put('./index.html', freshHtml.value.clone()).catch(() => {});
+          await cache.put('./', freshHtml.value.clone()).catch(() => {});
+        }
+        if (freshCat.status === 'fulfilled' && freshCat.value && freshCat.value.ok) {
+          await cache.put('./catalog.json', freshCat.value.clone()).catch(() => {});
+        }
+      } catch (e) {}
+    })()
   );
 });
 
@@ -57,9 +80,10 @@ self.addEventListener('fetch', (event) => {
 
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // Never intercept GitHub API, jsDelivr file tree, GTM, or external viewers
+  // Never intercept GitHub API, Raw GitHub, jsDelivr file tree, GTM, or external viewers
   if (
     url.hostname === 'api.github.com' ||
+    url.hostname === 'raw.githubusercontent.com' ||
     url.hostname === 'data.jsdelivr.com' ||
     url.hostname === 'www.googletagmanager.com' ||
     url.hostname === 'view.officeapps.live.com'
@@ -67,7 +91,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 1. App Shell (index.html): Network-First (always fresh when online) + Cache Fallback (100% offline boot)
+  // 1. App Shell (index.html): Network-First (no-store so updates arrive immediately) + Cache Fallback (100% offline boot)
   if (isNavigationOrShell(req, url)) {
     event.respondWith(
       (async () => {
@@ -75,7 +99,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 5000);
-          const fresh = await fetch(new Request(req.url, { cache: 'no-cache' }), { signal: ctrl.signal });
+          const fresh = await fetch(new Request(req.url, { cache: 'no-store' }), { signal: ctrl.signal });
           clearTimeout(timer);
           if (fresh && fresh.ok && fresh.status === 200) {
             cache.put('./index.html', fresh.clone()).catch(() => {});
@@ -94,7 +118,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Static catalog.json: Network-First so new lectures appear immediately, with offline cache fallback
+  // 2. Static catalog.json: Network-First (no-store) so new lectures appear immediately, with offline cache fallback
   if (isCatalogJson(url)) {
     event.respondWith(
       (async () => {
@@ -102,7 +126,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 5000);
-          const fresh = await fetch(new Request(req.url, { cache: 'no-cache' }), { signal: ctrl.signal });
+          const fresh = await fetch(new Request(req.url, { cache: 'no-store' }), { signal: ctrl.signal });
           clearTimeout(timer);
           if (fresh && fresh.ok && fresh.status === 200) {
             cache.put('./catalog.json', fresh.clone()).catch(() => {});

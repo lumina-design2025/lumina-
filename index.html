@@ -9122,15 +9122,40 @@ Explanation: Reason here"></textarea>
       return Array.from(mergedMap.values());
     }
 
-    // Tier 0: Same-Origin Static catalog.json generated automatically by GitHub Actions (0 rate limit, instant timestamps)
+    // Tier 0: Auto-Fresh Static catalog.json (races Same-Origin + Raw GitHub with cache-buster; picks newest, 0 API rate limit)
     async function fetchAllViaStaticCatalog() {
       const proto = typeof window !== 'undefined' && window.location ? window.location.protocol : '';
       if (proto !== 'https:' && proto !== 'http:') throw new Error('Static catalog requires http/https');
-      const res = await fetchWithTimeout('./catalog.json', { cache: 'no-cache', headers: { 'Accept': 'application/json' } }, 7000);
-      if (!res.ok) throw new Error('Catalog HTTP ' + res.status);
-      const data = await res.json();
-      const files = Array.isArray(data && data.files) ? data.files : [];
-      if (!files.length) throw new Error('Catalog empty');
+      const bust = Date.now();
+      const rawCatalogUrl = `https://raw.githubusercontent.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/${GITHUB_CONFIG.branch}/catalog.json?t=${bust}`;
+      const localCatalogUrl = `./catalog.json?t=${bust}`;
+
+      const fetchOneCatalog = async (url, timeoutMs) => {
+        const res = await fetchWithTimeout(url, { cache: 'no-store', headers: { 'Accept': 'application/json' } }, timeoutMs);
+        if (!res.ok) throw new Error('Catalog HTTP ' + res.status);
+        const d = await res.json();
+        if (!d || !Array.isArray(d.files) || !d.files.length) throw new Error('Catalog empty');
+        return d;
+      };
+
+      const settled = await Promise.allSettled([
+        fetchOneCatalog(rawCatalogUrl, 6500),
+        fetchOneCatalog(localCatalogUrl, 6500)
+      ]);
+      const validCatalogs = settled
+        .filter(r => r.status === 'fulfilled' && r.value)
+        .map(r => r.value);
+      if (!validCatalogs.length) throw new Error('No catalog available');
+
+      // Pick whichever catalog snapshot has the freshest generatedAt timestamp (or more files if equal)
+      validCatalogs.sort((a, b) => {
+        const ta = Number(a.generatedAt) || 0;
+        const tb = Number(b.generatedAt) || 0;
+        if (tb !== ta) return tb - ta;
+        return (Array.isArray(b.files) ? b.files.length : 0) - (Array.isArray(a.files) ? a.files.length : 0);
+      });
+      const data = validCatalogs[0];
+      const files = data.files;
 
       const items = [];
       const catalogTimes = {};
@@ -9152,9 +9177,17 @@ Explanation: Reason here"></textarea>
           times: recentCommitTimesMap
         }));
       }
+      const prevCatalogSig = safeStorageGet('lumina_catalog_sig_v1', '');
+      const nextCatalogSig = `${String(data.sha || '')}:${Number(data.generatedAt) || 0}:${items.length}`;
       if (data.sha) {
         latestTreeSha = String(data.sha);
         safeStorageSet('lumina_gh_tree_sha', latestTreeSha);
+      }
+      if (nextCatalogSig && nextCatalogSig !== prevCatalogSig) {
+        safeStorageSet('lumina_catalog_sig_v1', nextCatalogSig);
+        if (prevCatalogSig) {
+          triggerAutoCacheRefreshInBackground();
+        }
       }
       return items;
     }
@@ -9290,12 +9323,11 @@ Explanation: Reason here"></textarea>
     async function syncGitHubFiles(manual = false) {
       if (isSyncInFlight) return;
 
-      // Skip redundant network hit if already synced within last 60 seconds on automatic boot
+      // Short 8s debounce on automatic sync (catalog.json has 0 API rate limit so fresh uploads appear rapidly)
       if (!manual && githubItems.length > 0) {
         const lastTs = parseInt(safeStorageGet('lumina_gh_sync_ts', '0'), 10) || 0;
-        if (Date.now() - lastTs < 60 * 1000) {
+        if (Date.now() - lastTs < 8 * 1000) {
           updateSyncIndicators('ok', `متصل • ${githubItems.length}`, `متصل — ${githubItems.length} عنصر مشترك`);
-          syncRecentGitHubCommits(false);
           return;
         }
       }
@@ -9356,6 +9388,8 @@ Explanation: Reason here"></textarea>
         }
 
         if (fetched !== null) {
+          const prevIdsSet = new Set(githubItems.map(it => it && it.id).filter(Boolean));
+          const hadPrevItems = prevIdsSet.size > 0;
           const prevQuestionsById = {};
           githubItems.forEach(it => {
             if (it && Array.isArray(it.questions) && it.questions.length) {
@@ -9374,6 +9408,13 @@ Explanation: Reason here"></textarea>
             githubItems = fetched;
           }
 
+          let addedCount = 0;
+          if (hadPrevItems) {
+            githubItems.forEach(it => {
+              if (it && it.id && !prevIdsSet.has(it.id)) addedCount++;
+            });
+          }
+
           updateSeenFilesMap(githubItems, fetchedAuthoritative);
           isInitialSyncing = false;
           safeStorageSet('lumina_gh_cache', JSON.stringify(githubItems));
@@ -9386,6 +9427,10 @@ Explanation: Reason here"></textarea>
             : `متصل عبر CDN الآمن — ${githubItems.length} عنصر`;
           updateSyncIndicators('ok', statusShort, statusLong);
           if (fetchedAuthoritative && fetchedSource !== 'catalog') syncRecentGitHubCommits(manual);
+          if (addedCount > 0) {
+            triggerAutoCacheRefreshInBackground();
+            if (!manual) showToast(`تمت إضافة ${addedCount} عنصر جديد وتحديث الكاش تلقائياً ✓`);
+          }
           if (manual) showToast(`تم التحديث بنجاح (${githubItems.length} عنصر مشترك)`);
         } else {
           isInitialSyncing = false;
@@ -16276,8 +16321,9 @@ Explanation: Reason here"></textarea>
         releaseStudyWakeLock();
         return;
       }
-      // Returning to foreground: resync wall-clock timers, wake lock & active audio UI
+      // Returning to foreground: resync wall-clock timers, wake lock, auto-sync new uploads & active audio UI
       syncStudyWakeLock();
+      maybeAutoSyncOnResume();
       if (pomoRunning) syncPomodoroWallClock();
       if (swRunning) updateStopwatchUI();
       if (activeQuiz && quizExamMode && !quizExamSubmitted) syncExamModeWallClock();
@@ -17613,6 +17659,7 @@ Explanation: Reason here"></textarea>
       maybeShowWhatsNewModal();
       maybeShowBackupReminderBanner();
       initMultiTabStorageSync();
+      initAutoBackgroundCatalogSync();
 
       // Silently pre-warm PDF.js engine in background so first PDF opens instantaneously
       setTimeout(() => { ensurePdfJsLoaded().catch(() => {}); }, 1000);
@@ -17721,6 +17768,40 @@ Explanation: Reason here"></textarea>
       } else {
         banner.classList.add('hidden');
       }
+    }
+
+    // ========= Automatic Background Cache Refresh & Live Upload Sync =========
+    let lastAutoBgCacheRefreshTs = 0;
+
+    function triggerAutoCacheRefreshInBackground() {
+      const now = Date.now();
+      if (now - lastAutoBgCacheRefreshTs < 15000) return;
+      lastAutoBgCacheRefreshTs = now;
+      try {
+        if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+          if (navigator.serviceWorker.controller) {
+            navigator.serviceWorker.controller.postMessage({ type: 'LUMINA_REFRESH_CACHE' });
+          }
+          navigator.serviceWorker.getRegistration().then(reg => {
+            if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function maybeAutoSyncOnResume() {
+      if (document.hidden || !navigator.onLine || activeQuiz) return;
+      const lastTs = parseInt(safeStorageGet('lumina_gh_sync_ts', '0'), 10) || 0;
+      if (Date.now() - lastTs >= 20 * 1000) {
+        syncGitHubFiles(false);
+      }
+    }
+
+    function initAutoBackgroundCatalogSync() {
+      setInterval(() => {
+        if (document.hidden || !navigator.onLine || activeQuiz || isSyncInFlight) return;
+        syncGitHubFiles(false);
+      }, 120 * 1000);
     }
 
     // ========= Emergency Cache Repair (?reset-cache=1 or System Button — Preserves All User Data) =========
