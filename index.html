@@ -887,7 +887,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="offline-mgr-box" style="margin-top:8px;">
 <div style="min-width:0;flex:1;">
 <strong style="font-size:12.5px;display:block;">فحص سرعة التحديث وحالة النسخة</strong>
-<span id="speedDiagnosticsSummary" style="font-size:11px;color:var(--text-muted);display:block;line-height:1.5;">النسخة: v26 • اضغط فحص لقياس سرعة الكاش و Service Worker</span>
+<span id="speedDiagnosticsSummary" style="font-size:11px;color:var(--text-muted);display:block;line-height:1.5;">النسخة: v27 • اضغط فحص لقياس سرعة الكاش و Service Worker</span>
 </div>
 <button type="button" class="btn btn-primary btn-sm" onclick="runSpeedAndSwDiagnostics(true)">فحص السرعة</button>
 </div>
@@ -8736,12 +8736,13 @@ const cleanUrl = String(url || '').split('?')[0].split('#')[0].toLowerCase();
 if (cleanUrl.endsWith('.html') || cleanUrl.endsWith('.htm')) return false;
 const ct = String(contentType || '').toLowerCase();
 if (ct.includes('text/html') || ct.includes('application/xhtml')) return true;
-if (bytes && bytes.byteLength >= 15) {
+if (bytes && bytes.byteLength >= 5) {
 let head = '';
-const lim = Math.min(64, bytes.byteLength);
+const lim = Math.min(1024, bytes.byteLength);
 for (let i = 0; i < lim; i++) head += String.fromCharCode(bytes[i]);
 const trimmed = head.trimStart().toLowerCase();
 if (trimmed.startsWith('<!doctype html') || trimmed.startsWith('<html')) return true;
+if (cleanUrl.endsWith('.pdf') && !head.includes('%PDF-')) return true;
 }
 return false;
 }
@@ -9940,7 +9941,7 @@ document.getElementById('previewTitle').textContent = item.title;
 document.getElementById('previewTitle').title = item.title;
 const container = document.getElementById('previewContent');
 if (item.isGitHub) {
-directBtn.href = getBestPublicUrl(item);
+directBtn.href = getSafeDirectExternalUrl(item);
 directBtn.classList.remove('hidden');
 } else if (item.isLink) {
 const safeExt = sanitizeHttpUrl(item.url || '');
@@ -10022,14 +10023,39 @@ const plat = (typeof navigator !== 'undefined' && navigator.platform) ? navigato
 const touchPts = (typeof navigator !== 'undefined' && navigator.maxTouchPoints) ? navigator.maxTouchPoints : 0;
 return /iPad|iPhone|iPod/i.test(ua) || (plat === 'MacIntel' && touchPts > 1);
 }
+function isIOSStandalonePWA() {
+if (!isIOSDevice()) return false;
+return !!(window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches));
+}
 function isIOSInAppBrowser() {
 if (!isIOSDevice()) return false;
 const ua = navigator.userAgent || '';
 if (/FBAN|FBAV|Instagram|WhatsApp|Snapchat|Line|MicroMessenger|Twitter|TikTok/i.test(ua)) return true;
-const isStandalone = !!(window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches));
-if (isStandalone) return false;
+if (isIOSStandalonePWA()) return false;
 const isKnownBrowser = /Safari\//i.test(ua) || /CriOS\//i.test(ua) || /FxiOS\//i.test(ua) || /EdgiOS\//i.test(ua) || /OPiOS\//i.test(ua);
 return !isKnownBrowser;
+}
+let activeSwVersion = '';
+function hasOldSwController() {
+if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return false;
+if (!navigator.serviceWorker.controller) return false;
+return activeSwVersion !== LUMINA_APP_VERSION;
+}
+function isSafeDirectSameOriginDownload(sameOriginUrl) {
+if (!sameOriginUrl) return false;
+const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
+if (!isOnline) return false;
+if (isIOSInAppBrowser() || isIOSStandalonePWA()) return false;
+if (isIOSDevice() && hasOldSwController()) return false;
+return true;
+}
+function getSafeDirectExternalUrl(item) {
+if (!item) return '';
+if (isIOSDevice() && hasOldSwController() && item.isGitHub) {
+if (item.jsdelivrUrl && (!item.size || item.size < 19 * 1024 * 1024)) return item.jsdelivrUrl;
+if (item.remoteUrl) return item.remoteUrl;
+}
+return getBestPublicUrl(item);
 }
 function getSameOriginDownloadUrl(item) {
 if (!item || !item.isGitHub || !item.pagesUrl) return '';
@@ -10064,21 +10090,31 @@ return false;
 function getSafeDownloadFilename(item) {
 const rawName = String((item && (item.fileName || item.title)) || 'lumina-file').trim();
 const cleaned = rawName.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim() || 'lumina-file';
-if (/\.[a-z0-9]{2,5}$/i.test(cleaned)) return cleaned;
+if (/\.(pdf|pptx?|docx?|xlsx?|txt|md|json|png|jpe?g|webp|gif|mp3|m4a|wav|ogg|opus|aac|webm|flac|mp4|m4v|mov|mkv|avi|ogv)$/i.test(cleaned)) return cleaned;
 const mime = ((item && item.mimeType) || '').toLowerCase();
 const extMap = {
 'application/pdf': '.pdf',
+'application/vnd.ms-powerpoint': '.ppt',
+'application/vnd.openxmlformats-officedocument.presentationml.presentation': '.pptx',
+'application/msword': '.doc',
+'application/vnd.openxmlformats-officedocument.wordprocessingml.document': '.docx',
+'application/vnd.ms-excel': '.xls',
+'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '.xlsx',
 'audio/mpeg': '.mp3',
 'audio/mp4': '.m4a',
 'audio/wav': '.wav',
 'audio/ogg': '.ogg',
+'audio/aac': '.aac',
 'audio/webm': '.webm',
+'audio/flac': '.flac',
 'video/mp4': '.mp4',
 'video/quicktime': '.mov',
 'video/x-matroska': '.mkv',
+'video/ogg': '.ogv',
 'image/png': '.png',
 'image/jpeg': '.jpg',
 'image/webp': '.webp',
+'image/gif': '.gif',
 'text/plain': '.txt',
 'application/json': '.json'
 };
@@ -10103,8 +10139,7 @@ if (event) event.preventDefault();
 return;
 }
 const sameOrigin = getSameOriginDownloadUrl(item);
-const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
-if (!sameOrigin || !isOnline || isIOSInAppBrowser()) {
+if (!isSafeDirectSameOriginDownload(sameOrigin)) {
 if (event) event.preventDefault();
 downloadItem(id);
 return;
@@ -10206,7 +10241,7 @@ if (cachedBytes && trySyncNativeFileShare(cachedBytes, dlName, realMime, item.ti
 return;
 }
 }
-if (sameOriginUrl && isOnline && !inAppIOS) {
+if (isSafeDirectSameOriginDownload(sameOriginUrl)) {
 const a = document.createElement('a');
 a.href = sameOriginUrl;
 a.download = dlName;
@@ -10224,7 +10259,7 @@ bytes: ramFileCache.has(id) ? ramFileCache.get(id).bytes : null,
 fileName: dlName,
 mimeType: realMime,
 title: item.title,
-pubUrl: getBestPublicUrl(item),
+pubUrl: getSafeDirectExternalUrl(item),
 isInApp: true
 });
 return;
@@ -10250,7 +10285,7 @@ bytes,
 fileName: dlName,
 mimeType: realMime,
 title: item.title,
-pubUrl: item.isGitHub ? getBestPublicUrl(item) : '',
+pubUrl: item.isGitHub ? getSafeDirectExternalUrl(item) : '',
 isInApp: inAppIOS
 });
 return;
@@ -11707,12 +11742,20 @@ const proto = window.location && window.location.protocol;
 if (proto !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') return;
 try {
 let hadController = !!navigator.serviceWorker.controller;
+const syncSwVer = () => {
+pingActiveServiceWorker(1000).then(info => {
+if (info && info.version) activeSwVersion = String(info.version);
+}).catch(() => {});
+};
+syncSwVer();
 navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+syncSwVer();
 if (reg && typeof reg.update === 'function') {
-setTimeout(() => { reg.update().catch(() => {}); }, 4000);
+setTimeout(() => { reg.update().catch(() => {}); }, 2500);
 }
 }).catch(() => {});
 navigator.serviceWorker.addEventListener('controllerchange', () => {
+syncSwVer();
 if (!hadController) {
 hadController = true;
 return;
@@ -11827,7 +11870,7 @@ if (document.hidden || !navigator.onLine || activeQuiz || isSyncInFlight) return
 syncGitHubFiles(false);
 }, 120 * 1000);
 }
-const LUMINA_APP_VERSION = 'v26';
+const LUMINA_APP_VERSION = 'v27';
 function pingActiveServiceWorker(timeoutMs = 1200) {
 return new Promise((resolve) => {
 try {

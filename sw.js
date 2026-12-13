@@ -1,7 +1,7 @@
-/* Lumina Turbo Instant-Boot (0ms SWR + Strict Document Routing) Service Worker (v26) */
-const LUMINA_SW_VERSION = 'v26';
-const LUMINA_SHELL_CACHE = 'lumina-shell-v26';
-const LUMINA_CDN_CACHE = 'lumina-cdn-v26';
+/* Lumina Turbo Instant-Boot (0ms SWR + Strict App-Shell-Only Routing) Service Worker (v27) */
+const LUMINA_SW_VERSION = 'v27';
+const LUMINA_SHELL_CACHE = 'lumina-shell-v27';
+const LUMINA_CDN_CACHE = 'lumina-cdn-v27';
 let lastShellRevalidateTs = 0;
 
 self.addEventListener('install', (event) => {
@@ -101,15 +101,24 @@ self.addEventListener('message', (event) => {
   );
 });
 
+function isAppShellPath(pathname) {
+  let scopePath = '/';
+  try {
+    scopePath = new URL(self.registration.scope).pathname || '/';
+  } catch (e) {}
+  const scopeNoSlash = scopePath.length > 1 && scopePath.endsWith('/') ? scopePath.slice(0, -1) : scopePath;
+  const p = String(pathname || '/');
+  return p === scopePath || p === scopeNoSlash || p === (scopePath + 'index.html');
+}
+
 function isNavigationOrShell(request, url) {
+  if (url.origin !== self.location.origin) return false;
+  // CRITICAL iOS FIX: Only match the exact app shell URL; NEVER intercept PDFs/PPTX/MP3/MP4 downloads!
+  if (!isAppShellPath(url.pathname)) return false;
   if (request.mode === 'navigate' || request.destination === 'document') return true;
   if (request.destination && request.destination !== 'document') return false;
-  if (url.origin === self.location.origin) {
-    const p = url.pathname;
-    const acc = (request.headers && request.headers.get('accept')) || '';
-    return (p.endsWith('/') || p.endsWith('/index.html')) && acc.includes('text/html');
-  }
-  return false;
+  const acc = (request.headers && request.headers.get('accept')) || '';
+  return acc.includes('text/html');
 }
 
 function isCatalogJson(url) {
