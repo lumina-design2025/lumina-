@@ -1,0 +1,154 @@
+{
+  "exam_title": "Modulation of Pain Signals - Theoretical Physiology",
+  "lecturer": "Dr. Mohamed EL-Refaey",
+  "institution": "Faculty of Dentistry, Mutah University",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "According to the Gate-Control Theory of Pain, stimulation of which nerve fibers closes the spinal gate by exciting inhibitory interneurons in the dorsal horn?",
+      "options": [
+        "A. Unmyelinated C fibers",
+        "B. Small myelinated A-delta fibers",
+        "C. Large myelinated A-beta fibers",
+        "D. Preganglionic B fibers",
+        "E. Postganglionic sympathetic fibers"
+      ],
+      "correct_answer": "C. Large myelinated A-beta fibers",
+      "explanation": "A-beta fibers carry non-painful touch, pressure, and vibration signals and stimulate inhibitory interneurons in the dorsal horn to close the pain gate, which forms the physiological basis for rubbing a painful area and TENS therapy."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which term describes pain elicited by a stimulus that normally does not provoke pain, such as light touch or clothing brushing against sensitized skin?",
+      "options": [
+        "A. Primary hyperalgesia",
+        "B. Secondary hyperalgesia",
+        "C. Allodynia",
+        "D. Analgesia",
+        "E. Hypoalgesia"
+      ],
+      "correct_answer": "C. Allodynia",
+      "explanation": "Allodynia is specifically defined as pain resulting from a normally non-painful stimulus (e.g., light touch or gentle brushing), whereas hyperalgesia refers to an exaggerated pain response to a normally painful stimulus."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "What are the two anatomical sites along the ascending pain pathway where gates can be closed by opioids such as morphine?",
+      "options": [
+        "A. Substantia Gelatinosa of Rolandi (S.G.R) and Ventral Posterolateral Nucleus (VPLN) of the thalamus",
+        "B. Periaqueductal gray (PAG) and Raphe Magnus nucleus",
+        "C. Periventricular nucleus and Primary somatosensory cortex",
+        "D. Dorsal root ganglion and Anterolateral somatosensory tract",
+        "E. Nucleus gracilis and Ventral posteromedial nucleus (VPM)"
+      ],
+      "correct_answer": "A. Substantia Gelatinosa of Rolandi (S.G.R) and Ventral Posterolateral Nucleus (VPLN) of the thalamus",
+      "explanation": "The lecture identifies two opioid-sensitive gates along the pain pathway: the first gate at the Substantia Gelatinosa of Rolandi (S.G.R) acting on 1st-order neurons, and the second gate at the Ventral Posterolateral Nucleus (VPLN) of the thalamus acting on 2nd-order neurons."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which anatomical location is correctly matched with its corresponding structure in the endogenous pain-inhibition system?",
+      "options": [
+        "A. Periventricular nucleus — Midbrain and upper pons",
+        "B. Periaqueductal gray (PAG) — Lower pons and upper medulla",
+        "C. Raphe Magnus nucleus — Lower pons and upper medulla",
+        "D. Pain Inhibitory Complex (PIC) — Hypothalamus near the third ventricle",
+        "E. Substantia Gelatinosa of Rolandi — Cerebral cortex"
+      ],
+      "correct_answer": "C. Raphe Magnus nucleus — Lower pons and upper medulla",
+      "explanation": "The Raphe Magnus nucleus is located in the lower pons and upper medulla, whereas the periventricular nucleus is in the hypothalamus, the PAG is in the midbrain/upper pons, and the PIC is in the dorsal horn of the spinal cord."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "How does the pain threshold change in primary hyperalgesia compared to secondary hyperalgesia?",
+      "options": [
+        "A. Decreased in both primary and secondary hyperalgesia",
+        "B. Increased in both primary and secondary hyperalgesia",
+        "C. Decreased in primary hyperalgesia, but initially increased in secondary hyperalgesia",
+        "D. Increased in primary hyperalgesia, but decreased in secondary hyperalgesia",
+        "E. Unchanged in primary hyperalgesia, but decreased in secondary hyperalgesia"
+      ],
+      "correct_answer": "C. Decreased in primary hyperalgesia, but initially increased in secondary hyperalgesia",
+      "explanation": "In primary hyperalgesia, inflammatory mediators lower the nociceptor threshold at the injury site; in secondary hyperalgesia, lateral inhibition initially raises the pain threshold in surrounding uninjured skin, though once reached it produces severe burning pain."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "In the central descending supraspinal pain-inhibition pathway, which sequence correctly pairs each projection step with its primary neurotransmitter/mediator?",
+      "options": [
+        "A. Cortex → (Serotonin) → Periventricular nucleus → (Dopamine) → PAG → (Endorphin) → Raphe Magnus → (Enkephalin) → PIC",
+        "B. Cortex → (Endorphin) → Periventricular nucleus → (Enkephalin/Endorphin) → PAG → (Dopamine) → Raphe Magnus → (Serotonin) → PIC",
+        "C. Cortex → (Enkephalin) → PAG → (Serotonin) → Periventricular nucleus → (Dopamine) → Raphe Magnus → (Endorphin) → PIC",
+        "D. Cortex → (Dopamine) → Periventricular nucleus → (Serotonin) → PAG → (Enkephalin) → Raphe Magnus → (Endorphin) → PIC",
+        "E. Cortex → (Endorphin) → Raphe Magnus → (Dopamine) → PAG → (Serotonin) → Periventricular nucleus → (Enkephalin) → PIC"
+      ],
+      "correct_answer": "B. Cortex → (Endorphin) → Periventricular nucleus → (Enkephalin/Endorphin) → PAG → (Dopamine) → Raphe Magnus → (Serotonin) → PIC",
+      "explanation": "As shown in the Central Pathway diagram, the cascade flows from the cerebral cortex (endorphin) to the periventricular nucleus (enkephalin/endorphin), then to the PAG (dopamine), to the raphe magnus nucleus (serotonin), and finally to the PIC, which releases enkephalin to inhibit S.G.R."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Which neurophysiological mechanism accounts for secondary hyperalgesia occurring in normal skin surrounding a site of tissue injury?",
+      "options": [
+        "A. Direct sensitization of peripheral sodium channels by bradykinin and PGE2",
+        "B. Presynaptic inhibition of C fibers by A-beta mechanoreceptors at the S.G.R",
+        "C. Convergence facilitation of central neurons by impulses from both injured and surrounding uninjured areas",
+        "D. Selective blockade of mu-opioid receptors in the ventral posterolateral thalamus",
+        "E. Recruitment of descending serotonergic neurons from the raphe magnus nucleus"
+      ],
+      "correct_answer": "C. Convergence facilitation of central neurons by impulses from both injured and surrounding uninjured areas",
+      "explanation": "Secondary hyperalgesia is driven by central sensitization via convergence facilitation, where nociceptive impulses from the injured zone facilitate a shared central neuron onto which sensory impulses from adjacent uninjured skin also converge."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which combination accurately distinguishes the key chemical mediators of primary hyperalgesia from those of secondary hyperalgesia and allodynia?",
+      "options": [
+        "A. Primary: Glutamate and Substance P; Secondary: Bradykinin and PGE2; Allodynia: Histamine",
+        "B. Primary: Bradykinin, PGE2, histamine, cytokines; Secondary: Glutamate and Substance P; Allodynia: Glutamate",
+        "C. Primary: Enkephalin and endorphin; Secondary: Serotonin and dopamine; Allodynia: Substance P",
+        "D. Primary: Glutamate only; Secondary: Cytokines and histamine; Allodynia: Bradykinin and PGE2",
+        "E. Primary: Substance P and dopamine; Secondary: PGE2 and serotonin; Allodynia: Enkephalin"
+      ],
+      "correct_answer": "B. Primary: Bradykinin, PGE2, histamine, cytokines; Secondary: Glutamate and Substance P; Allodynia: Glutamate",
+      "explanation": "Primary hyperalgesia relies on peripheral inflammatory mediators (bradykinin, PGE2, histamine, cytokines), whereas central sensitization in secondary hyperalgesia involves glutamate and Substance P, and allodynia is mediated centrally by glutamate."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order",
+      "question": "A patient with persistent localized tissue inflammation develops severe pain whenever a soft cotton brush lightly strokes the skin adjacent to the wound. Which sequence of neural events best explains this clinical finding?",
+      "options": [
+        "A. Peripheral inflammatory mediators directly lower the firing threshold of A-beta touch fibers in the uninjured skin",
+        "B. Persistent nociceptive input induces dorsal-horn central sensitization, lowering neuron firing thresholds so low-threshold A-beta fibers recruit nociceptive pathways",
+        "C. Lateral inhibition from primary hyperalgesia neurons directly converts C fibers into low-threshold mechanoreceptors",
+        "D. Descending pathways from the periaqueductal gray fail to release bradykinin onto the Substantia Gelatinosa of Rolandi",
+        "E. Antidromic impulses in A-delta fibers close the spinal gate at the dorsal horn, amplifying light-touch signals"
+      ],
+      "correct_answer": "B. Persistent nociceptive input induces dorsal-horn central sensitization, lowering neuron firing thresholds so low-threshold A-beta fibers recruit nociceptive pathways",
+      "explanation": "Light brushing normally activates non-nociceptive A-beta fibers; however, persistent nociceptive input triggers central sensitization in the dorsal horn, lowering the firing threshold of pain-processing neurons so A-beta inputs gain access to and activate nociceptive pathways (allodynia)."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order",
+      "question": "If a selective pharmacological antagonist completely blocks enkephalin action within the dorsal horn of the spinal cord, how would both the central descending analgesia pathway and peripheral rubbing-induced pain relief be affected?",
+      "options": [
+        "A. Both pathways would lose their ability to inhibit S.G.R because both converge on the Pain Inhibitory Complex (PIC) to release enkephalin",
+        "B. Only the central pathway would be impaired, while peripheral A-beta stimulation would still directly inhibit S.G.R via serotonin",
+        "C. Only peripheral rubbing-induced relief would be blocked, while the central pathway would bypass PIC via dopamine",
+        "D. Both pathways would remain fully functional because morphine-like analgesia occurs exclusively at the thalamic VPLN gate",
+        "E. The central pathway would switch to facilitating primary hyperalgesia via peripheral histamine release"
+      ],
+      "correct_answer": "A. Both pathways would lose their ability to inhibit S.G.R because both converge on the Pain Inhibitory Complex (PIC) to release enkephalin",
+      "explanation": "Both the supraspinal central pathway (via serotonergic fibers from the Raphe Magnus) and the peripheral spinal pathway (via collaterals from A-beta mechanoreceptors) activate the Pain Inhibitory Complex (PIC), which relies on enkephalin release to inhibit pain transmission at the S.G.R."
+    }
+  ]
+}
