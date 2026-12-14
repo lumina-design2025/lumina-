@@ -1,0 +1,153 @@
+{
+  "exam_title": "Oral Cavity and Anatomy of the Tongue - Lecture 20",
+  "lecturer": "Dr. Marwa Alanany",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher_Order_Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which duct opens into the vestibule of the mouth opposite the upper second molar tooth?",
+      "options": [
+        "A) Submandibular duct",
+        "B) Parotid duct",
+        "C) Sublingual duct",
+        "D) Thyroglossal duct",
+        "E) Nasolacrimal duct"
+      ],
+      "correct_answer": "B) Parotid duct",
+      "explanation": "The parotid salivary duct opens directly into the vestibule of the mouth opposite the crown of the upper second molar tooth, whereas the submandibular duct opens on the sublingual caruncle under the tongue."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which of the following lingual papillae covers the dorsum of the tongue to provide roughness and contains NO taste buds?",
+      "options": [
+        "A) Fungiform papillae",
+        "B) Circumvallate papillae",
+        "C) Foliate papillae",
+        "D) Filiform papillae",
+        "E) Vallate papillae"
+      ],
+      "correct_answer": "D) Filiform papillae",
+      "explanation": "Filiform papillae are the most numerous papillae on the anterior two-thirds of the tongue, giving it a rough texture, and they lack taste buds; fungiform, foliate, and circumvallate papillae all contain taste buds."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Which extrinsic muscle of the tongue is the ONLY one NOT innervated by the hypoglossal nerve (CN XII)?",
+      "options": [
+        "A) Genioglossus",
+        "B) Hyoglossus",
+        "C) Styloglossus",
+        "D) Palatoglossus",
+        "E) Superior longitudinal"
+      ],
+      "correct_answer": "D) Palatoglossus",
+      "explanation": "All intrinsic and extrinsic muscles of the tongue are innervated by the hypoglossal nerve (CN XII) except the palatoglossus, which is innervated by the cranial part of the accessory nerve via the pharyngeal plexus of the vagus nerve (CN X)."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which structure on the dorsum of the tongue represents the embryonic remnant of the thyroglossal duct?",
+      "options": [
+        "A) Lingual frenulum",
+        "B) Sublingual caruncle",
+        "C) Foramen cecum",
+        "D) Median fibrous septum",
+        "E) Lingual tonsil"
+      ],
+      "correct_answer": "C) Foramen cecum",
+      "explanation": "The foramen cecum is a small pit located at the apex of the V-shaped terminal sulcus and marks the embryonic origin/remnant of the thyroglossal duct."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "What is the combined action of the superior and inferior longitudinal intrinsic muscles of the tongue?",
+      "options": [
+        "A) Make the tongue long and narrow",
+        "B) Protrude the tongue out of the oral cavity",
+        "C) Make the tongue short and thick",
+        "D) Depress the floor of the mouth",
+        "E) Narrow the oropharyngeal isthmus"
+      ],
+      "correct_answer": "C) Make the tongue short and thick",
+      "explanation": "The superior and inferior longitudinal intrinsic muscles shorten and thicken the tongue and help retract it, whereas the transverse and vertical muscles make the tongue long and narrow."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Which of the following structures lies DEEP to the hyoglossus muscle?",
+      "options": [
+        "A) Lingual nerve",
+        "B) Submandibular ganglion",
+        "C) Hypoglossal nerve (CN XII)",
+        "D) Second part of the lingual artery",
+        "E) Superficial part of the submandibular gland"
+      ],
+      "correct_answer": "D) Second part of the lingual artery",
+      "explanation": "Deep relations of the hyoglossus muscle include the genioglossus muscle, the second part of the lingual artery, the glossopharyngeal nerve (CN IX), and the stylohyoid ligament. The lingual nerve, submandibular ganglion, CN XII, and submandibular gland all pass superficial to it."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Which nerve fibers hitchhike in the hypoglossal nerve sheath to supply the geniohyoid and thyrohyoid muscles?",
+      "options": [
+        "A) Pure motor fibers originating from the hypoglossal nucleus",
+        "B) Fibers derived from the first cervical spinal nerve (C1)",
+        "C) Parasympathetic fibers from the chorda tympani",
+        "D) Sensory fibers from the glossopharyngeal nerve (CN IX)",
+        "E) Fibers from the mandibular division of trigeminal nerve (V3)"
+      ],
+      "correct_answer": "B) Fibers derived from the first cervical spinal nerve (C1)",
+      "explanation": "Fibers from C1 join the hypoglossal nerve briefly and then branch off as the nerve to thyrohyoid, nerve to geniohyoid, meningeal branches, and the superior root of the ansa cervicalis."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Regarding the sensory innervation of the tongue, which statement accurately describes the circumvallate (vallate) papillae?",
+      "options": [
+        "A) Although located anterior to the terminal sulcus, they receive both general and taste sensation from CN IX",
+        "B) They receive taste from CN VII (chorda tympani) and general sensation from CN V3",
+        "C) They receive taste from CN IX and general sensation from CN V3",
+        "D) They are innervated exclusively by the internal laryngeal branch of CN X",
+        "E) They lack taste buds and receive only general sensation via the lingual nerve"
+      ],
+      "correct_answer": "A) Although located anterior to the terminal sulcus, they receive both general and taste sensation from CN IX",
+      "explanation": "Even though the circumvallate papillae sit just anterior to the sulcus terminalis on the anterior two-thirds of the tongue, they are an exception and are innervated for both taste and general sensation by the glossopharyngeal nerve (CN IX)."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 45-year-old patient undergoes neck surgery and subsequently presents with deviation of the tongue to the RIGHT side upon protrusion, along with atrophy of the right half of the tongue. Which nerve and muscle dysfunction best explains this finding?",
+      "options": [
+        "A) Left hypoglossal nerve injury causing unopposed action of the right genioglossus",
+        "B) Right hypoglossal nerve injury causing unopposed action of the left genioglossus",
+        "C) Right lingual nerve injury causing paralysis of the right styloglossus",
+        "D) Left vagus nerve injury causing paralysis of the left palatoglossus",
+        "E) Right glossopharyngeal nerve injury causing loss of tone in the right hyoglossus"
+      ],
+      "correct_answer": "B) Right hypoglossal nerve injury causing unopposed action of the left genioglossus",
+      "explanation": "A unilateral lesion of the hypoglossal nerve (CN XII) paralyzes the ipsilateral genioglossus muscle. Because the healthy left genioglossus pulls the base of the tongue forward unopposed, the protruded tongue deviates toward the paralyzed (sick) right side."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A patient experiences loss of general tactile sensation on the anterior two-thirds of the tongue, but taste sensation in the same region remains completely intact. Where is the most likely site of the nerve lesion?",
+      "options": [
+        "A) Lingual nerve distal to its junction with the chorda tympani",
+        "B) Chorda tympani within the middle ear cavity",
+        "C) Lingual nerve proximal to where it is joined by the chorda tympani",
+        "D) Glossopharyngeal nerve at the jugular foramen",
+        "E) Hypoglossal nerve within the hypoglossal canal"
+      ],
+      "correct_answer": "C) Lingual nerve proximal to where it is joined by the chorda tympani",
+      "explanation": "The chorda tympani (CN VII, carrying taste) joins the lingual nerve (CN V3, carrying general sensation) along its course. A lesion to the lingual nerve proximal to this junction impairs general sensation while sparing taste fibers from the chorda tympani."
+    }
+  ]
+}
