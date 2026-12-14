@@ -1,0 +1,153 @@
+{
+    "course": "Microbiology (2301233)",
+    "lecture": "Lecture 21 - Mycology I",
+    "total_questions": 10,
+    "difficulty_distribution": {
+        "Easy": 2,
+        "Medium": 3,
+        "Hard": 3,
+        "Higher-Order Thinking": 2
+    },
+    "questions": [
+        {
+            "id": 1,
+            "difficulty": "Easy",
+            "question": "Which sterol is uniquely found in the fungal cell membrane and serves as a major target for several antifungal drugs?",
+            "options": [
+                "Cholesterol",
+                "Ergosterol",
+                "Peptidoglycan",
+                "Lipopolysaccharide",
+                "Mycolic acid"
+            ],
+            "correct_answer": "Ergosterol",
+            "explanation": "Fungal cell membranes contain ergosterol instead of human cholesterol, making it a selective target for polyenes, azoles, and terbinafine."
+        },
+        {
+            "id": 2,
+            "difficulty": "Easy",
+            "question": "Which of the following is the primary structural polysaccharide component of the fungal cell wall composed of N-acetylglucosamine?",
+            "options": [
+                "Cellulose",
+                "Chitin",
+                "Mannan",
+                "Teichoic acid",
+                "Starch"
+            ],
+            "correct_answer": "Chitin",
+            "explanation": "Chitin is a structural polysaccharide made of N-acetylglucosamine that forms an essential inner layer of the fungal cell wall."
+        },
+        {
+            "id": 3,
+            "difficulty": "Medium",
+            "question": "How do echinocandin antifungal agents exert their therapeutic effect against fungi?",
+            "options": [
+                "By binding directly to ergosterol and forming membrane pores",
+                "By inhibiting beta-1,3-glucan synthesis in the fungal cell wall",
+                "By blocking cytosine permease transport into the fungal cell",
+                "By inhibiting thymidylate synthase and DNA replication",
+                "By interfering with 80S ribosomal protein synthesis"
+            ],
+            "correct_answer": "By inhibiting beta-1,3-glucan synthesis in the fungal cell wall",
+            "explanation": "Echinocandins target the fungal cell wall by inhibiting beta-(1,3)-glucan synthase, weakening cell wall rigidity."
+        },
+        {
+            "id": 4,
+            "difficulty": "Medium",
+            "question": "Which diagnostic stain or reagent is specifically useful for demonstrating the polysaccharide capsule of Cryptococcus neoformans as a clear halo?",
+            "options": [
+                "Potassium hydroxide (KOH) wet mount",
+                "Periodic acid-Schiff (PAS) stain",
+                "India ink",
+                "Silver staining",
+                "Gram stain"
+            ],
+            "correct_answer": "India ink",
+            "explanation": "India ink provides a dark background that highlights the unstained thick capsule of Cryptococcus as a distinct clear halo around the yeast cell."
+        },
+        {
+            "id": 5,
+            "difficulty": "Medium",
+            "question": "Which type of asexual fungal spore is formed by the fragmentation of septate hyphae into individual, resilient cells?",
+            "options": [
+                "Sporangiospores",
+                "Blastoconidia",
+                "Arthroconidia (Arthrospores)",
+                "Zygospores",
+                "Basidiospores"
+            ],
+            "correct_answer": "Arthroconidia (Arthrospores)",
+            "explanation": "Arthroconidia (arthrospores) are produced when existing septate hyphae fragment into individual thick-walled cells, seen in Coccidioides immitis and dermatophytes."
+        },
+        {
+            "id": 6,
+            "difficulty": "Hard",
+            "question": "During the sexual reproductive cycle of fungi, what immediately follows plasmogamy before the formation of a diploid (2n) zygote?",
+            "options": [
+                "Meiosis producing haploid spores",
+                "A heterokaryotic (dikaryotic) stage containing two or more unfused nuclei",
+                "Mitotic germination of a multicellular mycelium",
+                "Binary fission of the parent yeast cell",
+                "Direct fragmentation into arthrospores"
+            ],
+            "correct_answer": "A heterokaryotic (dikaryotic) stage containing two or more unfused nuclei",
+            "explanation": "Plasmogamy fuses the cytoplasm of two haploid cells from different mycelia to form a heterokaryotic stage; karyogamy subsequently fuses the nuclei into a diploid zygote."
+        },
+        {
+            "id": 7,
+            "difficulty": "Hard",
+            "question": "Why does flucytosine exhibit selective toxicity toward fungal cells rather than human host cells?",
+            "options": [
+                "Human cells lack RNA polymerase and thymidylate synthase",
+                "It enters fungal cells via cytosine permease, an enzyme absent in mammalian cells",
+                "It binds exclusively to fungal 80S ribosomes",
+                "Mammalian cells rapidly degrade flucytosine via extracellular chitinases",
+                "It requires fungal ergosterol to become activated"
+            ],
+            "correct_answer": "It enters fungal cells via cytosine permease, an enzyme absent in mammalian cells",
+            "explanation": "Flucytosine relies on fungal cytosine permease for cellular uptake; because mammalian cells lack this enzyme, host toxicity is minimized."
+        },
+        {
+            "id": 8,
+            "difficulty": "Hard",
+            "question": "Which of the following correctly pairs a dimorphic fungus with its atypical morphological structure inside human tissue at 37°C?",
+            "options": [
+                "Histoplasma capsulatum — coenocytic hyphae",
+                "Coccidioides immitis — spherules containing endospores",
+                "Aspergillus fumigatus — budding yeast with a thick capsule",
+                "Rhizopus — septate pseudohyphae",
+                "Malassezia — macroconidia"
+            ],
+            "correct_answer": "Coccidioides immitis — spherules containing endospores",
+            "explanation": "Unlike most dimorphic fungi that convert into budding yeasts at 37°C, Coccidioides develops large spherules filled with endospores in human tissue."
+        },
+        {
+            "id": 9,
+            "difficulty": "Higher-Order Thinking",
+            "question": "A gardener develops a chronic subcutaneous nodular infection along lymphatic channels after a rose thorn prick. If the causative dimorphic fungus is cultured on Sabouraud Dextrose Agar (SDA) at 25°C versus Brain Heart Infusion (BHI) agar at 37°C, which paired findings would be expected?",
+            "options": [
+                "Yeast form at 25°C; Mold form at 37°C",
+                "Mold form at 25°C; Yeast form at 37°C",
+                "Spherules at 25°C; Coenocytic hyphae at 37°C",
+                "No growth at 25°C; Pseudohyphae only at 37°C",
+                "Chlamydospores at 25°C; Basidiospores at 37°C"
+            ],
+            "correct_answer": "Mold form at 25°C; Yeast form at 37°C",
+            "explanation": "Rose picker's disease (sporotrichosis) is caused by Sporothrix, a dimorphic fungus that grows as a mold at 25–30°C and converts to a pathogenic yeast form at 35–37°C."
+        },
+        {
+            "id": 10,
+            "difficulty": "Higher-Order Thinking",
+            "question": "A patient with oral candidiasis is prescribed topical Nystatin suspension, while another patient with invasive aspergillosis receives intravenous Amphotericin B. Both drugs belong to the polyene class, yet they kill fungi by what exact shared mechanism?",
+            "options": [
+                "Inhibiting early squalene epoxidase steps in ergosterol synthesis, causing toxic squalene accumulation",
+                "Binding to membrane ergosterol to create artificial pores, leading to intracellular potassium (K+) leakage and cell death",
+                "Blocking lanosterol 14-alpha-demethylase to deplete membrane phospholipids",
+                "Cross-linking chitin chains to prevent bud separation",
+                "Inhibiting extracellular proteases and lipases required for tissue invasion"
+            ],
+            "correct_answer": "Binding to membrane ergosterol to create artificial pores, leading to intracellular potassium (K+) leakage and cell death",
+            "explanation": "Polyenes (Amphotericin B and Nystatin) bind directly to ergosterol in the fungal cell membrane, forming pores that leak essential ions like K+ and cause fungicidal cell death."
+        }
+    ]
+}
