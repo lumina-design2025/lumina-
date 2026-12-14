@@ -887,7 +887,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="offline-mgr-box" style="margin-top:8px;">
 <div style="min-width:0;flex:1;">
 <strong style="font-size:12.5px;display:block;">فحص سرعة التحديث وحالة النسخة</strong>
-<span id="speedDiagnosticsSummary" style="font-size:11px;color:var(--text-muted);display:block;line-height:1.5;">النسخة: v27 • اضغط فحص لقياس سرعة الكاش و Service Worker</span>
+<span id="speedDiagnosticsSummary" style="font-size:11px;color:var(--text-muted);display:block;line-height:1.5;">النسخة: v28 • اضغط فحص لقياس سرعة الكاش و Service Worker</span>
 </div>
 <button type="button" class="btn btn-primary btn-sm" onclick="runSpeedAndSwDiagnostics(true)">فحص السرعة</button>
 </div>
@@ -3515,18 +3515,77 @@ return String(raw || '')
 .replace(/\s+/g, ' ')
 .trim();
 }
+function extractItemNumber(item) {
+const raw = String((item && (item.title || item.fileName)) || '')
+.replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+.replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+const isYearLike = (v) => Number.isInteger(v) && v >= 1990 && v <= 2099;
+const parsePair = (str) => {
+const parts = String(str).split('.');
+const primary = parseInt(parts[0], 10);
+const secondary = parts.length > 1 ? parseInt(parts[1], 10) : 0;
+if (!isFinite(primary)) return null;
+return { primary, secondary: isFinite(secondary) ? secondary : 0 };
+};
+const partSubMatch = raw.match(/(?:^|[\s_\-\.\/\(\)\[\]])(?:part|p|جزء|الجزء)\s*[:\-_\.]?\s*(\d{1,2})(?:$|[\s_\-\.\/\(\)\[\]])/i);
+const partSubNum = partSubMatch ? (parseInt(partSubMatch[1], 10) || 0) : 0;
+const withPartSub = (pair) => {
+if (!pair) return null;
+if (pair.secondary === 0 && partSubNum > 0) return { primary: pair.primary, secondary: partSubNum };
+return pair;
+};
+const primaryKwRe = /(?:(?:تفريغ|تفاريغ|تفريغات|تفرغ|transcripts?|محاضرات|محاضرة|محاضره|lectures?|lec|labs?|لابات|لاب|عملي|practical|prac|quiz(?:zes)?|exams?|tests?|mcqs?|اختبار|امتحان|كويز|أسئلة|اسئلة|recordings?|rec|ريكورد|تسجيل|slides?|سلايدات|سلايد|videos?|vid|فيديو|ch|chapter|session|unit|topic|sheet|week|#)\s*(?:رقم\s*)?[:\-_\.]?\s*|(?:^|[\s_\-\.\/\(\)\[\]])l\s*[:\-_\.]?\s*)(\d+(?:\.\d+)?)/gi;
+let m;
+let fallbackAfter = null;
+while ((m = primaryKwRe.exec(raw)) !== null) {
+const pair = parsePair(m[1]);
+if (!pair) continue;
+if (!isYearLike(pair.primary)) return withPartSub(pair);
+if (!fallbackAfter) fallbackAfter = pair;
+}
+const beforeKwMatch = raw.match(/(\d+(?:\.\d+)?)\s*[:\-_\.]?\s*(?:تفريغ|تفاريغ|تفريغات|تفرغ|transcripts?|محاضرات|محاضرة|محاضره|lectures?|lec|labs?|لاب|عملي|quiz|exam|ريكورد|فيديو)/i);
+if (beforeKwMatch) {
+const pair = parsePair(beforeKwMatch[1]);
+if (pair && !isYearLike(pair.primary)) return withPartSub(pair);
+}
+const allNums = raw.match(/\d+(?:\.\d+)?/g) || [];
+for (const tok of allNums) {
+const pair = parsePair(tok);
+if (pair && !isYearLike(pair.primary)) return withPartSub(pair);
+}
+if (partSubNum > 0) return { primary: partSubNum, secondary: 0 };
+if (fallbackAfter) return fallbackAfter;
+if (allNums.length) return parsePair(allNums[0]);
+return null;
+}
 function sortItemsSmartly(items, orderOverride) {
 const order = orderOverride || currentSortOrder || 'desc';
 const dir = order === 'asc' ? 1 : -1;
-return [...items].sort((a, b) => {
-const rawA = a.title || a.fileName || '';
-const rawB = b.title || b.fileName || '';
-const cmp = naturalCollator.compare(normalizeSortKey(rawA), normalizeSortKey(rawB));
-if (cmp !== 0) return cmp * dir;
-const rawCmp = naturalCollator.compare(rawA, rawB);
-if (rawCmp !== 0) return rawCmp * dir;
-return ((a.createdAt || 0) - (b.createdAt || 0)) * dir;
+const decorated = items.map(item => {
+const raw = (item && (item.title || item.fileName)) || '';
+return {
+item,
+num: extractItemNumber(item),
+norm: normalizeSortKey(raw),
+raw
+};
 });
+decorated.sort((a, b) => {
+if (a.num !== null && b.num !== null) {
+if (a.num.primary !== b.num.primary) return (a.num.primary - b.num.primary) * dir;
+if (a.num.secondary !== b.num.secondary) return (a.num.secondary - b.num.secondary) * dir;
+} else if (a.num !== null) {
+return -1;
+} else if (b.num !== null) {
+return 1;
+}
+const cmp = naturalCollator.compare(a.norm, b.norm);
+if (cmp !== 0) return cmp * dir;
+const rawCmp = naturalCollator.compare(a.raw, b.raw);
+if (rawCmp !== 0) return rawCmp * dir;
+return (((a.item && a.item.createdAt) || 0) - ((b.item && b.item.createdAt) || 0)) * dir;
+});
+return decorated.map(d => d.item);
 }
 function normalizeArabicText(str) {
 const s = String(str || '');
@@ -3558,70 +3617,7 @@ if (item.subject === 'pathology' && /(?:^|[\s_\-\.\/\(\)\[\]])(majeda|ماجدة
 if ((item.subject === 'oral' || item.subject === 'anatomy') && /(?:^|[\s_\-\.\/\(\)\[\]])(enas|إيناس|ايناس)(?:$|[\s_\-\.\/\(\)\[\]0-9])/i.test(combined)) return true;
 return false;
 }
-function extractTranscriptNumber(item) {
-const raw = String((item && (item.title || item.fileName)) || '')
-.replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
-.replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
-const isYearLike = (v) => Number.isInteger(v) && v >= 1990 && v <= 2099;
-const parsePair = (str) => {
-const parts = String(str).split('.');
-const primary = parseInt(parts[0], 10);
-const secondary = parts.length > 1 ? parseInt(parts[1], 10) : 0;
-if (!isFinite(primary)) return null;
-return { primary, secondary: isFinite(secondary) ? secondary : 0 };
-};
-const partSubMatch = raw.match(/(?:^|[\s_\-\.\/\(\)\[\]])(?:part|p|جزء|الجزء)\s*[:\-_\.]?\s*(\d{1,2})(?:$|[\s_\-\.\/\(\)\[\]])/i);
-const partSubNum = partSubMatch ? (parseInt(partSubMatch[1], 10) || 0) : 0;
-const withPartSub = (pair) => {
-if (!pair) return null;
-if (pair.secondary === 0 && partSubNum > 0) return { primary: pair.primary, secondary: partSubNum };
-return pair;
-};
-const primaryKwRe = /(?:(?:تفريغ|تفاريغ|تفريغات|تفرغ|transcripts?|محاضرات|محاضرة|محاضره|lectures?|lec|ch|chapter|#)\s*(?:رقم\s*)?[:\-_\.]?\s*|(?:^|[\s_\-\.\/\(\)\[\]])l\s*[:\-_\.]?\s*)(\d+(?:\.\d+)?)/gi;
-let m;
-let fallbackAfter = null;
-while ((m = primaryKwRe.exec(raw)) !== null) {
-const pair = parsePair(m[1]);
-if (!pair) continue;
-if (!isYearLike(pair.primary)) return withPartSub(pair);
-if (!fallbackAfter) fallbackAfter = pair;
-}
-const beforeKwMatch = raw.match(/(\d+(?:\.\d+)?)\s*[:\-_\.]?\s*(?:تفريغ|تفاريغ|تفريغات|تفرغ|transcripts?)/i);
-if (beforeKwMatch) {
-const pair = parsePair(beforeKwMatch[1]);
-if (pair && !isYearLike(pair.primary)) return withPartSub(pair);
-}
-const allNums = raw.match(/\d+(?:\.\d+)?/g) || [];
-for (const tok of allNums) {
-const pair = parsePair(tok);
-if (pair && !isYearLike(pair.primary)) return pair;
-}
-if (partSubNum > 0) return { primary: partSubNum, secondary: 0 };
-if (fallbackAfter) return fallbackAfter;
-if (allNums.length) return parsePair(allNums[0]);
-return null;
-}
-function sortTranscriptsByNumber(items, orderOverride) {
-const order = orderOverride || currentSortOrder || 'desc';
-const dir = order === 'asc' ? 1 : -1;
-return [...items].sort((a, b) => {
-const numA = extractTranscriptNumber(a);
-const numB = extractTranscriptNumber(b);
-if (numA !== null && numB !== null) {
-if (numA.primary !== numB.primary) return (numA.primary - numB.primary) * dir;
-if (numA.secondary !== numB.secondary) return (numA.secondary - numB.secondary) * dir;
-} else if (numA !== null) {
-return -1;
-} else if (numB !== null) {
-return 1;
-}
-const rawA = a.title || a.fileName || '';
-const rawB = b.title || b.fileName || '';
-const cmp = naturalCollator.compare(normalizeSortKey(rawA), normalizeSortKey(rawB));
-if (cmp !== 0) return cmp * dir;
-return ((a.createdAt || 0) - (b.createdAt || 0)) * dir;
-});
-}
+
 function updateSortOrderUI() {
 const btn = document.getElementById('sortOrderBtn');
 const lbl = document.getElementById('sortOrderLabel');
@@ -5184,7 +5180,7 @@ const rawFiles = subItems.filter(i => i.kind === 'files');
 const scopedFiles = wantLabs
 ? rawFiles
 : rawFiles.filter(i => wantTranscripts ? isTranscriptItem(i) : !isTranscriptItem(i));
-const files = wantTranscripts ? sortTranscriptsByNumber(scopedFiles) : sortItemsSmartly(scopedFiles);
+const files = sortItemsSmartly(scopedFiles);
 const fileList = document.getElementById('filesList');
 const filesEmptyTitle = wantLabs
 ? 'لا توجد ملفات لابات حالياً'
@@ -5728,7 +5724,7 @@ const buckets = {};
 const metaList = allItems.map(item => {
 const isLab = isLabItem(item);
 const isTr = isTranscriptItem(item);
-const num = extractTranscriptNumber(item);
+const num = extractItemNumber(item);
 const core = getNormalizedCoreTitle(item);
 const bKey = (item.subject || '') + '|' + (isLab ? '1' : '0');
 const entry = { item, isTr, num, core, bKey };
@@ -10039,7 +10035,8 @@ let activeSwVersion = '';
 function hasOldSwController() {
 if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return false;
 if (!navigator.serviceWorker.controller) return false;
-return activeSwVersion !== LUMINA_APP_VERSION;
+const swNum = parseInt(String(activeSwVersion || '').replace(/\D+/g, ''), 10) || 0;
+return swNum < 27;
 }
 function isSafeDirectSameOriginDownload(sameOriginUrl) {
 if (!sameOriginUrl) return false;
@@ -11870,7 +11867,7 @@ if (document.hidden || !navigator.onLine || activeQuiz || isSyncInFlight) return
 syncGitHubFiles(false);
 }, 120 * 1000);
 }
-const LUMINA_APP_VERSION = 'v27';
+const LUMINA_APP_VERSION = 'v28';
 function pingActiveServiceWorker(timeoutMs = 1200) {
 return new Promise((resolve) => {
 try {
