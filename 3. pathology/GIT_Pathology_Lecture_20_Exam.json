@@ -1,0 +1,164 @@
+{
+  "exam_title": "GIT Pathology - Lecture 20 Assessment",
+  "course": "Pathology",
+  "lecturer": "Dr. Mahmoud Aburomman",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "topic": "Reflux Esophagitis (GERD)",
+      "question": "Which of the following is a primary etiological factor leading to repeated reflux of acidic gastric contents in Gastroesophageal Reflux Disease (GERD)?",
+      "options": [
+        "A) Hypertrophy of the upper esophageal sphincter",
+        "B) Incompetence of the lower esophageal sphincter (LES)",
+        "C) Autoimmune destruction of esophageal squamous cells",
+        "D) Excessive secretion of gastric somatostatin",
+        "E) Chronic infection with Salmonella species"
+      ],
+      "correct_answer": "B) Incompetence of the lower esophageal sphincter (LES)",
+      "explanation": "Repeated reflux of gastric contents into the lower esophagus is primarily caused by incompetence of the lower esophageal sphincter (LES) or a hiatus hernia."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "topic": "Chronic Gastritis - Helicobacter pylori",
+      "question": "Which special histological stain is considered best for identifying Helicobacter pylori microorganisms attached to the luminal surface of gastric foveolar cells?",
+      "options": [
+        "A) Congo Red stain",
+        "B) Periodic Acid-Schiff (PAS) stain",
+        "C) Giemsa stain",
+        "D) Ziehl-Neelsen stain",
+        "E) Prussian Blue stain"
+      ],
+      "correct_answer": "C) Giemsa stain",
+      "explanation": "Helicobacter pylori bacteria reside in the surface mucosa of the pylorus and are best visualized using the Giemsa stain."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "topic": "Barrett's Esophagus",
+      "question": "Barrett's esophagus is a major complication of chronic GERD characterized histologically by which cellular transformation?",
+      "options": [
+        "A) Replacement of intestinal columnar epithelium by stratified squamous epithelium",
+        "B) Intestinal (goblet cell) metaplasia occurring within the squamous esophageal mucosa",
+        "C) Keratinizing squamous cell hyperplasia with dense eosinophilic abscesses",
+        "D) Neuroendocrine cell hyperplasia within the muscularis propria",
+        "E) Fibrous replacement of the gastric parietal cell mass"
+      ],
+      "correct_answer": "B) Intestinal (goblet cell) metaplasia occurring within the squamous esophageal mucosa",
+      "explanation": "Barrett's esophagus represents intestinal metaplasia featuring mucin-secreting goblet cells within the distal squamous esophageal mucosa, which predisposes to dysplasia and esophageal adenocarcinoma."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "topic": "Acute Gastritis",
+      "question": "Which microscopic feature distinguishes active/acute gastritis from inactive chronic superficial gastritis?",
+      "options": [
+        "A) Prominent lymphoid follicles with germinal centers in the lamina propria",
+        "B) Extensive mucosal gland atrophy accompanied by dense fibrosis",
+        "C) Exudation and invasion of neutrophils (PMN leukocytes) into the glandular epithelium",
+        "D) Replacement of parietal cells by goblet cells",
+        "E) Synaptophysin-positive neuroendocrine cell nodules"
+      ],
+      "correct_answer": "C) Exudation and invasion of neutrophils (PMN leukocytes) into the glandular epithelium",
+      "explanation": "Acute and active gastritis are defined by acute inflammatory activity, specifically polymorphonuclear leukocytes (neutrophils) invading the glandular epithelium alongside congested capillaries and edema."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "topic": "H. pylori Pathogenesis",
+      "question": "How does Helicobacter pylori urease activity paradoxically contribute to duodenal peptic ulceration in antral-predominant gastritis?",
+      "options": [
+        "A) Urease directly digests the duodenal muscularis externa",
+        "B) Ammonia production raises local pH, falsely stimulating antral G cells to increase gastrin and parietal cell HCl secretion",
+        "C) Urease destroys gastric parietal cells, causing severe achlorhydria",
+        "D) Ammonia stimulates D cells to overproduce somatostatin, halting mucus secretion",
+        "E) Urease triggers autoantibody formation against intrinsic factor"
+      ],
+      "correct_answer": "B) Ammonia production raises local pH, falsely stimulating antral G cells to increase gastrin and parietal cell HCl secretion",
+      "explanation": "Urease generates ammonia, which is falsely sensed as an elevated pH by antral chemoreceptors (and damages D cells), stimulating G cells to release gastrin and driving parietal cells to overproduce HCl."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "topic": "Autoimmune Gastritis",
+      "question": "A patient with chronic gastritis exhibits autoantibodies against parietal cells and intrinsic factor, primarily affecting the gastric body and fundus. Which triad of laboratory and pathological findings is expected?",
+      "options": [
+        "A) Hyperchlorhydria, decreased serum gastrin, and iron-deficiency anemia only",
+        "B) Hypochlorhydria, markedly elevated serum gastrin, and megaloblastic (pernicious) anemia",
+        "C) Normal gastric acid, normal gastrin, and MALT lymphoma of the pylorus",
+        "D) Elevated somatostatin, low gastrin, and duodenal peptic ulceration",
+        "E) High HCl output, elevated intrinsic factor, and squamous cell carcinoma"
+      ],
+      "correct_answer": "B) Hypochlorhydria, markedly elevated serum gastrin, and megaloblastic (pernicious) anemia",
+      "explanation": "Immune destruction of parietal cells in the corpus and fundus reduces HCl (hypochlorhydria) and intrinsic factor (causing pernicious anemia), while loss of acid removes negative feedback on intact antral G cells, causing markedly elevated gastrin."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "topic": "Neoplastic Complications of Chronic Gastritis",
+      "question": "Chronic Helicobacter pylori gastritis induces prominent lymphocytic infiltration and lymphoid follicle formation in the gastric mucosa, which can progress to which specific low-grade neoplasm?",
+      "options": [
+        "A) Type I Gastric Neuroendocrine Tumor (Carcinoid)",
+        "B) Esophageal Squamous Cell Carcinoma",
+        "C) MALT (Mucosa-Associated Lymphoid Tissue) Lymphoma",
+        "D) Gastrointestinal Stromal Tumor (GIST)",
+        "E) Signet-ring cell carcinoma of the duodenum"
+      ],
+      "correct_answer": "C) MALT (Mucosa-Associated Lymphoid Tissue) Lymphoma",
+      "explanation": "Persistent antigenic stimulation by H. pylori promotes organized lymphoid follicles in the gastric lamina propria that may undergo clonal transformation into low-grade MALT lymphoma."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "topic": "Pathogenesis of Gastric Adenocarcinoma in Autoimmune Gastritis",
+      "question": "What is the biochemical mechanism linking hypochlorhydria in chronic autoimmune gastritis to the development of gastric adenocarcinoma?",
+      "options": [
+        "A) Excess HCl directly mutates the p53 gene in foveolar epithelium",
+        "B) Elevated pH permits bacterial overgrowth that converts dietary nitrates into carcinogenic nitrosamines",
+        "C) Excess intrinsic factor acts as a direct growth factor for dysplastic glands",
+        "D) High somatostatin levels induce chromosomal instability in chief cells",
+        "E) Bile reflux neutralizes pepsinogen, causing acute hemorrhagic necrosis"
+      ],
+      "correct_answer": "B) Elevated pH permits bacterial overgrowth that converts dietary nitrates into carcinogenic nitrosamines",
+      "explanation": "Hypochlorhydria allows intragastric bacterial overgrowth; these bacteria reduce dietary nitrates into carcinogenic nitrosamines, promoting intestinal metaplasia, dysplasia, and gastric adenocarcinoma."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Endocrine Feedback Loops & Gastric Neoplasia",
+      "question": "A 58-year-old female with pernicious anemia undergoes upper endoscopy, revealing multiple small mucosal nodules in the gastric body that stain strongly positive for Synaptophysin on immunohistochemistry. Which pathophysiological sequence best explains the origin of these lesions?",
+      "options": [
+        "A) H. pylori urease production -> D-cell hyperplasia -> excess somatostatin -> neuroendocrine neoplasia",
+        "B) Parietal cell atrophy -> loss of acid-mediated negative feedback on G cells -> severe hypergastrinemia -> chronic stimulation of ECL cells",
+        "C) Hiatus hernia -> chronic bile reflux -> squamous metaplasia -> synaptophysin-positive adenocarcinoma",
+        "D) NSAID-induced COX inhibition -> mucosal ischemia -> regenerative lymphoid follicles -> MALT lymphoma",
+        "E) Antral G-cell destruction -> profound hypogastrinemia -> compensatory chief cell proliferation"
+      ],
+      "correct_answer": "B) Parietal cell atrophy -> loss of acid-mediated negative feedback on G cells -> severe hypergastrinemia -> chronic stimulation of ECL cells",
+      "explanation": "In autoimmune gastritis, parietal cell loss causes hypochlorhydria, removing negative feedback on antral G cells. Markedly elevated gastrin chronically stimulates Enterochromaffin-Like (ECL) cells, leading to Type I Gastric Neuroendocrine Tumors (NETs), which express neuroendocrine markers such as Synaptophysin."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Comparative Pathophysiology of H. pylori Gastritis Topographies",
+      "question": "Two patients test positive for chronic H. pylori gastritis. Patient X develops a duodenal peptic ulcer, whereas Patient Y progresses to gastric atrophy, intestinal metaplasia, and invasive gastric adenocarcinoma without duodenal ulceration. Which anatomical and physiological distinction accounts for their divergent clinical outcomes?",
+      "options": [
+        "A) Patient X has corpus-predominant pangastritis with parietal cell loss, while Patient Y has antral-restricted gastritis with hyperchlorhydria",
+        "B) Patient X has antral-predominant gastritis causing decreased somatostatin and increased HCl delivery to the duodenum, while Patient Y has pangastritis damaging body parietal cells and reducing acid secretion",
+        "C) Patient X has autoimmune antibodies against intrinsic factor, while Patient Y has acute erosive gastritis from NSAID use",
+        "D) Patient X has MALT lymphoma obstructing the pylorus, while Patient Y has a hiatus hernia protecting the gastric corpus",
+        "E) Patient X lacks bacterial protease activity, while Patient Y has excessive D-cell somatostatin secretion"
+      ],
+      "correct_answer": "B) Patient X has antral-predominant gastritis causing decreased somatostatin and increased HCl delivery to the duodenum, while Patient Y has pangastritis damaging body parietal cells and reducing acid secretion",
+      "explanation": "Antral-predominant H. pylori gastritis damages antral D cells (lowering somatostatin), raising gastrin and HCl output from intact parietal cells, which leads to duodenal ulcers. Conversely, extension of inflammation into the gastric body/corpus (pangastritis) destroys parietal cells, lowering acid output and driving atrophy, intestinal metaplasia, and gastric adenocarcinoma."
+    }
+  ]
+}
