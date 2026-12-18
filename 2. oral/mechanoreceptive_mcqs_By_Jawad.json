@@ -1,0 +1,807 @@
+{
+  "title": "Mechanoreceptive MCQ",
+  "subtitle": "21 MCQs, single best answer",
+  "author": "Prof. Khaled Abdel-Sater",
+  "source_file": "Mechanoreceptive MCQs - Gray.pdf",
+  "total_questions": 21,
+  "questions": [
+    {
+      "id": 1,
+      "question": "The lecture says two-point discrimination on the tongue tip is accurate (1-3 mm) because of many receptors, less convergence, and a large cortical area. Suppose that in one area of the tongue the number of receptors stays the same, but each secondary sensory neuron now receives input from many more primary neurons. Weber's compass is applied there at 2 mm. What will the patient most likely report?",
+      "correct_answer": "D",
+      "answer_key_explanation": "Receptor number is unchanged, but more convergence merges both points into one secondary neuron, so the brain reads one point.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Two points, because receptor number alone determines discrimination",
+          "is_correct": false,
+          "explanation": "خطأ. عدد المستقبلات وحده لا يحدد دقة التمييز بين نقطتين؛ بل يعتمد أيضاً على قلة التجمع العصبي (less convergence) وحجم المنطقة القشرية."
+        },
+        {
+          "label": "B",
+          "text": "Two points, because the tongue keeps its large cortical area",
+          "is_correct": false,
+          "explanation": "خطأ. رغم بقاء المنطقة القشرية كبيرة، إلا أن زيادة التجمع العصبي (convergence) تدمج الإشارتين معاً قبل وصولهما للقشرة."
+        },
+        {
+          "label": "C",
+          "text": "No touch, because convergence blocks transmission to the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. التجمع العصبي (convergence) لا يمنع انتقال الإشارة إلى المهاد (thalamus)، بل يجمعها في عصبون ثانوي واحد."
+        },
+        {
+          "label": "D",
+          "text": "One point, because both stimuli converge on the same secondary neuron",
+          "is_correct": true,
+          "explanation": "صح. بما أن العصبون الثانوي الواحد يستقبل إشارات من عدد أكبر من العصبونات الأولية، فإن المنبهين معاً سيندمجان في نفس العصبون الثانوي، فيقرأهما الدماغ كنقطة واحدة."
+        },
+        {
+          "label": "E",
+          "text": "One point, because the compass now stimulates fewer receptors",
+          "is_correct": false,
+          "explanation": "خطأ. نص السؤال يوضح صراحة أن عدد المستقبلات بقي كما هو ولم يقل."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "question": "The lecture's chart shows cold receptors active from about 10-40°C and warm receptors from about 25-45°C. At a skin temperature of 35°C both types fire, yet the subject reports a clear feeling of warmth rather than cold. What best explains this?",
+      "correct_answer": "C",
+      "answer_key_explanation": "Both receptor types fire at 35°C but warm activity is stronger; the brain compares the two.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Cold receptors stop firing above 25°C so only warm receptors are signaling",
+          "is_correct": false,
+          "explanation": "خطأ. مستقبلات البرودة تظل نشطة حتى حوالي 40°C وليس 25°C."
+        },
+        {
+          "label": "B",
+          "text": "Warm signals reach the cortex, while cold signals stop at the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. كل من إشارات البرودة والسخونة (temperature) تُصنف كإحساس بدائي (protopathic) يُدرك في المهاد (thalamus)."
+        },
+        {
+          "label": "C",
+          "text": "The brain reads the relative activity of both receptor types, not either one alone",
+          "is_correct": true,
+          "explanation": "صح. عند 35°C ينشط كلا النوعين من المستقبلات، لكن نشاط مستقبلات السخونة يكون أقوى، والدماغ يقارن النشاط النسبي بينهما ليحدد الإحساس."
+        },
+        {
+          "label": "D",
+          "text": "Cold pain receptors inhibit the cold receptors once skin exceeds 30°C",
+          "is_correct": false,
+          "explanation": "خطأ. مستقبلات ألم البرودة (cold pain) لا تنشط إلا عند درجات حرارة منخفضة (أقل من 10°C تقريباً)."
+        },
+        {
+          "label": "E",
+          "text": "Temperature is epicritic, so the cortex suppresses the weaker of the two signals",
+          "is_correct": false,
+          "explanation": "خطأ. إحساس الحرارة هو إحساس بدائي (protopathic) وليس دقيقاً (epicritic)."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "question": "To test vibration sense, the base of a tuning fork is placed over a bony prominence while the patient's eyes are closed. A student concludes that bone must contain vibration receptors. Which statement best corrects him?",
+      "correct_answer": "D",
+      "answer_key_explanation": "Bone has no vibration receptors; it conducts vibration to a larger number of surrounding receptors.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Bone contains many Pacinian corpuscles, so his conclusion is correct",
+          "is_correct": false,
+          "explanation": "خطأ. العظم نفسه لا يحتوي على مستقبلات للاهتزاز."
+        },
+        {
+          "label": "B",
+          "text": "Bone is insensitive, but it amplifies the frequency sent to the cortex",
+          "is_correct": false,
+          "explanation": "خطأ. العظم ينقل الاهتزازات (conducts) لعدد أكبر من المستقبلات المحيطة، ولا يضخم التردد المرسل للقشرة."
+        },
+        {
+          "label": "C",
+          "text": "Bone is chosen only because it is easy to locate with eyes closed",
+          "is_correct": false,
+          "explanation": "خطأ. السبب الرئيسي لاختيار النتوء العظمي هو قدرته على توصيل الاهتزاز إلى عدد كبير من المستقبلات المحيطة."
+        },
+        {
+          "label": "D",
+          "text": "Bone is insensitive, but it conducts vibration to many surrounding receptors",
+          "is_correct": true,
+          "explanation": "صح. العظم غير حساس لعدم احتوائه على مستقبلات اهتزاز، لكنه يعمل كموصل ينقل الاهتزاز إلى عدد كبير من المستقبلات في الأنسجة المحيطة."
+        },
+        {
+          "label": "E",
+          "text": "Bone receptors sense vibration, while skin receptors sense only pressure",
+          "is_correct": false,
+          "explanation": "خطأ. لا توجد مستقبلات اهتزاز في العظم، والاهتزاز يُلتقط بواسطة نفس المستقبلات الميكانيكية (mechanoreceptors) في الجلد والأنسجة المحيطة."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "question": "Pressure sense is tested by asking the person to tell apart different weights without lifting them. If the subject were allowed to lift the weights, the test would no longer measure pressure sense alone. Why?",
+      "correct_answer": "E",
+      "answer_key_explanation": "Lifting adds kinesthetic sensation from muscles, tendons and joints.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Lifting turns fine pressure into crude pressure perceived at the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. رفع الأوزان لا يحول الضغط الدقيق إلى ضغط بدائي."
+        },
+        {
+          "label": "B",
+          "text": "Lifting stimulates vibration receptors through the bones of the hand",
+          "is_correct": false,
+          "explanation": "خطأ. رفع الأوزان لا يختبر الاهتزاز، بل يحفز الإحساس الحركي (kinesthetic)."
+        },
+        {
+          "label": "C",
+          "text": "Lifting increases convergence and lowers the discrimination of weights",
+          "is_correct": false,
+          "explanation": "خطأ. الرفع لا يقلل التمييز بسبب التجمع العصبي، بل يضيف مصدراً آخر للمعلومات الحسية."
+        },
+        {
+          "label": "D",
+          "text": "Lifting shifts perception of weight from the cortex to the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. تمييز الأوزان والإحساس الحركي كلاهما يتم إدراكه في القشرة الدماغية."
+        },
+        {
+          "label": "E",
+          "text": "Lifting adds kinesthetic input from muscles, tendons and joints",
+          "is_correct": true,
+          "explanation": "صح. عند رفع الوزن تتدخل المستقبلات الحركية (kinesthetic) الموجودة في العضلات والأوتار والمفاصل، فلا يعود الفحص يقيس إحساس الضغط وحده."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "question": "A patient has a lesion that destroys the somatosensory cortex, while his thalamus is intact. Which group of sensations can he still perceive?",
+      "correct_answer": "C",
+      "answer_key_explanation": "Slow pain, temperature and crude touch are protopathic, perceived at the thalamus.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Fine touch, vibration and sense of position",
+          "is_correct": false,
+          "explanation": "خطأ. جميعها أحاسيس دقيقة (epicritic) تعتمد على القشرة الحسية الجسدية."
+        },
+        {
+          "label": "B",
+          "text": "Crude touch, deep pressure and vibration",
+          "is_correct": false,
+          "explanation": "خطأ. الاهتزاز (vibration) إحساس دقيق يُدرك في القشرة الدماغية."
+        },
+        {
+          "label": "C",
+          "text": "Slow pain, temperature and crude touch",
+          "is_correct": true,
+          "explanation": "صح. الألم البطيء والحرارة واللمس البدائي هي أحاسيس بدائية (protopathic) تُدرك على مستوى المهاد (thalamus)، لذا تبقى سليمة رغم تلف القشرة."
+        },
+        {
+          "label": "D",
+          "text": "Slow pain, fine touch and temperature",
+          "is_correct": false,
+          "explanation": "خطأ. اللمس الدقيق (fine touch) يحتاج إلى القشرة الدماغية."
+        },
+        {
+          "label": "E",
+          "text": "Temperature, vibration and sense of movement",
+          "is_correct": false,
+          "explanation": "خطأ. الاهتزاز والإحساس بالحركة يحتاجان إلى القشرة الدماغية."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "question": "Cold spray is applied to the skin, and the skin temperature falls gradually from 20°C to -5°C. According to the lecture's thermal chart, in what order does the subject experience the sensations?",
+      "correct_answer": "C",
+      "answer_key_explanation": "Cold (cold receptors), then cold pain (below about 10°C), then numbness (below about 0°C).",
+      "options": [
+        {
+          "label": "A",
+          "text": "Cold pain → cold → numbness",
+          "is_correct": false,
+          "explanation": "خطأ. الإحساس بالبرودة يظهر أولاً قبل ألم البرودة."
+        },
+        {
+          "label": "B",
+          "text": "Cold → numbness → cold pain",
+          "is_correct": false,
+          "explanation": "خطأ. ألم البرودة يحدث قبل التنميل (numbness) الذي يحدث تحت 0°C."
+        },
+        {
+          "label": "C",
+          "text": "Cold → cold pain → numbness",
+          "is_correct": true,
+          "explanation": "صح. يبدأ الإحساس بالبرودة (من مستقبلات البرودة)، ثم ألم البرودة عند الانخفاض تحت 10°C تقريباً، وأخيراً التنميل تحت 0°C."
+        },
+        {
+          "label": "D",
+          "text": "Numbness → cold → cold pain",
+          "is_correct": false,
+          "explanation": "خطأ. التنميل هو المرحلة الأخيرة عند التجمد (تحت الصفر)."
+        },
+        {
+          "label": "E",
+          "text": "Cold → warmth → cold pain",
+          "is_correct": false,
+          "explanation": "خطأ. لا يحدث إحساس بالدفء عند انخفاض الحرارة من 20 إلى -5°C."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "question": "Two tests in the lecture both use a piece of cotton on the oral cavity while the subject's eyes are closed. What is the essential difference between the crude touch test and the tactile localization test?",
+      "correct_answer": "A",
+      "answer_key_explanation": "Crude touch only checks whether touch is felt; tactile localization asks where exactly.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Crude touch asks only whether touch is felt; localization asks exactly where it was felt",
+          "is_correct": true,
+          "explanation": "صح. اختبار اللمس البدائي (crude touch) يتحقق فقط مما إذا كان الشخص شعر باللمس أم لا، بينما اختبار تحديد مكان اللمس (tactile localization) يطلب تحديد الموضع الدقيق."
+        },
+        {
+          "label": "B",
+          "text": "Crude touch is perceived at the cortex; localization is perceived at the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. العكس هو الصحيح؛ اللمس البدائي في المهاد، وتحديد المكان في القشرة الدماغية."
+        },
+        {
+          "label": "C",
+          "text": "Crude touch needs a weaker stimulus than tactile localization does",
+          "is_correct": false,
+          "explanation": "خطأ. الفرق ليس في قوة المنبه، بل في السؤال المطلوب (هل شعر؟ مقابل أين بالضبط؟)."
+        },
+        {
+          "label": "D",
+          "text": "Crude touch is tested with Weber's compass; localization is tested with cotton",
+          "is_correct": false,
+          "explanation": "خطأ. كلا الاختبارين المذكورين في المحاضرة يستخدمان قطعة قطن، بينما فرجار ويبر يُستخدم لتمييز النقطتين."
+        },
+        {
+          "label": "E",
+          "text": "Both test fine touch and differ only in the strength of the stimulus",
+          "is_correct": false,
+          "explanation": "خطأ. اللمس البدائي (crude touch) ليس لمساً دقيقاً (fine touch)."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "question": "With his eyes closed, a patient correctly reports the final position of his finger when the examiner holds it still. However, he cannot tell the direction while the examiner is moving it up or down. Which sensation is impaired, and at what level is it perceived?",
+      "correct_answer": "D",
+      "answer_key_explanation": "Position intact, movement lost = dynamic proprioception, which is epicritic (cortex).",
+      "options": [
+        {
+          "label": "A",
+          "text": "Sense of position, perceived at the cortex",
+          "is_correct": false,
+          "explanation": "خطأ. إحساس الموضع (position) سليم في هذه الحالة، لأن المريض يصف الوضع النهائي بشكل صحيح."
+        },
+        {
+          "label": "B",
+          "text": "Sense of movement, perceived at the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. الإحساس بالحركة هو إحساس دقيق (epicritic) يُدرك في القشرة الدماغية وليس المهاد."
+        },
+        {
+          "label": "C",
+          "text": "Sense of position, perceived at the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. الموضع سليم، والإحساس به قشري وليس مهادياً."
+        },
+        {
+          "label": "D",
+          "text": "Sense of movement, perceived at the cortex",
+          "is_correct": true,
+          "explanation": "صح. فقدان الإحساس باتجاه الحركة مع سلامة إحساس الموضع يعني تلف الإحساس بالحركة (dynamic proprioception)، وهو إحساس دقيق يُدرك في القشرة الدماغية."
+        },
+        {
+          "label": "E",
+          "text": "Vibration sense, perceived at the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. الحالة تتحدث عن تحريك الإصبع وليس الاهتزاز، والاهتزاز أيضاً قشري."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "question": "In the sensory homunculus, the lips and tongue have a larger cortical area than the whole trunk, although the trunk has a much larger skin surface. What best explains this?",
+      "correct_answer": "A",
+      "answer_key_explanation": "Cortical area follows receptor number and needed precision, not body size.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Cortical area reflects receptor density and the precision needed, not body surface size",
+          "is_correct": true,
+          "explanation": "صح. حجم التمثيل القشري يتناسب مع كثافة المستقبلات والحاجة لدقة الإحساس، وليس مع مساحة سطح الجسم."
+        },
+        {
+          "label": "B",
+          "text": "Cortical area reflects body surface size, and the lips are an exception",
+          "is_correct": false,
+          "explanation": "خطأ. القاعدة العامة هي أن المساحة القشرية تعكس كثافة المستقبلات والدقة وليس مساحة السطح."
+        },
+        {
+          "label": "C",
+          "text": "The lips have more convergence, so they need more cortical neurons",
+          "is_correct": false,
+          "explanation": "خطأ. الشفاه لديها تجمع عصبي أقل (less convergence) لزيادة الدقة."
+        },
+        {
+          "label": "D",
+          "text": "Lip sensations are protopathic and need larger areas for processing",
+          "is_correct": false,
+          "explanation": "خطأ. الإحساس الدقيق في الشفاه هو إحساس دقيق (epicritic) وليس بدائياً."
+        },
+        {
+          "label": "E",
+          "text": "Trunk sensations are processed only at the thalamus, not the cortex",
+          "is_correct": false,
+          "explanation": "خطأ. الجذع له تمثيل في القشرة الدماغية لكنه أصغر نسبياً."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "question": "The base of a tuning fork is placed on a bony prominence. While the fork is still, the subject feels only pressure. When it is struck and vibrating, he reports vibration. What does this best show about vibration sense?",
+      "correct_answer": "E",
+      "answer_key_explanation": "Vibration is rhythmic pressure from rapid, repeated stimulation of the same mechanoreceptors.",
+      "options": [
+        {
+          "label": "A",
+          "text": "It is detected by bone receptors, while pressure is detected by skin receptors",
+          "is_correct": false,
+          "explanation": "خطأ. العظم لا يحتوي على مستقبلات اهتزاز."
+        },
+        {
+          "label": "B",
+          "text": "It is a protopathic form of crude touch perceived at the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. الاهتزاز إحساس دقيق (epicritic) يُدرك في القشرة."
+        },
+        {
+          "label": "C",
+          "text": "It needs thermal receptors in addition to mechanoreceptors",
+          "is_correct": false,
+          "explanation": "خطأ. المستقبلات الحرارية لا علاقة لها بإحساس الاهتزاز."
+        },
+        {
+          "label": "D",
+          "text": "It is a kinesthetic sensation arising from joint receptors",
+          "is_correct": false,
+          "explanation": "خطأ. الاهتزاز يُصنف كإحساس لمسي (tactile) وليس حركياً (kinesthetic)."
+        },
+        {
+          "label": "E",
+          "text": "It is rhythmic pressure from rapid, repeated stimulation of mechanoreceptors",
+          "is_correct": true,
+          "explanation": "صح. الاهتزاز هو عبارة عن ضغط إيقاعي ناتج عن تحفيز سريع ومتكرر لنفس المستقبلات الميكانيكية."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "question": "A subject touches an object and feels warmth. His cold receptors are silent, and no pain receptors are activated. According to the lecture's chart, which temperature best fits?",
+      "correct_answer": "D",
+      "answer_key_explanation": "43°C is above 40 (cold receptors silent) and below 45 (no hot pain).",
+      "options": [
+        {
+          "label": "A",
+          "text": "20°C",
+          "is_correct": false,
+          "explanation": "خطأ. عند 20°C تكون مستقبلات البرودة نشطة ومستقبلات السخونة غير نشطة."
+        },
+        {
+          "label": "B",
+          "text": "30°C",
+          "is_correct": false,
+          "explanation": "خطأ. عند 30°C تكون مستقبلات البرودة لا تزال نشطة (نشطة من 10 إلى 40°C)."
+        },
+        {
+          "label": "C",
+          "text": "38°C",
+          "is_correct": false,
+          "explanation": "خطأ. عند 38°C لا تزال مستقبلات البرودة نشطة لأنها تتوقف فوق 40°C."
+        },
+        {
+          "label": "D",
+          "text": "43°C",
+          "is_correct": true,
+          "explanation": "صح. 43°C أعلى من 40°C (فتصمت مستقبلات البرودة) وأقل من 45°C (فلا تنشط مستقبلات ألم الحرارة)."
+        },
+        {
+          "label": "E",
+          "text": "50°C",
+          "is_correct": false,
+          "explanation": "خطأ. عند 50°C تنشط مستقبلات ألم الحرارة (فوق 45°C)."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "question": "A patient has a lesion destroying the somatosensory cortex, while his thalamus is intact. The examiner presses firmly on his cheek. What does he most likely perceive?",
+      "correct_answer": "C",
+      "answer_key_explanation": "Crude touch is protopathic (thalamus); judging pressure intensity is epicritic (cortex).",
+      "options": [
+        {
+          "label": "A",
+          "text": "Nothing, since all pressure sensations are epicritic",
+          "is_correct": false,
+          "explanation": "خطأ. لا تزال هناك إشارات بدائية (protopathic) تصل إلى المهاد السليم."
+        },
+        {
+          "label": "B",
+          "text": "Well-localized deep pressure, since pressure is protopathic",
+          "is_correct": false,
+          "explanation": "خطأ. التحديد الدقيق للمكان (well-localized) يحتاج إلى القشرة الدماغية."
+        },
+        {
+          "label": "C",
+          "text": "Poorly localized touch, without judging the intensity of the pressure",
+          "is_correct": true,
+          "explanation": "صح. اللمس البدائي يُدرك في المهاد (فيلحظ اللمس لكن بشكل غير محدد بدقة)، بينما تقييم شدة الضغط إحساس دقيق يحتاج إلى القشرة."
+        },
+        {
+          "label": "D",
+          "text": "Sharp pricking pain, since strong pressure activates fast pain",
+          "is_correct": false,
+          "explanation": "خطأ. الضغط القوي لا يتحول إلى ألم واخز حاد (fast pain) بهذا الوصف، والألم السريع يُدرك أيضاً في القشرة."
+        },
+        {
+          "label": "E",
+          "text": "Accurate weight discrimination, since fine pressure is thalamic",
+          "is_correct": false,
+          "explanation": "خطأ. الضغط الدقيق وتمييز الأوزان وظيفة قشرية (epicritic) وليست مهادية."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "question": "Weber's compass is set at 2 mm and applied to different body sites of a healthy subject. At which site will he most likely report two separate points?",
+      "correct_answer": "B",
+      "answer_key_explanation": "The 1-3 mm sites: tips, lips, tongue, lobule of ear, tip of nose. The palm is a trap.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Skin of the back",
+          "is_correct": false,
+          "explanation": "خطأ. جلد الظهر يمتلك أقل دقة تمييز بين نقطتين في الجسم."
+        },
+        {
+          "label": "B",
+          "text": "Lobule of the ear",
+          "is_correct": true,
+          "explanation": "صح. المناطق التي تبلغ دقتها 1-3 ملم تشمل أطراف الأصابع، الشفتين، اللسان، شحمة الأذن (lobule of ear)، وأرنبة الأنف."
+        },
+        {
+          "label": "C",
+          "text": "Skin of the forearm",
+          "is_correct": false,
+          "explanation": "خطأ. الساعد دقته أقل بكثير من 2 ملم."
+        },
+        {
+          "label": "D",
+          "text": "Centre of the palm",
+          "is_correct": false,
+          "explanation": "خطأ. وسط راحة اليد فخ شائع؛ الدقة العالية تكون في أطراف الأصابع وليس وسط الراحة."
+        },
+        {
+          "label": "E",
+          "text": "Skin of the thigh",
+          "is_correct": false,
+          "explanation": "خطأ. جلد الفخذ دقته منخفضة جداً في التمييز بين نقطتين."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "question": "A dentist anesthetizes only the gingiva and lip mucosa of a patient. During chewing, the patient can still sense the position and movement of his jaw. What best explains this?",
+      "correct_answer": "E",
+      "answer_key_explanation": "Muscle spindles and the TMJ are oral mechanoreceptors carrying kinesthetic sensation; they were not anesthetized.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Fine touch receptors of the gingiva recover within seconds",
+          "is_correct": false,
+          "explanation": "خطأ. التخدير الموضعي لا يزول خلال ثوانٍ."
+        },
+        {
+          "label": "B",
+          "text": "Jaw position is protopathic and is perceived only at the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. إحساس الموضع (position) إحساس دقيق (epicritic) يُدرك في القشرة."
+        },
+        {
+          "label": "C",
+          "text": "Cold receptors in the tongue signal the position of the jaw",
+          "is_correct": false,
+          "explanation": "خطأ. مستقبلات البرودة ليس لها دور في تحديد موضع الفك."
+        },
+        {
+          "label": "D",
+          "text": "Vibration receptors in the mandible take over the sense of position",
+          "is_correct": false,
+          "explanation": "خطأ. مستقبلات الاهتزاز لا تقوم بوظيفة الإحساس بموضع الفك."
+        },
+        {
+          "label": "E",
+          "text": "Kinesthetic receptors in the muscle spindles and the TMJ are still active",
+          "is_correct": true,
+          "explanation": "صح. المغازل العضلية (muscle spindles) والمفصل الصدغي الفكي (TMJ) هي مستقبلات ميكانيكية فموية مسؤولة عن الإحساس الحركي والموضعي ولم يتم تخديرها."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "question": "A stroke destroys the lip area of the somatosensory cortex. Lip receptors and the thalamus are intact. Weber's compass at 2 mm and stroking with cotton are tested on the lip. Which result and reason fit best?",
+      "correct_answer": "D",
+      "answer_key_explanation": "Discrimination needs the cortex (one point); crude touch is thalamic (cotton felt).",
+      "options": [
+        {
+          "label": "A",
+          "text": "Two points; cotton felt, because receptor number and convergence are unchanged",
+          "is_correct": false,
+          "explanation": "خطأ. تلف القشرة الدماغية يفقد المريض القدرة على التمييز بين نقطتين رغم سلامة المستقبلات."
+        },
+        {
+          "label": "B",
+          "text": "Two points; cotton not felt, because crude touch also needs the cortex",
+          "is_correct": false,
+          "explanation": "خطأ. العكس صحيح؛ اللمس البدائي مهادي والتمييز بين نقطتين قشري."
+        },
+        {
+          "label": "C",
+          "text": "One point; cotton not felt, because fine and crude touch both need the cortex",
+          "is_correct": false,
+          "explanation": "خطأ. اللمس البدائي (القطن) لا يحتاج إلى القشرة بل يُدرك في المهاد السليم."
+        },
+        {
+          "label": "D",
+          "text": "One point; cotton felt, because discrimination is cortical but crude touch is thalamic",
+          "is_correct": true,
+          "explanation": "صح. التمييز بين نقطتين يحتاج القشرة (لذلك يُشعر بها كنقطة واحدة)، بينما اللمس البدائي يُدرك في المهاد (لذلك يُشعر بالقطن)."
+        },
+        {
+          "label": "E",
+          "text": "One point; cotton felt, because cortical damage increases convergence in the pathway",
+          "is_correct": false,
+          "explanation": "خطأ. تلف القشرة لا يزيد التجمع العصبي في المسار، بل يفقد الإدراك القشري الدقيق."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "question": "A subject puts one hand in water at 40°C and the other at 20°C. Then he puts both hands into the same bowl at 30°C. The first hand feels cold and the second feels warm. What best explains this?",
+      "correct_answer": "C",
+      "answer_key_explanation": "Perception depends on relative receptor activity and the previous skin temperature.",
+      "options": [
+        {
+          "label": "A",
+          "text": "At 30°C only cold receptors fire, so both hands should feel cold",
+          "is_correct": false,
+          "explanation": "خطأ. عند 30°C تنشط كل من مستقبلات البرودة والسخونة."
+        },
+        {
+          "label": "B",
+          "text": "The hand from 40°C had its warm receptors damaged by hot pain",
+          "is_correct": false,
+          "explanation": "خطأ. 40°C ليست كافية لإحداث ألم حرارة (الذي يبدأ فوق 45°C) أو إتلاف المستقبلات."
+        },
+        {
+          "label": "C",
+          "text": "Perception depends on the relative activity of the receptors and the previous skin temperature",
+          "is_correct": true,
+          "explanation": "صح. إدراك الحرارة يعتمد على النشاط النسبي للمستقبلات ودرجة حرارة الجلد السابقة (التكيف)."
+        },
+        {
+          "label": "D",
+          "text": "Temperature is epicritic, so the cortex compares the two hands directly",
+          "is_correct": false,
+          "explanation": "خطأ. الحرارة إحساس بدائي (protopathic)."
+        },
+        {
+          "label": "E",
+          "text": "Cold pain receptors fire at 30°C in the hand coming from 40°C",
+          "is_correct": false,
+          "explanation": "خطأ. مستقبلات ألم البرودة لا تنشط عند 30°C."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "question": "Without lifting, a subject can tell apart two very close weights placed on his palm. When a heavy weight presses firmly into his thigh, he also feels it in the deep tissues. How does the lecture classify these two abilities?",
+      "correct_answer": "B",
+      "answer_key_explanation": "By intensity, telling close weights apart = fine pressure; by location, felt in deep tissues = deep pressure.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Crude pressure; light pressure",
+          "is_correct": false,
+          "explanation": "خطأ. تمييز أوزان متقاربة جداً هو ضغط دقيق (fine pressure) وليس بدائياً."
+        },
+        {
+          "label": "B",
+          "text": "Fine pressure; deep pressure",
+          "is_correct": true,
+          "explanation": "صح. حسب الشدة، تمييز أوزان متقاربة هو ضغط دقيق (fine pressure)، وحسب المكان، الشعور به في الأنسجة العميقة هو ضغط عميق (deep pressure)."
+        },
+        {
+          "label": "C",
+          "text": "Crude pressure; deep pressure",
+          "is_correct": false,
+          "explanation": "خطأ. الأول هو ضغط دقيق وليس بدائياً."
+        },
+        {
+          "label": "D",
+          "text": "Fine pressure; light pressure",
+          "is_correct": false,
+          "explanation": "خطأ. الثاني يُشعر به في الأنسجة العميقة، فهو ضغط عميق وليس سطحياً/خفيفاً."
+        },
+        {
+          "label": "E",
+          "text": "Fine touch; vibration sense",
+          "is_correct": false,
+          "explanation": "خطأ. السؤال يصف قدرات الضغط وليس اللمس أو الاهتزاز."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "question": "According to the lecture's classification by type of sensation, which grouping is correct?",
+      "correct_answer": "C",
+      "answer_key_explanation": "Tactile = touch, pressure, vibration; kinesthetic = sense of position and movement.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Tactile: fine touch, sense of position. Kinesthetic: vibration, movement",
+          "is_correct": false,
+          "explanation": "خطأ. إحساس الموضع (position) حركي (kinesthetic)، والاهتزاز لمسي (tactile)."
+        },
+        {
+          "label": "B",
+          "text": "Tactile: touch, temperature. Kinesthetic: pressure, sense of position",
+          "is_correct": false,
+          "explanation": "خطأ. الحرارة ليست لمسية، والضغط لمسي وليس حركياً."
+        },
+        {
+          "label": "C",
+          "text": "Tactile: touch, pressure, vibration. Kinesthetic: sense of position, movement",
+          "is_correct": true,
+          "explanation": "صح. الأحاسيس اللمسية تشمل اللمس والضغط والاهتزاز، بينما الأحاسيس الحركية تشمل الإحساس بالموضع والحركة."
+        },
+        {
+          "label": "D",
+          "text": "Tactile: touch, pressure. Kinesthetic: vibration, sense of position",
+          "is_correct": false,
+          "explanation": "خطأ. الاهتزاز إحساس لمسي (tactile) وليس حركياً."
+        },
+        {
+          "label": "E",
+          "text": "Tactile: touch, slow pain. Kinesthetic: sense of movement, position",
+          "is_correct": false,
+          "explanation": "خطأ. الألم البطيء لا يندرج تحت الأحاسيس اللمسية."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "question": "Which list contains only sites that the lecture names as mechanoreceptor sites in the oral cavity, together with their stated functional significance?",
+      "correct_answer": "B",
+      "answer_key_explanation": "Lecture list: lip mucosa, tongue, gingiva, muscle spindle, TMJ, PDL; significance = mastication and speech.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Lip mucosa, dental pulp, TMJ: mastication and speech",
+          "is_correct": false,
+          "explanation": "خطأ. لب السن (dental pulp) ليس من القائمة المذكورة لمستقبلات الميكانيكية."
+        },
+        {
+          "label": "B",
+          "text": "Lip mucosa, PDL, TMJ: mastication and speech",
+          "is_correct": true,
+          "explanation": "صح. القائمة المذكورة في المحاضرة هي: مخاطية الشفاه، اللسان، اللثة، المغازل العضلية، TMJ، وPDL، وأهميتها الوظيفية هي المضغ والنطق (mastication and speech)."
+        },
+        {
+          "label": "C",
+          "text": "Tongue, gingiva, enamel: mastication only",
+          "is_correct": false,
+          "explanation": "خطأ. المينا (enamel) لا تحتوي على مستقبلات، والأهمية تشمل المضغ والنطق معاً."
+        },
+        {
+          "label": "D",
+          "text": "Muscle spindle, PDL, salivary glands: speech only",
+          "is_correct": false,
+          "explanation": "خطأ. الغدد اللعابية ليست ضمن القائمة المذكورة."
+        },
+        {
+          "label": "E",
+          "text": "Tongue, PDL, dental pulp: taste and swallowing",
+          "is_correct": false,
+          "explanation": "خطأ. لب السن غير مذكور، والأهمية الوظيفية المذكورة هي المضغ والنطق."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "question": "Three primary sensory neurons with overlapping receptive fields converge on one secondary sensory neuron. Which statement best describes the receptive field of the secondary neuron and its effect?",
+      "correct_answer": "D",
+      "answer_key_explanation": "The secondary field includes all three primary fields; more convergence = lower discrimination.",
+      "options": [
+        {
+          "label": "A",
+          "text": "It equals the smallest primary field and raises discrimination",
+          "is_correct": false,
+          "explanation": "خطأ. المجال الاستقبالي للعصبون الثانوي يكون أكبر (مجموع المجالات) مما يقلل الدقة."
+        },
+        {
+          "label": "B",
+          "text": "It includes only the zone of overlap and raises discrimination",
+          "is_correct": false,
+          "explanation": "خطأ. بل يشمل جميع المجالات الثلاثة بالكامل."
+        },
+        {
+          "label": "C",
+          "text": "It equals the largest primary field and has no effect on discrimination",
+          "is_correct": false,
+          "explanation": "خطأ. لا يساوي الأكبر فقط بل يضم الثلاثة معاً، ويؤثر سلباً على الدقة."
+        },
+        {
+          "label": "D",
+          "text": "It includes all three primary fields and lowers discrimination",
+          "is_correct": true,
+          "explanation": "صح. المجال الاستقبالي الثانوي يشمل جميع المجالات الأولية الثلاثة، وكلما زاد التجمع العصبي (convergence) قلت دقة التمييز."
+        },
+        {
+          "label": "E",
+          "text": "It includes all three primary fields and raises discrimination",
+          "is_correct": false,
+          "explanation": "خطأ. زيادة حجم المجال الاستقبالي والتجمع العصبي تخفض دقة التمييز ولا ترفعها."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "question": "During a cold spray test on a tooth, the patient reports a dull, poorly localized ache that lingers after the spray is removed. How does the lecture classify this sensation, and where is it perceived?",
+      "correct_answer": "A",
+      "answer_key_explanation": "Dull, poorly localized ache = slow pain, which is protopathic (thalamus).",
+      "options": [
+        {
+          "label": "A",
+          "text": "Protopathic sensation, perceived at the thalamus",
+          "is_correct": true,
+          "explanation": "صح. الألم الكليل وغير محدد المكان الذي يستمر بعد إزالة المنبه هو ألم بطيء (slow pain)، وهو إحساس بدائي (protopathic) يُدرك في المهاد."
+        },
+        {
+          "label": "B",
+          "text": "Epicritic sensation, perceived at the cortex",
+          "is_correct": false,
+          "explanation": "خطأ. الألم الدقيق/السريع هو الذي يُدرك في القشرة، وليس الألم البطيء الكليل."
+        },
+        {
+          "label": "C",
+          "text": "Epicritic sensation, perceived at the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. الإحساس الدقيق (epicritic) يُدرك في القشرة، وهذا الوصف أصلاً لإحساس بدائي."
+        },
+        {
+          "label": "D",
+          "text": "Protopathic sensation, perceived at the cortex",
+          "is_correct": false,
+          "explanation": "خطأ. الإحساس البدائي (protopathic) يُدرك في المهاد (thalamus) وليس القشرة."
+        },
+        {
+          "label": "E",
+          "text": "Kinesthetic sensation, perceived at the cortex",
+          "is_correct": false,
+          "explanation": "خطأ. هذا ألم بطيء وليس إحساساً حركياً."
+        }
+      ]
+    }
+  ]
+}

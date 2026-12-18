@@ -1,0 +1,958 @@
+{
+  "title": "Pain Sensation and Modulation of Pain Signals",
+  "subtitle": "25 MCQs, single best answer",
+  "source_file": "Pain MCQs - Red.pdf",
+  "total_questions": 25,
+  "questions": [
+    {
+      "id": 1,
+      "question": "A man with a long-standing peptic ulcer has dull, poorly localized upper abdominal pain. The ulcer suddenly perforates, and gastric juice spills out and irritates the parietal peritoneum. The pain becomes severe, and he has nausea and bradycardia. Which afferents carry this new pain, and why?",
+      "correct_answer": "D",
+      "answer_key_explanation": "Parietal layers (pleura, peritoneum, pericardium) are supplied by somatic nerves. Only the old, dull pain came from the stomach itself, through sympathetic afferents.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Sympathetic, because the stomach lies between the two pain lines",
+          "is_correct": false,
+          "explanation": "خطأ. الألم القديم الكليل من المعدة هو الذي نُقل عبر الودي (sympathetic)، أما الجديد فمن الصفاق الجداري."
+        },
+        {
+          "label": "B",
+          "text": "Parasympathetic, because the pain is accompanied by bradycardia",
+          "is_correct": false,
+          "explanation": "خطأ. الغثيان وبطء القلب استجابات لاإرادية مرافقة، لكن ألياف الألم الجديدة جسمية."
+        },
+        {
+          "label": "C",
+          "text": "Somatic, because the stomach lies beyond the thoracic pain line",
+          "is_correct": false,
+          "explanation": "خطأ. السبب هو تهيج الطبقة الجدارية (parietal peritoneum) وليس موقع المعدة بالنسبة لخط الألم الصدري."
+        },
+        {
+          "label": "D",
+          "text": "Somatic, because the irritated layer is a parietal one",
+          "is_correct": true,
+          "explanation": "صح. الطبقات الجدارية (الجنبة، الصفاق، التامور) تُغذى بأعصاب جسمية (somatic nerves)."
+        },
+        {
+          "label": "E",
+          "text": "Sympathetic, because the stimulus is chemical, not mechanical",
+          "is_correct": false,
+          "explanation": "خطأ. نوع المنبه لا يغير العصب الحسي المغذي للصفاق الجداري."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "question": "An experimental drug selectively blocks the action of serotonin on the pain inhibitory complex (PIC). A volunteer who has taken it bumps his elbow, then rubs the skin over it, and the pain still decreases. Which step best explains this preserved relief?",
+      "correct_answer": "B",
+      "answer_key_explanation": "Rubbing uses the peripheral pathway: Aβ → PIC → enkephalin → inhibits the S.G.R. The drug blocks only the central input to the PIC.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Dopamine from the periaqueductal gray excites the raphe magnus",
+          "is_correct": false,
+          "explanation": "خطأ. هذا جزء من المسار المركزي الذي يعتمد لاحقاً على السيروتونين (الذي تم إغلاقه)."
+        },
+        {
+          "label": "B",
+          "text": "Enkephalin from the PIC inhibits the S.G.R",
+          "is_correct": true,
+          "explanation": "صح. فرك الجلد يستخدم المسار المحيطي (Aβ → PIC → enkephalin → تثبيط S.G.R)، بينما الدواء أغلق المدخل المركزي (السيروتونين) فقط."
+        },
+        {
+          "label": "C",
+          "text": "Enkephalin from the S.G.R inhibits the PIC",
+          "is_correct": false,
+          "explanation": "خطأ. الاتجاه معكوس؛ الـ PIC هو الذي يفرز الإينكيفالين لتثبيط الـ S.G.R."
+        },
+        {
+          "label": "D",
+          "text": "Endorphin from the cortex excites the periventricular nucleus",
+          "is_correct": false,
+          "explanation": "خطأ. هذا أيضاً جزء من المسار المركزي المثبَّط بالدواء."
+        },
+        {
+          "label": "E",
+          "text": "Enkephalin from the PIC excites the S.G.R",
+          "is_correct": false,
+          "explanation": "خطأ. الإينكيفالين يثبط (inhibits) الـ S.G.R ولا يثيرها."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "question": "A volunteer's skin is pricked. He feels an immediate sharp pain, then a burning pain about 1 second later. The stimulus is repeated many times at short intervals. One of the two pains stays the same, while the other builds up until it is intolerable. Which route carries the pain that built up?",
+      "correct_answer": "C",
+      "answer_key_explanation": "Marked summation occurs only in slow pain (C fibers). The ventrobasal complex and posterior nuclear group belong to the fast route.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Neospinothalamic tract → ventrobasal complex → somatosensory cortex",
+          "is_correct": false,
+          "explanation": "خطأ. هذا هو مسار الألم السريع (fast pain)."
+        },
+        {
+          "label": "B",
+          "text": "Neospinothalamic tract → reticular formation → intralaminar nuclei",
+          "is_correct": false,
+          "explanation": "خطأ. الألم البطيء يُنقل عبر الـ paleospinothalamic وليس neospinothalamic."
+        },
+        {
+          "label": "C",
+          "text": "Paleospinothalamic tract → reticular formation → intralaminar nuclei",
+          "is_correct": true,
+          "explanation": "صح. التراكم (summation) يحدث في الألم البطيء (ألياف C)، ومساره هو Paleospinothalamic tract ثم التشكل الشبكي ثم النوى داخل الصفيحة (intralaminar nuclei)."
+        },
+        {
+          "label": "D",
+          "text": "Paleospinothalamic tract → ventrobasal complex → somatosensory cortex",
+          "is_correct": false,
+          "explanation": "خطأ. المعقد البطني القاعدي (ventrobasal complex) يتبع مسار الألم السريع."
+        },
+        {
+          "label": "E",
+          "text": "Paleospinothalamic tract → reticular formation → posterior nuclear group",
+          "is_correct": false,
+          "explanation": "خطأ. المجموعة النووية الخلفية (posterior nuclear group) تتبع مسار الألم السريع."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "question": "A woman has a small burn on her forearm. In the normal-looking skin beyond the flare, a light pinprick that would usually hurt is not painful. A slightly stronger pinprick at the same spot causes severe burning pain. Which mechanism best explains why the light pinprick did not hurt?",
+      "correct_answer": "A",
+      "answer_key_explanation": "In secondary hyperalgesia, lateral inhibition raises the threshold at the start. Convergence facilitation explains the severe pain once the threshold is reached.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Lateral inhibition by neurons of the primary area",
+          "is_correct": true,
+          "explanation": "صح. في فرط التألم الثانوي (secondary hyperalgesia)، التثبيط الجانبي (lateral inhibition) يرفع عتبة الألم في البداية فلا يؤلم الوخز الخفيف."
+        },
+        {
+          "label": "B",
+          "text": "Convergence facilitation of a shared central neuron",
+          "is_correct": false,
+          "explanation": "خطأ. التسهيل بالتقارب يفسر الألم الشديد بعد تجاوز العتبة، وليس عدم الشعور بالوخز الخفيف."
+        },
+        {
+          "label": "C",
+          "text": "Sensitization of local nociceptors by PGE2 and bradykinin",
+          "is_correct": false,
+          "explanation": "خطأ. هذا يحدث في فرط التألم الأولي ويخفض العتبة."
+        },
+        {
+          "label": "D",
+          "text": "Modification of sodium channels in the nociceptors",
+          "is_correct": false,
+          "explanation": "خطأ. ليس هذا هو التفسير المذكور لارتفاع العتبة في الجلد السليم المجاور."
+        },
+        {
+          "label": "E",
+          "text": "Access of Aβ fibers to sensitized dorsal-horn neurons",
+          "is_correct": false,
+          "explanation": "خطأ. هذا يفسر الألم الخيفي (allodynia) حيث يسبب اللمس العادي ألماً."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "question": "A volunteer's forearm skin is gradually heated. At 45°C he first reports pain, his skin turns pale, and his heart rate rises. Heating continues until the pain is severe. His skin is now flushed, and his heart rate and blood pressure fall. Which statement best explains the second set of changes?",
+      "correct_answer": "E",
+      "answer_key_explanation": "Cutaneous pain usually has sympathetic effects, but parasympathetic effects may occur if the pain is severe.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The pain is no longer cutaneous, as cutaneous effects are only sympathetic",
+          "is_correct": false,
+          "explanation": "خطأ. الألم لا يزال جلدياً (cutaneous)."
+        },
+        {
+          "label": "B",
+          "text": "The pain is now referred, as its autonomic effects have reversed",
+          "is_correct": false,
+          "explanation": "خطأ. هذا ليس ألماً مرجعاً (referred pain)."
+        },
+        {
+          "label": "C",
+          "text": "The sympathetic response to the cutaneous pain has become stronger",
+          "is_correct": false,
+          "explanation": "خطأ. احمرار الجلد وهبوط الضغط والنبض علامات لاودية (parasympathetic) وليست ودية."
+        },
+        {
+          "label": "D",
+          "text": "The withdrawal reflex has replaced the autonomic response to pain",
+          "is_correct": false,
+          "explanation": "خطأ. منعكس السحب حركة عضلية وليس تغيراً في ضغط الدم والنبض."
+        },
+        {
+          "label": "E",
+          "text": "The pain is still cutaneous, but parasympathetic effects have appeared",
+          "is_correct": true,
+          "explanation": "صح. الألم الجلدي يسبب عادة تأثيرات ودية، لكن عندما يصبح شديداً قد تظهر تأثيرات لاودية (parasympathetic)."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "question": "Weeks after an injury, a man feels pain when his shirt brushes against his skin. Recordings during brushing show activity only in Aβ fibers, whose threshold is normal. His nociceptors are silent. Which change best explains his pain?",
+      "correct_answer": "C",
+      "answer_key_explanation": "This is allodynia by central sensitization. Aβ fibers are not nociceptors; the change is in the dorsal horn.",
+      "options": [
+        {
+          "label": "A",
+          "text": "PGE2 has lowered the threshold of the nociceptors",
+          "is_correct": false,
+          "explanation": "خطأ. السؤال ينص على أن مستقبلات الألم صامتة (silent)."
+        },
+        {
+          "label": "B",
+          "text": "Aβ fibers have been converted into nociceptors",
+          "is_correct": false,
+          "explanation": "خطأ. ألياف Aβ لا تتحول إلى مستقبلات ألم."
+        },
+        {
+          "label": "C",
+          "text": "Aβ input now reaches sensitized dorsal-horn neurons",
+          "is_correct": true,
+          "explanation": "صح. هذا ألم خيفي (allodynia) ناتج عن التحسس المركزي (central sensitization) حيث تصل إشارات Aβ إلى عصبونات القرن الظهري المتحسسة."
+        },
+        {
+          "label": "D",
+          "text": "Aβ input now stimulates the inhibitory interneuron",
+          "is_correct": false,
+          "explanation": "خطأ. تحفيز العصبون المثبط يخفف الألم ولا يسببه."
+        },
+        {
+          "label": "E",
+          "text": "C-fiber input now inhibits the inhibitory interneuron",
+          "is_correct": false,
+          "explanation": "خطأ. مستقبلات الألم (التي تنقل عبر C) صامتة في هذه الحالة."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "question": "In an experiment, an opioid is applied only to the ventral posterolateral nucleus (VPLN), and the spinal cord receives no drug. A painful stimulus is then applied to the foot. According to the gate theory, what happens to the pain signal?",
+      "correct_answer": "D",
+      "answer_key_explanation": "First gate: S.G.R, 1st-order neurons. Second gate: VPLN of the thalamus, 2nd-order neurons.",
+      "options": [
+        {
+          "label": "A",
+          "text": "It stops at the S.G.R, where the gate acts on 1st-order neurons",
+          "is_correct": false,
+          "explanation": "خطأ. الحبل الشوكي لم يتلقَ أي دواء."
+        },
+        {
+          "label": "B",
+          "text": "It stops at the S.G.R, where the gate acts on 2nd-order neurons",
+          "is_correct": false,
+          "explanation": "خطأ. البوابة الأولى في الـ S.G.R تعمل على عصبونات الدرجة الأولى، والدواء لم يوضع هناك."
+        },
+        {
+          "label": "C",
+          "text": "It passes the S.G.R, then stops at a gate acting on 1st-order neurons",
+          "is_correct": false,
+          "explanation": "خطأ. البوابة الثانية في المهاد تعمل على عصبونات الدرجة الثانية وليس الأولى."
+        },
+        {
+          "label": "D",
+          "text": "It passes the S.G.R, then stops at a gate acting on 2nd-order neurons",
+          "is_correct": true,
+          "explanation": "صح. تمر الإشارة من البوابة الأولى (S.G.R) وتتوقف عند البوابة الثانية في الـ VPLN التي تعمل على عصبونات الدرجة الثانية (2nd-order neurons)."
+        },
+        {
+          "label": "E",
+          "text": "It passes the S.G.R, then stops at a gate acting on 3rd-order neurons",
+          "is_correct": false,
+          "explanation": "خطأ. البوابة الثانية تعمل على عصبونات الدرجة الثانية."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "question": "After a small brain lesion, a man's hand is pricked. He correctly points to the site, rates the intensity, and describes the pain as sharp. He then says calmly, \"I feel the pain, but it does not bother me at all.\" Which structure is most likely damaged?",
+      "correct_answer": "A",
+      "answer_key_explanation": "Unpleasantness is the affective-motivational component (anterior cingulate cortex, limbic system). Location, intensity, and quality are intact, so the somatosensory cortex is working.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Anterior cingulate cortex",
+          "is_correct": true,
+          "explanation": "صح. الإحساس بعدم الارتياح هو المكون العاطفي الدافعي (affective-motivational) المرتبط بالقشرة الحزامية الأمامية والجهاز الحوفي."
+        },
+        {
+          "label": "B",
+          "text": "Primary somatosensory cortex",
+          "is_correct": false,
+          "explanation": "خطأ. المريض يحدد الموقع والشدة ونوع الألم بدقة، مما يدل على سلامتها."
+        },
+        {
+          "label": "C",
+          "text": "Ventrobasal complex of the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. مسؤول عن الجانب الحسي التمييزي السليم هنا."
+        },
+        {
+          "label": "D",
+          "text": "Posterior nuclear group of the thalamus",
+          "is_correct": false,
+          "explanation": "خطأ. ليس المسؤول عن المكون العاطفي."
+        },
+        {
+          "label": "E",
+          "text": "Substantia gelatinosa of Rolandi",
+          "is_correct": false,
+          "explanation": "خطأ. تقع في الحبل الشوكي وهي بوابة التحكم الأولى."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "question": "A researcher studies a nucleus located in the lower pons and upper medulla that forms one station of the central pain-inhibition pathway. According to the lecture's pathway diagram, which transmitter does this nucleus receive, and which does it release onto the next station?",
+      "correct_answer": "E",
+      "answer_key_explanation": "This is the raphe magnus: dopamine arrives from the periaqueductal gray, and serotonin is released onto the PIC.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Receives serotonin; releases enkephalin",
+          "is_correct": false,
+          "explanation": "خطأ. هذه هي مواصفات الـ PIC وليس نواة الرفاء الكبيرة (raphe magnus)."
+        },
+        {
+          "label": "B",
+          "text": "Receives enkephalin and endorphin; releases dopamine",
+          "is_correct": false,
+          "explanation": "خطأ. هذا يخص المادة الرمادية حول المسال (periaqueductal gray)."
+        },
+        {
+          "label": "C",
+          "text": "Receives endorphin; releases enkephalin and endorphin",
+          "is_correct": false,
+          "explanation": "خطأ. لا يطابق نواة الرفاء الكبيرة."
+        },
+        {
+          "label": "D",
+          "text": "Receives serotonin; releases dopamine",
+          "is_correct": false,
+          "explanation": "خطأ. الترتيب والنواقل غير صحيحة."
+        },
+        {
+          "label": "E",
+          "text": "Receives dopamine; releases serotonin",
+          "is_correct": true,
+          "explanation": "صح. هذه هي نواة الرفاء الكبيرة (raphe magnus): تستقبل الدوبامين من الـ periaqueductal gray وتفرز السيروتونين إلى الـ PIC."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "question": "A volunteer receives the same needle prick twice at the same site. Before the first, he is told, \"This will hurt a lot,\" and he rates the pain 8/10. Before the second, he is told, \"This one is mild,\" and he rates it 3/10. Nociceptor firing is identical both times. Which component of pain best explains the difference, and why?",
+      "correct_answer": "D",
+      "answer_key_explanation": "Attention, previous experience, and expectations belong to the cognitive component. The rating changed because the expectation changed.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Sensory-discriminative, because the intensity rating changed",
+          "is_correct": false,
+          "explanation": "خطأ. الإشارة العصبية القادمة من مستقبلات الألم متطابقة في المرتين."
+        },
+        {
+          "label": "B",
+          "text": "Affective-motivational, because the limbic system was silent",
+          "is_correct": false,
+          "explanation": "خطأ. التغير ناتج عن التوقع المسبق (المكون المعرفي)."
+        },
+        {
+          "label": "C",
+          "text": "Sensory-discriminative, because the site was the same",
+          "is_correct": false,
+          "explanation": "خطأ. لا يفسر سبب تغير التقييم."
+        },
+        {
+          "label": "D",
+          "text": "Cognitive, because his expectation changed",
+          "is_correct": true,
+          "explanation": "صح. الانتباه والخبرة السابقة والتوقعات تنتمي للمكون المعرفي (cognitive component)."
+        },
+        {
+          "label": "E",
+          "text": "Affective-motivational, because pain is an unpleasant feeling",
+          "is_correct": false,
+          "explanation": "خطأ. هذا لا يفسر تغير الدرجة بناءً على ما قيل له."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "question": "In an animal, a toxin selectively destroys the inhibitory interneurons of the dorsal horn. All other neurons and fibers are intact. According to the gate-control diagram, what is expected after a painful stimulus?",
+      "correct_answer": "C",
+      "answer_key_explanation": "C fibers also excite the projection neuron directly. Losing the interneuron removes the brake, not the pain route.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The gate stays closed, so C fibers cannot excite the projection neuron",
+          "is_correct": false,
+          "explanation": "خطأ. فقدان العصبون المثبط يفتح البوابة ولا يغلقها."
+        },
+        {
+          "label": "B",
+          "text": "Rubbing still relieves pain, as Aβ fibers inhibit the projection neuron",
+          "is_correct": false,
+          "explanation": "خطأ. ألياف Aβ تعمل عبر العصبون المثبط الذي تم تدميره."
+        },
+        {
+          "label": "C",
+          "text": "Rubbing gives no relief, but C fibers still excite the projection neuron",
+          "is_correct": true,
+          "explanation": "صح. ألياف C تثير عصبون الإسقاط مباشرة، وفقدان العصبون المثبط يزيل \"المكابح\" (تأثير الفرك) فقط."
+        },
+        {
+          "label": "D",
+          "text": "Rubbing gives no relief, and C fibers cannot excite the projection neuron",
+          "is_correct": false,
+          "explanation": "خطأ. ألياف C لا تزال قادرة على إثارة عصبون الإسقاط مباشرة."
+        },
+        {
+          "label": "E",
+          "text": "Rubbing still relieves pain, as Aβ fibers inhibit the C fibers directly",
+          "is_correct": false,
+          "explanation": "خطأ. ألياف Aβ لا تثبط ألياف C مباشرة في مخطط نظرية البوابة."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "question": "A needle is passed, without any anesthetic, through a patient's abdominal wall to take a liver biopsy. It crosses the skin, the parietal peritoneum, and the visceral peritoneum, then enters the liver tissue. At which of these layers is pain expected?",
+      "correct_answer": "B",
+      "answer_key_explanation": "Visceral peritoneum and liver tissue are pain-insensitive. Parietal layers are very painful.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Skin only",
+          "is_correct": false,
+          "explanation": "خطأ. الصفاق الجداري (parietal peritoneum) حساس جداً للألم أيضاً."
+        },
+        {
+          "label": "B",
+          "text": "Skin and parietal peritoneum",
+          "is_correct": true,
+          "explanation": "صح. الجلد والصفاق الجداري حساسان للألم، بينما الصفاق الحشوي وأنسجة الكبد غير حساسة."
+        },
+        {
+          "label": "C",
+          "text": "Skin, parietal peritoneum, and visceral peritoneum",
+          "is_correct": false,
+          "explanation": "خطأ. الصفاق الحشوي غير حساس للألم."
+        },
+        {
+          "label": "D",
+          "text": "Parietal peritoneum and liver tissue",
+          "is_correct": false,
+          "explanation": "خطأ. أنسجة الكبد غير حساسة للألم، والجلد حساس."
+        },
+        {
+          "label": "E",
+          "text": "Skin, parietal peritoneum, and liver tissue",
+          "is_correct": false,
+          "explanation": "خطأ. أنسجة الكبد غير حساسة للألم."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "question": "In the gate-control diagram, (+) means excites and (-) means inhibits. Which set of signs is correct for these three connections, in order? 1. C fiber → inhibitory interneuron, 2. C fiber → projection neuron, 3. Inhibitory interneuron → projection neuron",
+      "correct_answer": "E",
+      "answer_key_explanation": "The C fiber inhibits the interneuron and excites the projection neuron. The interneuron inhibits the projection neuron.",
+      "options": [
+        {
+          "label": "A",
+          "text": "(+), (+), (-)",
+          "is_correct": false,
+          "explanation": "خطأ. ألياف C تثبط العصبون المثبط (-)."
+        },
+        {
+          "label": "B",
+          "text": "(-), (-), (+)",
+          "is_correct": false,
+          "explanation": "خطأ. ألياف C تثير عصبون الإسقاط (+) والعصبون المثبط يثبطه (-)."
+        },
+        {
+          "label": "C",
+          "text": "(+), (-), (-)",
+          "is_correct": false,
+          "explanation": "خطأ. الإشارتان الأولى والثانية معكوستان."
+        },
+        {
+          "label": "D",
+          "text": "(-), (+), (+)",
+          "is_correct": false,
+          "explanation": "خطأ. العصبون المثبط يثبط عصبون الإسقاط (-)."
+        },
+        {
+          "label": "E",
+          "text": "(-), (+), (-)",
+          "is_correct": true,
+          "explanation": "صح. ألياف C تثبط العصبون المثبط (-)، وتثير عصبون الإسقاط (+)، والعصبون المثبط يثبط عصبون الإسقاط (-)."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "question": "A patient has a lung infection limited to the alveoli and visceral pleura, and he has no chest pain. Two days later it spreads to the parietal pleura, and he develops severe chest pain. Which statement best explains why the pain appeared only now?",
+      "correct_answer": "A",
+      "answer_key_explanation": "Alveoli and visceral pleura are insensitive. The parietal pleura is very painful and supplied by somatic nerves.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The parietal pleura is pain-sensitive and has somatic afferents",
+          "is_correct": true,
+          "explanation": "صح. الحويصلات والجنبة الحشوية غير حساسة، أما الجنبة الجدارية فحساسة جداً ومزودة بأعصاب جسمية."
+        },
+        {
+          "label": "B",
+          "text": "The parietal pleura is pain-sensitive and has sympathetic afferents",
+          "is_correct": false,
+          "explanation": "خطأ. الجنبة الجدارية تزود بأعصاب جسمية (somatic) وليس ودية."
+        },
+        {
+          "label": "C",
+          "text": "The visceral pleura became painful once its damage was generalized",
+          "is_correct": false,
+          "explanation": "خطأ. الجنبة الحشوية غير حساسة للألم."
+        },
+        {
+          "label": "D",
+          "text": "The alveoli became painful once enough Lewis P factor accumulated",
+          "is_correct": false,
+          "explanation": "خطأ. الحويصلات الهوائية غير حساسة للألم."
+        },
+        {
+          "label": "E",
+          "text": "The visceral pleura has slow C fibers that needed time to summate",
+          "is_correct": false,
+          "explanation": "خطأ. الجنبة الحشوية غير حساسة أصلاً."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "question": "Tissue injury can lead, through a series of steps, to allodynia. According to the lecture's pathway, which event comes immediately before Aβ fibers gain access to the pain pathways?",
+      "correct_answer": "D",
+      "answer_key_explanation": "Order: tissue injury → central sensitization → dorsal-horn change (lowered firing threshold) → Aβ access.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Persistent nociceptive input from the injured tissue",
+          "is_correct": false,
+          "explanation": "خطأ. هذه خطوة مبكرة قبل التحسس المركزي."
+        },
+        {
+          "label": "B",
+          "text": "Increased spinal excitability by central sensitization",
+          "is_correct": false,
+          "explanation": "خطأ. هذه الخطوة تسبق انخفاض عتبة عصبونات القرن الظهري."
+        },
+        {
+          "label": "C",
+          "text": "Lowered threshold of the peripheral nociceptors",
+          "is_correct": false,
+          "explanation": "خطأ. هذا يتعلق بالتحسس المحيطي وليس مسار دخول ألياف Aβ المركزي."
+        },
+        {
+          "label": "D",
+          "text": "Lowered firing threshold of the dorsal-horn neurons",
+          "is_correct": true,
+          "explanation": "صح. الترتيب: إصابة النسيج → تحسس مركزي → انخفاض عتبة إطلاق عصبونات القرن الظهري → دخول ألياف Aβ لمسار الألم."
+        },
+        {
+          "label": "E",
+          "text": "Raised pain threshold caused by lateral inhibition",
+          "is_correct": false,
+          "explanation": "خطأ. التثبيط الجانبي يرفع العتبة ولا يفسر الألم الخيفي."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "question": "A woman has pain at the tip of her right shoulder. The shoulder joint, muscles, and skin are all normal. Which organ is the most likely source, and which mechanism explains why the pain is felt in the shoulder?",
+      "correct_answer": "C",
+      "answer_key_explanation": "Convergence projection explains referred pain. Convergence facilitation explains secondary hyperalgesia.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Heart; convergence facilitation",
+          "is_correct": false,
+          "explanation": "خطأ. القلب يحول الألم للكتف الأيسر، والآلية هي convergence projection."
+        },
+        {
+          "label": "B",
+          "text": "Gall bladder; convergence facilitation",
+          "is_correct": false,
+          "explanation": "خطأ. التسهيل بالتقارب (facilitation) يفسر فرط التألم الثانوي وليس الألم المرجع."
+        },
+        {
+          "label": "C",
+          "text": "Gall bladder; convergence projection",
+          "is_correct": true,
+          "explanation": "صح. المرارة (gall bladder) تحول الألم لرأس الكتف الأيمن، وآلية الألم المرجع هي convergence projection."
+        },
+        {
+          "label": "D",
+          "text": "Heart; convergence projection",
+          "is_correct": false,
+          "explanation": "خطأ. العضو هو المرارة وليس القلب."
+        },
+        {
+          "label": "E",
+          "text": "Gall bladder; lateral inhibition",
+          "is_correct": false,
+          "explanation": "خطأ. التثبيط الجانبي لا يفسر الألم المرجع."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "question": "Two zones are tested around a fresh skin wound. In zone X, the pain threshold is lowered. In zone Y, the threshold is raised, but once it is reached, the pain is severe and burning. According to the lecture, which key mediators match each zone?",
+      "correct_answer": "B",
+      "answer_key_explanation": "X is primary hyperalgesia (inflammatory mediators). Y is secondary hyperalgesia (glutamate and substance P).",
+      "options": [
+        {
+          "label": "A",
+          "text": "X: glutamate and substance P; Y: PGE2 and bradykinin",
+          "is_correct": false,
+          "explanation": "خطأ. الترتيب معكوس بين المنطقتين."
+        },
+        {
+          "label": "B",
+          "text": "X: PGE2 and bradykinin; Y: glutamate and substance P",
+          "is_correct": true,
+          "explanation": "صح. المنطقة X هي فرط التألم الأولي (وسطاء الالتهاب PGE2 وbradykinin)، وY هي فرط التألم الثانوي (glutamate وsubstance P)."
+        },
+        {
+          "label": "C",
+          "text": "X: PGE2 and bradykinin; Y: histamine and cytokines",
+          "is_correct": false,
+          "explanation": "خطأ. المنطقة Y تعتمد على الغلوتامات والمادة P."
+        },
+        {
+          "label": "D",
+          "text": "X: histamine and cytokines; Y: PGE2 and bradykinin",
+          "is_correct": false,
+          "explanation": "خطأ. التوزيع غير مطابق لما ورد في المحاضرة."
+        },
+        {
+          "label": "E",
+          "text": "X: substance P and histamine; Y: glutamate and cytokines",
+          "is_correct": false,
+          "explanation": "خطأ. الخلط بين الوسطاء."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "question": "A man with narrowed leg arteries gets calf pain after walking for several minutes, and it disappears with rest. According to the lecture, which substance most likely causes this pain, and which fibers carry it?",
+      "correct_answer": "E",
+      "answer_key_explanation": "This is intermittent claudication, an ischemic deep pain. Lewis P factor is not substance P.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Lewis P factor, most likely Na+; type C fibers",
+          "is_correct": false,
+          "explanation": "خطأ. عامل لويس P يُرجح أنه البوتاسيوم (K+) وليس الصوديوم (Na+)."
+        },
+        {
+          "label": "B",
+          "text": "Lewis P factor, most likely K+; A-delta fibers",
+          "is_correct": false,
+          "explanation": "خطأ. الألم العميق الناتج عن نقص التروية يُنقل بألياف C."
+        },
+        {
+          "label": "C",
+          "text": "Substance P, released by muscle; type C fibers",
+          "is_correct": false,
+          "explanation": "خطأ. المسبب هو Lewis P factor وليس substance P."
+        },
+        {
+          "label": "D",
+          "text": "Substance P, released by muscle; A-delta fibers",
+          "is_correct": false,
+          "explanation": "خطأ. المادة والألياف كلاهما غير صحيح."
+        },
+        {
+          "label": "E",
+          "text": "Lewis P factor, most likely K+; type C fibers",
+          "is_correct": true,
+          "explanation": "صح. هذا العرج المتقطع (ألم إقفاري عميق) يسببه عامل لويس P (يُرجح أنه K+) ويُنقل بألياف C."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "question": "In the lecture's diagram of the central pain-inhibition pathway, each connection is marked (+) or (-). Which connection is the inhibitory (-) one?",
+      "correct_answer": "A",
+      "answer_key_explanation": "Every step from the cortex down to the PIC is (+). Only the last step, PIC → S.G.R is (-).",
+      "options": [
+        {
+          "label": "A",
+          "text": "PIC → S.G.R, through enkephalin",
+          "is_correct": true,
+          "explanation": "صح. كل الخطوات من القشرة نزولاً إلى الـ PIC هي إثارة (+)، والخطوة الأخيرة فقط PIC → S.G.R هي تثبيط (-)."
+        },
+        {
+          "label": "B",
+          "text": "Raphe magnus → PIC, through serotonin",
+          "is_correct": false,
+          "explanation": "خطأ. هذه خطوة إثارة (+)."
+        },
+        {
+          "label": "C",
+          "text": "Periaqueductal gray → raphe magnus, through dopamine",
+          "is_correct": false,
+          "explanation": "خطأ. هذه خطوة إثارة (+)."
+        },
+        {
+          "label": "D",
+          "text": "Periventricular nucleus → periaqueductal gray, through enkephalin",
+          "is_correct": false,
+          "explanation": "خطأ. هذه خطوة إثارة (+)."
+        },
+        {
+          "label": "E",
+          "text": "Cerebral cortex → periventricular nucleus, through endorphin",
+          "is_correct": false,
+          "explanation": "خطأ. هذه خطوة إثارة (+)."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "question": "In an animal, one tract of the anterolateral system is cut. Afterwards, the animal still localizes fast pricking pain, still feels slow burning pain, and still shows normal arousal and emotional responses to pain. Which function is most likely impaired?",
+      "correct_answer": "B",
+      "answer_key_explanation": "The spinothalamic and spinoreticular functions are intact, so the cut tract is the spinomesencephalic, which is involved in descending pain modulation.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Relay of pain signals to the ventrobasal complex",
+          "is_correct": false,
+          "explanation": "خطأ. تحديد مكان الألم السريع سليم، مما يدل على سلامة هذه الوظيفة."
+        },
+        {
+          "label": "B",
+          "text": "Descending modulation of pain",
+          "is_correct": true,
+          "explanation": "صح. بما أن وظائف المسار الشوكي المهادي والشوكي الشبكي سليمة، فالمسار المقطوع هو الشوكي الدماغي المتوسط (spinomesencephalic) المسؤول عن التعديل التنازلي للألم."
+        },
+        {
+          "label": "C",
+          "text": "Relay of pain signals to the intralaminar nuclei",
+          "is_correct": false,
+          "explanation": "خطأ. الألم البطيء الحارق لا يزال موجوداً."
+        },
+        {
+          "label": "D",
+          "text": "Affective response to pain",
+          "is_correct": false,
+          "explanation": "خطأ. الاستجابة العاطفية واليقظة سليمتان."
+        },
+        {
+          "label": "E",
+          "text": "Transmission of touch by Aβ fibers",
+          "is_correct": false,
+          "explanation": "خطأ. ألياف Aβ ليست جزءاً من الجهاز الأمامي الجانبي للألم."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "question": "A lesion destroys only the midbrain and upper pons. The hypothalamus, lower pons, medulla, and spinal cord are intact. Which opiate receptor site is destroyed, and which station of the central pain-inhibition pathway directly loses its input?",
+      "correct_answer": "D",
+      "answer_key_explanation": "The periaqueductal gray lies in the midbrain and upper pons, and its next station is the raphe magnus. The PIC is affected only indirectly.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Periventricular nucleus; periaqueductal gray",
+          "is_correct": false,
+          "explanation": "خطأ. النواة حول البطين تقع في منطقة تحت المهاد (hypothalamus) السليمة."
+        },
+        {
+          "label": "B",
+          "text": "Periaqueductal gray; PIC",
+          "is_correct": false,
+          "explanation": "خطأ. المحطة التالية مباشرة بعد الـ PAG هي نواة الرفاء الكبيرة (raphe magnus)، والـ PIC تتأثر بشكل غير مباشر."
+        },
+        {
+          "label": "C",
+          "text": "Raphe magnus; PIC",
+          "is_correct": false,
+          "explanation": "خطأ. نواة الرفاء الكبيرة تقع في الجسر السفلي والنخاع المستطيل (سليمين)."
+        },
+        {
+          "label": "D",
+          "text": "Periaqueductal gray; raphe magnus",
+          "is_correct": true,
+          "explanation": "صح. المادة الرمادية حول المسال (PAG) تقع في الدماغ المتوسط والجسر العلوي، ومحطتها التالية مباشرة هي نواة الرفاء الكبيرة (raphe magnus)."
+        },
+        {
+          "label": "E",
+          "text": "Raphe magnus; S.G.R",
+          "is_correct": false,
+          "explanation": "خطأ. غير مطابق للموقع التشريحي للإصابة."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "question": "A drug silences only the spinoreticular tract. A painful stimulus is then applied to the hand. Which pattern is most expected?",
+      "correct_answer": "C",
+      "answer_key_explanation": "The spinoreticular tract contributes to arousal and affective responses. Location depends on the neospinothalamic tract.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Location is lost; arousal and emotional response are preserved",
+          "is_correct": false,
+          "explanation": "خطأ. العكس هو الصحيح."
+        },
+        {
+          "label": "B",
+          "text": "Descending modulation is lost; arousal is preserved",
+          "is_correct": false,
+          "explanation": "خطأ. التعديل التنازلي يتعلق بالمسار الشوكي الدماغي المتوسط (spinomesencephalic)."
+        },
+        {
+          "label": "C",
+          "text": "Arousal and emotional response are reduced; location is preserved",
+          "is_correct": true,
+          "explanation": "صح. المسار الشوكي الشبكي (spinoreticular) يساهم في اليقظة والاستجابة العاطفية، بينما تحديد الموقع يعتمد على المسار الشوكي المهادي الحديث السليم."
+        },
+        {
+          "label": "D",
+          "text": "Fast pain is lost; slow pain is preserved",
+          "is_correct": false,
+          "explanation": "خطأ. الألم السريع سليم."
+        },
+        {
+          "label": "E",
+          "text": "Slow pain is lost; descending modulation is preserved",
+          "is_correct": false,
+          "explanation": "خطأ. الأدق هو تراجع اليقظة والاستجابة العاطفية مع بقاء تحديد الموقع."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "question": "A man has a small cut on his hand. In the uninjured skin around it, brushing with cotton feels normal and painless, but a firm pinprick causes much more pain than the same pinprick on the other hand. Which condition and mechanism best explain the finding in this surrounding skin?",
+      "correct_answer": "A",
+      "answer_key_explanation": "A painful stimulus hurts more in surrounding uninjured skin. Allodynia would need pain from a non-painful stimulus such as the cotton.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Secondary hyperalgesia; central sensitization",
+          "is_correct": true,
+          "explanation": "صح. منبه مؤلم يسبب ألماً أكبر في الجلد السليم المجاور هو فرط تألم ثانوي (secondary hyperalgesia) ناتج عن التحسس المركزي."
+        },
+        {
+          "label": "B",
+          "text": "Secondary hyperalgesia; peripheral sensitization",
+          "is_correct": false,
+          "explanation": "خطأ. فرط التألم الثانوي آليته التحسس المركزي وليس المحيطي."
+        },
+        {
+          "label": "C",
+          "text": "Allodynia; central sensitization",
+          "is_correct": false,
+          "explanation": "خطأ. الألم الخيفي (allodynia) يتطلب أن يكون المنبه غير مؤلم (مثل القطن)، لكن القطن هنا غير مؤلم."
+        },
+        {
+          "label": "D",
+          "text": "Primary hyperalgesia; peripheral sensitization",
+          "is_correct": false,
+          "explanation": "خطأ. فرط التألم الأولي يحدث في موقع الإصابة نفسه وليس الجلد السليم المجاور."
+        },
+        {
+          "label": "E",
+          "text": "Allodynia; peripheral sensitization",
+          "is_correct": false,
+          "explanation": "خطأ. ليس ألماً خيفياً ولا تحسساً محيطياً."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "question": "Three patients have pain in areas that are completely normal on examination: Patient 1: inner left arm, Patient 2: testicular region, Patient 3: umbilical region. Which organs, in order, are the most likely sources?",
+      "correct_answer": "E",
+      "answer_key_explanation": "Heart → left shoulder and inner left arm. Kidney/ureter → testicular region. Appendix → umbilical region. Gall bladder → tip of right shoulder.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Gall bladder; ureter; appendix",
+          "is_correct": false,
+          "explanation": "خطأ. المرارة تحول الألم لرأس الكتف الأيمن."
+        },
+        {
+          "label": "B",
+          "text": "Heart; appendix; ureter",
+          "is_correct": false,
+          "explanation": "خطأ. الترتيب بين الزائدة والحالب معكوس."
+        },
+        {
+          "label": "C",
+          "text": "Gall bladder; appendix; ureter",
+          "is_correct": false,
+          "explanation": "خطأ. الترتيب بالكامل غير صحيح."
+        },
+        {
+          "label": "D",
+          "text": "Heart; ureter; gall bladder",
+          "is_correct": false,
+          "explanation": "خطأ. المنطقة حول السرة تتبع الزائدة الدودية وليس المرارة."
+        },
+        {
+          "label": "E",
+          "text": "Heart; ureter; appendix",
+          "is_correct": true,
+          "explanation": "صح. القلب ← باطن الذراع الأيسر؛ الكلية/الحالب ← منطقة الخصية؛ الزائدة الدودية ← منطقة السرة."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "question": "According to the lecture's slide on brainstem anatomy of pain inhibition, where do the enkephalin neurons of the dorsal horn act to suppress pain?",
+      "correct_answer": "B",
+      "answer_key_explanation": "The slide states that enkephalin neurons produce presynaptic pain inhibition at the dorsal horn.",
+      "options": [
+        {
+          "label": "A",
+          "text": "On the Aβ fibers, before they activate the PIC",
+          "is_correct": false,
+          "explanation": "خطأ. ليست ألياف Aβ."
+        },
+        {
+          "label": "B",
+          "text": "On the pain fibers, at the presynaptic level",
+          "is_correct": true,
+          "explanation": "صح. تنص الشريحة على أن عصبونات الإينكيفالين تُحدث تثبيطاً قبل مشبكي (presynaptic pain inhibition) لألياف الألم في القرن الظهري."
+        },
+        {
+          "label": "C",
+          "text": "On the anterolateral tract, as it ascends",
+          "is_correct": false,
+          "explanation": "خطأ. التأثير يتم على المستوى قبل المشبكي عند القرن الظهري."
+        },
+        {
+          "label": "D",
+          "text": "On the serotonergic neurons, as they descend",
+          "is_correct": false,
+          "explanation": "خطأ. العصبونات السيروتونينية هي التي تُنشّط عصبونات الإينكيفالين."
+        },
+        {
+          "label": "E",
+          "text": "On the thalamic neurons, at the second gate",
+          "is_correct": false,
+          "explanation": "خطأ. عصبونات الإينكيفالين في القرن الظهري تعمل عند البوابة الأولى."
+        }
+      ]
+    }
+  ]
+}
