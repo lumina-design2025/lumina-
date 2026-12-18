@@ -1,0 +1,153 @@
+{
+  "title": "Lab 10: Identification of Staphylococcus Species",
+  "source": "Lab 10 Identification of Staphylococcus Species.pdf",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "How are Staphylococcus species characteristically described based on Gram stain and cellular arrangement?",
+      "options": [
+        "A. Gram-negative bacilli in chains",
+        "B. Gram-positive cocci in grape-like clusters",
+        "C. Gram-positive spore-forming rods",
+        "D. Gram-negative diplococci in pairs",
+        "E. Acid-fast filamentous bacilli"
+      ],
+      "correct_answer": "B. Gram-positive cocci in grape-like clusters",
+      "explanation": "Staphylococci belong to the family Staphylococcaceae and are Gram-positive cocci classically arranged in grape-like clusters; they are nonmotile, non-spore-forming, and usually catalase-positive."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which Staphylococcus species is classically associated with urinary tract infections in young, sexually active women?",
+      "options": [
+        "A. Staphylococcus aureus",
+        "B. Staphylococcus epidermidis",
+        "C. Staphylococcus saprophyticus",
+        "D. Staphylococcus haemolyticus",
+        "E. Enterococcus faecalis"
+      ],
+      "correct_answer": "C. Staphylococcus saprophyticus",
+      "explanation": "The lab handout specifically links Staphylococcus saprophyticus to urinary tract infections, especially in young, sexually active women."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Why should the catalase test NOT be performed using bacterial growth taken directly from blood agar?",
+      "options": [
+        "A. Blood agar kills Staphylococcus species before testing.",
+        "B. Red blood cells contain catalase activity that can cause a false-positive reaction.",
+        "C. High salt in blood agar inhibits oxygen bubble formation.",
+        "D. Blood agar turns the phenol red indicator yellow prematurely.",
+        "E. Coagulase present in blood agar neutralizes hydrogen peroxide."
+      ],
+      "correct_answer": "B. Red blood cells contain catalase activity that can cause a false-positive reaction.",
+      "explanation": "The lab explicitly warns not to perform the catalase test from blood agar because trace red blood cells contain endogenous catalase that produces false-positive bubbling."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which virulence factor of Staphylococcus aureus binds the Fc region of IgG to inhibit phagocytosis?",
+      "options": [
+        "A. Coagulase",
+        "B. Enterotoxin",
+        "C. Protein A",
+        "D. TSST-1",
+        "E. Alpha-toxin (PVL)"
+      ],
+      "correct_answer": "C. Protein A",
+      "explanation": "Protein A binds to the Fc portion of IgG antibodies, preventing proper opsonization and thereby inhibiting phagocytosis."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "What is the expected appearance of Staphylococcus aureus compared to Staphylococcus epidermidis on Mannitol Salt Agar (MSA)?",
+      "options": [
+        "A. Both are inhibited by the high salt concentration and fail to grow.",
+        "B. S. aureus grows with yellow medium; S. epidermidis grows with pink/red medium.",
+        "C. S. epidermidis grows with yellow medium; S. aureus grows with pink/red medium.",
+        "D. Both ferment mannitol and turn the medium bright green.",
+        "E. Neither can grow because MSA is selective only for Gram-negative bacteria."
+      ],
+      "correct_answer": "B. S. aureus grows with yellow medium; S. epidermidis grows with pink/red medium.",
+      "explanation": "MSA is selective (high salt allows staphylococci to grow) and differential (mannitol fermentation produces acid that turns phenol red yellow). S. aureus ferments mannitol (yellow), whereas S. epidermidis does not (remains pink/red)."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Which specimen and main microbiological examination are recommended for evaluating an infected root canal?",
+      "options": [
+        "A. Saliva; Lactobacillus and Streptococcus mutans counts",
+        "B. Paper point or barbed broach; semiquantitative culture",
+        "C. Aspirate; microscopy and culture for anaerobes only",
+        "D. Moistened swab; direct Gram stain for yeasts only",
+        "E. Gingival scraping; DNA or BANA test"
+      ],
+      "correct_answer": "B. Paper point or barbed broach; semiquantitative culture",
+      "explanation": "According to the table of common oral infection specimens, an infected root canal is sampled using a paper point or barbed broach for semiquantitative culture."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Which virulence factor of Staphylococcus aureus acts as a superantigen leading to massive cytokine release?",
+      "options": [
+        "A. Coagulase",
+        "B. DNase",
+        "C. TSST-1 (Toxic shock syndrome toxin-1)",
+        "D. Fast-acting heat-stable enterotoxin",
+        "E. Protein A"
+      ],
+      "correct_answer": "C. TSST-1 (Toxic shock syndrome toxin-1)",
+      "explanation": "TSST-1 acts as a superantigen by cross-linking MHC class II and the T-cell receptor (TCR), triggering massive cytokine release."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which type of hemolysis on blood agar is characterized by a clear, transparent zone around bacterial colonies, as typically seen with Staphylococcus aureus?",
+      "options": [
+        "A. Alpha-hemolysis (partial hemolysis with green opaque zone)",
+        "B. Beta-hemolysis (complete hemolysis)",
+        "C. Gamma-hemolysis (no hemolysis)",
+        "D. Delta-hemolysis (cloudy precipitate zone)",
+        "E. Variable non-hemolytic clearing"
+      ],
+      "correct_answer": "B. Beta-hemolysis (complete hemolysis)",
+      "explanation": "Beta-hemolysis represents complete lysis of red blood cells, producing a clear, transparent zone surrounding colonies such as S. aureus, S. pyogenes, and S. agalactiae."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A clinical isolate from a patient with an intravascular catheter infection shows Gram-positive cocci in clusters, is catalase-positive, coagulase-negative, DNase-negative, non-hemolytic on blood agar, and produces pink/red colonies on MSA. Which final test confirms its identity, and what is the expected result?",
+      "options": [
+        "A. Optochin test; resistant confirms S. aureus",
+        "B. Novobiocin susceptibility; susceptible confirms S. epidermidis",
+        "C. Novobiocin susceptibility; resistant confirms S. epidermidis",
+        "D. Coagulase tube test; positive confirms S. saprophyticus",
+        "E. BANA test; positive confirms S. epidermidis"
+      ],
+      "correct_answer": "B. Novobiocin susceptibility; susceptible confirms S. epidermidis",
+      "explanation": "The profile describes a coagulase-negative Staphylococcus (CoNS) causing a device-related infection. Novobiocin susceptibility differentiates S. epidermidis (susceptible) from S. saprophyticus (resistant)."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "Following the laboratory identification decision tree, an isolate is Gram-positive cocci arranged in chains/pairs, catalase-negative, alpha-hemolytic on blood agar, and sensitive to optochin. How does this isolate diverge from Staphylococcus aureus, and what is its identity?",
+      "options": [
+        "A. It shares the same genus as S. aureus but is coagulase-negative (S. epidermidis).",
+        "B. It branches to Streptococci due to being catalase-negative, and optochin sensitivity identifies it as Streptococcus pneumoniae.",
+        "C. It branches to Streptococci due to being catalase-negative, and optochin sensitivity identifies it as Viridans streptococci.",
+        "D. It is a Gram-negative enterobacterium that ferments lactose (Escherichia coli).",
+        "E. It is identified as Streptococcus pyogenes (Group A) based on optochin sensitivity."
+      ],
+      "correct_answer": "B. It branches to Streptococci due to being catalase-negative, and optochin sensitivity identifies it as Streptococcus pneumoniae.",
+      "explanation": "According to the decision tree, Gram-positive cocci that are catalase-negative and in chains/pairs belong to Streptococci (unlike catalase-positive Staphylococci in clusters). Alpha-hemolytic, optochin-sensitive streptococci are identified as S. pneumoniae."
+    }
+  ]
+}

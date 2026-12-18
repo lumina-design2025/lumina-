@@ -1,0 +1,153 @@
+{
+  "title": "Lecture 22: Mycology II (Microbiology 2301233)",
+  "source": "Lecture 22 Mycology.pdf",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which of the following is the traditional name for the subcutaneous fungal infection caused by Sporothrix schenckii?",
+      "options": [
+        "A. Athlete's foot",
+        "B. Rose gardener's disease",
+        "C. Oral thrush",
+        "D. Farmer's lung",
+        "E. Ringworm"
+      ],
+      "correct_answer": "B. Rose gardener's disease",
+      "explanation": "Sporothrix schenckii is found in soil and plant material and is typically acquired via traumatic inoculation while gardening, which is why sporotrichosis is traditionally called rose gardener's disease."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which four fungi are classified as the classical systemic mycoses?",
+      "options": [
+        "A. Candida, Aspergillus, Cryptococcus, and Rhizopus",
+        "B. Sporothrix, Fonsecaea, Mucor, and Pneumocystis",
+        "C. Histoplasma, Coccidioides, Blastomyces, and Paracoccidioides",
+        "D. Candida, Histoplasma, Mucor, and Malassezia",
+        "E. Penicillium, Fusarium, Cladosporium, and Saccharomyces"
+      ],
+      "correct_answer": "C. Histoplasma, Coccidioides, Blastomyces, and Paracoccidioides",
+      "explanation": "The lecture explicitly lists Histoplasma, Coccidioides, Blastomyces, and Paracoccidioides as the four classical systemic fungi that can involve internal organs."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Which characteristic tissue morphology is used to identify Chromoblastomycosis?",
+      "options": [
+        "A. Elongated cigar-shaped yeast cells",
+        "B. Large yeast cells with multiple budding resembling a pilot wheel",
+        "C. Muriform or sclerotic bodies",
+        "D. Broad, ribbon-like aseptate hyphae",
+        "E. Small intracellular yeasts within macrophages"
+      ],
+      "correct_answer": "C. Muriform or sclerotic bodies",
+      "explanation": "Chromoblastomycosis is a chronic subcutaneous infection caused by pigmented (dematiaceous) fungi that produces slowly progressive verrucous lesions containing characteristic muriform or sclerotic bodies in tissue."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which opportunistic fungus is an encapsulated yeast associated with soil enriched with pigeon droppings and commonly causes cryptococcal meningitis?",
+      "options": [
+        "A. Aspergillus fumigatus",
+        "B. Cryptococcus neoformans",
+        "C. Pneumocystis jirovecii",
+        "D. Candida glabrata",
+        "E. Lichtheimia species"
+      ],
+      "correct_answer": "B. Cryptococcus neoformans",
+      "explanation": "Cryptococcus neoformans is characterized by a prominent polysaccharide capsule, is linked to pigeon-dropping-enriched soil, and causes pulmonary cryptococcosis and cryptococcal meningitis after inhalation."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Which of the following clinical forms is NOT listed in the lecture as a manifestation of oral candidiasis?",
+      "options": [
+        "A. Pseudomembranous candidiasis (oral thrush)",
+        "B. Angular cheilitis",
+        "C. Erythematous candidiasis",
+        "D. Chronic hyperplastic type",
+        "E. Eumycetoma with sinus tracts"
+      ],
+      "correct_answer": "E. Eumycetoma with sinus tracts",
+      "explanation": "Eumycetoma is a chronic subcutaneous fungal infection characterized by swelling, sinus tract formation, and discharge containing grains, not a form of oral candidiasis."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "How does Aflatoxin B1 (AFB1), produced mainly by Aspergillus flavus and Aspergillus parasiticus, lead to hepatocellular carcinoma (HCC)?",
+      "options": [
+        "A. It directly destroys hepatocytes by forming membrane pores.",
+        "B. It is metabolized in the liver to aflatoxin-8,9-epoxide, which binds to DNA and causes mutations.",
+        "C. It causes angioinvasion and vascular thrombosis of the hepatic portal vein.",
+        "D. It triggers a massive hypersensitivity IgE response in liver sinusoids.",
+        "E. It replicates intracellularly within hepatic macrophages (Kupffer cells)."
+      ],
+      "correct_answer": "B. It is metabolized in the liver to aflatoxin-8,9-epoxide, which binds to DNA and causes mutations.",
+      "explanation": "In mycotoxicosis, Aflatoxin B1 is converted in the liver to the highly reactive compound aflatoxin-8,9-epoxide, which binds to DNA, induces mutations, and leads to hepatocellular carcinoma."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Which morphological feature and pathogenic mechanism are correctly paired with Mucorales (such as Rhizopus and Mucor)?",
+      "options": [
+        "A. Narrow septate hyphae with acute-angle branching; allergic bronchopulmonary response",
+        "B. Broad, ribbon-like hyphae with few or no septa and irregular branching; angioinvasion causing thrombosis, ischemia, and necrosis",
+        "C. Pseudohyphae and germ tubes; epithelial adhesion and mucosal plaque formation",
+        "D. Pilot-wheel multiple-budding yeasts; oral mucosal ulcerations",
+        "E. Slender septate hyphae with conidia; spread along lymphatic channels"
+      ],
+      "correct_answer": "B. Broad, ribbon-like hyphae with few or no septa and irregular branching; angioinvasion causing thrombosis, ischemia, and necrosis",
+      "explanation": "Mucorales are characterized microscopically by broad, ribbon-like, sparsely septate (or aseptate) hyphae with irregular branching, and they invade blood vessels (angioinvasion), resulting in thrombosis, tissue ischemia, and necrosis."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which statement accurately differentiates Candida albicans from most other Candida species based on the lecture?",
+      "options": [
+        "A. It is strictly an environmental mold that never colonizes healthy human mucosa.",
+        "B. It cannot produce budding yeast cells under any condition.",
+        "C. It can produce true hyphae, germ tubes, and chlamydospores under suitable laboratory conditions.",
+        "D. It is primarily acquired through inhalation of bat droppings in the Ohio River valley.",
+        "E. It only causes disease in patients with diabetic ketoacidosis."
+      ],
+      "correct_answer": "C. It can produce true hyphae, germ tubes, and chlamydospores under suitable laboratory conditions.",
+      "explanation": "While several Candida species produce budding yeasts and pseudohyphae, C. albicans is specifically highlighted for its ability to form true hyphae, germ tubes, and chlamydospores under appropriate conditions."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 55-year-old patient with a history of working in caves in Central/South America presents with chronic cough and painful oral mucosal ulcerations. A biopsy reveals large yeast cells with multiple budding around a central mother cell. Which organism is the most likely cause, and how was it acquired?",
+      "options": [
+        "A. Histoplasma capsulatum; traumatic inoculation from soil",
+        "B. Paracoccidioides species; inhalation of environmental fungal propagules",
+        "C. Sporothrix schenckii; ingestion of contaminated food",
+        "D. Blastomyces dermatitidis; direct contact with bird droppings",
+        "E. Pneumocystis jirovecii; overgrowth of normal oral mycobiome"
+      ],
+      "correct_answer": "B. Paracoccidioides species; inhalation of environmental fungal propagules",
+      "explanation": "Paracoccidioides is endemic in Central and South America (especially Brazil), is acquired by inhaling environmental propagules, causes chronic pulmonary disease and oral mucosal ulcerations, and shows the classic 'pilot wheel' or 'mariner's wheel' multiple-budding yeast morphology."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A dental patient who is severely immunocompromised develops a rapidly progressive fungal infection of the sinuses. If the clinician suspects Mucormycosis rather than invasive Histoplasmosis, which combination of underlying risk factor and expected tissue finding best supports Mucormycosis?",
+      "options": [
+        "A. Prior tuberculosis and small intracellular yeasts inside macrophages",
+        "B. Uncontrolled diabetes mellitus (or ketoacidosis) and broad, irregularly branching hyphae invading blood vessels with tissue necrosis",
+        "C. Recent gardening injury and muriform sclerotic bodies in the dermis",
+        "D. Advanced HIV infection and dry cough with encapsulated budding yeasts",
+        "E. Prolonged broad-spectrum antibiotic use and protective Debaryomyces colonization"
+      ],
+      "correct_answer": "B. Uncontrolled diabetes mellitus (or ketoacidosis) and broad, irregularly branching hyphae invading blood vessels with tissue necrosis",
+      "explanation": "Uncontrolled diabetes mellitus and diabetic ketoacidosis are classic risk factors for mucormycosis, whose hallmark pathogenesis involves broad, ribbon-like hyphae causing angioinvasion, vascular thrombosis, ischemia, and necrosis."
+    }
+  ]
+}
