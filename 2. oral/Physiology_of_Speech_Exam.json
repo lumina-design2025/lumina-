@@ -1,0 +1,163 @@
+{
+  "title": "Physiology of Speech - Comprehensive Exam",
+  "source": "Physiology-of-Speech.pdf (Dr. Mohamed EL-Refaey, Faculty of Dentistry, Mutah University)",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "topic": "Language vs. Speech",
+      "question": "Which of the following accurately defines 'speech' in contrast to 'language'?",
+      "options": {
+        "A": "The cognitive system governing grammar, vocabulary, and rules for conveying ideas",
+        "B": "The motor production of spoken language using muscles and airflow",
+        "C": "The ability to read and interpret written or printed words",
+        "D": "The exclusive function of the auditory interpretative area",
+        "E": "The passive perception of sound waves by the inner ear"
+      },
+      "correct_answer": "B",
+      "explanation": "Speech is defined as the motor expression of language—the physical act of forming sounds using coordinated respiratory, laryngeal, and articulatory muscles and airflow. Language, on the other hand, is the cognitive system used to understand and communicate meaning."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "topic": "Components of Speech Production",
+      "question": "Which anatomical system is primarily responsible for producing phonation through vocal cord vibration?",
+      "options": {
+        "A": "Pharynx and oral cavity",
+        "B": "Tongue, lips, and jaw",
+        "C": "Larynx",
+        "D": "Central nervous system (CNS)",
+        "E": "Respiratory system"
+      },
+      "correct_answer": "C",
+      "explanation": "The larynx produces phonation via vibration of the vocal cords. The respiratory system provides the airflow, the pharynx/oral cavity provide resonance, the tongue/lips/jaw articulate sounds, and the CNS plans and controls the motor sequence."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "topic": "Sensory Aspect of Speech",
+      "question": "Why does a child who is born completely deaf typically fail to develop normal spoken speech?",
+      "options": {
+        "A": "Broca's area (Area 44) cannot develop without visual input",
+        "B": "The vocal cords fail to vibrate in the absence of auditory feedback",
+        "C": "The first introduction to speech is through hearing, which precedes motor imitation and language acquisition",
+        "D": "Primary visual cortex (Area 17) suppresses motor cortex activity",
+        "E": "Deafness directly damages the arcuate fasciculus at birth"
+      },
+      "correct_answer": "C",
+      "explanation": "The sensory input pathway shows that hearing is the first introduction to speech; therefore, children born deaf will also be dumb unless assisted, whereas visual language (reading) develops later in life."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "topic": "Cortical Pathways of Speech",
+      "question": "In the written speech pathway, which structure directly receives visual interpretative information from Area 18 before relaying it to Wernicke's area?",
+      "options": {
+        "A": "Primary auditory cortex (Areas 41 & 42)",
+        "B": "Arcuate fasciculus",
+        "C": "Broca's area (Area 44)",
+        "D": "Angular gyrus",
+        "E": "Cerebellum"
+      },
+      "correct_answer": "D",
+      "explanation": "The pathway for written speech follows the sequence: Area 17 -> Area 18 -> Angular Gyrus -> Wernicke's Area -> Arcuate Fasciculus -> Broca's Area -> Motor Cortex."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "topic": "Dysarthria",
+      "question": "A patient presents with a nasal quality to their voice and slurred articulation, but their language comprehension and word formation remain completely intact. Which type of motor pathway lesion best explains this presentation?",
+      "options": {
+        "A": "Upper motor neuron lesion (UMNL)",
+        "B": "Lower motor neuron lesion (LMNL)",
+        "C": "Cerebellar lesion",
+        "D": "Basal ganglia lesion (Parkinsonism)",
+        "E": "Damage to Area 22"
+      },
+      "correct_answer": "B",
+      "explanation": "Dysarthria involves disorders of articulation with normal central language mechanisms. Specifically, a Lower Motor Neuron Lesion (LMNL) produces flaccid dysarthria, which is characterized by a nasal quality."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "topic": "Aphasia Classification",
+      "question": "Which of the following correctly pairs a specific brain lesion with its resulting language deficit?",
+      "options": {
+        "A": "Area 18 lesion -> Word deafness (Auditory aphasia)",
+        "B": "Area 22 lesion -> Word blindness (Visual aphasia)",
+        "C": "Area 44 lesion -> Fluent speech with meaningless jargon and poor comprehension",
+        "D": "Angular gyrus injury -> Anomic aphasia accompanying visual aphasia",
+        "E": "Arcuate fasciculus lesion -> Markedly impaired comprehension with intact repetition"
+      },
+      "correct_answer": "D",
+      "explanation": "Damage to Area 18 causes visual aphasia (word blindness), and an associated injury to the adjacent angular gyrus adds anomic aphasia. Area 22 causes word deafness, Area 44 causes non-fluent Broca's aphasia, and arcuate fasciculus damage causes conduction aphasia (impaired repetition with preserved comprehension)."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "topic": "Comparison of Major Aphasias",
+      "question": "A stroke patient is evaluated and found to have fluent speech, relatively preserved comprehension of spoken commands, and a severe inability to repeat simple phrases spoken by the examiner. Where is the lesion most likely located?",
+      "options": {
+        "A": "Dominant frontal lobe (Broca's area)",
+        "B": "Dominant posterior temporal lobe (Wernicke's area)",
+        "C": "Language network connection (Arcuate fasciculus)",
+        "D": "Extensive areas of the dominant hemisphere",
+        "E": "Primary motor cortex (Area 4)"
+      },
+      "correct_answer": "C",
+      "explanation": "This clinical profile describes Conduction Aphasia: increased fluency, relatively preserved comprehension, and markedly impaired repetition. It results from damage to the arcuate fasciculus connecting Wernicke's and Broca's areas."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "topic": "Global Aphasia & Agraphia",
+      "question": "Why is Global Aphasia considered more common than isolated lesions of individual speech centers?",
+      "options": {
+        "A": "It is caused exclusively by peripheral muscle disease affecting the larynx and tongue",
+        "B": "Severe vascular lesions of the categorical hemisphere typically damage most speech centers simultaneously, impairing both receptive and expressive functions",
+        "C": "It occurs whenever the non-categorical hemisphere suffers a minor thrombosis",
+        "D": "It only affects written language (agraphia) without altering spoken language",
+        "E": "It spares the arcuate fasciculus while isolating Area 17"
+      },
+      "correct_answer": "B",
+      "explanation": "Global aphasia occurs in severe lesions (such as large thromboses) of the categorical hemisphere that damage most speech centers simultaneously, leading to non-fluent general aphasia affecting both receptive and expressive functions. It is noted as being more common than isolated lesions."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Clinical Localization & Differential Diagnosis",
+      "question": "During a neurological exam, a patient speaks slowly in a low-volume, monotonous voice. Comprehension, repetition, naming, reading, and writing are all completely normal. Which underlying mechanism and disorder classification best fit this patient?",
+      "options": {
+        "A": "Central motor planning failure in Broca's area; classified as Motor Aphasia",
+        "B": "Impaired cortical integration in Wernicke's area; classified as Sensory Aphasia",
+        "C": "Disordered articulation due to extrapyramidal/basal ganglia dysfunction; classified as Parkinsonian Dysarthria",
+        "D": "Spastic paralysis of speech muscles from an upper motor neuron lesion; classified as Spastic Dysarthria",
+        "E": "Disconnection of the frontal and temporal lobes; classified as Conduction Aphasia"
+      },
+      "correct_answer": "C",
+      "explanation": "Because all core language domains (comprehension, repetition, naming, reading, writing) are intact, central language mechanisms are normal—ruling out all forms of aphasia. A slow, monotonous, low-volume voice is the classic presentation of Parkinsonism-related dysarthria."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Integrated Speech Pathway Analysis",
+      "question": "A patient is asked to read a sentence aloud from a book. They can see the letters clearly and can speak fluently in response to spoken questions, yet they cannot read or understand the printed words. Assuming their spoken speech pathway is completely intact, where is the most precise disruption in the speech process?",
+      "options": {
+        "A": "Between Area 44 and the primary motor cortex (Area 4)",
+        "B": "Within the primary visual sensory area (Area 17), causing cortical blindness",
+        "C": "Within the auditory interpretative area (Area 22)",
+        "D": "Between the visual interpretative area (Area 18) and Wernicke's area (involving Area 18/angular gyrus), preventing visual language comprehension",
+        "E": "Within the lower motor neurons innervating the tongue and lips"
+      },
+      "correct_answer": "D",
+      "explanation": "Seeing letters clearly confirms an intact Area 17, and responding fluently to spoken questions confirms intact Areas 41/42, 22, Wernicke's area, arcuate fasciculus, Broca's area, motor cortex, and speech muscles. Therefore, the isolated deficit lies specifically in the visual interpretative pathway (Area 18 / angular gyrus) before it reaches Wernicke's area."
+    }
+  ]
+}
