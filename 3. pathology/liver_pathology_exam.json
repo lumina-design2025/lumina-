@@ -1,0 +1,153 @@
+{
+  "exam_title": "Liver Pathology - Jaundice",
+  "lecture_source": "21. LIVER PATHOLOGY.pdf (Dr. Mahmoud Aburomman)",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Jaundice is defined as the yellow coloration of all body tissues due to hyperbilirubinemia, with which of the following notable exceptions?",
+      "options": {
+        "A": "Sclera of the eyes",
+        "B": "Mucous membranes",
+        "C": "Central nervous system (CNS)",
+        "D": "Skin and subcutaneous tissue",
+        "E": "Renal cortex"
+      },
+      "correct_answer": "C",
+      "explanation": "According to the lecture definition, jaundice causes yellow coloration of all tissues except the CNS due to increased bilirubin levels."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which of the following serum bilirubin levels defines the threshold at which clinical jaundice becomes apparent?",
+      "options": {
+        "A": "Below 0.5 mg/100 ml",
+        "B": "Between 0.5 and 1.0 mg/100 ml",
+        "C": "Above 1.0 mg/100 ml",
+        "D": "Above 2.0 mg/100 ml",
+        "E": "Above 5.0 mg/100 ml"
+      },
+      "correct_answer": "D",
+      "explanation": "The normal amount of bilirubin in blood is less than 1 mg/100 ml, while levels above 2 mg/100 ml produce clinical jaundice."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Which of the following best describes the laboratory behavior of Hemobilirubin (unconjugated bilirubin) in the Van den Bergh reaction?",
+      "options": {
+        "A": "It produces immediate color with the diazo reagent alone",
+        "B": "It requires methyl alcohol to unmask it from albumin before reacting with the diazo reagent",
+        "C": "It is water-soluble and freely excreted in the urine",
+        "D": "It gives a biphasic reaction due to intra-hepatic obstruction",
+        "E": "It is directly conjugated with glucuronic acid in the plasma"
+      },
+      "correct_answer": "B",
+      "explanation": "Hemobilirubin is bound to albumin and is water-insoluble; it yields an indirect Van den Bergh reaction because methyl alcohol is needed to dissociate it from albumin so it can react with the diazo reagent."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "What is the correct sequence of the four main steps by which hepatocytes handle bilirubin to form and eliminate cholebilirubin?",
+      "options": {
+        "A": "Binding → Conjugation → Active Uptake → Excretion",
+        "B": "Active Uptake → Conjugation → Binding → Excretion",
+        "C": "Active Uptake → Binding → Conjugation → Excretion",
+        "D": "Conjugation → Active Uptake → Excretion → Binding",
+        "E": "Excretion → Binding → Active Uptake → Conjugation"
+      },
+      "correct_answer": "C",
+      "explanation": "Hepatocytes process bilirubin in four sequential steps: (1) active uptake from albumin, (2) binding to intracellular carrier proteins, (3) conjugation with glucuronic acid, and (4) excretion with bile into the intestine."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Which of the following is classified as an EXTRACELLULAR cause of pre-hepatic (hemolytic) jaundice?",
+      "options": {
+        "A": "Hereditary spherocytosis",
+        "B": "G6PD deficiency",
+        "C": "Sickle cell anemia",
+        "D": "Thalassemia",
+        "E": "Plasmodium malaria infection"
+      },
+      "correct_answer": "E",
+      "explanation": "Plasmodium malaria is categorized under extracellular causes ('Bugs') of hemolytic jaundice, whereas spherocytosis, G6PD deficiency, sickle cell anemia, and thalassemia are cellular causes."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "In obstructive (post-hepatic) jaundice, which of the following pathophysiological mechanisms directly explains the development of hypoprothrombinemia?",
+      "options": {
+        "A": "Excessive destruction of platelets by an enlarged spleen",
+        "B": "Reduced intestinal absorption of fat-soluble vitamin K due to absence of bile",
+        "C": "Direct toxic effect of elevated serum alkaline phosphatase on clotting factors",
+        "D": "Increased renal excretion of prothrombin along with cholebilirubin",
+        "E": "Autoimmune destruction of hepatocytes leading to acute liver failure"
+      },
+      "correct_answer": "B",
+      "explanation": "Absence of bile in the intestine impairs the absorption of fat-soluble vitamins, including vitamin K, which directly leads to vitamin K deficiency and subsequent hypoprothrombinemia."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "A patient with obstructive jaundice complains of severe itching (pruritus), slow heart rate (bradycardia), and yellowish skin patches (xanthomata). Which combination of elevated blood components respectively accounts for these findings?",
+      "options": {
+        "A": "Hemobilirubin and alkaline phosphatase",
+        "B": "Bile salts and cholesterol",
+        "C": "Cholebilirubin and stercobilinogen",
+        "D": "Urobilinogen and bile salts",
+        "E": "Alkaline phosphatase and hemosiderin"
+      },
+      "correct_answer": "B",
+      "explanation": "In obstructive jaundice, elevated bile salts cause pruritus and bradycardia, while elevated cholesterol causes yellowish skin patches known as xanthomata."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Why does hepatocellular (hepatic) jaundice characteristically demonstrate a biphasic Van den Bergh reaction?",
+      "options": {
+        "A": "Because both excessive RBC hemolysis and complete extrahepatic gallstone obstruction occur simultaneously",
+        "B": "Because impaired hepatocyte conjugation raises hemobilirubin while intra-hepatic biliary obstruction causes cholebilirubin to regurgitate into the blood",
+        "C": "Because the kidney converts unconjugated bilirubin into conjugated bilirubin in the presence of hepatitis",
+        "D": "Because methyl alcohol is naturally produced by damaged hepatocytes during cirrhosis",
+        "E": "Because stercobilinogen is completely reabsorbed into the portal circulation and binds to albumin"
+      },
+      "correct_answer": "B",
+      "explanation": "In hepatic jaundice, conversion of hemobilirubin to cholebilirubin is reduced (raising unconjugated levels), while associated intra-hepatic biliary obstruction causes some cholebilirubin to regurgitate into the blood, elevating both forms."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 24-year-old patient presents with scleral icterus, mild splenomegaly, and dark brown stools. Laboratory tests reveal normal urine color with no bilirubin (acholuric), elevated urine urobilinogen, reticulocytosis, and an indirect Van den Bergh reaction. Which long-term biliary complication is this patient most likely to develop?",
+      "options": {
+        "A": "Secondary biliary cirrhosis due to prolonged bile stasis",
+        "B": "Gallbladder pigment stones due to excess bilirubin in the bile",
+        "C": "Multiple liver abscesses secondary to ascending cholangitis",
+        "D": "Steatorrhea caused by marked impairment of fat digestion",
+        "E": "Cutaneous xanthomata resulting from severe hypercholesterolemia"
+      },
+      "correct_answer": "B",
+      "explanation": "The clinical and lab profile (acholuric jaundice, dark stools, indirect Van den Bergh, reticulocytosis, splenomegaly) indicates hemolytic jaundice, which predisposes to gallbladder pigment stones due to excess bilirubin excretion in bile."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 62-year-old man presents with progressive painless jaundice, very pale bulky greasy stools, very dark urine, and markedly impaired fat digestion. Blood work shows elevated alkaline phosphatase, cholesterol, and direct bilirubin. If his condition goes untreated, which sequence of complications is he most at risk for?",
+      "options": {
+        "A": "Hemosiderosis and splenomegaly from reticuloendothelial hyperplasia",
+        "B": "Anemia and reticulocytosis from acute red blood cell destruction",
+        "C": "Cholangitis, multiple liver abscesses, and secondary biliary cirrhosis",
+        "D": "Dark-colored stools and elevated urinary urobilinogen without bilirubinuria",
+        "E": "Acute reduction in serum bile salts causing tachycardia and dry skin"
+      },
+      "correct_answer": "C",
+      "explanation": "This patient has classic obstructive (post-hepatic) jaundice, likely from a malignant infiltration such as cancer of the head of the pancreas. Prolonged bile stasis favors infection (leading to cholangitis and multiple liver abscesses) and eventually secondary biliary cirrhosis."
+    }
+  ]
+}
