@@ -1,0 +1,153 @@
+{
+    "title": "Anatomy of the Palate (L21) - Practice Exam",
+    "source": "L21_Palate anatomy.pdf",
+    "total_questions": 10,
+    "difficulty_distribution": {
+        "Easy": 2,
+        "Medium": 3,
+        "Hard": 3,
+        "Higher-Order Thinking": 2
+    },
+    "questions": [
+        {
+            "id": 1,
+            "difficulty": "Easy",
+            "question": "Which bony structures form the skeleton of the hard palate (anterior two-thirds of the palate)?",
+            "options": {
+                "A": "Palatine processes of the maxillae and horizontal plates of the palatine bones",
+                "B": "Medial pterygoid plates and vertical plates of the palatine bones",
+                "C": "Alveolar arches of the maxillae and the sphenoid spine",
+                "D": "Petrous part of the temporal bone and the posterior nasal spine",
+                "E": "Maxillary tuberosities and the scaphoid fossa"
+            },
+            "correct_answer": "A",
+            "explanation": "The hard palate forms the anterior 2/3 of the palate and its bony skeleton consists of the palatine processes of the maxillae anteriorly and the horizontal plates of the palatine bones posteriorly."
+        },
+        {
+            "id": 2,
+            "difficulty": "Easy",
+            "question": "The palatine aponeurosis, which gives attachment to all palatine muscles, is the expanded tendon of which muscle?",
+            "options": {
+                "A": "Levator palati",
+                "B": "Palatoglossus",
+                "C": "Tensor palati",
+                "D": "Palatopharyngeus",
+                "E": "Musculus uvulae"
+            },
+            "correct_answer": "C",
+            "explanation": "The palatine aponeurosis is a fibrous sheet attached to the posterior border of the hard palate formed by the expanded tendon of the tensor palati muscle."
+        },
+        {
+            "id": 3,
+            "difficulty": "Medium",
+            "question": "Which of the following arteries provides the primary blood supply to the hard palate?",
+            "options": {
+                "A": "Lesser palatine artery",
+                "B": "Ascending palatine branch of the facial artery",
+                "C": "Ascending pharyngeal branch of the external carotid artery",
+                "D": "Greater palatine branch of the maxillary artery",
+                "E": "Posterior superior alveolar artery"
+            },
+            "correct_answer": "D",
+            "explanation": "The hard palate is supplied by the greater palatine branch of the maxillary artery, whereas the soft palate is supplied by the lesser palatine, ascending palatine, and ascending pharyngeal arteries."
+        },
+        {
+            "id": 4,
+            "difficulty": "Medium",
+            "question": "How does the lymphatic drainage of the hard palate differ from that of the soft palate?",
+            "options": {
+                "A": "Hard palate drains to submental nodes; soft palate drains to submandibular nodes",
+                "B": "Hard palate drains to submandibular nodes; soft palate drains to upper deep cervical nodes",
+                "C": "Hard palate drains to upper deep cervical nodes; soft palate drains to submandibular nodes",
+                "D": "Both drain exclusively into the retropharyngeal lymph nodes",
+                "E": "Hard palate drains to parotid nodes; soft palate drains to lower deep cervical nodes"
+            },
+            "correct_answer": "B",
+            "explanation": "According to the lecture, lymph from the hard palate drains into the submandibular lymph nodes, while lymph from the soft palate drains into the upper deep cervical lymph nodes."
+        },
+        {
+            "id": 5,
+            "difficulty": "Medium",
+            "question": "Sensory innervation of the soft palate is carried by which combination of nerves?",
+            "options": {
+                "A": "Greater palatine and nasopalatine nerves",
+                "B": "Nasopalatine and mandibular nerves",
+                "C": "Lesser palatine and glossopharyngeal nerves",
+                "D": "Greater palatine and vagus nerves",
+                "E": "Cranial accessory and lesser palatine nerves"
+            },
+            "correct_answer": "C",
+            "explanation": "Sensory supply to the soft palate is carried by branches of the lesser palatine nerve and the glossopharyngeal nerve, while the hard palate is supplied by the greater palatine and nasopalatine nerves."
+        },
+        {
+            "id": 6,
+            "difficulty": "Hard",
+            "question": "Which anatomical feature correctly distinguishes the origin and course of the tensor palati from the levator palati muscle?",
+            "options": {
+                "A": "Tensor palati arises from the medial wall of the auditory tube and inserts directly into the uvula",
+                "B": "Tensor palati arises from the scaphoid fossa and lateral wall of the cartilaginous auditory tube, hooking around the pterygoid hamulus",
+                "C": "Levator palati arises from the scaphoid fossa and hooks around the pterygoid hamulus to reach the palatine aponeurosis",
+                "D": "Levator palati arises from the posterior nasal spine and inserts beneath the mucosa of the uvula",
+                "E": "Both muscles share the exact same origin at the apex of the petrous part of the temporal bone"
+            },
+            "correct_answer": "B",
+            "explanation": "The tensor palati originates from the scaphoid fossa and the lateral wall of the cartilaginous auditory tube, forming a tendon that hooks around the pterygoid hamulus before inserting into the upper surface of the palatine aponeurosis. In contrast, levator palati arises from the apex of the petrous part of the temporal bone and the medial wall of the auditory tube."
+        },
+        {
+            "id": 7,
+            "difficulty": "Hard",
+            "question": "Where does the palatopharyngeus muscle insert, and what is its action during swallowing?",
+            "options": {
+                "A": "Inserts into the side of the tongue; elevates the root of the tongue and narrows the oropharyngeal isthmus",
+                "B": "Inserts beneath the mucosa of the uvula; retracts and elevates the uvula",
+                "C": "Inserts into the posterior border of the thyroid cartilage; pulls the pharynx up, forwards, and medially to shorten it",
+                "D": "Inserts into the upper surface of the palatine aponeurosis; tenses and tightens the soft palate",
+                "E": "Inserts into the pterygoid hamulus; keeps the auditory tube closed during swallowing"
+            },
+            "correct_answer": "C",
+            "explanation": "Palatopharyngeus passes laterally and downwards behind the palatine tonsil to attach to the posterior border of the thyroid cartilage. Its bilateral contraction pulls the pharynx up, forwards, and medially, shortening it during swallowing."
+        },
+        {
+            "id": 8,
+            "difficulty": "Hard",
+            "question": "All of the following muscles of the soft palate are supplied by the cranial part of the accessory nerve (via the vagus/pharyngeal plexus) EXCEPT:",
+            "options": {
+                "A": "Levator palati",
+                "B": "Palatoglossus",
+                "C": "Palatopharyngeus",
+                "D": "Musculus uvulae",
+                "E": "Tensor palati"
+            },
+            "correct_answer": "E",
+            "explanation": "All muscles of the soft palate are innervated by the cranial accessory nerve (through the vagus/pharyngeal plexus) except the tensor palati, which is supplied by the mandibular nerve."
+        },
+        {
+            "id": 9,
+            "difficulty": "Higher-Order Thinking",
+            "question": "During an oral examination, a patient is asked to say 'Ah' and the uvula is observed to deviate noticeably to the right side. The patient also reports nasal regurgitation of fluids when drinking and a change in voice quality. Which nerve is most likely damaged, and on which side?",
+            "options": {
+                "A": "Right cranial accessory/vagus nerve (via the pharyngeal plexus)",
+                "B": "Left cranial accessory/vagus nerve (via the pharyngeal plexus)",
+                "C": "Left mandibular nerve",
+                "D": "Right glossopharyngeal nerve",
+                "E": "Left lesser palatine nerve"
+            },
+            "correct_answer": "B",
+            "explanation": "Paralysis of the soft palate from a cranial accessory/vagus nerve lesion leads to voice changes, nasal regurgitation of fluids, and deviation of the uvula toward the healthy side due to unopposed traction of the intact muscles. Because the uvula deviates to the right, the right side is healthy and the lesion is on the left side."
+        },
+        {
+            "id": 10,
+            "difficulty": "Higher-Order Thinking",
+            "question": "A patient has a localized lesion affecting the right mandibular nerve while the vagus and accessory nerves remain completely intact. Which of the following functional deficits is most likely to occur?",
+            "options": {
+                "A": "Complete inability to elevate the soft palate bilaterally during swallowing",
+                "B": "Loss of retraction and elevation of the uvula on the right side",
+                "C": "Impaired tension of the soft palate and reduced ability of one muscle to keep the auditory tube patent",
+                "D": "Loss of sensory innervation to the posterior soft palate",
+                "E": "Inability to narrow the oropharyngeal isthmus by elevating the root of the tongue"
+            },
+            "correct_answer": "C",
+            "explanation": "The mandibular nerve supplies only the tensor palati muscle among the palatal muscles. Its functions are to tense and tighten the soft palate and keep the auditory tube patent. Because the cranial accessory/vagus nerves are intact, elevation of the soft palate (levator palati), uvular retraction (musculus uvulae), and tongue root elevation (palatoglossus) remain preserved."
+        }
+    ]
+}
