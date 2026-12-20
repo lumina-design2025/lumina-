@@ -1,0 +1,539 @@
+{
+  "title": "Alveolar Process 1 and 2 MCQ",
+  "description": "Bone & Alveolar Process, parts 1 and 2 (Ass. Prof. Noura Bakr).",
+  "total_questions": 38,
+  "questions": [
+    {
+      "id": 1,
+      "section": "Practice set 1 (Alveolar process 1)",
+      "question": "A bone cell helps release calcium into the blood, yet it contains an enzyme that prevents dissolution of bone salts. From which cell is it directly derived?",
+      "options": {
+        "A": "Osteoprogenitor cell",
+        "B": "Osteoblast",
+        "C": "Osteoclast",
+        "D": "Osteocyte",
+        "E": "Bone lining cell"
+      },
+      "correct_answer": "B",
+      "explanation": "The cell described is the osteocyte (Ca release, ALP). The question asks for its origin: an osteocyte is an osteoblast entrapped in bone matrix."
+    },
+    {
+      "id": 2,
+      "section": "Practice set 1 (Alveolar process 1)",
+      "question": "Months after a tooth extraction, a section of the healed socket is examined. Which line marks the boundary where the final bone began to be laid down?",
+      "options": {
+        "A": "A smooth dark blue line",
+        "B": "A line seen only with silver stain",
+        "C": "A straight line parallel to Sharpey's fibers",
+        "D": "A scalloped blue line",
+        "E": "No line; the transition is direct"
+      },
+      "correct_answer": "D",
+      "explanation": "Woven bone is resorbed before lamellar bone forms, which leaves a scalloped reversal line. A smooth line is a resting line (a pause in formation)."
+    },
+    {
+      "id": 3,
+      "section": "Practice set 1 (Alveolar process 1)",
+      "question": "Two weeks after an extraction, the new bone in the socket appears more radiolucent than the surrounding alveolar bone. Which feature best explains this?",
+      "options": {
+        "A": "Coarse collagen fibers parallel to each other",
+        "B": "Fewer and smaller osteocytes",
+        "C": "Higher inorganic content",
+        "D": "Regular Haversian systems",
+        "E": "Higher organic content"
+      },
+      "correct_answer": "E",
+      "explanation": "The new bone is woven bone: more organic, less inorganic, so more radiolucent."
+    },
+    {
+      "id": 4,
+      "section": "Practice set 1 (Alveolar process 1)",
+      "question": "Sharpey's fibers enter the socket wall from the PDL, running horizontally. How are the intrinsic collagen fibers of the bone they insert into arranged?",
+      "options": {
+        "A": "Irregular and interwoven",
+        "B": "Parallel to the Sharpey's fibers",
+        "C": "Perpendicular to the Sharpey's fibers",
+        "D": "Concentric around a central canal",
+        "E": "Changing direction in each lamella"
+      },
+      "correct_answer": "C",
+      "explanation": "Bundle bone fibers are parallel to each other but perpendicular to Sharpey's fibers. Always ask: parallel to what?"
+    },
+    {
+      "id": 5,
+      "section": "Practice set 1 (Alveolar process 1)",
+      "question": "After a jaw fracture, the number of bone-forming cells at the site must increase before the callus can form. Which cell provides this increase by dividing?",
+      "options": {
+        "A": "Osteoblast",
+        "B": "Osteocyte",
+        "C": "Osteoclast",
+        "D": "Osteoprogenitor cell",
+        "E": "Bone lining cell"
+      },
+      "correct_answer": "D",
+      "explanation": "Osteoprogenitor cells divide by mitosis to give the other bone cells."
+    },
+    {
+      "id": 6,
+      "section": "Practice set 1 (Alveolar process 1)",
+      "question": "In a mandibular first molar region, bone (1) separates the mesial and distal roots of the molar, and bone (2) separates the molar from the second premolar. Which correctly names (1) and (2)?",
+      "options": {
+        "A": "(1) Interdental; (2) Interradicular",
+        "B": "(1) Interradicular; (2) Interdental",
+        "C": "(1) Interdental; (2) Interdental",
+        "D": "(1) Interradicular; (2) Interradicular",
+        "E": "(1) Bundle bone; (2) Interdental"
+      },
+      "correct_answer": "B",
+      "explanation": "Roots of the same tooth: inter-radicular septum. Adjacent teeth: inter-dental septum."
+    },
+    {
+      "id": 7,
+      "section": "Practice set 1 (Alveolar process 1)",
+      "question": "If the functional syncytium between osteocytes and osteoblasts failed, which change would the bone most likely show?",
+      "options": {
+        "A": "Increased radiolucency",
+        "B": "Excess osteoclastic resorption",
+        "C": "Hypermineralization",
+        "D": "Loss of faint lines",
+        "E": "Failure of woven bone formation"
+      },
+      "correct_answer": "C",
+      "explanation": "The osteocyte-osteoblast syncytium prevents hypermineralization (sclerosis)."
+    },
+    {
+      "id": 8,
+      "section": "Practice set 1 (Alveolar process 1)",
+      "question": "A segment of lamellar bone was formed continuously, with no pause in osteoblast activity and no resorption. Under silver stain, which line could still appear in it?",
+      "options": {
+        "A": "A scalloped reversal line",
+        "B": "A smooth resting line",
+        "C": "A faint line",
+        "D": "No incremental line at all",
+        "E": "A reversal line followed by a resting line"
+      },
+      "correct_answer": "C",
+      "explanation": "Resting lines need a pause; reversal lines need resorption. Faint lines only need lamellae changing collagen direction."
+    },
+    {
+      "id": 9,
+      "section": "Practice set 1 (Alveolar process 1)",
+      "question": "One week after extraction, a dry socket is compared with a normally healing socket. Which enzyme activity would be most clearly reduced in the dry socket?",
+      "options": {
+        "A": "ACP from osteoclasts",
+        "B": "ACP from osteocytes",
+        "C": "ALP from osteoclasts",
+        "D": "ALP from osteoblasts",
+        "E": "ACP from osteoblasts"
+      },
+      "correct_answer": "D",
+      "explanation": "No clot, so no woven bone forms, so osteoblast (ALP) activity is missing."
+    },
+    {
+      "id": 10,
+      "section": "Practice set 1 (Alveolar process 1)",
+      "question": "Which of the following sites would contain bone with the highest proteoglycan content?",
+      "options": {
+        "A": "Cortical plate of the mandible",
+        "B": "Bundle bone lining a tooth socket",
+        "C": "Mandible of a fetus",
+        "D": "Haversian system of a long bone",
+        "E": "Central spongiosa of the alveolar process"
+      },
+      "correct_answer": "C",
+      "explanation": "Fetal (embryonic) bone is woven bone, which has higher proteoglycans."
+    },
+    {
+      "id": 11,
+      "section": "Higher-level set (Alveolar process 1 and 2)",
+      "question": "A bone section shows numerous, large, irregularly arranged osteocytes and higher proteoglycan content. When this bone reaches its final mature state, which line separates it from the bone that replaced it, and which enzyme created that boundary?",
+      "options": {
+        "A": "Smooth line; ALP",
+        "B": "Scalloped line; ALP",
+        "C": "Smooth line; ACP",
+        "D": "Scalloped line; ACP",
+        "E": "Faint line; ACP"
+      },
+      "correct_answer": "D",
+      "explanation": "Woven bone must be resorbed by osteoclasts (ACP), which leaves a scalloped reversal line, before lamellar bone replaces it."
+    },
+    {
+      "id": 12,
+      "section": "Higher-level set (Alveolar process 1 and 2)",
+      "question": "In an 80-year-old patient, local anesthetic is infiltrated directly beside the root of an upper third molar. Which combination best describes the outer cortical plate and the marrow in this region?",
+      "options": {
+        "A": "Thick and dense; fatty marrow",
+        "B": "Thin and perforated; fatty marrow",
+        "C": "Thin and perforated; red marrow",
+        "D": "Thick and dense; red marrow",
+        "E": "Thin and perforated; no spongiosa"
+      },
+      "correct_answer": "C",
+      "explanation": "Maxillary posterior buccal plate is thin and perforated (infiltration works). Red marrow persists with age in the maxillary tuberosity, condylar head and mandibular angle."
+    },
+    {
+      "id": 13,
+      "section": "Higher-level set (Alveolar process 1 and 2)",
+      "question": "Compared with the bone that will eventually replace it, the bone in a 2-week-old fracture callus has a lower proportion of which component?",
+      "options": {
+        "A": "Collagen fibers",
+        "B": "Ground substance",
+        "C": "Proteoglycans",
+        "D": "Hydroxyapatite crystals",
+        "E": "Osteocytes"
+      },
+      "correct_answer": "D",
+      "explanation": "Callus = woven bone: less inorganic content, and the inorganic component is hydroxyapatite."
+    },
+    {
+      "id": 14,
+      "section": "Higher-level set (Alveolar process 1 and 2)",
+      "question": "The layer lining the tooth socket is named anatomically for the many canals that perforate it. How does this same layer appear on a radiograph, and what is its functional name?",
+      "options": {
+        "A": "Radiopaque line; attachment bone",
+        "B": "Radiolucent line; attachment bone",
+        "C": "Radiopaque line; supporting bone",
+        "D": "Radiolucent line; supporting bone",
+        "E": "Ladder-like pattern; attachment bone"
+      },
+      "correct_answer": "A",
+      "explanation": "Cribriform plate = lamina dura (X-ray, radiopaque) = bundle bone (histological) = attachment bone (functional)."
+    },
+    {
+      "id": 15,
+      "section": "Higher-level set (Alveolar process 1 and 2)",
+      "question": "Mature compact bone that has been remodeled once is examined with routine H&E stain. Which incremental line is present in this bone but will not be seen?",
+      "options": {
+        "A": "Smooth resting line",
+        "B": "Scalloped reversal line",
+        "C": "Faint line",
+        "D": "Both resting and reversal lines",
+        "E": "None; all present lines will be seen"
+      },
+      "correct_answer": "C",
+      "explanation": "Faint lines are present in lamellar bone but appear only with silver stain."
+    },
+    {
+      "id": 16,
+      "section": "Higher-level set (Alveolar process 1 and 2)",
+      "question": "Near the alveolar crest of an upper central incisor, which bone components lie between the PDL and the labial mucosa?",
+      "options": {
+        "A": "Alveolar bone proper, spongiosa, thick cortical plate",
+        "B": "Alveolar bone proper, spongiosa, thin cortical plate",
+        "C": "Alveolar bone proper and thin cortical plate only",
+        "D": "Alveolar bone proper and thick cortical plate only",
+        "E": "Thin cortical plate only"
+      },
+      "correct_answer": "C",
+      "explanation": "Anterior teeth: thin cortical plates and no central spongiosa near the crest."
+    },
+    {
+      "id": 17,
+      "section": "Higher-level set (Alveolar process 1 and 2)",
+      "question": "Cells trapped within lacunae of mature bone stain strongly for a phosphatase enzyme. What is the role of this enzyme in these cells?",
+      "options": {
+        "A": "Dissolving bone salts during resorption",
+        "B": "Preventing dissolution of bone salts",
+        "C": "Releasing calcium into the blood",
+        "D": "Activating nearby osteoclasts",
+        "E": "Mineralizing new osteoid matrix"
+      },
+      "correct_answer": "B",
+      "explanation": "Osteocytes contain ALP to prevent dissolution of bone salts. Releasing Ca is a function of the cell, not of the enzyme."
+    },
+    {
+      "id": 18,
+      "section": "Higher-level set (Alveolar process 1 and 2)",
+      "question": "After a lower first molar is anesthetized, the patient reports numbness of the lip and half of the jaw. Which bone feature made this technique necessary?",
+      "options": {
+        "A": "Thick, dense buccal cortical plate",
+        "B": "Thin, perforated buccal cortical plate",
+        "C": "Absence of central spongiosa",
+        "D": "Ladder-like spongiosa trabeculae",
+        "E": "Fatty bone marrow in the spongiosa"
+      },
+      "correct_answer": "A",
+      "explanation": "The thick mandibular plate blocks infiltration, so the mandibular nerve is blocked at the mandibular foramen, numbing half the mandible with soft tissue."
+    },
+    {
+      "id": 19,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "A bone cell secretes growth factors and has a controlling influence over the cell that resorbs bone with acid phosphatase. Which cell is it, and which enzyme does it use?",
+      "options": {
+        "A": "Osteocyte; ALP",
+        "B": "Osteoprogenitor; ALP",
+        "C": "Osteoblast; ALP",
+        "D": "Osteoblast; ACP",
+        "E": "Osteocyte; ACP"
+      },
+      "correct_answer": "C",
+      "explanation": "Osteoblast functions: bone formation, secretion of growth factors, controlling influence in activating osteoclasts. Enzyme: ALP."
+    },
+    {
+      "id": 20,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "Blood calcium falls and the bone responds to restore it. Which enzyme activity rises in the bone, and which line will later mark the site?",
+      "options": {
+        "A": "ALP; smooth resting line",
+        "B": "ACP; scalloped reversal line",
+        "C": "ALP; scalloped reversal line",
+        "D": "ACP; smooth resting line",
+        "E": "ACP; faint line"
+      },
+      "correct_answer": "B",
+      "explanation": "Ca release = resorption by osteoclasts (ACP), which leaves a scalloped reversal line."
+    },
+    {
+      "id": 21,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "The bone layer receiving Sharpey's fibers, together with the lamellar bone immediately deep to it, forms which structure?",
+      "options": {
+        "A": "Supporting alveolar bone",
+        "B": "Cortical plate",
+        "C": "Central spongiosa",
+        "D": "Alveolar bone proper",
+        "E": "Basal bone"
+      },
+      "correct_answer": "D",
+      "explanation": "Alveolar bone proper = bundle bone + lamellar bone."
+    },
+    {
+      "id": 22,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "In a healthy jaw, the point where the socket lining merges with the facial cortical plate lies at what level relative to the CEJ?",
+      "options": {
+        "A": "At the CEJ",
+        "B": "0.5-1 mm below the CEJ",
+        "C": "1.5-2 mm below the CEJ",
+        "D": "3-4 mm below the CEJ",
+        "E": "1.5-2 mm above the CEJ"
+      },
+      "correct_answer": "C",
+      "explanation": "Alveolar bone and cortical plates merge at the alveolar crest, usually 1.5-2 mm below the CEJ."
+    },
+    {
+      "id": 23,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "Three days after an extraction, a socket is empty and very painful because the underlying nerves are exposed. Which bone failed to form, and what does the dentist place in the socket after cleaning it?",
+      "options": {
+        "A": "Lamellar bone; Alveogel",
+        "B": "Woven bone; a new blood clot",
+        "C": "Bundle bone; Alveogel",
+        "D": "Lamellar bone; a new blood clot",
+        "E": "Woven bone; Alveogel"
+      },
+      "correct_answer": "E",
+      "explanation": "Dry socket: failure of the blood clot, so woven bone fails to form. Treated by cleaning and placing Alveogel."
+    },
+    {
+      "id": 24,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "A radiograph shows the alveolar spongiosa as thick trabeculae in a ladder-like arrangement. Which type is this, and how does the other type appear?",
+      "options": {
+        "A": "Type 1; thin, numerous, irregular trabeculae",
+        "B": "Type 2; thin, numerous, irregular trabeculae",
+        "C": "Type 1; thick, few, irregular trabeculae",
+        "D": "Type 2; thick, numerous, regular trabeculae",
+        "E": "Type 1; thin, few, ladder-like trabeculae"
+      },
+      "correct_answer": "A",
+      "explanation": "Type 1 = thick trabeculae, ladder-like. Type 2 = thin, numerous trabeculae, irregular."
+    },
+    {
+      "id": 25,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "Which pair of age changes would make an elderly patient's jaw more likely to fracture during a difficult extraction?",
+      "options": {
+        "A": "Increased water content; thick trabeculae with narrow marrow spaces",
+        "B": "Decreased water content; thick trabeculae with narrow marrow spaces",
+        "C": "Increased water content; thin trabeculae with wide marrow spaces",
+        "D": "Decreased water content; thin trabeculae with wide marrow spaces",
+        "E": "Fatty marrow turning red; thin trabeculae with wide marrow spaces"
+      },
+      "correct_answer": "D",
+      "explanation": "Aging: decreased water (brittle bone) and spongiosa with thin trabeculae and wide marrow spaces."
+    },
+    {
+      "id": 26,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "The layer of the alveolar process covered externally by periosteum is made, microscopically, of which bone arrangement?",
+      "options": {
+        "A": "Bundle bone with inserted Sharpey's fibers",
+        "B": "Haversian systems and longitudinal lamellae",
+        "C": "Trabeculae surrounding marrow spaces",
+        "D": "Woven bone with irregular collagen fibers",
+        "E": "Bundle bone and lamellar bone together"
+      },
+      "correct_answer": "B",
+      "explanation": "The outer layer is the cortical plate: Haversian systems + longitudinal lamellae. Bundle + lamellar bone is the inner alveolar bone proper."
+    },
+    {
+      "id": 27,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "Which group of sites all contain bone that is more radiolucent than mature bone and must be resorbed before being replaced?",
+      "options": {
+        "A": "Fetal jaw, fracture callus, healing socket",
+        "B": "Fetal jaw, cortical plate, healing socket",
+        "C": "Fracture callus, bundle bone, healing socket",
+        "D": "Fetal jaw, fracture callus, lamina dura",
+        "E": "Healing socket, spongiosa, fracture callus"
+      },
+      "correct_answer": "A",
+      "explanation": "All three are sites of woven bone (bone laid for the first time in a new situation)."
+    },
+    {
+      "id": 28,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "Anesthetic infiltrated beside an upper premolar reaches the root easily. Which bone feature allows this, and in which jaw would the same approach fail for premolars?",
+      "options": {
+        "A": "Thick, dense buccal plate; maxilla",
+        "B": "Absent spongiosa; mandible",
+        "C": "Thin, perforated buccal plate; mandible",
+        "D": "Thin, perforated buccal plate; maxilla",
+        "E": "Thick, dense lingual plate; mandible"
+      },
+      "correct_answer": "C",
+      "explanation": "Maxillary posterior buccal plate is thin and perforated; mandibular buccal plate is thick and dense, so infiltration fails there."
+    },
+    {
+      "id": 29,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "A student tries to mark, on a jaw section, the exact border where the bone supporting the sockets ends. Why will this fail, and what determines the shape of that bone?",
+      "options": {
+        "A": "A reversal line separates them; teeth size and shape only",
+        "B": "No line of demarcation; the shape of the basal bone",
+        "C": "A resting line separates them; teeth function and location",
+        "D": "No line of demarcation; teeth size, shape, function and location",
+        "E": "The cortical plate separates them; teeth size, shape, function and location"
+      },
+      "correct_answer": "D",
+      "explanation": "No line of demarcation between alveolar process and basal bone. Its morphology is determined by the size, shape, function and location of the teeth."
+    },
+    {
+      "id": 30,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "On a radiograph, a continuous radiopaque line surrounds a root. Anatomically, the same layer is named for being perforated by which canals?",
+      "options": {
+        "A": "Haversian and Volkmann canals",
+        "B": "Zuckerkandl and Hirschfeld canals",
+        "C": "Nutrient canals of the spongiosa",
+        "D": "Haversian canals only",
+        "E": "Mandibular and incisive canals"
+      },
+      "correct_answer": "B",
+      "explanation": "Lamina dura = cribriform plate, perforated by Zuckerkandl & Hirschfeld canals."
+    },
+    {
+      "id": 31,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "Which combination of osteocytes and collagen fibers identifies the \"bone of emergency\"?",
+      "options": {
+        "A": "Fewer, smaller osteocytes; regular fibers",
+        "B": "Numerous, larger osteocytes; irregular fibers",
+        "C": "Numerous, smaller osteocytes; irregular fibers",
+        "D": "Fewer, smaller osteocytes; irregular fibers",
+        "E": "Numerous, larger osteocytes; regular fibers"
+      },
+      "correct_answer": "B",
+      "explanation": "Bone of emergency (callus) = woven bone: great number of larger, irregular osteocytes and numerous irregular collagen fibers."
+    },
+    {
+      "id": 32,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "In an elderly patient, which group of jaw sites still contains red bone marrow?",
+      "options": {
+        "A": "Condylar head, symphysis, maxillary tuberosity",
+        "B": "Coronoid process, mandibular angle, maxillary tuberosity",
+        "C": "Condylar head, mandibular angle, anterior maxilla",
+        "D": "Alveolar crest, mandibular angle, maxillary tuberosity",
+        "E": "Condylar head, mandibular angle, maxillary tuberosity"
+      },
+      "correct_answer": "E",
+      "explanation": "Red marrow persists in the condylar head, angle of the mandible and maxillary tuberosity."
+    },
+    {
+      "id": 33,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "A bone section is decalcified before staining. Which matrix component is removed, and which components remain?",
+      "options": {
+        "A": "Collagen fibers; hydroxyapatite and ground substance",
+        "B": "Ground substance; collagen fibers and hydroxyapatite",
+        "C": "Hydroxyapatite; collagen fibers and ground substance",
+        "D": "Hydroxyapatite and ground substance; collagen fibers only",
+        "E": "Collagen fibers and ground substance; hydroxyapatite only"
+      },
+      "correct_answer": "C",
+      "explanation": "Decalcification removes the inorganic part (hydroxyapatite, Ca10(PO4)6(OH)2); the organic collagen fibers and ground substance remain."
+    },
+    {
+      "id": 34,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "In the lower molar region, how do the buccal and lingual cortical plates compare?",
+      "options": {
+        "A": "Buccal thin; lingual thick",
+        "B": "Both thin, with no spongiosa between them",
+        "C": "Buccal perforated; lingual thick",
+        "D": "Buccal thick; lingual thinner",
+        "E": "Both equally thick"
+      },
+      "correct_answer": "D",
+      "explanation": "Lower posterior teeth: b++ L+ (buccal thick and dense, lingual thinner). The maxilla is the reverse."
+    },
+    {
+      "id": 35,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "If the collagen fibers in every lamella of a Haversian system ran in the same direction, which line would disappear?",
+      "options": {
+        "A": "Faint line",
+        "B": "Smooth resting line",
+        "C": "Scalloped reversal line",
+        "D": "Both resting and reversal lines",
+        "E": "No line would disappear"
+      },
+      "correct_answer": "A",
+      "explanation": "Faint lines result from the abrupt change in collagen direction between successive lamellae."
+    },
+    {
+      "id": 36,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "The bone functionally called \"attachment bone\" is separated from the rest of the alveolar process. What does that rest consist of?",
+      "options": {
+        "A": "Bundle bone and lamellar bone",
+        "B": "Cortical plates and bundle bone",
+        "C": "Cortical plates and spongiosa",
+        "D": "Spongiosa and lamellar bone only",
+        "E": "Basal bone and spongiosa"
+      },
+      "correct_answer": "C",
+      "explanation": "Attachment bone = alveolar bone proper (bundle + lamellar). The rest = supporting alveolar bone = cortical plates + spongiosa."
+    },
+    {
+      "id": 37,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "Failure of cooperation between the bone cells trapped in lacunae and the bone-forming cells on the surface would lead to which condition, with what radiographic change?",
+      "options": {
+        "A": "Brittle bone; more radiolucent",
+        "B": "Sclerosis; more radiopaque",
+        "C": "Sclerosis; more radiolucent",
+        "D": "Dry socket; more radiolucent",
+        "E": "Woven bone; more radiolucent"
+      },
+      "correct_answer": "B",
+      "explanation": "The osteocyte-osteoblast syncytium prevents sclerosis (hypermineralization). More mineral = more radiopaque."
+    },
+    {
+      "id": 38,
+      "section": "Final 20 (Alveolar process 1 and 2)",
+      "question": "On a radiograph, a layer appears more radiopaque than the bone next to it and outlines the socket. Which describes its collagen fibers?",
+      "options": {
+        "A": "Irregular fibers with many large osteocytes",
+        "B": "Arranged in Haversian systems and longitudinal lamellae",
+        "C": "Thick trabeculae arranged like a ladder",
+        "D": "Coarse, parallel to each other, perpendicular to Sharpey's fibers",
+        "E": "Changing direction abruptly in every trabecula"
+      },
+      "correct_answer": "D",
+      "explanation": "Radiopaque socket outline = lamina dura = bundle bone: coarse fibers parallel to each other, perpendicular to Sharpey's fibers."
+    }
+  ]
+}
