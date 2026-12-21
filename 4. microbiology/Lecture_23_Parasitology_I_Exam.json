@@ -1,0 +1,154 @@
+{
+  "title": "Parasitology I: Protozoa (Lecture 23) Exam",
+  "course": "Microbiology (2301233) - Faculty of Dentistry, Mutah University",
+  "lecturer": "Dr. Samer Alqaraleh",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which of the following best describes protozoa?",
+      "options": {
+        "A": "Multicellular parasitic worms",
+        "B": "Microscopic, unicellular eukaryotic organisms",
+        "C": "Invertebrates that transmit infectious agents",
+        "D": "Prokaryotic organisms lacking a true nucleus",
+        "E": "Non-living infectious particles"
+      },
+      "correct_answer": "B",
+      "explanation": "Protozoa are defined as microscopic, unicellular eukaryotic organisms possessing a true nucleus, cytoplasm with organelles, and a plasma membrane."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which protozoan parasite is the only ciliate mentioned in the lecture that causes intestinal infection in humans?",
+      "options": {
+        "A": "Entamoeba histolytica",
+        "B": "Giardia duodenalis",
+        "C": "Trichomonas vaginalis",
+        "D": "Balantioides coli",
+        "E": "Plasmodium falciparum"
+      },
+      "correct_answer": "D",
+      "explanation": "Balantioides coli is a ciliated protozoan parasite that causes balantidiasis, an intestinal infection often associated with pigs as a reservoir."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Which morphological feature in a stool microscopy examination specifically supports the diagnosis of an invasive Entamoeba histolytica infection?",
+      "options": {
+        "A": "Presence of four nuclei in the cyst",
+        "B": "Chromatoid bodies with rounded ends",
+        "C": "Trophozoites containing ingested red blood cells",
+        "D": "Falling-leaf motility of the trophozoite",
+        "E": "Presence of a ventral adhesive disc"
+      },
+      "correct_answer": "C",
+      "explanation": "The presence of ingested erythrocytes (red blood cells) within Entamoeba histolytica trophozoites is a key microscopic feature supporting invasive amoebiasis."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which of the following statements accurately describes the life cycle and transmission of Trichomonas vaginalis?",
+      "options": {
+        "A": "It is transmitted via the fecal-oral route through mature cysts",
+        "B": "It has no recognized cyst stage and exists only as a trophozoite",
+        "C": "It requires a sand fly vector for transmission",
+        "D": "It invades the intestinal mucosa causing amoebic liver abscess",
+        "E": "It multiplies by multiple fission inside human hepatocytes"
+      },
+      "correct_answer": "B",
+      "explanation": "Trichomonas vaginalis is a sexually transmitted flagellate that lacks a cyst stage, existing exclusively as a trophozoite and multiplying by longitudinal binary fission."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "In the life cycle of Plasmodium, which stage is injected into the human bloodstream by an infected female Anopheles mosquito?",
+      "options": {
+        "A": "Merozoite",
+        "B": "Gametocyte",
+        "C": "Schizont",
+        "D": "Sporozoite",
+        "E": "Ring stage trophozoite"
+      },
+      "correct_answer": "D",
+      "explanation": "When an infected female Anopheles mosquito takes a blood meal, it injects sporozoites into the human host, which then travel to the liver to invade hepatocytes."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "A patient diagnosed with giardiasis develops difficulty digesting dairy products following the infection. Which pathogenic mechanism of Giardia duodenalis best explains this clinical finding?",
+      "options": {
+        "A": "Deep invasion of the colonic mucosa leading to ulceration",
+        "B": "Hematogenous spread to the liver forming an abscess",
+        "C": "Attachment to the intestinal epithelium causing barrier damage and changes in digestive enzyme activity",
+        "D": "Direct destruction of red blood cells inside the bloodstream",
+        "E": "Multiplication inside host macrophages causing systemic inflammation"
+      },
+      "correct_answer": "C",
+      "explanation": "Giardia does not invade intestinal tissues; instead, it attaches via its ventral adhesive disc, damaging the epithelial barrier, altering digestive enzymes, and causing malabsorption and secondary lactose intolerance."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "How does the developmental form of Leishmania change as it transitions from the sand fly vector into human macrophages?",
+      "options": {
+        "A": "From amastigotes in the sand fly to promastigotes in human macrophages",
+        "B": "From promastigotes in the sand fly to amastigotes in human macrophages",
+        "C": "From cysts in the sand fly to trophozoites in human macrophages",
+        "D": "From sporozoites in the sand fly to merozoites in human macrophages",
+        "E": "From ring stages in the sand fly to schizonts in human macrophages"
+      },
+      "correct_answer": "B",
+      "explanation": "An infected sand fly introduces promastigotes into human skin; once they enter human macrophages, they transform into amastigotes and multiply intracellularly."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which of the following correctly pairs a protozoan parasite with its definitive host or major animal reservoir?",
+      "options": {
+        "A": "Plasmodium species – Humans as definitive host",
+        "B": "Toxoplasma gondii – Domestic cats as definitive host",
+        "C": "Balantioides coli – Mosquitoes as reservoir",
+        "D": "Leishmania species – Pigs as definitive host",
+        "E": "Entamoeba histolytica – Domestic cats as reservoir"
+      },
+      "correct_answer": "B",
+      "explanation": "Domestic cats are the definitive hosts for Toxoplasma gondii, while pigs serve as an important reservoir for Balantioides coli and female Anopheles mosquitoes are the definitive host (sexual reproduction site) for Plasmodium."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A patient returns from a tropical region with fever, chills, sweating, anemia, and splenomegaly. A blood smear shows delicate ring-shaped intraerythrocytic trophozoites and crescent-shaped gametocytes. If a public health worker wants to interrupt the transmission of this parasite from the human host to the mosquito vector, which specific stage must be eliminated or blocked from being ingested?",
+      "options": {
+        "A": "Sporozoites",
+        "B": "Merozoites",
+        "C": "Schizonts",
+        "D": "Gametocytes",
+        "E": "Immature liver trophozoites"
+      },
+      "correct_answer": "D",
+      "explanation": "In the malaria life cycle, gametocytes are the sexual stages of Plasmodium taken up by the female Anopheles mosquito during a blood meal to continue the sporogonic cycle."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "Two patients present with gastrointestinal symptoms. Patient 1 has a history of exposure to pigs and presents with severe colitis and large ciliated trophozoites with a macronucleus and micronucleus in the stool. Patient 2 presents with an extraintestinal liver abscess following bloody diarrhea. Which diagnostic strategy is most appropriate for confirming the suspected complication in Patient 2, and how does the pathogenesis differ from Patient 1?",
+      "options": {
+        "A": "Stool antigen detection alone; both organisms are strictly non-invasive luminal parasites",
+        "B": "Serology and imaging; Patient 2 has Entamoeba histolytica spreading from the intestine to the liver, whereas Patient 1 has Balantioides coli causing intestinal ulceration",
+        "C": "Direct fluorescent antibody testing; Patient 2 has Giardia duodenalis invading the bloodstream",
+        "D": "Blood film microscopy; Patient 2 has Plasmodium invading hepatocytes",
+        "E": "PCR of vaginal discharge; Patient 2 has Trichomonas vaginalis spreading hematogenously"
+      },
+      "correct_answer": "B",
+      "explanation": "Patient 1 exhibits classic balantidiasis (Balantioides coli, associated with pigs, featuring large ciliated trophozoites with a macronucleus and micronucleus). Patient 2 has an amoebic liver abscess (Entamoeba histolytica), for which serology and imaging are particularly useful diagnostic tools."
+    }
+  ]
+}
