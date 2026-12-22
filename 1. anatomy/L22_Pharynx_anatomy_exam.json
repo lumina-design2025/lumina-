@@ -1,0 +1,164 @@
+{
+  "title": "Anatomy of the Pharynx (L22) - Practice Exam",
+  "subject": "Head and Neck Anatomy",
+  "source": "L22_Pharynx anatomy.pdf - Dr. Marwa Alanany",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "easy",
+      "topic": "Boundaries of the Pharynx",
+      "question": "At which vertebral level does the pharynx terminate inferiorly by becoming continuous with the esophagus?",
+      "options": [
+        "A. Lower border of C4 vertebra",
+        "B. Lower border of C5 vertebra",
+        "C. Lower border of C6 vertebra",
+        "D. Upper border of C7 vertebra",
+        "E. Lower border of C3 vertebra"
+      ],
+      "correct_answer": "C",
+      "explanation": "The pharynx is continuous inferiorly with the esophagus at the level of the lower border of the cricoid cartilage anteriorly and the lower border of the C6 vertebra posteriorly."
+    },
+    {
+      "id": 2,
+      "difficulty": "easy",
+      "topic": "Muscles of the Pharynx - Innervation",
+      "question": "Which pharyngeal muscle is the only one NOT supplied by the pharyngeal plexus?",
+      "options": [
+        "A. Superior constrictor",
+        "B. Middle constrictor",
+        "C. Palatopharyngeus",
+        "D. Salpingopharyngeus",
+        "E. Stylopharyngeus"
+      ],
+      "correct_answer": "E",
+      "explanation": "All muscles of the pharynx are supplied by the vagus nerve through the pharyngeal plexus except the stylopharyngeus, which is supplied by the glossopharyngeal nerve (CN IX)."
+    },
+    {
+      "id": 3,
+      "difficulty": "medium",
+      "topic": "Layers of the Pharyngeal Wall",
+      "question": "Which layer of the pharyngeal wall lies directly external to the pharyngeal muscles and is separated from the prevertebral fascia by the retropharyngeal space?",
+      "options": [
+        "A. Pharyngobasilar fascia",
+        "B. Buccopharyngeal fascia",
+        "C. Submucosa",
+        "D. Mucous membrane",
+        "E. Alar fascia"
+      ],
+      "correct_answer": "B",
+      "explanation": "From inside out, the five layers of the pharyngeal wall are mucosa, submucosa, pharyngobasilar fascia, pharyngeal muscles, and buccopharyngeal fascia. The retropharyngeal space separates the buccopharyngeal fascia from the prevertebral fascia."
+    },
+    {
+      "id": 4,
+      "difficulty": "medium",
+      "topic": "Nasopharynx Features",
+      "question": "Which anatomical structure forms the salpingopharyngeal fold descending from the tubal elevation in the lateral wall of the nasopharynx?",
+      "options": [
+        "A. Levator veli palatini muscle",
+        "B. Tensor veli palatini muscle",
+        "C. Salpingopharyngeus muscle",
+        "D. Palatopharyngeus muscle",
+        "E. Superior constrictor muscle"
+      ],
+      "correct_answer": "C",
+      "explanation": "The salpingopharyngeal fold is a vertical mucosal fold descending from the tubal elevation (torus tubarius), produced by the underlying salpingopharyngeus muscle."
+    },
+    {
+      "id": 5,
+      "difficulty": "medium",
+      "topic": "Palatine Tonsils - Lymphatic Drainage",
+      "question": "Lymphatic drainage from the palatine tonsils passes primarily to which lymph node group?",
+      "options": [
+        "A. Submental lymph nodes",
+        "B. Submandibular lymph nodes",
+        "C. Lower deep cervical lymph nodes",
+        "D. Upper deep cervical nodes (jugulodigastric node)",
+        "E. Retropharyngeal lymph nodes"
+      ],
+      "correct_answer": "D",
+      "explanation": "The palatine tonsils drain primarily into the upper deep cervical lymph nodes, specifically the jugulodigastric node."
+    },
+    {
+      "id": 6,
+      "difficulty": "hard",
+      "topic": "Structures Passing Between Constrictors",
+      "question": "Which pair of structures passes through the gap between the middle constrictor and inferior constrictor muscles?",
+      "options": [
+        "A. Stylopharyngeus muscle and glossopharyngeal nerve",
+        "B. Recurrent laryngeal nerve and inferior laryngeal artery",
+        "C. Auditory tube and levator veli palatini muscle",
+        "D. Internal laryngeal nerve and superior laryngeal vessels",
+        "E. Ascending palatine artery and tensor veli palatini"
+      ],
+      "correct_answer": "D",
+      "explanation": "The internal laryngeal nerve and superior laryngeal vessels pass between the middle and inferior constrictor muscles. Stylopharyngeus and CN IX pass between superior and middle; recurrent laryngeal nerve and inferior laryngeal artery pass below the inferior constrictor."
+    },
+    {
+      "id": 7,
+      "difficulty": "hard",
+      "topic": "Blood Supply of the Pharynx",
+      "question": "Which of the following arterial branches supplying the pharynx originates from the lingual artery?",
+      "options": [
+        "A. Tonsillar artery",
+        "B. Ascending palatine artery",
+        "C. Ascending pharyngeal artery",
+        "D. Descending palatine artery",
+        "E. Dorsalis lingulae artery"
+      ],
+      "correct_answer": "E",
+      "explanation": "The dorsalis lingulae artery arises from the lingual artery. The tonsillar and ascending palatine arteries arise from the facial artery, the ascending pharyngeal from the external carotid artery, and the descending palatine from the maxillary artery."
+    },
+    {
+      "id": 8,
+      "difficulty": "hard",
+      "topic": "Piriform Fossa Boundaries",
+      "question": "What forms the lateral boundary of the piriform fossa in the laryngopharynx?",
+      "options": [
+        "A. Aryepiglottic fold",
+        "B. Thyrohyoid membrane and thyroid cartilage",
+        "C. Cricoid cartilage and cricopharyngeus",
+        "D. Pharyngoepiglottic fold",
+        "E. Palatopharyngeal arch"
+      ],
+      "correct_answer": "B",
+      "explanation": "The piriform fossa is bounded medially by the aryepiglottic fold and laterally by the thyrohyoid membrane and thyroid cartilage."
+    },
+    {
+      "id": 9,
+      "difficulty": "higher_order",
+      "topic": "Sensory Innervation and Piriform Fossa",
+      "question": "If the internal laryngeal nerve is damaged in the floor of the piriform fossa during removal of a lodged foreign body, which of the following functional deficits will occur?",
+      "options": [
+        "A. Loss of sensation in the nasopharynx",
+        "B. Paralysis of the stylopharyngeus muscle",
+        "C. Anesthesia of the upper part of the larynx",
+        "D. Loss of sensation in the palatine tonsil region",
+        "E. Inability to elevate the soft palate"
+      ],
+      "correct_answer": "C",
+      "explanation": "The internal laryngeal nerve lies deep to the mucosa in the floor of the piriform fossa and provides sensory innervation to the laryngopharynx and the upper part of the larynx; injury results in anesthesia of the upper larynx."
+    },
+    {
+      "id": 10,
+      "difficulty": "higher_order",
+      "topic": "Killian's Dehiscence and Inferior Constrictor",
+      "question": "Why is Killian's dehiscence considered a site of potential weakness ('gateway of tears') prone to mucosal herniation (pharyngeal pouch / Zenker's diverticulum)?",
+      "options": [
+        "A. It is a gap between the superior constrictor and the base of the skull where the auditory tube passes.",
+        "B. It is a potential gap between the oblique fibers of the thyropharyngeus and the transverse fibers of the cricopharyngeus parts of the inferior constrictor.",
+        "C. It is an opening between the middle and inferior constrictors traversed by the internal laryngeal nerve.",
+        "D. It is a defect in the buccopharyngeal fascia overlying the retropharyngeal space.",
+        "E. It lies between the anterior and posterior tonsillar pillars where the paratonsillar vein penetrates."
+      ],
+      "correct_answer": "B",
+      "explanation": "The inferior constrictor consists of two parts: thyropharyngeus (oblique fibers) and cricopharyngeus (transverse fibers). Killian's dehiscence is the potential gap between these two parts where perforation during esophagoscopy or herniation of pharyngeal mucosa (Zenker's diverticulum) can occur."
+    }
+  ]
+}
