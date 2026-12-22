@@ -1,0 +1,1650 @@
+// Lumina v36 — Search, Flashcards, Guide, Boot & Service Worker
+let searchDebounceTimer = null;
+function handleSearchDebounced(query) {
+clearTimeout(searchDebounceTimer);
+if (!String(query || '').trim()) {
+handleSearch('');
+return;
+}
+searchDebounceTimer = setTimeout(() => handleSearch(query), 140);
+}
+function handleSearch(query) {
+const q = normalizeArabicText(query.trim()).toLowerCase();
+if (!q) {
+document.getElementById('searchView').classList.add('hidden');
+document.getElementById('searchResults').innerHTML = '';
+if (currentSubject) {
+document.getElementById('subjectView').classList.remove('hidden');
+if (activeQuiz) document.body.classList.add('exam-focus-active');
+syncActiveAudioCardUI();
+} else {
+document.getElementById('homeView').classList.remove('hidden');
+}
+return;
+}
+document.body.classList.remove('exam-focus-active');
+document.getElementById('homeView').classList.add('hidden');
+document.getElementById('subjectView').classList.add('hidden');
+document.getElementById('searchView').classList.remove('hidden');
+const matched = sortItemsSmartly(allItems.filter(i => {
+const sub = SUBJECTS_BY_ID[i.subject];
+const note = normalizeArabicText(notesMap[i.id] || '').toLowerCase();
+const trLbl = isTranscriptItem(i) ? normalizeArabicText(getTranscriptSectionLabel(i.subject)).toLowerCase() : '';
+return normalizeArabicText(i.title || '').toLowerCase().includes(q)
+|| normalizeArabicText(i.fileName || '').toLowerCase().includes(q)
+|| normalizeArabicText(i.ghPath || '').toLowerCase().includes(q)
+|| normalizeArabicText(i.tag || '').toLowerCase().includes(q)
+|| (trLbl && trLbl.includes(q))
+|| note.includes(q)
+|| ((isVideoItem(i) || isEmbeddableVideoLink(i)) && ('فيديو video'.includes(q)))
+|| (i.kind === 'quizzes' && 'اختبار quiz exam'.includes(q))
+|| (i.kind === 'recordings' && !isVideoItem(i) && !isEmbeddableVideoLink(i) && 'ريكورد audio recording'.includes(q))
+|| (isTranscriptItem(i) && 'تفريغ تفاريغ transcript'.includes(q))
+|| (isLabItem(i) && 'لاب عملي lab practical'.includes(q))
+|| (sub && (sub.name.toLowerCase().includes(q) || sub.en.toLowerCase().includes(q)));
+}));
+const box = document.getElementById('searchResults');
+box.innerHTML = matched.length
+? matched.map(item => renderItemCard(item, true)).join('')
+: `<div class="empty-state"><strong>لا توجد نتائج مطابقة لـ "${escapeHtml(query)}"</strong></div>`;
+syncActiveAudioCardUI();
+}
+function clearSearch() {
+document.getElementById('globalSearch').value = '';
+handleSearch('');
+}
+function updateBodyScrollLock() {
+const anyOpen = !!document.querySelector('.modal-backdrop.open, #drawer.open');
+document.body.style.overflow = anyOpen ? 'hidden' : '';
+}
+function toggleDrawer(open) {
+document.getElementById('drawer').classList.toggle('open', open);
+document.getElementById('drawerBackdrop').classList.toggle('open', open);
+updateBodyScrollLock();
+}
+function openModal(id) {
+const el = document.getElementById(id);
+if (el) el.classList.add('open');
+updateBodyScrollLock();
+}
+function closeModal(id) {
+const el = document.getElementById(id);
+if (el) el.classList.remove('open');
+updateBodyScrollLock();
+}
+function initModalUX() {
+document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+backdrop.addEventListener('click', (e) => {
+if (e.target !== backdrop) return;
+if (backdrop.id === 'whatsNewModal') { nudgeWhatsNewCheckbox(); return; }
+if (backdrop.id === 'previewModal') closePreview();
+else if (backdrop.id === 'quizSetupModal') cancelQuizSetup();
+else if (backdrop.id === 'metaModal') cancelPendingItem();
+else if (backdrop.id === 'iosSaveModal') closeIosSaveModal();
+else {
+if (backdrop.id === 'bookmarkModal') pendingBookmark = null;
+closeModal(backdrop.id);
+}
+});
+});
+window.addEventListener('keydown', (e) => {
+if (e.key !== 'Escape') return;
+const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+if (openModals.length) {
+const top = openModals[openModals.length - 1];
+if (top.id === 'whatsNewModal') { nudgeWhatsNewCheckbox(); return; }
+if (top.id === 'previewModal') closePreview();
+else if (top.id === 'quizSetupModal') cancelQuizSetup();
+else if (top.id === 'metaModal') cancelPendingItem();
+else if (top.id === 'iosSaveModal') closeIosSaveModal();
+else {
+if (top.id === 'bookmarkModal') pendingBookmark = null;
+closeModal(top.id);
+}
+return;
+}
+const drawer = document.getElementById('drawer');
+if (drawer && drawer.classList.contains('open')) toggleDrawer(false);
+});
+}
+let toastTimer = null;
+function showToast(msg) {
+const el = document.getElementById('toast');
+el.textContent = isEnglishUI() ? translateUiText(msg) : msg;
+el.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function formatSeconds(sec) {
+const s = Math.max(0, Math.floor(sec || 0));
+const h = Math.floor(s / 3600);
+const m = Math.floor((s % 3600) / 60);
+const r = s % 60;
+if (h > 0) return String(h) + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+}
+function formatBytes(bytes) {
+if (!bytes) return '';
+if (bytes < 1024) return bytes + ' B';
+if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+return (bytes / 1048576).toFixed(1) + ' MB';
+}
+function escapeHtml(str) {
+return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+}
+function escapeAttr(str) { return escapeHtml(str); }
+const dz = document.getElementById('dropzone');
+if (dz) {
+['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dragover'); }));
+['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dragover'); }));
+dz.addEventListener('drop', e => {
+if (e.dataTransfer && e.dataTransfer.files.length) handleDocUpload({ target: { files: e.dataTransfer.files } });
+});
+}
+function saveAllActiveMediaSnapshots() {
+saveCurrentAudioSnapshot();
+if (activeQuiz) saveActiveQuizSession();
+if (activePreviewController && typeof activePreviewController.saveProgress === 'function') {
+activePreviewController.saveProgress();
+}
+['left', 'right'].forEach(side => {
+if (splitPdfControllers[side] && typeof splitPdfControllers[side].saveProgress === 'function') {
+splitPdfControllers[side].saveProgress();
+}
+});
+}
+document.addEventListener('visibilitychange', () => {
+if (document.hidden) {
+saveAllActiveMediaSnapshots();
+releaseStudyWakeLock();
+return;
+}
+syncStudyWakeLock();
+maybeAutoSyncOnResume();
+if (pomoRunning) syncPomodoroWallClock();
+if (swRunning) updateStopwatchUI();
+if (activeQuiz && quizExamMode && !quizExamSubmitted) syncExamModeWallClock();
+if (activeQuiz && quizSessionOpenedAt) updateQuizElapsedMinutesLabel();
+if (currentAudioObj && currentPlayingId) {
+configureAudioSessionPlayback();
+currentAudioObj.muted = false;
+currentAudioObj.volume = 1;
+if (boostAudioCtx && boostAudioCtx.state === 'suspended') {
+boostAudioCtx.resume().catch(() => {});
+}
+if (!audioUserPaused && currentAudioObj.paused && !currentAudioObj.ended) {
+resumeCurrentAudioSafely(1);
+}
+const activeItem = allItemsById.get(currentPlayingId);
+if (activeItem) updateFloatingMiniPlayer(activeItem, !currentAudioObj.paused);
+syncActiveAudioCardUI();
+updateMediaSessionPositionState(currentAudioObj);
+}
+});
+window.addEventListener('pagehide', saveAllActiveMediaSnapshots);
+window.addEventListener('beforeunload', saveAllActiveMediaSnapshots);
+window.addEventListener('online', () => {
+showToast('تمت استعادة الاتصال بالإنترنت');
+syncGitHubFiles(false);
+});
+window.addEventListener('offline', () => {
+updateSyncIndicators('error', 'أوفلاين', 'لا يوجد اتصال — وضع عدم الاتصال');
+});
+function releaseTransientLocksOnError() {
+isStartingQuiz = false;
+isSyncInFlight = false;
+isRecentSyncInFlight = false;
+if (isBatchOfflineRunning) {
+isBatchOfflineRunning = false;
+batchOfflineCancel = false;
+}
+activeDownloadIds.clear();
+}
+window.addEventListener('error', () => {
+releaseTransientLocksOnError();
+});
+window.addEventListener('unhandledrejection', (e) => {
+releaseTransientLocksOnError();
+if (e && e.reason && e.reason.name === 'AbortError') e.preventDefault();
+});
+function isItemNew48h(item) {
+const ts = getItemRecentTimestamp(item);
+if (!ts || ts <= 0) return false;
+const diff = Date.now() - ts;
+return diff >= 0 && diff <= 48 * 60 * 60 * 1000;
+}
+function shareItemDeepLink(id) {
+const baseUrl = window.location.href.split('#')[0];
+const deepUrl = `${baseUrl}#item=${encodeURIComponent(id)}`;
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(deepUrl).then(() => showToast('تم نسخ الرابط المباشر للمحاضرة/الاختبار ✓')).catch(() => fallbackCopy(deepUrl, 'تم نسخ الرابط المباشر ✓'));
+} else {
+fallbackCopy(deepUrl, 'تم نسخ الرابط المباشر ✓');
+}
+}
+let deepLinkHandledId = '';
+function handleDeepLinkHash() {
+const hash = window.location.hash || '';
+const m = hash.match(/item=([^&]+)/);
+if (!m) return false;
+let targetId = '';
+try { targetId = decodeURIComponent(m[1]); } catch (e) { targetId = m[1]; }
+if (!targetId || targetId === deepLinkHandledId) return false;
+const item = allItemsById.get(targetId);
+if (!item) return false;
+deepLinkHandledId = targetId;
+openSubject(item.subject, item.kind, isLabItem(item) ? 'labs' : 'lectures', isTranscriptItem(item) ? 'transcripts' : 'lectures');
+setTimeout(() => {
+if (item.kind === 'quizzes') {
+startQuiz(item.id);
+} else if ((item.kind === 'files' && !item.isLink) || isVideoItem(item) || isEmbeddableVideoLink(item)) {
+previewItem(item.id);
+} else {
+const cardEl = document.getElementById('card-' + item.id);
+if (cardEl && cardEl.scrollIntoView) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+}, 220);
+return true;
+}
+function renderNoteBodyHtml(item, text) {
+const safe = escapeHtml(text || '');
+if (!item || item.kind !== 'recordings' || item.isLink || isVideoItem(item)) return safe;
+return safe.replace(/\b(\d{1,2}:\d{2}(?::\d{2})?)\b/g, (match) => {
+const parts = match.split(':').map(n => parseInt(n, 10));
+if (parts.some(isNaN)) return match;
+const secs = parts.length === 3 ? (parts[0] * 3600 + parts[1] * 60 + parts[2]) : (parts[0] * 60 + parts[1]);
+if (secs < 0 || secs > 36000) return match;
+return `<button type="button" class="note-ts-link" onclick="jumpToBookmark('${item.id}', ${secs})" title="الانتقال إلى ${match}">▶ ${match}</button>`;
+});
+}
+function cycleAudioSkipStep() {
+const steps = [5, 10, 30];
+audioSkipStep = steps[(steps.indexOf(audioSkipStep) + 1) % steps.length];
+safeStorageSet('lumina_audio_skip_v1', String(audioSkipStep));
+showToast(`مقدار القفز الصوتي: ±${audioSkipStep} ثانية`);
+if (currentSubject) renderSubjectLists();
+refreshSearchIfActive();
+}
+function startAudioHold2x(id, btnEl) {
+if (currentPlayingId !== id || !currentAudioObj) {
+showToast('شغّل الريكورد أولاً ثم اضغط مطوّلاً على 2x');
+return;
+}
+if (hold2xTargetEl) return;
+hold2xPrevRate = currentAudioObj.playbackRate || currentPlaybackRate || 1;
+hold2xTargetEl = btnEl || null;
+currentAudioObj.playbackRate = 2;
+if (hold2xTargetEl) hold2xTargetEl.classList.add('is-hold-active');
+}
+function endAudioHold2x() {
+if (!hold2xTargetEl && hold2xPrevRate === null) return;
+if (currentAudioObj && hold2xPrevRate !== null) {
+currentAudioObj.playbackRate = hold2xPrevRate;
+}
+if (hold2xTargetEl) hold2xTargetEl.classList.remove('is-hold-active');
+hold2xTargetEl = null;
+hold2xPrevRate = null;
+}
+function toggleAudioQueue(id) {
+const idx = audioPlayQueue.indexOf(id);
+if (idx !== -1) {
+audioPlayQueue.splice(idx, 1);
+showToast('تمت الإزالة من قائمة التشغيل التالية');
+} else {
+audioPlayQueue.push(id);
+showToast(`أُضيف لقائمة التشغيل التالية (${audioPlayQueue.length})`);
+}
+updateMiniQueueUI();
+if (currentSubject) renderSubjectLists();
+refreshSearchIfActive();
+}
+function updateMiniQueueUI() {
+const btn = document.getElementById('miniQueueBtn');
+if (!btn) return;
+if (audioPlayQueue.length > 0) {
+btn.textContent = `التالي (${audioPlayQueue.length})`;
+btn.classList.remove('hidden');
+} else {
+btn.classList.add('hidden');
+}
+}
+function showPlayQueueInfo() {
+if (!audioPlayQueue.length) {
+showToast('قائمة الانتظار فارغة');
+return;
+}
+const names = audioPlayQueue.map((qid, i) => {
+const it = allItemsById.get(qid);
+return `${i + 1}. ${it ? it.title : qid}`;
+}).join('\n');
+if (luminaConfirm(`قائمة التشغيل التلقائي القادمة:\n${names}\n\nهل تريد تفريغ القائمة؟`)) {
+audioPlayQueue = [];
+updateMiniQueueUI();
+if (currentSubject) renderSubjectLists();
+showToast('تم تفريغ قائمة الانتظار');
+}
+}
+function getTodayDateKey() {
+const d = new Date();
+return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function ensureTodayActivity() {
+const key = getTodayDateKey();
+if (!dailyActivityMap[key] || typeof dailyActivityMap[key] !== 'object') {
+dailyActivityMap[key] = { focusMins: 0, questions: 0, completed: 0 };
+}
+return dailyActivityMap[key];
+}
+function recordDailyFocusMinutes(mins) {
+const m = Math.max(0, Math.round(Number(mins) || 0));
+if (!m) return;
+const entry = ensureTodayActivity();
+entry.focusMins = (Number(entry.focusMins) || 0) + m;
+saveDailyActivityState();
+updateDailyActivityUI();
+}
+function recordDailyQuestionSolved(count = 1) {
+const c = Math.max(1, Math.round(Number(count) || 1));
+const entry = ensureTodayActivity();
+entry.questions = (Number(entry.questions) || 0) + c;
+saveDailyActivityState();
+updateDailyActivityUI();
+}
+function recordDailyCompletedLecture() {
+const entry = ensureTodayActivity();
+entry.completed = (Number(entry.completed) || 0) + 1;
+saveDailyActivityState();
+updateDailyActivityUI();
+}
+function updateDailyActivityUI() {
+const today = dailyActivityMap[getTodayDateKey()] || { focusMins: 0, questions: 0, completed: 0 };
+const fmEl = document.getElementById('todayFocusMinsVal');
+const qEl = document.getElementById('todayQuestionsVal');
+if (fmEl) fmEl.textContent = `${today.focusMins || 0} د`;
+if (qEl) qEl.textContent = `${today.questions || 0}`;
+}
+function openWeeklySummaryModal() {
+const box = document.getElementById('weeklySummaryContent');
+if (!box) return;
+const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+const days = [];
+let totalMins = 0, totalQs = 0, totalDone = 0;
+for (let i = 6; i >= 0; i--) {
+const d = new Date();
+d.setDate(d.getDate() - i);
+const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const rec = dailyActivityMap[key] || { focusMins: 0, questions: 0, completed: 0 };
+totalMins += Number(rec.focusMins) || 0;
+totalQs += Number(rec.questions) || 0;
+totalDone += Number(rec.completed) || 0;
+days.push({ label: dayNames[d.getDay()], mins: Number(rec.focusMins) || 0, qs: Number(rec.questions) || 0 });
+}
+const recentHist = Object.values(quizHistoryMap).filter(h => h && h.date && (Date.now() - h.date) <= 7 * 86400000);
+const avgPct = recentHist.length
+? Math.round(recentHist.reduce((acc, h) => acc + (h.lastPct !== undefined ? h.lastPct : 0), 0) / recentHist.length)
+: null;
+const maxMins = Math.max(30, ...days.map(x => x.mins));
+box.innerHTML = `
+        <div class="perf-kpi-grid" style="margin-bottom:10px;">
+          <div class="perf-kpi-tile">
+            <div class="perf-kpi-val" style="color:var(--primary);">${totalMins} د</div>
+            <div class="perf-kpi-lbl">تركيز آخر 7 أيام</div>
+          </div>
+          <div class="perf-kpi-tile">
+            <div class="perf-kpi-val" style="color:var(--success);">${totalDone}</div>
+            <div class="perf-kpi-lbl">عناصر مختومة</div>
+          </div>
+          <div class="perf-kpi-tile">
+            <div class="perf-kpi-val" style="color:var(--oral);">${totalQs}</div>
+            <div class="perf-kpi-lbl">أسئلة محلولة</div>
+          </div>
+          <div class="perf-kpi-tile">
+            <div class="perf-kpi-val" style="color:var(--warning);">${avgPct !== null ? avgPct + '%' : '—'}</div>
+            <div class="perf-kpi-lbl">متوسط الاختبارات</div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:800;margin-top:4px;">دقائق التركيز اليومية (آخر 7 أيام):</div>
+        <div class="weekly-bars-grid">
+          ${days.map(day => {
+const hPct = Math.max(6, Math.round((day.mins / maxMins) * 100));
+return `
+              <div class="weekly-bar-col">
+                <span class="weekly-bar-val">${day.mins > 0 ? day.mins : ''}</span>
+                <div class="weekly-bar-fill" style="height:${day.mins > 0 ? hPct : 6}%;opacity:${day.mins > 0 ? '1' : '0.25'};"></div>
+                <span class="weekly-bar-lbl">${day.label}</span>
+              </div>
+            `;
+}).join('')}
+        </div>
+        <p style="font-size:11.5px;color:var(--text-muted);text-align:center;">تُحسب الدقائق تلقائياً من جلسات بومودورو والعدّاد المفتوح.</p>
+      `;
+openModal('weeklySummaryModal');
+}
+async function startFlashcards(id) {
+const item = allItemsById.get(id);
+if (!item) return;
+showToast('جاري تجهيز بطاقات الاستذكار...');
+let questions = [];
+try {
+questions = await loadQuizQuestions(item);
+} catch (e) {
+showToast('تعذر تحميل ملف الاختبار');
+return;
+}
+if (!questions.length) {
+showToast('لا توجد أسئلة في هذا الاختبار');
+return;
+}
+fcState = {
+title: item.title,
+subject: item.subject,
+totalOriginal: questions.length,
+queue: questions.map(q => ({ ...q })),
+mastered: 0,
+flipped: false
+};
+document.getElementById('fcModalTitle').textContent = `بطاقات: ${item.title}`;
+renderFlashcardView();
+openModal('flashcardsModal');
+}
+function renderFlashcardView() {
+if (!fcState) return;
+const metaEl = document.getElementById('fcProgressMeta');
+const fillEl = document.getElementById('fcProgressFill');
+const cardEl = document.getElementById('fcCardEl');
+const tagEl = document.getElementById('fcFaceTag');
+const qEl = document.getElementById('fcQuestionText');
+const imgSlot = document.getElementById('fcImageSlot');
+const ansArea = document.getElementById('fcAnswerArea');
+const ansTxt = document.getElementById('fcAnswerText');
+const expTxt = document.getElementById('fcExplanationText');
+const pct = fcState.totalOriginal ? Math.round((fcState.mastered / fcState.totalOriginal) * 100) : 100;
+if (fillEl) fillEl.style.width = pct + '%';
+if (!fcState.queue.length) {
+if (metaEl) metaEl.textContent = `أتممت جميع البطاقات (${fcState.totalOriginal} / ${fcState.totalOriginal}) ✓`;
+if (cardEl) cardEl.classList.add('is-flipped');
+if (tagEl) tagEl.textContent = 'ممتاز!';
+if (imgSlot) { imgSlot.innerHTML = ''; imgSlot.classList.add('hidden'); }
+if (qEl) qEl.innerHTML = `<div style="text-align:center;padding:18px 0;"><strong>${isEnglishUI() ? 'You mastered every flashcard in this deck!' : 'أتقنت جميع البطاقات في هذا الاختبار!'}</strong></div>`;
+if (ansArea) ansArea.classList.add('hidden');
+return;
+}
+const cur = fcState.queue[0];
+if (metaEl) metaEl.textContent = `متقن: ${fcState.mastered} / ${fcState.totalOriginal} • متبقي في الحزمة: ${fcState.queue.length}`;
+if (cardEl) cardEl.classList.toggle('is-flipped', fcState.flipped);
+if (tagEl) tagEl.textContent = fcState.flipped ? 'الإجابة والتوضيح' : 'السؤال — اضغط للتقليب';
+if (qEl) qEl.textContent = cur.question;
+if (imgSlot) {
+if (cur.image) {
+const urls = resolveQuizImageCandidates(cur.image, cur._imgCtx || { subject: fcState.subject || currentSubject });
+if (urls.length) {
+const safeCap = cur.imageCaption || '';
+imgSlot.classList.remove('hidden');
+imgSlot.innerHTML = `<img class="q-image" style="max-height:200px;" src="${escapeAttr(urls[0])}" data-fallbacks="${escapeAttr(JSON.stringify(urls))}" data-fb-idx="0" data-caption="${escapeAttr(safeCap)}" alt="${escapeAttr(safeCap || 'صورة البطاقة')}" onclick="event.stopPropagation();openQuizImageZoom(this)" onerror="handleQuizImgError(this)" />`;
+} else {
+imgSlot.classList.add('hidden');
+imgSlot.innerHTML = '';
+}
+} else {
+imgSlot.classList.add('hidden');
+imgSlot.innerHTML = '';
+}
+}
+if (ansArea) ansArea.classList.toggle('hidden', !fcState.flipped);
+if (ansTxt) ansTxt.textContent = `✓ ${LETTERS[cur.answer] || ''}) ${cur.options[cur.answer] || ''}`;
+if (expTxt) {
+expTxt.textContent = cur.explanation || '';
+expTxt.classList.toggle('hidden', !cur.explanation);
+}
+}
+function flipFlashcard() {
+if (!fcState || !fcState.queue.length) return;
+fcState.flipped = !fcState.flipped;
+renderFlashcardView();
+}
+function markFlashcard(isMastered) {
+if (!fcState || !fcState.queue.length) {
+closeModal('flashcardsModal');
+return;
+}
+const cur = fcState.queue.shift();
+if (isMastered) {
+fcState.mastered++;
+recordDailyQuestionSolved(1);
+} else {
+fcState.queue.push(cur);
+}
+fcState.flipped = false;
+renderFlashcardView();
+}
+function switchFocusTimerMode(mode) {
+focusTimerMode = mode === 'stopwatch' ? 'stopwatch' : 'pomodoro';
+document.getElementById('pomoTabPomodoro').classList.toggle('active', focusTimerMode === 'pomodoro');
+document.getElementById('pomoTabStopwatch').classList.toggle('active', focusTimerMode === 'stopwatch');
+document.getElementById('pomodoroDialPane').classList.toggle('hidden', focusTimerMode !== 'pomodoro');
+document.getElementById('stopwatchPane').classList.toggle('hidden', focusTimerMode !== 'stopwatch');
+updateStopwatchUI();
+}
+function updateStopwatchUI() {
+const totalSec = swRunning ? (swElapsedSec + Math.floor((Date.now() - swStartedAt) / 1000)) : swElapsedSec;
+const el = document.getElementById('stopwatchBigReadout');
+const btn = document.getElementById('swStartPauseBtn');
+const hdr = document.getElementById('pomoHeaderTime');
+const hdrBtn = document.getElementById('pomoHeaderBtn');
+if (el) el.textContent = formatSeconds(totalSec);
+if (btn) btn.textContent = swRunning ? 'إيقاف مؤقت' : (totalSec > 0 ? 'استكمال' : 'بدء العدّاد');
+if (focusTimerMode === 'stopwatch' && (swRunning || totalSec > 0)) {
+if (hdr) hdr.textContent = formatSeconds(totalSec);
+if (hdrBtn) hdrBtn.classList.toggle('active', swRunning);
+}
+}
+function toggleStopwatch() {
+if (swRunning) {
+swElapsedSec += Math.floor((Date.now() - swStartedAt) / 1000);
+swRunning = false;
+clearInterval(swInterval);
+swInterval = null;
+} else {
+if (pomoRunning) togglePomodoro();
+swRunning = true;
+swStartedAt = Date.now();
+clearInterval(swInterval);
+swInterval = setInterval(updateStopwatchUI, 500);
+}
+updateStopwatchUI();
+}
+function saveStopwatchToToday() {
+const totalSec = swRunning ? (swElapsedSec + Math.floor((Date.now() - swStartedAt) / 1000)) : swElapsedSec;
+const mins = Math.max(1, Math.round(totalSec / 60));
+if (totalSec < 30) {
+showToast('شغّل العدّاد لمدة 30 ثانية على الأقل قبل الحفظ');
+return;
+}
+recordDailyFocusMinutes(mins);
+resetStopwatch();
+showToast(`تمت إضافة ${mins} دقيقة إلى تركيزك اليوم ✓`);
+}
+function resetStopwatch() {
+swRunning = false;
+swElapsedSec = 0;
+swStartedAt = 0;
+clearInterval(swInterval);
+swInterval = null;
+updateStopwatchUI();
+if (!pomoRunning) updatePomodoroUI();
+}
+function stopAmbientNoiseNodes() {
+try { if (ambientSourceNode) { ambientSourceNode.stop(); ambientSourceNode.disconnect(); } } catch (e) {}
+ambientSourceNode = null;
+}
+function setAmbientNoise(type) {
+ambientNoiseType = type || 'off';
+document.querySelectorAll('#ambientNoisePills .ambient-btn').forEach(b => {
+b.classList.toggle('active', b.dataset.noise === ambientNoiseType);
+});
+stopAmbientNoiseNodes();
+if (ambientNoiseType === 'off') {
+showToast('تم إيقاف صوت التركيز المحيط');
+return;
+}
+try {
+if (!ambientAudioCtx) {
+ambientAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+if (ambientAudioCtx.state === 'suspended') ambientAudioCtx.resume().catch(() => {});
+const sampleRate = ambientAudioCtx.sampleRate;
+const bufferSize = sampleRate * 3;
+const buffer = ambientAudioCtx.createBuffer(1, bufferSize, sampleRate);
+const data = buffer.getChannelData(0);
+let lastOut = 0;
+for (let i = 0; i < bufferSize; i++) {
+const white = Math.random() * 2 - 1;
+if (ambientNoiseType === 'brown') {
+lastOut = (lastOut + 0.02 * white) / 1.02;
+data[i] = lastOut * 3.2;
+} else if (ambientNoiseType === 'rain') {
+lastOut = (lastOut + 0.08 * white) / 1.08;
+data[i] = (lastOut * 1.4) + (white * 0.14);
+} else {
+data[i] = white * 0.28;
+}
+}
+const src = ambientAudioCtx.createBufferSource();
+src.buffer = buffer;
+src.loop = true;
+const filter = ambientAudioCtx.createBiquadFilter();
+filter.type = ambientNoiseType === 'rain' ? 'bandpass' : 'lowpass';
+filter.frequency.value = ambientNoiseType === 'brown' ? 380 : (ambientNoiseType === 'rain' ? 950 : 2800);
+if (!ambientGainNode) {
+ambientGainNode = ambientAudioCtx.createGain();
+ambientGainNode.connect(ambientAudioCtx.destination);
+}
+ambientGainNode.gain.value = ambientNoiseVol * 0.35;
+src.connect(filter);
+filter.connect(ambientGainNode);
+src.start();
+ambientSourceNode = src;
+} catch (e) {
+showToast('تعذر تشغيل مولّد الصوت في المتصفح الحالي');
+}
+}
+function setAmbientNoiseVolume(val) {
+ambientNoiseVol = Math.max(0.05, Math.min(1, (parseFloat(val) || 35) / 100));
+if (ambientGainNode) ambientGainNode.gain.value = ambientNoiseVol * 0.35;
+}
+async function updateOfflineStorageStats() {
+const el = document.getElementById('offlineStorageSummary');
+if (!el) return;
+try {
+const list = await dbGetAllOffline();
+let totalBytes = 0;
+list.forEach(entry => {
+if (entry && entry.blob && entry.blob.size) totalBytes += entry.blob.size;
+else if (entry && entry.questions) totalBytes += JSON.stringify(entry.questions).length;
+});
+el.textContent = list.length
+? `${list.length} عنصر محفوظ • ${formatBytes(totalBytes) || '0 KB'}`
+: 'لا توجد ملفات محفوظة أوفلاين حالياً (0 MB)';
+} catch (e) {
+el.textContent = 'غير متاح في هذا المتصفح';
+}
+const qEl = document.getElementById('browserQuotaSummary');
+if (qEl) {
+try {
+if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+const est = await navigator.storage.estimate();
+const used = Number(est && est.usage) || 0;
+const quota = Number(est && est.quota) || 0;
+let persistedTag = '';
+if (typeof navigator.storage.persisted === 'function') {
+const p = await navigator.storage.persisted().catch(() => false);
+persistedTag = p ? ' • تخزين محمي ✓' : '';
+}
+if (quota > 0) {
+const pct = Math.min(100, Math.round((used / quota) * 100));
+qEl.textContent = `مساحة المتصفح: ${formatBytes(used) || '0 KB'} من ${formatBytes(quota)} (${pct}%)${persistedTag}`;
+} else {
+qEl.textContent = persistedTag ? 'التخزين الدائم مفعّل ✓' : '';
+}
+}
+} catch (qe) {
+qEl.textContent = '';
+}
+}
+}
+async function clearAllOfflineCache() {
+if (guardTouchLock()) return;
+const list = await dbGetAllOffline();
+if (!list.length) {
+showToast('ذاكرة الأوفلاين فارغة بالفعل');
+return;
+}
+if (!luminaConfirm(`هل تريد حذف جميع الملفات المحفوظة أوفلاين (${list.length} عنصر) لتوفير المساحة؟`)) return;
+await Promise.all(list.map(entry => dbDeleteOfflineItem(entry.id)));
+offlineSavedIds = {};
+await updateOfflineStorageStats();
+if (currentSubject) renderSubjectLists();
+refreshSearchIfActive();
+showToast('تم تفريغ ذاكرة الأوفلاين بنجاح ✓');
+}
+async function batchSaveCurrentTabOffline() {
+if (guardTouchLock()) return;
+if (isBatchOfflineRunning) {
+batchOfflineCancel = true;
+showToast('جاري إيقاف الحفظ الجماعي...');
+return;
+}
+if (!currentSubject || currentTab === 'paired') {
+showToast('اختر تبويب الملفات أو الريكوردات أو الاختبارات أولاً');
+return;
+}
+const wantLabs = currentCategory === 'labs';
+const wantTr = !wantLabs && currentTab === 'files' && currentLectureSub === 'transcripts';
+const targets = allItems.filter(i =>
+i.subject === currentSubject &&
+i.kind === currentTab &&
+i.isGitHub &&
+!offlineSavedIds[i.id] &&
+isLabItem(i) === wantLabs &&
+(currentTab !== 'files' || wantLabs || isTranscriptItem(i) === wantTr)
+);
+if (!targets.length) {
+showToast('جميع عناصر هذا القسم محفوظة أوفلاين بالفعل ✓');
+return;
+}
+if (!luminaConfirm(`سيتم حفظ ${targets.length} عنصر من هذا القسم للعمل بدون إنترنت. هل تريد المتابعة؟`)) return;
+isBatchOfflineRunning = true;
+batchOfflineCancel = false;
+const btn = document.getElementById('btnBatchOffline');
+if (btn) btn.classList.add('btn-primary');
+let saved = 0;
+for (let i = 0; i < targets.length; i++) {
+if (batchOfflineCancel) break;
+const item = targets[i];
+showToast(`حفظ أوفلاين (${i + 1} / ${targets.length}): ${item.title.slice(0, 24)}...`);
+try {
+const bytes = await loadItemBytesFast(item);
+if (item.kind === 'quizzes') {
+const jsonData = parseLenientJson(new TextDecoder('utf-8').decode(bytes));
+const questions = normalizeQuizData(jsonData, { subject: item.subject || '', ghPath: item.ghPath || '' });
+await dbPutOfflineItem({ id: item.id, kind: 'quizzes', questions, savedAt: Date.now() });
+} else {
+const blob = new Blob([bytes], { type: item.mimeType || 'application/octet-stream' });
+await dbPutOfflineItem({ id: item.id, kind: item.kind, blob, mimeType: item.mimeType, savedAt: Date.now() });
+}
+offlineSavedIds[item.id] = true;
+saved++;
+} catch (e) {}
+}
+isBatchOfflineRunning = false;
+batchOfflineCancel = false;
+if (btn) btn.classList.remove('btn-primary');
+if (currentSubject) renderSubjectLists();
+showToast(`تم حفظ ${saved} من ${targets.length} عنصر للعمل بدون إنترنت ✓`);
+}
+function initIosInAppBanner() {
+const el = document.getElementById('iosInAppBanner');
+if (!el) return;
+let dismissed = false;
+try { dismissed = sessionStorage.getItem('lumina_ios_inapp_dismissed') === '1'; } catch (e) {}
+el.classList.toggle('hidden', !isIOSInAppBrowser() || dismissed);
+}
+function dismissIosInAppBanner() {
+const el = document.getElementById('iosInAppBanner');
+if (el) el.classList.add('hidden');
+try { sessionStorage.setItem('lumina_ios_inapp_dismissed', '1'); } catch (e) {}
+}
+function applyComfortPreferencesUI() {
+document.documentElement.style.setProperty('--study-font-scale', String(studyFontScale));
+const fLbl = document.getElementById('drawerFontScaleLbl');
+if (fLbl) fLbl.textContent = Math.round(studyFontScale * 100) + '%';
+const overlay = document.getElementById('warmDimOverlay');
+if (overlay) overlay.classList.toggle('hidden', !warmDimEnabled);
+const wdBtn = document.getElementById('drawerWarmDimBtn');
+if (wdBtn) wdBtn.classList.toggle('active', warmDimEnabled);
+document.body.classList.toggle('handed-left', leftHandedMode);
+const hBtn = document.getElementById('drawerHandedBtn');
+if (hBtn) {
+hBtn.textContent = leftHandedMode ? 'الأزرار: يسار' : 'الأزرار: يمين';
+hBtn.classList.toggle('active', leftHandedMode);
+}
+}
+function adjustStudyFontScale(delta) {
+studyFontScale = Math.max(0.85, Math.min(1.3, Math.round((studyFontScale + delta) * 100) / 100));
+safeStorageSet('lumina_font_scale_v1', String(studyFontScale));
+applyComfortPreferencesUI();
+showToast(`حجم الخط: ${Math.round(studyFontScale * 100)}%`);
+}
+function toggleWarmDimFilter() {
+warmDimEnabled = !warmDimEnabled;
+safeStorageSet('lumina_warm_dim_v1', warmDimEnabled ? '1' : '0');
+applyComfortPreferencesUI();
+showToast(warmDimEnabled ? 'تم تفعيل مُرشّح راحة العين الدافئ' : 'تم إيقاف مُرشّح راحة العين');
+}
+function toggleHandednessMode() {
+leftHandedMode = !leftHandedMode;
+safeStorageSet('lumina_handed_left_v1', leftHandedMode ? '1' : '0');
+applyComfortPreferencesUI();
+showToast(leftHandedMode ? 'تم تبديل اتجاه الأزرار لليد اليسرى' : 'تم تبديل اتجاه الأزرار لليد اليمنى');
+}
+function getOrderedSubjects() {
+return [...SUBJECTS].sort((a, b) => {
+const ia = subjectOrderIds.indexOf(a.id);
+const ib = subjectOrderIds.indexOf(b.id);
+return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+});
+}
+function openSubjectOrderModal() {
+renderSubjectOrderList();
+openModal('subjectOrderModal');
+}
+function renderSubjectOrderList() {
+const box = document.getElementById('subjectOrderList');
+if (!box) return;
+const ordered = getOrderedSubjects();
+box.innerHTML = ordered.map((sub, idx) => `
+        <div class="reorder-row">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span style="width:12px;height:12px;border-radius:50%;background:${sub.color};display:inline-block;"></span>
+            <strong style="font-size:13.5px;direction:ltr;">${sub.name}</strong>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="btn btn-outline btn-sm" ${idx === 0 ? 'disabled' : ''} onclick="moveSubjectOrder(${idx}, -1)">▲</button>
+            <button type="button" class="btn btn-outline btn-sm" ${idx === ordered.length - 1 ? 'disabled' : ''} onclick="moveSubjectOrder(${idx}, 1)">▼</button>
+          </div>
+        </div>
+      `).join('');
+}
+function moveSubjectOrder(idx, delta) {
+const ordered = getOrderedSubjects().map(s => s.id);
+const next = idx + delta;
+if (next < 0 || next >= ordered.length) return;
+[ordered[idx], ordered[next]] = [ordered[next], ordered[idx]];
+subjectOrderIds = ordered;
+saveSubjectOrderState();
+renderSubjectOrderList();
+renderDashboard();
+}
+function resetSubjectOrder() {
+subjectOrderIds = SUBJECTS.map(s => s.id);
+saveSubjectOrderState();
+renderSubjectOrderList();
+renderDashboard();
+showToast('تمت استعادة الترتيب الافتراضي');
+}
+function togglePreviewInlineNotes() {
+if (!activePreviewItemId) return;
+const box = document.getElementById('previewInlineNotes');
+const ta = document.getElementById('previewInlineNoteInput');
+const btn = document.getElementById('btnPreviewNotes');
+if (!box || !ta) return;
+const nowHidden = box.classList.toggle('hidden');
+if (btn) btn.classList.toggle('btn-primary', !nowHidden);
+if (!nowHidden) {
+ta.value = notesMap[activePreviewItemId] || '';
+const st = document.getElementById('previewNoteStatus');
+if (st) st.textContent = ta.value.trim() ? 'محفوظ تلقائياً ✓' : 'اكتب ملاحظاتك...';
+ta.focus();
+}
+if (activePreviewController && activePreviewController.refit) {
+setTimeout(() => activePreviewController && activePreviewController.refit(), 60);
+}
+}
+function savePreviewInlineNote() {
+if (!activePreviewItemId) return;
+const ta = document.getElementById('previewInlineNoteInput');
+const st = document.getElementById('previewNoteStatus');
+if (!ta) return;
+const val = ta.value;
+if (val.trim()) notesMap[activePreviewItemId] = val;
+else delete notesMap[activePreviewItemId];
+saveNotesState();
+if (st) st.textContent = val.trim() ? 'تم الحفظ تلقائياً ✓' : 'تم المسح';
+}
+async function generateQuizScoreCard(score, total, pct) {
+const sub = SUBJECTS_BY_ID[currentSubject];
+const qTitle = (activeQuiz && activeQuiz.title) ? activeQuiz.title : 'Lumina Exam';
+const canvas = document.createElement('canvas');
+canvas.width = 1080;
+canvas.height = 1080;
+const ctx = canvas.getContext('2d');
+const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+grad.addColorStop(0, '#070a0f');
+grad.addColorStop(0.55, '#101b29');
+grad.addColorStop(1, '#0c272c');
+ctx.fillStyle = grad;
+ctx.fillRect(0, 0, 1080, 1080);
+ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+ctx.lineWidth = 4;
+ctx.strokeRect(42, 42, 996, 996);
+ctx.fillStyle = '#2dd4bf';
+ctx.font = '800 42px sans-serif';
+ctx.textAlign = 'center';
+ctx.fillText('LUMINA', 540, 130);
+ctx.fillStyle = '#94a3b8';
+ctx.font = '600 28px sans-serif';
+ctx.fillText(sub ? `${sub.name} — ${sub.en}` : 'Dental Study Vault', 540, 182);
+const cx = 540, cy = 470, r = 180;
+ctx.beginPath();
+ctx.arc(cx, cy, r, 0, Math.PI * 2);
+ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+ctx.lineWidth = 24;
+ctx.stroke();
+const ringColor = pct >= 80 ? '#34d399' : (pct >= 60 ? '#fbbf24' : '#f87171');
+ctx.beginPath();
+ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * (pct / 100)));
+ctx.strokeStyle = ringColor;
+ctx.lineWidth = 24;
+ctx.lineCap = 'round';
+ctx.stroke();
+ctx.fillStyle = '#f8fafc';
+ctx.font = '800 96px sans-serif';
+ctx.fillText(`${pct}%`, cx, cy + 20);
+ctx.fillStyle = '#94a3b8';
+ctx.font = '700 34px sans-serif';
+ctx.fillText(`${score} / ${total}`, cx, cy + 78);
+ctx.fillStyle = '#f1f5f9';
+ctx.font = '700 34px sans-serif';
+const trimmedTitle = qTitle.length > 48 ? qTitle.slice(0, 46) + '…' : qTitle;
+ctx.fillText(trimmedTitle, 540, 760);
+ctx.fillStyle = '#64748b';
+ctx.font = '600 24px sans-serif';
+ctx.fillText(new Date().toLocaleDateString(getUiLocale(), { year: 'numeric', month: 'long', day: 'numeric' }), 540, 830);
+canvas.toBlob(async (blob) => {
+if (!blob) return;
+const fname = `lumina-score-${pct}pct.png`;
+try {
+if (isIOSDevice() && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+const fileObj = new File([blob], fname, { type: 'image/png' });
+if (navigator.canShare({ files: [fileObj] })) {
+await navigator.share({ files: [fileObj], title: `Lumina Score: ${pct}%` });
+return;
+}
+}
+} catch (e) {
+if (e && e.name === 'AbortError') return;
+}
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = fname;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 30000);
+showToast('تم حفظ بطاقة النتيجة كصورة PNG ✓');
+}, 'image/png');
+}
+function exportAllSubjectNotes() {
+const sub = SUBJECTS_BY_ID[currentSubject];
+if (!sub) return;
+const subItems = sortItemsSmartly(
+allItems.filter(i => i.subject === currentSubject && (notesMap[i.id] || sketchesMap[i.id])),
+'asc'
+);
+if (!subItems.length) {
+showToast('لا توجد ملاحظات أو رسومات محفوظة في هذه المادة بعد');
+return;
+}
+const bodyHtml = subItems.map((i, idx) => `
+        <div style="margin-bottom:14px;padding:12px 14px;border:1px solid var(--border);border-inline-start:3px solid var(--primary);border-radius:10px;background:var(--surface-2);">
+          <div style="font-weight:800;font-size:14.5px;margin-bottom:6px;">${idx + 1}. ${escapeHtml(i.title)}</div>
+          ${notesMap[i.id] ? `<div style="white-space:pre-wrap;line-height:1.7;">${escapeHtml(notesMap[i.id])}</div>` : ''}
+          ${isSafeImageDataUrl(sketchesMap[i.id]) ? `<img src="${escapeAttr(sketchesMap[i.id])}" style="max-width:100%;max-height:360px;margin-top:8px;border-radius:8px;background:#fff;border:1px solid #cbd5e1;display:block;" />` : ''}
+        </div>
+      `).join('');
+const fullHtml = `
+        <div style="border-bottom:2px solid var(--primary);padding-bottom:10px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 style="font-size:19px;font-weight:800;">دفتر ملاحظات ${escapeHtml(sub.name)}</h2>
+            <div style="font-size:12px;color:var(--text-muted);">${sub.en} • ${subItems.length} محاضرة • ${new Date().toLocaleDateString(getUiLocale())}</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="downloadSubjectNotesHtmlFile()">تنزيل كملف HTML</button>
+        </div>
+        ${bodyHtml}
+      `;
+const revTitleEl = document.getElementById('revisionSheetModalTitle');
+if (revTitleEl) revTitleEl.textContent = `دفتر ملاحظات ${sub.name}`;
+document.getElementById('revisionSheetPrintable').innerHTML = fullHtml;
+openModal('revisionSheetModal');
+}
+function downloadSubjectNotesHtmlFile() {
+const sub = SUBJECTS_BY_ID[currentSubject];
+const content = document.getElementById('revisionSheetPrintable');
+if (!sub || !content) return;
+const docLang = isEnglishUI() ? 'en' : 'ar';
+const docDir = isEnglishUI() ? 'ltr' : 'rtl';
+const docTitle = isEnglishUI() ? `${sub.name} Notes` : `ملاحظات ${sub.name}`;
+const docStr = `<!DOCTYPE html><html lang="${docLang}" dir="${docDir}"><head><meta charset="UTF-8"><title>${escapeHtml(docTitle)}</title><style>body{font-family:system-ui,-apple-system,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#0f172a;line-height:1.7}button{display:none}img{max-width:100%}</style></head><body>${content.innerHTML}</body></html>`;
+const blob = new Blob([docStr], { type: 'text/html;charset=utf-8' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `lumina-notes-${sub.id}.html`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+showToast('تم تنزيل دفتر ملاحظات المادة ✓');
+}
+function initKeyboardShortcuts() {
+window.addEventListener('keydown', (e) => {
+const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+if (e.ctrlKey || e.metaKey || e.altKey) return;
+const guideOpen = document.getElementById('luminaGuideModal') && document.getElementById('luminaGuideModal').classList.contains('open');
+if (guideOpen) {
+const nextKey = isEnglishUI() ? 'ArrowRight' : 'ArrowLeft';
+const prevKey = isEnglishUI() ? 'ArrowLeft' : 'ArrowRight';
+if (e.key === nextKey) { e.preventDefault(); stepGuidePage(1); }
+else if (e.key === prevKey) { e.preventDefault(); stepGuidePage(-1); }
+return;
+}
+const fcOpen = document.getElementById('flashcardsModal') && document.getElementById('flashcardsModal').classList.contains('open');
+if (fcOpen) {
+if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+else if (e.key === 'ArrowRight') { e.preventDefault(); markFlashcard(true); }
+else if (e.key === 'ArrowLeft') { e.preventDefault(); markFlashcard(false); }
+return;
+}
+const prevOpen = document.getElementById('previewModal') && document.getElementById('previewModal').classList.contains('open');
+if (prevOpen && activePreviewController) {
+const nextPdfKey = isEnglishUI() ? 'ArrowRight' : 'ArrowLeft';
+const prevPdfKey = isEnglishUI() ? 'ArrowLeft' : 'ArrowRight';
+if (e.key === prevPdfKey && activePreviewController.stepPage) { e.preventDefault(); activePreviewController.stepPage(-1); }
+else if (e.key === nextPdfKey && activePreviewController.stepPage) { e.preventDefault(); activePreviewController.stepPage(1); }
+else if ((e.key === '+' || e.key === '=') && activePreviewController.zoomStep) { e.preventDefault(); activePreviewController.zoomStep(0.25); }
+else if (e.key === '-' && activePreviewController.zoomStep) { e.preventDefault(); activePreviewController.zoomStep(-0.25); }
+else if (e.key.toLowerCase() === 'r' && activePreviewController.rotate90) { e.preventDefault(); activePreviewController.rotate90(); }
+return;
+}
+if (activeQuiz && !document.querySelector('.modal-backdrop.open')) {
+if (['1', '2', '3', '4', '5'].includes(e.key)) {
+const optIdx = parseInt(e.key, 10) - 1;
+const visibleCards = Array.from(document.querySelectorAll('#activeQuizQuestions .q-card'));
+const targetCard = visibleCards.find(c => !c.querySelector('.q-opt-btn.selected, .q-opt-btn.correct, .q-opt-btn.wrong')) || visibleCards[0];
+if (targetCard) {
+const btns = targetCard.querySelectorAll('.q-opt-btn');
+if (btns[optIdx] && !btns[optIdx].disabled) {
+e.preventDefault();
+btns[optIdx].click();
+}
+}
+}
+return;
+}
+if (!document.querySelector('.modal-backdrop.open') && currentAudioObj && currentPlayingId) {
+if (e.code === 'Space') { e.preventDefault(); toggleMiniPlayerPlayPause(); }
+else if (e.key === 'ArrowRight') { e.preventDefault(); skipAudio(currentPlayingId, audioSkipStep); }
+else if (e.key === 'ArrowLeft') { e.preventDefault(); skipAudio(currentPlayingId, -audioSkipStep); }
+}
+});
+}
+let currentGuidePageIdx = 0;
+let guideSwipeBound = false;
+const LUMINA_GUIDE_PAGES = [
+{
+tab: '1. البداية',
+title: 'البداية والتنقل في Lumina',
+sub: 'كل محاضراتك، تفاريغك، ريكورداتك، واختباراتك في مكان واحد',
+icon: '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+items: [
+{
+t: 'التنقل بين المواد وترتيبها',
+d: 'اختر أي مادة (Anatomy, Oral, Pathology, Microbiology) من البطاقات أو الشريط السفلي، ويمكنك الضغط على «ترتيب المواد» لرفع مادة امتحانك القادم إلى أعلى الرئيسية.'
+},
+{
+t: 'تقسيم المحاضرات واللابات والتفاريغ',
+d: 'داخل كل مادة بدّل بوضوح بين «المحاضرات» و«اللابات»، وتحت المحاضرات بين «محاضرات» و«التفاريغ» (مثل تفاريغ By Majeda وتفاريغ By Enas)، مع زر الترتيب تنازلياً أو تصاعدياً، وشارة «جديد» لكل ما رُفع خلال آخر 48 ساعة.'
+},
+{
+t: 'المتابعة السريعة والبحث الشامل',
+d: 'تعرض لك الرئيسية بطاقات «أكمل الاستماع / المشاهدة» و«أكمل القراءة» لتعود فوراً من حيث توقفت، كما يبحث الشريط العلوي في أسماء الملفات وملاحظاتك، ومع «العد التنازلي للامتحانات» تضبط تواريخ امتحاناتك بالأيام.'
+}
+],
+tip: 'مهم لطلاب الآيفون: افتح رابط الموقع في Safari (وليس من داخل واتساب أو إنستغرام) لضمان حفظ الملفات بسلاسة وإمكانية تثبيت Lumina كتطبيق على الشاشة الرئيسية.'
+},
+{
+tab: '2. الملفات والـ PDF',
+title: 'قارئ الـ PDF ودفتر الملاحظات',
+sub: 'معاينة فورية وأدوات تسميع ورسم فوق السلايدات',
+icon: '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+items: [
+{
+t: 'أدوات استوديو الـ PDF',
+d: 'ابحث داخل النص («بحث»)، دوّر الصفحات المقلوبة («تدوير ↻»)، اعرض «صفحتان» معاً على الآيباد واللابتوب، تنقّل بشريط السحب السريع بالأسفل، واحفظ «علامة» لأي صفحة مهمة لتعود لها بلمسة، مع وضع «ليلي PDF» و«ملء الشاشة».'
+},
+{
+t: 'شريط التسميع النشط واللقطة للرسم',
+d: 'فعّل زر «تسميع» لإظهار شريط تغطية تسحبه فوق النقاط أو أسماء التراكيب وتضغط عليه للكشف. واضغط «للرسم» لأخذ لقطة للصفحة الحالية والكتابة والتخطيط فوقها مباشرة بأقلام وألوان متعددة.'
+},
+{
+t: 'ملاحظاتك وتصديرها',
+d: 'دوّن ملاحظاتك أثناء القراءة من زر «ملاحظاتي» داخل المعاينة بدون إغلاق الملف، أو من «دفتر ملاحظات» على البطاقة (نص + رسم حر). كما يجمع زر «ملاحظات المادة» كل ملاحظاتك ورسوماتك في ملف واحد جاهز للطباعة أو الحفظ.'
+}
+],
+tip: 'لحفظ أي PDF على الآيفون: اضغط زر «تحميل» من البطاقة أو زر «حفظ في الملفات» بالأعلى داخل المعاينة (لا تستخدم زر مشاركة المتصفح بالأسفل حتى لا يُحفظ كصفحة ويب).'
+},
+{
+tab: '3. الريكوردات',
+title: 'مشغّل الريكوردات والفيديو المتقدّم',
+sub: 'تحكّم كامل بالسرعة، القفز، قائمة التشغيل، والدقائق التفاعلية',
+icon: '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>',
+items: [
+{
+t: 'شريط السرعة الذكي والتسريع المؤقت (2x)',
+d: 'اسحب شريط السرعة الدقيق من 0.5x حتى 2.5x (بخطوات 0.05x أو الأزرار السريعة، واضغط على رقم السرعة لإعادتها إلى 1x)، وبدّل خطوة القفز (±5s / ±10s / ±30s) بضغطة واحدة. وللتخطي السريع اضغط مطوّلاً على زر «2x ▸▸» فيتسارع الصوت ويرجع لسرعتك فور رفع إصبعك.'
+},
+{
+t: 'قائمة التشغيل المتتالي والمشغّل المصغّر',
+d: 'اضغط «+ التالي» على أي ريكورد ليشتغل تلقائياً بعد انتهاء الريكورد الحالي. ويبقى المشغّل المصغّر ظاهراً بالأسفل لتتصفح السلايدات وتحل الاختبارات بينما تستمع للشرح.'
+},
+{
+t: 'العلامات والدقائق التفاعلية وخيارات •••',
+d: 'احفظ أي دقيقة مهمة بزر «علامة»، وعند كتابة أي وقت داخل ملاحظة الريكورد مثل 14:20 يتحول تلقائياً لزر ينقلك لتلك الدقيقة فوراً. ومن قائمة ••• يمكنك تفعيل «وضوح الصوت»، «تكرار A-B»، و«مؤقت النوم».'
+}
+],
+tip: 'يمكنك أيضاً تسجيل ريكورد شخصي مباشر من جهازك أو رفع ملف صوت/فيديو أو رابط يوتيوب ودرايف من زر «+ تسجيل ريكورد شخصي».'
+},
+{
+tab: '4. الاختبارات',
+title: 'نظام الاختبارات، Mega Exam، والبطاقات',
+sub: 'تدريب فوري أو امتحان مؤقّت مع تتبّع ذكي لأدائك وأخطائك',
+icon: '<svg class="svg-ic" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+items: [
+{
+t: 'وضع التدريب مقابل وضع الامتحان المؤقّت',
+d: 'قبل بدء أي اختبار اختر بين «وضع التدريب» (كشف الإجابة والتوضيح فوراً بعد كل سؤال) أو «وضع الامتحان» (مؤقّت زمني وتصحيح عند التسليم)، مع خلط الأسئلة والخيارات واختيار عدد الأسئلة بالصفحة (1 إلى 6) وتكبير الخط (A+ / A−).'
+},
+{
+t: 'Mega Exam وبطاقات الاستذكار (Flashcards)',
+d: 'اجمع أسئلة عشوائية من محاضرات تختارها وحدّد عدد الأسئلة من كل محاضرة واحفظها كمفضلة («+ حفظ كمفضلة»). واضغط زر «بطاقات» بجانب أي اختبار لمراجعة الأسئلة كبطاقات تقليب سريعة قبل الامتحان.'
+},
+{
+t: 'صندوق الأخطاء، رادار الإنقاذ، وبطاقة النتيجة',
+d: 'كل سؤال تخطئ فيه يُحفظ تلقائياً في «صندوق الأخطاء الدائم» لتعيد التدرب عليه، ويظهر لك «تقرير الأداء» و«منحنى تطور الدرجات» عبر محاولاتك، مع زر «بطاقة النتيجة» لحفظ درجتك كصورة أنيقة.'
+}
+],
+tip: 'تستطيع بناء اختبارك الخاص أو لصق أسئلة دفعة واحدة من «+ إنشاء اختبار جديد» وحفظه على جهازك أو تصديره بصيغة JSON لرفعه للدفعة.'
+},
+{
+tab: '5. التركيز والأدوات',
+title: 'مؤقت التركيز، المقارنة، وحاسبة المعدل',
+sub: 'أدوات الاستوديو لتنظيم يومك الدراسي ومراجعة ليلة الامتحان',
+icon: '<svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>',
+items: [
+{
+t: 'بومودورو الدائري، العدّاد المفتوح، وأصوات التركيز',
+d: 'افتح المؤقت من الأعلى واسحب النقطة على الحلقة لتحديد مدة الجلسة والاستراحة، أو بدّل لتبويب «عدّاد مفتوح» واحفظ دقائقك في إنجاز اليوم. كما يتضمن «أصوات تركيز محيطة بدون نت» (ضوضاء بنية / بيضاء / مطر خفيف).'
+},
+{
+t: 'إنجاز اليوم وملخص الأسبوع',
+d: 'يعرض الشريط في الرئيسية دقائق تركيزك وعدد الأسئلة التي حللتها اليوم؛ اضغط عليه لفتح «ملخص إنجازك الأسبوعي» برسم بياني لآخر 7 أيام.'
+},
+{
+t: 'المقارنة السريعة، الجداول، المعدل، وقفل اللمس',
+d: 'افتح سلايدين أو سلايد مع ريكورد معاً بزر «مقارنة سريعة»، أنشئ جداول مقارنة في «مجمّعة وجداول»، واطبع «ملخص ليلة الامتحان». ومن القائمة الجانبية افتح «حاسبة المعدل» و«دفتر المسودات»، وفعّل قفل اللمس العرضي من القائمة الجانبية، أو بدّل لغة الموقع (عربي / English) بضغطة من أيقونة الكرة الأرضية بالأعلى.'
+}
+],
+tip: 'ميّز المحاضرات الأهم بعلامة النجمة ★ من قائمة ••• وأضف ملاحظاتك لتتجمع تلقائياً داخل «ملخص ليلة الامتحان».'
+},
+{
+tab: '6. الأوفلاين والتخصيص',
+title: 'الأوفلاين، المزامنة، راحة العين، والاختصارات',
+sub: 'ادرس بدون إنترنت وانقل تقدمك بين الآيباد والهاتف بثوانٍ',
+icon: '<svg class="svg-ic" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+items: [
+{
+t: 'الحفظ أوفلاين وإدارة المساحة',
+d: 'احفظ أي ملف أو اختبار للعمل بدون إنترنت من قائمة •••، أو احفظ القسم الحالي كاملاً دفعة واحدة بزر «حفظ أوفلاين» أعلى المادة. وللتحكم بالمساحة افتح القائمة الجانبية ← «نسخ» ← «مدير مساحة الأوفلاين».'
+},
+{
+t: 'مزامنة التقدم ومشاركة الروابط المباشرة',
+d: 'انقل إنجازاتك وملاحظاتك وصفحات القراءة بين الآيباد والهاتف عبر «رمز المزامنة السريع (Sync Code)» أو ملف .json من القائمة الجانبية ← «نسخ». ولمشاركة محاضرة أو اختبار محدد مع زميلك اضغط ••• ← «نسخ رابط مباشر».'
+},
+{
+t: 'راحة العين، التحكم باليد اليسرى، والاختصارات',
+d: 'بدّل بين 4 مظاهر (نهاري / ورقي / هادئ / ليلي)، وفعّل من القائمة الجانبية «مُرشّح ليلي دافئ»، وتكبير الخط (A+ / A−)، وتبديل اتجاه الأزرار (يمين / يسار). وعلى الكيبورد: Space للصوت/البطاقة، الأسهم لتقليب الصفحات والقفز، R لتدوير الـ PDF، وأرقام 1–5 للإجابات.'
+}
+],
+tip: 'لضمان ظهور أحدث الملفات المرفوعة للدفعة، اضغط زر «متصل • …» في الأعلى لتحديث القائمة فوراً.'
+}
+];
+function openGuideModal(pageIdx = 0) {
+currentGuidePageIdx = Math.max(0, Math.min(LUMINA_GUIDE_PAGES.length - 1, parseInt(pageIdx, 10) || 0));
+renderGuideModalPage();
+openModal('luminaGuideModal');
+if (!guideSwipeBound) {
+guideSwipeBound = true;
+const bodyEl = document.getElementById('guidePageBody');
+if (bodyEl) {
+let sx = 0, sy = 0;
+bodyEl.addEventListener('touchstart', (e) => {
+if (!e.touches || !e.touches.length) return;
+sx = e.touches[0].clientX;
+sy = e.touches[0].clientY;
+}, { passive: true });
+bodyEl.addEventListener('touchend', (e) => {
+if (!e.changedTouches || !e.changedTouches.length) return;
+const dx = e.changedTouches[0].clientX - sx;
+const dy = e.changedTouches[0].clientY - sy;
+if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+if (isEnglishUI()) {
+if (dx < 0) stepGuidePage(1);
+else stepGuidePage(-1);
+} else {
+if (dx > 0) stepGuidePage(1);
+else stepGuidePage(-1);
+}
+}
+}, { passive: true });
+}
+}
+}
+function stepGuidePage(delta) {
+const next = currentGuidePageIdx + delta;
+if (next < 0) return;
+if (next >= LUMINA_GUIDE_PAGES.length) {
+closeModal('luminaGuideModal');
+return;
+}
+currentGuidePageIdx = next;
+renderGuideModalPage();
+}
+function jumpGuidePage(idx) {
+currentGuidePageIdx = Math.max(0, Math.min(LUMINA_GUIDE_PAGES.length - 1, idx));
+renderGuideModalPage();
+}
+function getActiveGuidePages() {
+return (isEnglishUI() && Array.isArray(window.LUMINA_GUIDE_PAGES_EN) && window.LUMINA_GUIDE_PAGES_EN.length) ? window.LUMINA_GUIDE_PAGES_EN : LUMINA_GUIDE_PAGES;
+}
+function renderGuideModalPage() {
+const pages = getActiveGuidePages();
+const total = pages.length;
+const page = pages[currentGuidePageIdx];
+if (!page) return;
+const counterEl = document.getElementById('guidePageCounter');
+const tabsEl = document.getElementById('guideTabsStrip');
+const bodyEl = document.getElementById('guidePageBody');
+const dotsEl = document.getElementById('guideDots');
+const prevBtn = document.getElementById('guidePrevBtn');
+const nextBtn = document.getElementById('guideNextBtn');
+if (counterEl) counterEl.textContent = isEnglishUI()
+? `Page ${currentGuidePageIdx + 1} of ${total} • Swipe or tap to navigate`
+: `صفحة ${currentGuidePageIdx + 1} من ${total} • اسحب أو اضغط للتنقل`;
+if (tabsEl) {
+tabsEl.innerHTML = pages.map((p, i) => `
+          <button type="button" class="guide-tab-pill ${i === currentGuidePageIdx ? 'active' : ''}" onclick="jumpGuidePage(${i})">${escapeHtml(p.tab)}</button>
+        `).join('');
+const activeTab = tabsEl.querySelector('.guide-tab-pill.active');
+if (activeTab && activeTab.scrollIntoView) {
+activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+}
+if (bodyEl) {
+bodyEl.innerHTML = `
+          <div class="guide-hero-strip">
+            <div class="guide-hero-ic">${page.icon}</div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:14px;font-weight:800;line-height:1.3;">${escapeHtml(page.title)}</div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${escapeHtml(page.sub)}</div>
+            </div>
+          </div>
+          ${page.items.map(it => `
+            <div class="guide-item-card">
+              <div class="guide-item-title"><span class="guide-item-dot"></span><span>${escapeHtml(it.t)}</span></div>
+              <div class="guide-item-desc">${escapeHtml(it.d)}</div>
+            </div>
+          `).join('')}
+          ${page.tip ? `<div class="guide-tip-box"><strong>${isEnglishUI() ? 'Quick Tip:' : 'تلميح سريع:'}</strong> ${escapeHtml(page.tip)}</div>` : ''}
+        `;
+bodyEl.scrollTop = 0;
+}
+if (dotsEl) {
+dotsEl.innerHTML = pages.map((_, i) => `
+          <button type="button" class="guide-dot ${i === currentGuidePageIdx ? 'active' : ''}" onclick="jumpGuidePage(${i})" aria-label="${isEnglishUI() ? 'Page ' : 'صفحة '}${i + 1}"></button>
+        `).join('');
+}
+if (prevBtn) {
+prevBtn.disabled = currentGuidePageIdx === 0;
+prevBtn.textContent = isEnglishUI() ? '← Previous' : '→ السابق';
+}
+if (nextBtn) {
+nextBtn.textContent = currentGuidePageIdx === total - 1
+? (isEnglishUI() ? 'Got it ✓' : 'فهمت ✓')
+: (isEnglishUI() ? 'Next →' : 'التالي ←');
+}
+}
+const SUPPORT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScggnEStojsPyqlWOxe3oNlAzFzp3nKLxLGyhwk_cyPxci5mg/viewform?usp=publish-editor';
+const WHATS_NEW_STORAGE_KEY = 'lumina_whats_new_v10_ack';
+function openSupportModal() {
+const inp = document.getElementById('supportFormUrlInput');
+if (inp) inp.value = SUPPORT_FORM_URL;
+openModal('supportFormModal');
+}
+function copySupportFormLink() {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(SUPPORT_FORM_URL)
+.then(() => showToast('تم نسخ رابط نموذج الدعم والمقترحات'))
+.catch(() => fallbackCopy(SUPPORT_FORM_URL, 'تم نسخ رابط نموذج الدعم والمقترحات'));
+} else {
+fallbackCopy(SUPPORT_FORM_URL, 'تم نسخ رابط نموذج الدعم والمقترحات');
+}
+}
+function maybeShowWhatsNewModal() {
+if (!isLocalStorageWritable()) return;
+if (safeStorageGet(WHATS_NEW_STORAGE_KEY, '') === '1') return;
+const chk = document.getElementById('whatsNewAgreeChk');
+const btn = document.getElementById('whatsNewConfirmBtn');
+const wrap = document.getElementById('whatsNewCheckWrap');
+if (chk) chk.checked = false;
+if (btn) btn.disabled = true;
+if (wrap) wrap.classList.remove('is-checked', 'is-nudge');
+openModal('whatsNewModal');
+}
+function onWhatsNewCheckToggle() {
+const chk = document.getElementById('whatsNewAgreeChk');
+const btn = document.getElementById('whatsNewConfirmBtn');
+const wrap = document.getElementById('whatsNewCheckWrap');
+const checked = !!(chk && chk.checked);
+if (btn) btn.disabled = !checked;
+if (wrap) {
+wrap.classList.toggle('is-checked', checked);
+wrap.classList.remove('is-nudge');
+}
+}
+function nudgeWhatsNewCheckbox() {
+const wrap = document.getElementById('whatsNewCheckWrap');
+if (!wrap) return;
+wrap.classList.remove('is-nudge');
+void wrap.offsetWidth;
+wrap.classList.add('is-nudge');
+showToast('ضع إشارة ✓ على المربع ثم اضغط «حسناً، فهمت» للمتابعة');
+}
+function confirmWhatsNewAnnouncement() {
+const chk = document.getElementById('whatsNewAgreeChk');
+if (!chk || !chk.checked) {
+nudgeWhatsNewCheckbox();
+return;
+}
+safeStorageSet(WHATS_NEW_STORAGE_KEY, '1');
+closeModal('whatsNewModal');
+}
+window.addEventListener('DOMContentLoaded', async () => {
+if (await checkEmergencyCacheResetParam()) return;
+initModalUX();
+loadUserStorage();
+loadPdfPagesMemory();
+initTheme();
+initLanguage();
+initVaultId();
+initWaveformBars();
+initPomodoroDial();
+configureAudioSessionPlayback();
+initIosInAppBanner();
+initKeyboardShortcuts();
+initMultiTabStorageSync();
+window.addEventListener('hashchange', () => { handleDeepLinkHash(); });
+const hasCachedGh = hydrateCachedGitHubItems(true);
+const handledDeepLinkEarly = handleDeepLinkHash();
+if (!handledDeepLinkEarly) restoreSavedNavState();
+if (!currentSubject) renderDashboard();
+let restoredQuizEarly = false;
+if (!handledDeepLinkEarly && hasCachedGh) {
+restoredQuizEarly = !!tryRestoreSavedQuizSession();
+if (!restoredQuizEarly && pendingRestoreQuizId && currentSubject && currentTab === 'quizzes') {
+const qId = pendingRestoreQuizId;
+pendingRestoreQuizId = null;
+if (allItemsById.has(qId) && allItemsById.get(qId).subject === currentSubject) {
+startQuiz(qId, true);
+restoredQuizEarly = true;
+}
+}
+}
+maybeShowWhatsNewModal();
+maybeShowBackupReminderBanner();
+try {
+window.__LUMINA_BOOT_MS__ = Math.round(typeof performance !== 'undefined' && performance.now ? performance.now() : 0);
+} catch (e) {}
+registerLuminaServiceWorker();
+requestPersistentStorageSafe();
+initAutoBackgroundCatalogSync();
+const dbBootPromise = (async () => {
+try {
+await initDB();
+if (!db) return;
+const prevOfflineCount = Object.keys(offlineSavedIds).length;
+await refreshOfflineIndex();
+const didRenderLocal = await refreshLocalData(true);
+if (!didRenderLocal && Object.keys(offlineSavedIds).length !== prevOfflineCount) {
+if (currentSubject) renderSubjectLists();
+}
+const loadSketchesIdle = () => {
+const prevSk = Object.keys(sketchesMap).length;
+hydrateAndMigrateSketchesFromDB().then(() => {
+if (Object.keys(sketchesMap).length !== prevSk && currentSubject) renderSubjectLists();
+}).catch(() => {});
+};
+if (typeof requestIdleCallback === 'function') requestIdleCallback(loadSketchesIdle, { timeout: 2500 });
+else setTimeout(loadSketchesIdle, 900);
+} catch (e) {}
+})();
+const syncBootPromise = syncGitHubFiles(false).then(() => {
+if (!handledDeepLinkEarly) handleDeepLinkHash();
+if (!restoredQuizEarly && !activeQuiz) {
+const rq = !handledDeepLinkEarly && tryRestoreSavedQuizSession();
+if (!rq && pendingRestoreQuizId && currentSubject && currentTab === 'quizzes') {
+const qId = pendingRestoreQuizId;
+pendingRestoreQuizId = null;
+if (allItemsById.has(qId) && allItemsById.get(qId).subject === currentSubject) {
+startQuiz(qId, true);
+}
+} else {
+pendingRestoreQuizId = null;
+}
+}
+}).catch(() => {});
+Promise.allSettled([dbBootPromise, syncBootPromise]);
+if (typeof requestIdleCallback === 'function') {
+requestIdleCallback(() => { setupPWA(); }, { timeout: 1500 });
+} else {
+setTimeout(() => { setupPWA(); }, 800);
+}
+});
+function registerLuminaServiceWorker() {
+if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+const proto = window.location && window.location.protocol;
+if (proto !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') return;
+try {
+let hadController = !!navigator.serviceWorker.controller;
+const syncSwVer = () => {
+pingActiveServiceWorker(1000).then(info => {
+if (info && info.version) activeSwVersion = String(info.version);
+}).catch(() => {});
+};
+syncSwVer();
+navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+syncSwVer();
+if (reg && typeof reg.update === 'function') {
+setTimeout(() => { reg.update().catch(() => {}); }, 2500);
+}
+}).catch(() => {});
+navigator.serviceWorker.addEventListener('controllerchange', () => {
+syncSwVer();
+if (!hadController) {
+hadController = true;
+return;
+}
+showToast('تم تحديث Lumina في الخلفية لأحدث نسخة ✓');
+});
+navigator.serviceWorker.addEventListener('message', (event) => {
+if (event && event.data && event.data.type === 'LUMINA_SHELL_UPDATED') {
+showToast('توفّر تحديث جديد لـ Lumina — سيظهر فور تحديث الصفحة ✓');
+}
+});
+} catch (e) {}
+}
+function requestPersistentStorageSafe() {
+try {
+if (navigator.storage && typeof navigator.storage.persist === 'function') {
+navigator.storage.persisted().then(already => {
+if (!already) navigator.storage.persist().catch(() => {});
+}).catch(() => {});
+}
+} catch (e) {}
+}
+let studyWakeLockSentinel = null;
+function shouldHoldStudyWakeLock() {
+return !!(activeQuiz || activePreviewItemId);
+}
+async function acquireStudyWakeLock() {
+if (studyWakeLockSentinel || document.hidden) return;
+if (typeof navigator === 'undefined' || !('wakeLock' in navigator) || !navigator.wakeLock) return;
+try {
+studyWakeLockSentinel = await navigator.wakeLock.request('screen');
+studyWakeLockSentinel.addEventListener('release', () => { studyWakeLockSentinel = null; });
+} catch (e) {}
+}
+function releaseStudyWakeLock() {
+if (!studyWakeLockSentinel) return;
+const ref = studyWakeLockSentinel;
+studyWakeLockSentinel = null;
+try { ref.release().catch(() => {}); } catch (e) {}
+}
+function syncStudyWakeLock() {
+if (shouldHoldStudyWakeLock()) acquireStudyWakeLock();
+else releaseStudyWakeLock();
+}
+function markBackupCompletedNow() {
+safeStorageSet('lumina_last_backup_ts_v1', String(Date.now()));
+safeStorageRemove('lumina_backup_snooze_until_v1');
+const b = document.getElementById('backupReminderBanner');
+if (b) b.classList.add('hidden');
+}
+function snoozeBackupReminder() {
+safeStorageSet('lumina_backup_snooze_until_v1', String(Date.now() + 7 * 86400000));
+const b = document.getElementById('backupReminderBanner');
+if (b) b.classList.add('hidden');
+showToast('سنذكّرك بالنسخ الاحتياطي بعد أسبوع');
+}
+function maybeShowBackupReminderBanner() {
+const banner = document.getElementById('backupReminderBanner');
+if (!banner || !isLocalStorageWritable()) return;
+const snoozeUntil = parseInt(safeStorageGet('lumina_backup_snooze_until_v1', '0'), 10) || 0;
+if (Date.now() < snoozeUntil) {
+banner.classList.add('hidden');
+return;
+}
+const completedCount = Object.keys(completedMap || {}).length;
+const notesCount = Object.keys(notesMap || {}).length + Object.keys(sketchesMap || {}).length;
+const quizCount = Object.keys(quizHistoryMap || {}).length;
+const hasMeaningfulProgress = completedCount >= 5 || notesCount >= 3 || quizCount >= 2;
+if (!hasMeaningfulProgress) {
+banner.classList.add('hidden');
+return;
+}
+const lastBackup = parseInt(safeStorageGet('lumina_last_backup_ts_v1', '0'), 10) || 0;
+const thresholdDays = isIOSDevice() ? 5 : 14;
+const isDue = !lastBackup || ((Date.now() - lastBackup) >= thresholdDays * 86400000);
+if (isDue) {
+const desc = document.getElementById('backupReminderDesc');
+if (desc && isIOSDevice()) {
+desc.textContent = 'متصفح Safari قد يحذف البيانات بعد 7 أيام خمول — احفظ نسخة أو انسخ رمز المزامنة السريع.';
+}
+banner.classList.remove('hidden');
+} else {
+banner.classList.add('hidden');
+}
+}
+let lastAutoBgCacheRefreshTs = 0;
+function triggerAutoCacheRefreshInBackground() {
+const now = Date.now();
+if (now - lastAutoBgCacheRefreshTs < 15000) return;
+lastAutoBgCacheRefreshTs = now;
+try {
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+if (navigator.serviceWorker.controller) {
+navigator.serviceWorker.controller.postMessage({ type: 'LUMINA_REFRESH_CACHE' });
+}
+navigator.serviceWorker.getRegistration().then(reg => {
+if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+}).catch(() => {});
+}
+} catch (e) {}
+}
+function maybeAutoSyncOnResume() {
+if (document.hidden || !navigator.onLine || activeQuiz) return;
+const lastTs = parseInt(safeStorageGet('lumina_gh_sync_ts', '0'), 10) || 0;
+if (Date.now() - lastTs >= 20 * 1000) {
+syncGitHubFiles(false);
+}
+}
+function initAutoBackgroundCatalogSync() {
+setInterval(() => {
+if (document.hidden || !navigator.onLine || activeQuiz || isSyncInFlight) return;
+syncGitHubFiles(false);
+}, 120 * 1000);
+}
+const LUMINA_APP_VERSION = 'v36';
+function pingActiveServiceWorker(timeoutMs = 1200) {
+return new Promise((resolve) => {
+try {
+if (typeof navigator === 'undefined' || !('serviceWorker' in navigator) || !navigator.serviceWorker.controller) {
+resolve(null);
+return;
+}
+const ch = new MessageChannel();
+const timer = setTimeout(() => resolve(null), timeoutMs);
+ch.port1.onmessage = (ev) => {
+clearTimeout(timer);
+resolve(ev && ev.data ? ev.data : null);
+};
+navigator.serviceWorker.controller.postMessage({ type: 'LUMINA_PING' }, [ch.port2]);
+} catch (e) {
+resolve(null);
+}
+});
+}
+async function runSpeedAndSwDiagnostics(runNetBench = false) {
+const el = document.getElementById('speedDiagnosticsSummary');
+if (!el) return;
+if (runNetBench) el.textContent = 'جاري فحص سرعة الكاش و Service Worker...';
+const bootMs = Number(window.__LUMINA_BOOT_MS__) || 0;
+const cacheBytes = (safeStorageGet('lumina_gh_cache', '') || '').length;
+const cacheKb = (cacheBytes / 1024).toFixed(1);
+const swInfo = await pingActiveServiceWorker(1000);
+const swTag = swInfo && swInfo.version
+? `SW ${swInfo.version} نشط ✓`
+: (navigator.serviceWorker && navigator.serviceWorker.controller ? 'SW قديم (حدّث مرتين)' : 'SW غير مسجّل بعد');
+let benchPart = '';
+if (runNetBench) {
+const t0 = typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
+try {
+const res = await fetchWithTimeout('./catalog.json', { cache: 'no-cache' }, 4000);
+const dt = Math.round((typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now()) - t0);
+benchPart = res.ok ? ` • catalog.json: ${dt}ms` : ` • catalog.json: HTTP ${res.status}`;
+} catch (e) {
+benchPart = ' • catalog.json: غير متاح';
+}
+}
+el.textContent = `النسخة: ${LUMINA_APP_VERSION} • ${swTag} • إقلاع: ${bootMs}ms • كاش القائمة: ${cacheKb}KB${benchPart}`;
+if (runNetBench) showToast('اكتمل فحص السرعة والنسخة ✓');
+}
+async function repairAppCacheSafely(reloadAfter = true) {
+try {
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+const regs = await navigator.serviceWorker.getRegistrations();
+await Promise.all(regs.map(r => r.unregister().catch(() => {})));
+}
+} catch (e) {}
+try {
+if (typeof caches !== 'undefined' && caches.keys) {
+const keys = await caches.keys();
+await Promise.all(keys.map(k => caches.delete(k).catch(() => {})));
+}
+} catch (e) {}
+['lumina_gh_cache', 'lumina_gh_sync_ts', 'lumina_gh_rl_until', 'lumina_gh_commits_rl_until', 'lumina_recent_commits_v1', 'lumina_gh_tree_sha', 'lumina_catalog_sig_v1', 'lumina_raw_cat_ts']
+.forEach(k => safeStorageRemove(k));
+if (reloadAfter) {
+showToast('تم تنظيف الكاش بنجاح — جاري تحميل أحدث نسخة...');
+setTimeout(() => { window.location.reload(); }, 450);
+}
+}
+async function checkEmergencyCacheResetParam() {
+try {
+const params = new URLSearchParams(window.location.search || '');
+const hash = String(window.location.hash || '');
+if (params.get('reset-cache') === '1' || hash === '#reset-cache') {
+await repairAppCacheSafely(false);
+const cleanUrl = window.location.pathname;
+try { window.history.replaceState(null, '', cleanUrl); } catch (e) {}
+window.location.replace(cleanUrl);
+return true;
+}
+} catch (e) {}
+return false;
+}
+function initMultiTabStorageSync() {
+const watchedKeys = new Set([
+'lumina_completed_v1', 'lumina_high_yield_v1', 'lumina_notes_v1',
+'lumina_bookmarks_v1', 'lumina_quiz_hist_v1', 'lumina_exam_dates_v1',
+'lumina_mistakes_v1', 'lumina_comp_tables_v1', 'lumina_mega_presets_v1',
+'lumina_pdf_bm_v1', 'lumina_pdf_pages_v1', 'lumina_daily_activity_v1',
+'lumina_subject_order_v1', 'lumina_theme', 'lumina_lang'
+]);
+window.addEventListener('storage', (e) => {
+if (!e || !e.key || !watchedKeys.has(e.key)) return;
+if (e.key === 'lumina_theme') {
+initTheme();
+return;
+}
+if (e.key === 'lumina_lang') {
+initLanguage();
+return;
+}
+loadUserStorage(true);
+loadPdfPagesMemory();
+renderDashboard();
+if (currentSubject && !activeQuiz) renderSubjectView();
+});
+}
