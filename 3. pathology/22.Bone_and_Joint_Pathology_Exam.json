@@ -1,0 +1,153 @@
+{
+  "title": "Bone & Joint Pathology: Osteoarthritis and Rheumatoid Arthritis",
+  "source": "22.BONE & JOINT PATHO.pdf - Dr. Mahmoud Aburomman",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which of the following is the primary site of abnormality in osteoarthritis (OA), and which two joints are most commonly affected?",
+      "options": [
+        "A) Synovial membrane; wrist and metacarpophalangeal joints",
+        "B) Articular cartilage; knee and hip joints",
+        "C) Subchondral bone; elbow and shoulder joints",
+        "D) Joint capsule; distal interphalangeal and ankle joints",
+        "E) Synovial fluid; temporomandibular and sacroiliac joints"
+      ],
+      "correct_answer": "B) Articular cartilage; knee and hip joints",
+      "explanation": "Osteoarthritis is a common degenerative disease characterized by primary abnormalities in the articular cartilage of weight-bearing joints, with the knee and hip being the most commonly affected sites."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which autoantibody is considered the most specific diagnostic marker for rheumatoid arthritis (RA)?",
+      "options": [
+        "A) Rheumatoid Factor (IgM against IgG)",
+        "B) Anti-nuclear antibody (ANA)",
+        "C) Anti-Cyclic Citrullinated Peptide (Anti-CCP)",
+        "D) Anti-double-stranded DNA (anti-dsDNA)",
+        "E) Anti-neutrophil cytoplasmic antibody (ANCA)"
+      ],
+      "correct_answer": "C) Anti-Cyclic Citrullinated Peptide (Anti-CCP)",
+      "explanation": "While both RF and Anti-CCP are produced in RA, Anti-CCP targets citrullinated proteins and is the most specific diagnostic marker for rheumatoid arthritis."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "In osteoarthritis, what is the correct term for the bony nodules that develop on the distal interphalangeal (DIP) joints versus the proximal interphalangeal (PIP) joints?",
+      "options": [
+        "A) Bouchard's nodes on DIP; Heberden's nodes on PIP",
+        "B) Rheumatoid nodules on DIP; Heberden's nodes on PIP",
+        "C) Osteophytes on DIP; Loose bodies on PIP",
+        "D) Heberden's nodes on DIP; Bouchard's nodes on PIP",
+        "E) Swan neck nodes on DIP; Boutonniere nodes on PIP"
+      ],
+      "correct_answer": "D) Heberden's nodes on DIP; Bouchard's nodes on PIP",
+      "explanation": "Clinically, osteoarthritis causes Heberden's nodes on the distal interphalangeal (DIP) joints and Bouchard's nodes on the proximal interphalangeal (PIP) joints."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which of the following is the characteristic microscopic appearance of an extra-articular rheumatoid nodule?",
+      "options": [
+        "A) Granulation tissue containing proliferated chondrocytes and loose bodies",
+        "B) Central area of fibrinoid necrosis surrounded by palisading histiocytes",
+        "C) Dense neutrophilic infiltrate with central caseous necrosis",
+        "D) Fibrous-walled cyst filled with synovial fluid",
+        "E) Hyperplastic synovium with osteocartilaginous metaplasia"
+      ],
+      "correct_answer": "B) Central area of fibrinoid necrosis surrounded by palisading histiocytes",
+      "explanation": "Microscopically, rheumatoid nodules (which commonly develop subcutaneously over bony prominences like the elbow) consist of a central area of fibrinoid necrosis rimmed by palisading histiocytes."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "During the pathogenesis of rheumatoid arthritis, genetic susceptibility is strongly associated with which HLA allele, and which environmental trigger promotes the conversion of arginine into citrulline?",
+      "options": [
+        "A) HLA-B27; UV radiation",
+        "B) HLA-DR2; high-purine diet",
+        "C) HLA-DR4; smoking or infections",
+        "D) HLA-DQ8; chronic mechanical overload",
+        "E) HLA-A3; iron overload (hemochromatosis)"
+      ],
+      "correct_answer": "C) HLA-DR4; smoking or infections",
+      "explanation": "RA is strongly associated with HLA-DR4. Environmental triggers—most notably smoking or infections—cause enzymatic modification of self-proteins in the joint, converting arginine into citrulline (citrullination)."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Which sequence accurately describes the early molecular and structural changes occurring in the articular cartilage during osteoarthritis?",
+      "options": [
+        "A) Full-thickness sloughing -> Subchondral cyst formation -> Chondrocyte proliferation",
+        "B) Matrix loss (decreased proteoglycans) -> Proliferation of chondrocytes -> Secretion of MMPs -> Degradation of type II collagen",
+        "C) Synovial cell hyperplasia -> Pannus formation -> Citrullination of collagen -> Eburnation",
+        "D) Immune complex deposition -> Complement activation -> Neutrophil recruitment -> Fibrillation",
+        "E) RANKL expression -> Osteoclast activation -> Bone erosion -> Cartilaginous lipping"
+      ],
+      "correct_answer": "B) Matrix loss (decreased proteoglycans) -> Proliferation of chondrocytes -> Secretion of MMPs -> Degradation of type II collagen",
+      "explanation": "In early OA, matrix loss (decreased proteoglycans/GAGs) triggers chondrocyte proliferation and secretion of matrix metalloproteinases (MMPs), which cleave and degrade the type II collagen network, leading to fissures and clefts."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "In advanced osteoarthritis, subchondral bone cysts (fibrous-walled cysts) form primarily due to which mechanism?",
+      "options": [
+        "A) Invasive pannus eroding through the articular cartilage into the subchondral bone",
+        "B) RANKL-mediated osteoclast activation creating localized areas of osteopenia",
+        "C) Small fractures in the articulating bone allowing synovial fluid to be forced into subchondral regions via a one-way, ball-valve mechanism",
+        "D) Central fibrinoid necrosis of the subchondral marrow cavity surrounded by histiocytes",
+        "E) Ossification of peripheral cartilaginous lipping trapping joint mice inside the bone"
+      ],
+      "correct_answer": "C) Small fractures in the articulating bone allowing synovial fluid to be forced into subchondral regions via a one-way, ball-valve mechanism",
+      "explanation": "In advanced OA, small fractures through the articulating bone allow synovial fluid to be forced into the subchondral region in a one-way, ball-valve-like mechanism, leading to the formation of fibrous-walled cysts."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "In rheumatoid arthritis, which specific molecular interaction is directly responsible for stimulating osteoclasts to cause erosion of the underlying subchondral bone?",
+      "options": [
+        "A) Secretion of IL-1 and TNF-alpha directly destroying bone hydroxyapatite",
+        "B) Expression of RANKL by activated T-cells and synovial cells, activating osteoclasts",
+        "C) Release of MMPs (proteases and collagenase) by the pannus directly causing bone sclerosis",
+        "D) Binding of IgM Rheumatoid Factor to the Fc portion of IgG on osteocytes",
+        "E) Mechanical friction of exposed eburnated bone surfaces during joint movement"
+      ],
+      "correct_answer": "B) Expression of RANKL by activated T-cells and synovial cells, activating osteoclasts",
+      "explanation": "Activated T-cells and synovial cells in RA express RANKL, which binds to and activates osteoclasts, driving resorption and erosion of the underlying subchondral bone."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 38-year-old male with a history of untreated syphilis presenting with spinal cord lesions (tabes dorsalis) develops severe degenerative changes in his right knee, including articular cartilage loss, osteophytes, and loose bodies. How should this condition be classified, and what is the underlying mechanism?",
+      "options": [
+        "A) Primary osteoarthritis; accelerated 'wear and tear' associated with aging",
+        "B) Secondary osteoarthritis (Charcot's joint); abnormal joint mechanics due to defective nerve supply",
+        "C) Rheumatoid arthritis; cross-reactivity between Treponema pallidum antigens and HLA-DR4",
+        "D) Secondary osteoarthritis; systemic metabolic deposition of iron damaging chondrocytes",
+        "E) Autoimmune polyarthritis; pannus formation leading to bony ankylosis"
+      ],
+      "correct_answer": "B) Secondary osteoarthritis (Charcot's joint); abnormal joint mechanics due to defective nerve supply",
+      "explanation": "When younger patients develop OA, it is secondary to a predisposing abnormality. Tabes dorsalis causes defective nerve supply to the joint, resulting in abnormal joint mechanics known as Charcot's joint (a cause of secondary OA)."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 45-year-old woman presents with symmetrical pain, swelling, and morning stiffness in her MCP and PIP joints, while a 72-year-old man presents with asymmetrical deep achy pain and crepitus in his right knee and DIP joints. Which pair of contrasting morphologic features best distinguishes the 45-year-old woman's disease from the 72-year-old man's disease?",
+      "options": [
+        "A) Subchondral sclerosis and osteophytes vs. pannus formation and fibrous ankylosis",
+        "B) Mild synovial inflammation with loose bodies vs. dense synovial hyperplasia with fibrinoid necrosis",
+        "C) Pannus formation with fibrous/bony ankylosis vs. eburnation (sclerosis) with osteophytes and no ankylosis",
+        "D) Heberden's nodes and joint mice vs. Bouchard's nodes and subchondral cysts",
+        "E) Chondrocyte dropout with minimal inflammation vs. acute neutrophilic abscesses with bone remodeling"
+      ],
+      "correct_answer": "C) Pannus formation with fibrous/bony ankylosis vs. eburnation (sclerosis) with osteophytes and no ankylosis",
+      "explanation": "The 45-year-old woman has rheumatoid arthritis (characterized by invasive pannus, dense synovial inflammation, and fibrous/bony ankylosis), whereas the 72-year-old man has osteoarthritis (characterized by subchondral eburnation/sclerosis, osteophytes, mild synovial inflammation, and no ankylosis)."
+    }
+  ]
+}
