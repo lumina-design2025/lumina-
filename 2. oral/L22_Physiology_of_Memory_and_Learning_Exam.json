@@ -1,0 +1,154 @@
+{
+  "exam_title": "Physiology of Memory and Learning (L22)",
+  "course": "Theoretical Physiology - Faculty of Dentistry, Mutah University",
+  "total_questions": 10,
+  "language": "English",
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Approximately what percentage of incoming sensory signals are selected and stored in memory, while the rest are forgotten?",
+      "options": [
+        "A. Fewer than 1%",
+        "B. About 10%",
+        "C. Exactly 25%",
+        "D. Approximately 50%",
+        "E. Over 75%"
+      ],
+      "correct_answer": "A",
+      "explanation": "Because the brain's storage capacity is limited, incoming information is strictly filtered and classified; fewer than 1% of sensory signals are selected and stored, while the remainder are forgotten."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which type of memory is considered permanent, never forgotten (such as remembering one's own name), and survives brain injury because multiple copies are stored across large brain areas?",
+      "options": [
+        "A. Sensory memory",
+        "B. Primary memory",
+        "C. Secondary memory",
+        "D. Tertiary memory",
+        "E. Working memory"
+      ],
+      "correct_answer": "D",
+      "explanation": "Tertiary memory is permanent and formed from secondary memory through years of practice. It has very rapid access and resists brain injury because it is stored as multiple copies across wide cortical areas."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "In the neural pathway for memory encoding, after information is classified as significant by the hippocampus, to which structure are signals sent next before diffusing as cholinergic projections to the prefrontal cortex and amygdala?",
+      "options": [
+        "A. Cerebellum",
+        "B. Mammillary bodies of the hypothalamus",
+        "C. Lateral anterior occipital lobe",
+        "D. Brainstem reticular formation",
+        "E. Primary motor cortex"
+      ],
+      "correct_answer": "B",
+      "explanation": "During encoding, the hippocampus sorts information as significant or insignificant. Significant signals are transmitted to the mammillary bodies of the hypothalamus, which then send diffuse cholinergic projections to memory stores in the prefrontal cortex and amygdala."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which type of memory enters through verbalization (spoken or written words) and is therefore absent in young infants and animals that cannot understand language?",
+      "options": [
+        "A. Sensory memory",
+        "B. Primary (short-term) memory",
+        "C. Secondary (long-term) memory",
+        "D. Tertiary (permanent) memory",
+        "E. Procedural memory"
+      ],
+      "correct_answer": "B",
+      "explanation": "Primary memory lasts minutes to hours, has a small capacity with rapid access, and relies on verbalization of spoken or written words, which is why it is not present in young infants or non-verbal animals."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Which form of non-associative learning is characterized by a gradual decrease in response to a frequently repeated, insignificant stimulus, such as sleeping through traffic noise while still waking to a baby's cry?",
+      "options": [
+        "A. Sensitization",
+        "B. Classical conditioning",
+        "C. Operant conditioning",
+        "D. Habituation",
+        "E. Retroactive inhibition"
+      ],
+      "correct_answer": "D",
+      "explanation": "Habituation is the simplest and most widespread form of learning. It is stimulus-specific and involves ignoring a repeated, insignificant stimulus while maintaining responsiveness to significant ones."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "A student learns a new list of dental anatomy terms, which subsequently interferes with their ability to recall an older list of terms learned the previous week. What is this mechanism of forgetting in secondary memory called?",
+      "options": [
+        "A. Proactive inhibition",
+        "B. Retroactive inhibition",
+        "C. Spontaneous sensory decay",
+        "D. Consolidation interruption",
+        "E. Primary memory overflow"
+      ],
+      "correct_answer": "B",
+      "explanation": "In secondary memory, forgetting occurs through proactive inhibition (old memories repel new ones) or retroactive inhibition (new memories replace or interfere with old ones)."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Stopping a car at a red traffic light to avoid a fine or accident is an example of operant conditioning. Which combination of brain structures is specifically required to link the stimulus to the action in this type of learning?",
+      "options": [
+        "A. Cerebellum, brainstem, and spinal cord",
+        "B. Hippocampus, mammillary bodies, and occipital lobe",
+        "C. Prefrontal cortex, hippocampus, and amygdala",
+        "D. Temporal lobe, occipital lobe, and cerebellum",
+        "E. Cerebral cortex alone without limbic involvement"
+      ],
+      "correct_answer": "C",
+      "explanation": "Operant conditioning involves taking an action in response to a stimulus to gain a reward or avoid punishment, and it requires the prefrontal cortex, hippocampus, and amygdala to link the stimulus to the action."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "A patient suffers a localized lesion in the lateral anterior occipital and posterior temporal lobes. Which clinical deficit is most likely to occur?",
+      "options": [
+        "A. Inability to recognize familiar faces (prosopagnosia)",
+        "B. Inability to name objects despite knowing their use",
+        "C. Complete loss of tertiary memory",
+        "D. Failure of classical conditioning",
+        "E. Loss of all motor skills memory"
+      ],
+      "correct_answer": "B",
+      "explanation": "The naming of objects area is located in the lateral anterior occipital and posterior temporal lobes. Damage here prevents a patient from naming objects even though they still understand how the objects are used."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order",
+      "question": "According to the lecture's principles of memory consolidation and study strategies, why does studying continuously for 3 hours without breaks result in poor recall of the first hour's material compared to studying in 20-minute intervals with 10-minute quiet breaks?",
+      "options": [
+        "A. Continuous studying triggers immediate retroactive inhibition in tertiary memory",
+        "B. Primary memory has limited capacity, so studying without breaks causes overflow and loss of early material before consolidation completes",
+        "C. Quiet breaks activate the cerebellum to convert sensory memory directly into permanent memory",
+        "D. The hippocampus shuts down cholinergic projections to the amygdala after 20 minutes of visual input",
+        "E. Continuous reading reduces the sensory input rate below the minimum threshold of 3 bits/second"
+      ],
+      "correct_answer": "B",
+      "explanation": "Consolidation from primary to secondary memory takes between 5 minutes (minimal) and 2 hours (maximal). Because primary memory has a small capacity, continuous studying causes overflow and early items are lost before they can be consolidated; 20-minute sessions with 10-minute quiet rehearsal breaks prevent this overflow."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order",
+      "question": "A patient undergoing surgery under deep general anesthesia suffers a mild head concussion during transport immediately afterward. Based on the physiological mechanisms of memory, which type of memory impairment would you predict most accurately?",
+      "options": [
+        "A. Loss of their own name and ability to read, while recent memories remain intact",
+        "B. Complete inability to experience habituation or sensitization permanently",
+        "C. Interruption of memory consolidation, preventing transfer of recent primary memories from the 5 minutes to 2 hours prior into secondary long-term memory",
+        "D. Selective loss of voice recognition while facial recognition remains fully preserved",
+        "E. Inability of sensory systems to transmit any bits of information to the cerebral cortex"
+      ],
+      "correct_answer": "C",
+      "explanation": "Consolidation transfers information from sensory/primary memory to secondary memory over 5 minutes to 2 hours and is specifically interrupted by deep anesthesia and brain concussion. Tertiary memories (like one's name or reading) remain intact because multiple copies are widely stored."
+    }
+  ]
+}
