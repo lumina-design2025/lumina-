@@ -1,0 +1,153 @@
+{
+  "title": "Lab 11: Serial Dilution and Determination of MIC and MBC",
+  "course": "General Microbiology Lab - Faculty of Dentistry, Mutah University",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "What does the Minimum Inhibitory Concentration (MIC) represent?",
+      "options": {
+        "A": "The highest concentration of an antimicrobial agent that allows visible bacterial growth",
+        "B": "The lowest concentration of an antimicrobial agent that prevents visible microbial growth",
+        "C": "The lowest concentration of an antimicrobial agent that kills 99.9% of the initial bacterial population",
+        "D": "The fixed concentration of broth required to dilute a drug in a 96-well plate",
+        "E": "The time required for an antimicrobial agent to completely sterilize a liquid medium"
+      },
+      "correct_answer": "B",
+      "explanation": "MIC is defined as the lowest concentration of an antimicrobial agent that prevents visible microbial growth."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "In a visual inspection of a microtiter plate or test tubes after incubation, what does a clear well indicate?",
+      "options": {
+        "A": "Heavy bacterial contamination",
+        "B": "Visible microbial growth",
+        "C": "No visible microbial growth",
+        "D": "Complete destruction of the growth medium",
+        "E": "An invalid sterility control"
+      },
+      "correct_answer": "C",
+      "explanation": "A clear well indicates no visible growth, whereas a turbid well indicates visible microbial growth."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "How is the Minimum Bactericidal Concentration (MBC) defined?",
+      "options": {
+        "A": "The lowest concentration that inhibits at least 50% of visible bacterial growth",
+        "B": "The lowest concentration of an antimicrobial agent that kills at least 99.9% of the initial bacterial population",
+        "C": "The concentration at which bacterial cells become dormant without losing viability",
+        "D": "The dilution factor at which the broth turns completely turbid",
+        "E": "The highest concentration of an antibiotic that can be safely ingested by a host"
+      },
+      "correct_answer": "B",
+      "explanation": "MBC is the lowest concentration of an antimicrobial agent that kills at least 99.9% of the initial bacterial population, confirmed by viability assessment."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "What is the key difference between a two-fold serial dilution and a ten-fold serial dilution?",
+      "options": {
+        "A": "In two-fold dilution, each concentration is doubled; in ten-fold, it is multiplied by ten.",
+        "B": "In two-fold dilution, each successive concentration is half the preceding concentration; in ten-fold, each is one-tenth of the previous concentration.",
+        "C": "Two-fold dilutions require solid agar plates, while ten-fold dilutions require 96-well microplates.",
+        "D": "Two-fold dilutions are used only for plant extracts, while ten-fold dilutions are used only for synthetic antibiotics.",
+        "E": "There is no mathematical difference; both reduce the concentration by 50% at each step."
+      },
+      "correct_answer": "B",
+      "explanation": "In a two-fold serial dilution each step halves the preceding concentration, whereas in a ten-fold serial dilution each step reduces the concentration to one-tenth of the previous one."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Which equipment or material is specifically used to confirm the MBC after identifying clear wells in the MIC assay?",
+      "options": {
+        "A": "Spectrophotometer alone",
+        "B": "Drug-free agar medium for sub-culturing and viability assessment",
+        "C": "Positive growth control broth without antibiotic",
+        "D": "A new 96-well microtiter plate with 100 µL of water",
+        "E": "Gram staining reagents"
+      },
+      "correct_answer": "B",
+      "explanation": "MBC is confirmed by sub-culturing aliquots from clear wells onto drug-free agar medium to check for viable survivors (viability assessment)."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "During a two-fold serial dilution in a 96-well plate where each well starts with 50 µL of broth, you transfer 50 µL of drug from well 1 into well 2, mix, and continue transferring 50 µL sequentially through well 10. What must you do after mixing well 10 so that all wells contain the same volume?",
+      "options": {
+        "A": "Add an extra 50 µL of sterile broth to wells 1 through 9",
+        "B": "Take out 50 µL of mixture from well 10 and discard it",
+        "C": "Transfer 50 µL from well 10 back into well 1",
+        "D": "Evaporate 50 µL from well 10 inside the incubator",
+        "E": "Leave the 100 µL in well 10 as the positive growth control"
+      },
+      "correct_answer": "B",
+      "explanation": "As described in the lab procedure, after repeating the 50 µL dilution up to well 10, you take out 50 µL of mixture from well 10 and discard it so that every well contains exactly 50 µL of solution."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Why is it strictly required to discard pipette tips and take new tips between each dilution step when performing serial dilutions?",
+      "options": {
+        "A": "To prevent carryover of higher drug concentrations into lower-concentration wells",
+        "B": "To increase the final volume of broth in every well",
+        "C": "To keep the temperature of the drug constant during mixing",
+        "D": "To ensure that the sterility control becomes turbid",
+        "E": "To neutralize the antimicrobial agent before incubation"
+      },
+      "correct_answer": "A",
+      "explanation": "Changing tips between transfers prevents residual high-concentration drug from contaminating subsequent lower-concentration wells, which would distort the dilution factor and yield inaccurate MIC/MBC results."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Given the following experimental data from an antimicrobial assay:\n- 100 µg/mL: No visible growth | No viable recovery\n- 50 µg/mL: No visible growth | No viable recovery\n- 25 µg/mL: No visible growth | Yes (viable recovery)\n- 12.5 µg/mL: Yes (visible growth) | Yes (viable recovery)\n- 6.25 µg/mL: Yes (visible growth) | Yes (viable recovery)\nWhat are the MIC and MBC of this antimicrobial agent?",
+      "options": {
+        "A": "MIC = 12.5 µg/mL, MBC = 25 µg/mL",
+        "B": "MIC = 25 µg/mL, MBC = 50 µg/mL",
+        "C": "MIC = 25 µg/mL, MBC = 100 µg/mL",
+        "D": "MIC = 50 µg/mL, MBC = 50 µg/mL",
+        "E": "MIC = 6.25 µg/mL, MBC = 12.5 µg/mL"
+      },
+      "correct_answer": "B",
+      "explanation": "The lowest concentration with no visible growth is 25 µg/mL (MIC). However, viable bacteria were still recovered at 25 µg/mL. The lowest concentration with no viable recovery is 50 µg/mL (MBC)."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "In a microtiter plate MIC assay, a student observes that the sterility control well (no inoculum) is turbid after incubation, while the positive growth control well (no antibiotic) is clear. How should the student interpret the MIC results from this plate?",
+      "options": {
+        "A": "The MIC is equal to the concentration in the highest well.",
+        "B": "The assay is invalid because contamination occurred in the sterility control and the bacteria failed to grow in the positive control.",
+        "C": "The antibiotic is 100% bactericidal at all tested concentrations.",
+        "D": "The MIC can still be read accurately by subtracting the turbidity of the sterility control.",
+        "E": "Only the MBC needs to be repeated; the MIC value remains scientifically acceptable."
+      },
+      "correct_answer": "B",
+      "explanation": "The MIC is only valid provided the controls are valid. A turbid sterility control indicates contamination, and a clear positive growth control indicates the organism failed to grow, making the entire assay invalid."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A newly tested plant extract shows an MIC of 25 µg/mL against Staphylococcus aureus, but sub-culturing from the 25 µg/mL well onto drug-free agar yields abundant bacterial colonies. What does this observation indicate about the mechanism of action of the extract at 25 µg/mL?",
+      "options": {
+        "A": "The extract is strictly bactericidal at 25 µg/mL, killing 99.9% of cells.",
+        "B": "The extract is bacteriostatic at 25 µg/mL, inhibiting visible growth without killing the bacteria.",
+        "C": "The drug-free agar inhibited the bacteria from growing.",
+        "D": "The plant extract completely destroyed the bacterial cell walls before sub-culturing.",
+        "E": "The dilution was performed incorrectly because viable recovery can never occur at the MIC."
+      },
+      "correct_answer": "B",
+      "explanation": "Because visible growth was prevented in the presence of the extract at 25 µg/mL yet bacteria resumed growing when transferred to drug-free agar, the extract is inhibiting growth (bacteriostatic) rather than killing the population at that concentration."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "title": "Lecture 24: Medical Helminthology & Arthropodology (Parasitology II)",
+  "course": "Microbiology (2301233) - Faculty of Dentistry, Mutah University",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which of the following is the primary characteristic that distinguishes helminths (metazoa) from protozoa?",
+      "options": {
+        "A": "Helminths are unicellular eukaryotes, whereas protozoa are multicellular.",
+        "B": "Helminths are multicellular eukaryotic worms, whereas protozoa are unicellular eukaryotic organisms.",
+        "C": "Helminths possess a rigid cell wall, whereas protozoa lack a cell membrane.",
+        "D": "Helminths reproduce exclusively by binary fission, whereas protozoa reproduce sexually.",
+        "E": "Helminths are always prokaryotic, whereas protozoa have a true nucleus."
+      },
+      "correct_answer": "B",
+      "explanation": "Helminths (metazoa) are multicellular eukaryotic parasites commonly known as worms, while protozoa (protista) are unicellular, microscopic eukaryotic organisms."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which mosquito genus is primarily responsible for transmitting human malaria parasites?",
+      "options": {
+        "A": "Aedes",
+        "B": "Culex",
+        "C": "Anopheles",
+        "D": "Phlebotomus (Sand fly)",
+        "E": "Simulium (Blackfly)"
+      },
+      "correct_answer": "C",
+      "explanation": "According to the lecture, Anopheles mosquitoes transmit human malaria parasites, whereas Aedes transmits dengue/yellow fever/Zika and Culex transmits West Nile virus and certain filarial parasites."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "How are protozoa classified into the classes Rhizopoda, Ciliata, Zoomastigophora, and Sporozoa?",
+      "options": {
+        "A": "By their preferred anatomical habitat in the human host",
+        "B": "By their mode of nutrition (phagocytosis vs. pinocytosis)",
+        "C": "By their method of respiration (aerobic vs. anaerobic)",
+        "D": "By their organ or mechanism of locomotion",
+        "E": "By the type of waste excretion mechanism they use"
+      },
+      "correct_answer": "D",
+      "explanation": "Phylum Protozoa is divided into those four classes according to their organ of locomotion: Rhizopoda (pseudopodia), Ciliata (cilia), Zoomastigophora (flagella), and Sporozoa (gliding)."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which of the following accurately describes the morphological features of cestodes (tapeworms)?",
+      "options": {
+        "A": "Cylindrical, unsegmented bodies with a complete digestive tract and pseudocoelom",
+        "B": "Flat, leaf-shaped unsegmented bodies with oral and ventral suckers",
+        "C": "Flat, elongated, segmented bodies consisting of a scolex, neck, and strobila",
+        "D": "Microscopic single-celled organisms covered by a flexible cell membrane",
+        "E": "Segmented invertebrates with jointed appendages and a chitinous exoskeleton"
+      },
+      "correct_answer": "C",
+      "explanation": "Cestodes (tapeworms) are flat, elongated, segmented worms whose adult body consists of three principal regions: the scolex (attachment), neck (growth), and strobila (chain of proglottids)."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "A patient consumes raw, undercooked pork containing encysted larvae of Trichinella spiralis. Which of the following clinical manifestations is most characteristic of trichinellosis?",
+      "options": {
+        "A": "Perianal itching predominantly at night",
+        "B": "Chronic hematuria and urinary bladder obstruction",
+        "C": "Diarrhea, abdominal pain, fever, and muscle pain",
+        "D": "Severe elephantiasis and chronic lymphedema of the lower limbs",
+        "E": "Migratory rash on the feet followed by severe iron-deficiency anemia"
+      },
+      "correct_answer": "C",
+      "explanation": "Trichinella spiralis is acquired by consuming raw or undercooked meat with infective larvae and classically causes diarrhea, abdominal pain, fever, and muscle pain."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Which statement correctly pairs a helminthic parasite with its infective stage, main mode of transmission, and typical diagnostic finding?",
+      "options": {
+        "A": "Hookworms — Embryonated egg — Ingestion — Eggs in stool",
+        "B": "Fasciola hepatica — Metacercaria — Aquatic plants — Eggs or serology",
+        "C": "Schistosoma spp. — Filariform larva — Skin penetration — Larvae in stool",
+        "D": "Enterobius vermicularis — Cysticercus — Infected beef — Proglottids in stool",
+        "E": "Echinococcus granulosus — Cercaria — Skin penetration — Eggs in urine"
+      },
+      "correct_answer": "B",
+      "explanation": "Fasciola hepatica is a trematode whose infective stage is the metacercaria on aquatic plants, and it is diagnosed via eggs or serology."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "In protozoan biology, how do sporozoans primarily excrete metabolic waste products compared to ciliates?",
+      "options": {
+        "A": "Sporozoans use a cytopyge (anal pore), whereas ciliates use diffusion through the body surface.",
+        "B": "Sporozoans use excretory vacuoles that rupture externally, whereas ciliates deposit pigments in the cytoplasm.",
+        "C": "Sporozoans deposit waste products (pigments) in the cytoplasm, whereas ciliates use a cytopyge (anal pore).",
+        "D": "Sporozoans use diffusion through the body surface, whereas ciliates use pinocytosis.",
+        "E": "Both sporozoans and ciliates rely exclusively on contractile vacuoles for waste elimination."
+      },
+      "correct_answer": "C",
+      "explanation": "According to the lecture's excretion chart, Sporozoa excrete waste by depositing waste products (pigments) in the cytoplasm, while Ciliates use a cytopyge (anal pore) for egestion of undigested waste."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which of the following correctly differentiates the biological roles of fleas and mites in medical arthropodology?",
+      "options": {
+        "A": "The Oriental rat flea transmits Yersinia pestis (plague) and Rickettsia typhi (murine typhus), whereas Sarcoptes scabiei burrows into the epidermis causing scabies.",
+        "B": "Human fleas transmit epidemic typhus, whereas Sarcoptes scabiei transmits Lyme disease.",
+        "C": "Fleas are arachnids that transmit Onchocerca volvulus, whereas scabies mites are winged insects.",
+        "D": "Fleas mechanically transfer fly larvae causing myiasis, whereas mites transmit Leishmania parasites.",
+        "E": "The Oriental rat flea transmits tick-borne encephalitis, whereas Sarcoptes scabiei causes pediculosis."
+      },
+      "correct_answer": "A",
+      "explanation": "The Oriental rat flea transmits Yersinia pestis (plague) and Rickettsia typhi (murine typhus), while the mite Sarcoptes scabiei burrows into the superficial epidermis and deposits eggs to cause scabies."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A patient presents to a clinic with neurological symptoms including seizures, headache, and signs of hydrocephalus. Imaging reveals multiple parasite cysts in the brain. What is the most likely route through which this patient acquired the infection?",
+      "options": {
+        "A": "Eating undercooked pork containing Taenia solium cysticerci",
+        "B": "Ingesting Taenia solium eggs via fecal-oral contamination",
+        "C": "Skin penetration by free-swimming Schistosoma cercariae in freshwater",
+        "D": "Being bitten by an infected Anopheles mosquito during nighttime feeding",
+        "E": "Eating unwashed aquatic vegetables contaminated with Fasciola metacercariae"
+      },
+      "correct_answer": "B",
+      "explanation": "Eating undercooked pork with Taenia solium causes intestinal taeniasis (adult tapeworm), whereas ingesting T. solium eggs via fecal-oral contamination causes human cysticercosis with cysts developing in the brain, leading to seizures and hydrocephalus."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A stool examination of an asymptomatic patient reveals eggs identical to those of a liver fluke, yet the patient has no clinical signs, no eosinophilia, and had eaten cooked animal liver the previous evening. How should this organism be classified based on parasite-host relationships?",
+      "options": {
+        "A": "Obligatory parasite",
+        "B": "Accidental (incidental) parasite",
+        "C": "Coprozoic (spurious) parasite",
+        "D": "Temporary parasite",
+        "E": "Facultative parasite"
+      },
+      "correct_answer": "C",
+      "explanation": "A coprozoic or spurious parasite passes through the human intestine without causing infection or disease and is detected in the stool simply after ingestion, such as eggs found in ingested animal liver."
+    }
+  ]
+}
