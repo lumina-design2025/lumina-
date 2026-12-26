@@ -1,0 +1,153 @@
+{
+  "title": "Anatomy of the Nose and Paranasal Sinuses (L23)",
+  "source": "L23_Nose - Paranasal sinuses.pdf (Prof. Dr. Youssef Hussein)",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which structure forms the floor of the nasal cavity, separating it from the oral cavity?",
+      "options": [
+        "A. Cribriform plate of the ethmoid bone",
+        "B. Hard palate",
+        "C. Nasal septum",
+        "D. Body of the sphenoid bone",
+        "E. Inferior nasal concha"
+      ],
+      "correct_answer": "B",
+      "explanation": "The floor of the nasal cavity is formed by the hard palate, which separates it from the oral cavity below."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which of the following is the main source of arterial blood supply to the nose?",
+      "options": [
+        "A. Anterior ethmoidal artery",
+        "B. Posterior ethmoidal artery",
+        "C. Greater palatine artery",
+        "D. Sphenopalatine artery",
+        "E. Superior labial artery"
+      ],
+      "correct_answer": "D",
+      "explanation": "The sphenopalatine artery, a branch of the 3rd part of the maxillary artery (ECA), is the main source of blood supply to the nasal cavity."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Which structure opens into the inferior meatus of the lateral nasal wall?",
+      "options": [
+        "A. Sphenoidal air sinus",
+        "B. Posterior ethmoidal air sinus",
+        "C. Maxillary air sinus",
+        "D. Middle ethmoidal air sinus",
+        "E. Nasolacrimal duct"
+      ],
+      "correct_answer": "E",
+      "explanation": "The inferior meatus receives the opening of the nasolacrimal duct, whereas the paranasal sinuses open into the sphenoethmoidal recess, superior meatus, and middle meatus."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Into which lymph nodes does the posterior part of the nasal cavity primarily drain?",
+      "options": [
+        "A. Submandibular lymph nodes",
+        "B. Submental lymph nodes",
+        "C. Retropharyngeal and upper deep cervical lymph nodes",
+        "D. Superficial parotid lymph nodes",
+        "E. Preauricular lymph nodes"
+      ],
+      "correct_answer": "C",
+      "explanation": "The anterior part of the nose drains into the submandibular lymph nodes, while the posterior part drains into the retropharyngeal and upper deep cervical lymph nodes."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Which cranial nerve or nerve branch provides the arterial and nerve supply to the frontal air sinus?",
+      "options": [
+        "A. Posterior ethmoidal nerve and vessels",
+        "B. Supratrochlear and supraorbital nerves and vessels (Ophthalmic)",
+        "C. Superior alveolar nerves and vessels (Maxillary)",
+        "D. Anterior ethmoidal nerve and vessels",
+        "E. Greater palatine nerve and vessels"
+      ],
+      "correct_answer": "B",
+      "explanation": "The frontal air sinus is supplied by the supratrochlear and supraorbital nerves and vessels, which are derived from the ophthalmic division."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Within the middle meatus of the lateral nasal wall, which specific openings are found in the hiatus semilunaris?",
+      "options": [
+        "A. Middle ethmoidal, posterior ethmoidal, and sphenoidal sinuses",
+        "B. Frontal sinus, anterior ethmoidal sinuses, and maxillary sinus",
+        "C. Frontal sinus, middle ethmoidal sinus, and nasolacrimal duct",
+        "D. Posterior ethmoidal sinus, maxillary sinus, and sphenoidal sinus",
+        "E. Anterior ethmoidal, middle ethmoidal, and posterior ethmoidal sinuses"
+      ],
+      "correct_answer": "B",
+      "explanation": "The hiatus semilunaris is a groove below the bulla ethmoidalis that receives the frontal sinus (anterior end), anterior ethmoidal air sinuses, and maxillary air sinus (posterior end). The middle ethmoidal sinus opens onto the bulla ethmoidalis."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "All of the following arteries participate directly in forming Kiesselbach's plexus in Little's area EXCEPT:",
+      "options": [
+        "A. Sphenopalatine artery",
+        "B. Greater palatine artery",
+        "C. Anterior superior alveolar artery",
+        "D. Anterior and posterior ethmoidal arteries",
+        "E. Septal branch of the superior labial artery"
+      ],
+      "correct_answer": "C",
+      "explanation": "Little's area (Kiesselbach's plexus) is formed by the sphenopalatine, greater palatine, anterior and posterior ethmoidal, and septal branch of the superior labial arteries. Although the anterior superior alveolar artery supplies the nose, it is not listed as part of the Little's area anastomosis."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "An infection in the posterior ethmoidal air sinus is most likely to drain lymph into which group of lymph nodes?",
+      "options": [
+        "A. Submandibular lymph nodes",
+        "B. Retropharyngeal lymph nodes",
+        "C. Submental lymph nodes",
+        "D. Occipital lymph nodes",
+        "E. Anterior cervical lymph nodes"
+      ],
+      "correct_answer": "B",
+      "explanation": "While the anterior and middle ethmoidal sinuses drain into the submandibular lymph nodes, the posterior ethmoidal sinus drains into the retropharyngeal lymph nodes."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A patient suffering from acute maxillary sinusitis complains of severe aching in the upper molar teeth and gums despite having healthy teeth. Which anatomical fact best explains both this symptom and why the sinus is prone to chronic fluid retention?",
+      "options": [
+        "A. The sinus is innervated by the ophthalmic nerve, and its opening lies on the floor of the nasal cavity.",
+        "B. Superior alveolar nerves supply both the sinus and upper teeth (referred pain), and the sinus opening lies in the upper part of its medial base, hindering drainage.",
+        "C. The sphenopalatine nerve supplies both structures, and the zygomatic process compresses the sinus opening.",
+        "D. The floor of the sinus is formed by the hard palate, and the sinus drains into the inferior meatus against gravity.",
+        "E. The greater palatine nerve transmits pain from the pituitary gland directly to the upper alveolar process."
+      ],
+      "correct_answer": "B",
+      "explanation": "Referred pain to the upper teeth occurs because the superior alveolar nerves supply both the maxillary sinus and the upper teeth/gums. Furthermore, the sinus opening is located high on the upper part of its base, making gravity-assisted drainage difficult and predisposing it to sinusitis."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A patient arrives with active epistaxis originating from Little's area. Which first-aid approach is anatomically and clinically correct, and what would be the surgical consequence if severe bleeding required arterial ligation?",
+      "options": [
+        "A. Lean the head backward and pinch the bony bridge; ligate the internal carotid artery.",
+        "B. Sit down, firmly pinch the soft part of the nose for 10–15 minutes without leaning backward; ligate the 3rd part of the maxillary artery if refractory.",
+        "C. Lie flat and pack the posterior nasopharynx with saline; ligate the facial artery.",
+        "D. Lean backward to prevent blood loss anteriorly; ligate the 1st part of the maxillary artery.",
+        "E. Pinch the soft part of the nose for 2 minutes only; ligate the superior thyroid artery."
+      ],
+      "correct_answer": "B",
+      "explanation": "To stop epistaxis from Little's area, the patient should sit down and pinch the soft part of the nose for 10–15 minutes (leaning backward causes blood to drain into the throat). For severe refractory cases, ligation of the 3rd part of the maxillary artery (which gives off the sphenopalatine and greater palatine arteries) is performed."
+    }
+  ]
+}
