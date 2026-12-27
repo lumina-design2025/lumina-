@@ -1,0 +1,153 @@
+{
+    "title": "Urinary Tract Pathology (Hydronephrosis & Urolithiasis) Exam",
+    "lecturer": "Dr. Mahmoud Aburomman",
+    "total_questions": 10,
+    "difficulty_distribution": {
+        "easy": 2,
+        "medium": 3,
+        "hard": 3,
+        "higher_order_thinking": 2
+    },
+    "questions": [
+        {
+            "id": 1,
+            "difficulty": "Easy",
+            "question": "Which type of urinary stone is the most common, accounting for 60% of all urinary calculi?",
+            "options": [
+                "A. Uric acid stone",
+                "B. Cystine stone",
+                "C. Triple phosphate (Struvite) stone",
+                "D. Calcium oxalate stone",
+                "E. Pure calcium carbonate stone"
+            ],
+            "correct_answer": "D. Calcium oxalate stone",
+            "explanation": "Calcium oxalate stones represent 60% of urinary calculi, forming in acidic urine and typically appearing as multiple, hard, spiny stones."
+        },
+        {
+            "id": 2,
+            "difficulty": "Easy",
+            "question": "What is the definition of hydronephrosis?",
+            "options": [
+                "A. Acute suppurative inflammation of the urinary bladder wall",
+                "B. Chronic distension of the renal pelvis and calyces with clear urine due to obstruction",
+                "C. Congenital absence of the renal pyramids in one kidney",
+                "D. Precipitation of uric acid crystals in the distal convoluted tubule",
+                "E. Malignant transformation of transitional epithelium into adenocarcinoma"
+            ],
+            "correct_answer": "B. Chronic distension of the renal pelvis and calyces with clear urine due to obstruction",
+            "explanation": "Hydronephrosis is defined as a chronic condition in which the renal pelvis and calyces are markedly distended with clear urine due to urinary tract obstruction, followed by pressure atrophy of renal parenchyma."
+        },
+        {
+            "id": 3,
+            "difficulty": "Medium",
+            "question": "Which of the following conditions is most likely to cause BILATERAL hydronephrosis?",
+            "options": [
+                "A. Unilateral ureteric stone",
+                "B. Pressure by an aberrant renal artery",
+                "C. Prostatic enlargement",
+                "D. Kinked right ureter at the pelvic junction",
+                "E. Unilateral renal pelvis tumor"
+            ],
+            "correct_answer": "C. Prostatic enlargement",
+            "explanation": "Bilateral hydronephrosis is caused by obstructions located below the ureters, such as urethral, prostatic, or bladder neck lesions."
+        },
+        {
+            "id": 4,
+            "difficulty": "Medium",
+            "question": "Infection with urease-producing bacteria, such as Proteus, predisposes to the formation of which type of urinary stone?",
+            "options": [
+                "A. Calcium oxalate stone",
+                "B. Uric acid stone",
+                "C. Cystine stone",
+                "D. Triple phosphate (Struvite) stone",
+                "E. Xanthine stone"
+            ],
+            "correct_answer": "D. Triple phosphate (Struvite) stone",
+            "explanation": "Urease-producing bacteria like Proteus alkalinize the urine, promoting the precipitation of calcium-ammonium-magnesium phosphate to form triple phosphate (struvite) stones."
+        },
+        {
+            "id": 5,
+            "difficulty": "Medium",
+            "question": "Which gross characteristic best describes a uric acid (urate) stone?",
+            "options": [
+                "A. Multiple, spiny, and dark-stained",
+                "B. Soft and yellowish-green",
+                "C. Large, white, and friable",
+                "D. Single, hard, smooth, and yellowish-brown",
+                "E. Staghorn-shaped casting the entire renal pelvis"
+            ],
+            "correct_answer": "D. Single, hard, smooth, and yellowish-brown",
+            "explanation": "Uric acid and urate stones (8%) form in acidic urine and are typically single, hard, with a smooth surface, and yellowish-brown in color."
+        },
+        {
+            "id": 6,
+            "difficulty": "Hard",
+            "question": "In the progression of hydronephrosis, what is the correct sequence of morphological changes seen in the renal pyramids due to pressure atrophy?",
+            "options": [
+                "A. Hypertrophy -> Hyperplasia -> Necrosis",
+                "B. Flattening -> Cupping -> Disappearance of the whole pyramids",
+                "C. Cupping -> Fibrosis -> Cystic dilatation",
+                "D. Calcification -> Squamous metaplasia -> Ossification",
+                "E. Elongation -> Tortuosity -> Rupture into the cortex"
+            ],
+            "correct_answer": "B. Flattening -> Cupping -> Disappearance of the whole pyramids",
+            "explanation": "Distension of the renal pelvis and calyces causes pressure atrophy leading first to flattening, then cupping, and finally the disappearance of the entire renal pyramids."
+        },
+        {
+            "id": 7,
+            "difficulty": "Hard",
+            "question": "Why does hypertension develop as a complication of hydronephrosis?",
+            "options": [
+                "A. Direct compression of the inferior vena cava by the bladder",
+                "B. Activation of the renin-angiotensin-aldosterone system (RAAS)",
+                "C. Excessive secretion of antidiuretic hormone (ADH) from the kidney",
+                "D. Systemic release of uric acid crystals into the bloodstream",
+                "E. Rupture of bladder diverticula into the peritoneal cavity"
+            ],
+            "correct_answer": "B. Activation of the renin-angiotensin-aldosterone system (RAAS)",
+            "explanation": "Hypertension is listed as a complication of hydronephrosis resulting from the activation of the renin-angiotensin-aldosterone system (RAAS)."
+        },
+        {
+            "id": 8,
+            "difficulty": "Hard",
+            "question": "Which of the following is the primary reason calcium oxalate stones often appear dark-stained?",
+            "options": [
+                "A. High concentration of melanin secreted by renal tubules",
+                "B. Production of dark pigment by Proteus species",
+                "C. Injury to the urinary mucosa by their spiny surface causing hemorrhage",
+                "D. Excessive dietary intake of green leafy vegetables",
+                "E. Oxidation of cystine amino acids in alkaline urine"
+            ],
+            "correct_answer": "C. Injury to the urinary mucosa by their spiny surface causing hemorrhage",
+            "explanation": "Calcium oxalate stones have a hard, spiny surface that injures the urinary mucosa, causing hemorrhage (hematuria) and dark staining of the stones."
+        },
+        {
+            "id": 9,
+            "difficulty": "Higher-Order Thinking",
+            "question": "A patient with a history of chronic urinary tract infection caused by Proteus presents with a large, white, friable stone that casts the shape of the renal pelvis and calyces. If left untreated, which long-term neoplastic complication can result from chronic mucosal irritation by this stone?",
+            "options": [
+                "A. Transitional cell adenoma",
+                "B. Renal cell carcinoma arising from the proximal tubule",
+                "C. Squamous cell carcinoma following squamous metaplasia",
+                "D. Nephroblastoma (Wilms tumor)",
+                "E. Benign prostatic hyperplasia"
+            ],
+            "correct_answer": "C. Squamous cell carcinoma following squamous metaplasia",
+            "explanation": "Chronic irritation from urinary calculi (like a triple phosphate staghorn stone) can induce squamous metaplasia of the urothelium, which may progress to squamous cell carcinoma."
+        },
+        {
+            "id": 10,
+            "difficulty": "Higher-Order Thinking",
+            "question": "An elderly male develops marked bilateral hydronephrosis, bilateral hydroureter, and bladder diverticula due to senile prostatic enlargement. If secondary bacterial infection supervenes in the obstructed, dilated renal pelvis, what specific pathological condition develops?",
+            "options": [
+                "A. Pyonephrosis",
+                "B. Familial cystinuria",
+                "C. Tabes dorsalis",
+                "D. Retroperitoneal fibrosis",
+                "E. Gouty nephropathy"
+            ],
+            "correct_answer": "A. Pyonephrosis",
+            "explanation": "Secondary infection of a hydronephrotic kidney leads to pyonephrosis (pus accumulation in the distended renal pelvis and calyces)."
+        }
+    ]
+}
