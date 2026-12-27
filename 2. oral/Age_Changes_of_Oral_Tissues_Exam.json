@@ -1,0 +1,153 @@
+{
+    "title": "Age Changes of Oral Tissues Exam",
+    "lecturer": "Ass. Prof. Noura Bakr",
+    "total_questions": 10,
+    "difficulty_distribution": {
+        "easy": 2,
+        "medium": 3,
+        "hard": 3,
+        "higher_order_thinking": 2
+    },
+    "questions": [
+        {
+            "id": 1,
+            "difficulty": "Easy",
+            "question": "Which of the following is the term used for the dry mouth condition commonly observed in elderly individuals due to decreased salivary gland function and blood flow?",
+            "options": [
+                "A. Pneumatization",
+                "B. Xerostomia",
+                "C. Atrophy",
+                "D. Periodontitis",
+                "E. Fibrosis"
+            ],
+            "correct_answer": "B. Xerostomia",
+            "explanation": "Xerostomia is the clinical term for dry mouth resulting from reduced salivary secretion, decreased gland function, and reduced blood flow in aging individuals."
+        },
+        {
+            "id": 2,
+            "difficulty": "Easy",
+            "question": "With advancing age, what happens to the overall size of the mandible?",
+            "options": [
+                "A. It increases significantly in height and width",
+                "B. It remains completely unchanged throughout adulthood",
+                "C. It is reduced in size",
+                "D. It shifts anteriorly without any bone loss",
+                "E. It develops a much deeper sigmoid notch"
+            ],
+            "correct_answer": "C. It is reduced in size",
+            "explanation": "The lecture states that in old age, the mandible is reduced in size, largely due to the resorption of alveolar bone following tooth loss."
+        },
+        {
+            "id": 3,
+            "difficulty": "Medium",
+            "question": "As salivary glands age, some acinar and ductal cells transform into inactive cells known as:",
+            "options": [
+                "A. Oncocytes",
+                "B. Chondrocytes",
+                "C. Osteoclasts",
+                "D. Fibroblasts",
+                "E. Ameloblasts"
+            ],
+            "correct_answer": "A. Oncocytes",
+            "explanation": "Aging salivary glands exhibit fat deposition, fibrosis, acinar atrophy, and the transformation of some acinar and ductal cells into inactive oncocytes."
+        },
+        {
+            "id": 4,
+            "difficulty": "Medium",
+            "question": "Which histological change occurs in the oral mucosa of elderly individuals?",
+            "options": [
+                "A. Marked thickening of the epithelium with prominent ridges",
+                "B. Increased collagen synthesis and vascularity in connective tissue",
+                "C. Thinning of the epithelium and flattening of epithelial ridges",
+                "D. Hyperplasia of filiform papillae on the dorsum of the tongue",
+                "E. Increased cellularity and faster tissue regeneration"
+            ],
+            "correct_answer": "C. Thinning of the epithelium and flattening of epithelial ridges",
+            "explanation": "Histologically, aged oral mucosa shows a thinner epithelium and a smoothed epithelium-connective tissue interface due to the flattening of epithelial ridges."
+        },
+        {
+            "id": 5,
+            "difficulty": "Medium",
+            "question": "Which of the following age-related changes is characteristic of the temporomandibular joint (TMJ)?",
+            "options": [
+                "A. Increased synovial fluid production",
+                "B. Thinning of the fibrous capsule",
+                "C. Increased disc and capsule extensibility",
+                "D. Flattening of the condyle and articular eminence",
+                "E. Thickening of the cartilaginous zone of the condyle"
+            ],
+            "correct_answer": "D. Flattening of the condyle and articular eminence",
+            "explanation": "In the aging TMJ, the condyle and articular eminence become flattened, while synovial fluid decreases, the fibrous capsule thickens, and the cartilaginous zone thins or disappears."
+        },
+        {
+            "id": 6,
+            "difficulty": "Hard",
+            "question": "Following tooth loss in the elderly mandible, the mandibular angle increases to approximately what degree as the ramus becomes oblique?",
+            "options": [
+                "A. 90 degrees",
+                "B. 105 degrees",
+                "C. 115 degrees",
+                "D. 125 degrees",
+                "E. 140 degrees"
+            ],
+            "correct_answer": "E. 140 degrees",
+            "explanation": "In old age, the mandibular ramus becomes oblique in direction and the mandibular angle increases to approximately 140 degrees."
+        },
+        {
+            "id": 7,
+            "difficulty": "Hard",
+            "question": "Why might an elderly patient mistakenly believe they have a disease on the dorsum of their tongue?",
+            "options": [
+                "A. Excessive keratinization of the circumvallate papillae",
+                "B. Reduction of filiform papillae making fungiform papillae appear more prominent",
+                "C. Complete disappearance of all taste buds within a single week",
+                "D. Acute enlargement of the mandibular canal",
+                "E. Thickening of the sublingual salivary ducts"
+            ],
+            "correct_answer": "B. Reduction of filiform papillae making fungiform papillae appear more prominent",
+            "explanation": "As filiform papillae decrease in number (often worsened by iron or B-complex deficiency), the fungiform papillae stand out more prominently, leading patients to mistake them for a disease state."
+        },
+        {
+            "id": 8,
+            "difficulty": "Hard",
+            "question": "In the aged maxilla, alveolar ridge resorption occurs in which direction, potentially creating a slight appearance of a Class III relationship?",
+            "options": [
+                "A. Downward and outward",
+                "B. Upward and outward",
+                "C. Downward and inward",
+                "D. Upward and inward",
+                "E. Anteriorly and laterally"
+            ],
+            "correct_answer": "D. Upward and inward",
+            "explanation": "In old age, the maxillary alveolar ridge resorbs upward and inward, decreasing the ridge size and causing retardation of the maxilla that can produce a slight Class III appearance."
+        },
+        {
+            "id": 9,
+            "difficulty": "Higher-Order Thinking",
+            "question": "An edentulous 74-year-old patient requires dental implants in the posterior maxilla. Based on age changes in the maxillary sinus, which anatomical complication is most likely to interfere with implant placement?",
+            "options": [
+                "A. Upward retraction of the sinus floor creating excess dense cortical bone",
+                "B. Downward expansion (pneumatization) of the sinus floor reducing remaining bone height",
+                "C. Complete obliteration of the sinus cavity into a solid bony mass",
+                "D. Conversion of the pyramidal adult sinus back into a small tubular cavity",
+                "E. Displacement of the incisive foramen into the posterior zygomatic arch"
+            ],
+            "correct_answer": "B. Downward expansion (pneumatization) of the sinus floor reducing remaining bone height",
+            "explanation": "Following tooth loss in older adults, the maxillary sinus floor can expand downward (pneumatization) into the alveolar process, reducing vertical bone height and complicating implant placement."
+        },
+        {
+            "id": 10,
+            "difficulty": "Higher-Order Thinking",
+            "question": "A geriatric patient presents with high root caries susceptibility, oral mucosal irritation, and a burning sensation. Which combined age-related physiological mechanisms best explain this clinical presentation?",
+            "options": [
+                "A. Increased salivary antibacterial factors combined with excessive collagen synthesis",
+                "B. Gingival recession exposing root surfaces alongside reduced salivary flow and thinned, less regenerative mucosa",
+                "C. Widening of the periodontal ligament with hyperactivity of serous acinar cells",
+                "D. Increased blood flow to salivary glands paired with a thicker cartilaginous zone",
+                "E. Deepening of the sigmoid notch accompanied by heightened taste sensation"
+            ],
+            "correct_answer": "B. Gingival recession exposing root surfaces alongside reduced salivary flow and thinned, less regenerative mucosa",
+            "explanation": "Gingival recession is a leading cause of root caries, while xerostomia (low antibacterial factors and high infection risk) and atrophic, thinned mucosa with decreased collagen synthesis and vascularity explain the irritation and burning sensation."
+        }
+    ]
+}
