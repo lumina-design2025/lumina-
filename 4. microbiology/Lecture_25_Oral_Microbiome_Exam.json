@@ -1,0 +1,154 @@
+{
+  "exam_title": "Oral Microbiome and Systemic Diseases - Lecture 25",
+  "course": "Microbiology (2301233) - Faculty of Dentistry, Mutah University",
+  "instructor": "Dr. Samer Alqaraleh",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order_thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which of the following is an example of a fungus commonly found in the oral microbiome?",
+      "options": [
+        "A) Entamoeba gingivalis",
+        "B) Candida albicans",
+        "C) Streptococcus mutans",
+        "D) Trichomonas tenax",
+        "E) Methanogenic archaea"
+      ],
+      "correct_answer": "B) Candida albicans",
+      "explanation": "Candida albicans is listed as the primary example of fungi in the oral microbiome, whereas Entamoeba gingivalis and Trichomonas tenax are protozoa, and Streptococcus mutans is a bacterium."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which of the following characterizes a healthy oral microbiome compared to dysbiosis?",
+      "options": [
+        "A) Persistent inflammation",
+        "B) Disruption of tissue homeostasis",
+        "C) Intact epithelial barriers",
+        "D) Increased pathogenic activity",
+        "E) Altered microbial composition"
+      ],
+      "correct_answer": "C) Intact epithelial barriers",
+      "explanation": "A healthy oral microbiome maintains microbial balance, intact epithelial barriers, controlled inflammation, and stable microbial communities, while the other options describe dysbiosis."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Which of the following oral bacteria is most strongly associated with colorectal cancer research?",
+      "options": [
+        "A) Streptococcus sanguinis",
+        "B) Fusobacterium nucleatum",
+        "C) Prevotella intermedia",
+        "D) Treponema denticola",
+        "E) Candida albicans"
+      ],
+      "correct_answer": "B) Fusobacterium nucleatum",
+      "explanation": "Fusobacterium nucleatum is the oral pathogen specifically linked to both periodontitis and colorectal cancer research in the lecture."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "What are the four major proposed pathways through which the oral microbiome affects distant organs?",
+      "options": [
+        "A) Hematogenous dissemination, systemic inflammation, respiratory aspiration, and oral-gut microbial transmission",
+        "B) Direct nerve conduction, lymphatic blockage, bile duct reflux, and skin absorption",
+        "C) Salivary evaporation, bone marrow suppression, renal filtration, and hormonal secretion",
+        "D) Autoantibody production, vitamin deficiency, mucosal keratinization, and enamel erosion",
+        "E) Local vasoconstriction, gastric ulceration, bronchial dilation, and synovial calcification"
+      ],
+      "correct_answer": "A) Hematogenous dissemination, systemic inflammation, respiratory aspiration, and oral-gut microbial transmission",
+      "explanation": "The lecture explicitly lists these exact four major proposed pathways linking the oral cavity to systemic organs."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "In the pathogenesis of infective endocarditis caused by oral streptococci, which of the following steps occurs immediately after bacterial adherence to susceptible endocardial surfaces?",
+      "options": [
+        "A) Release of gastric acid into the bloodstream",
+        "B) Microbial colonization",
+        "C) Activation of salivary enzymes",
+        "D) Citrullination of host proteins",
+        "E) Disruption of the blood-brain barrier"
+      ],
+      "correct_answer": "B) Microbial colonization",
+      "explanation": "The sequence for infective endocarditis pathogenesis is: entry into the bloodstream, adherence to susceptible endocardial surfaces, microbial colonization, and finally formation of vegetations containing fibrin, platelets, and microorganisms."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Which virulence factor of Fusobacterium nucleatum interacts with TIGIT receptors on immune cells to potentially reduce antitumor immune activity in colorectal cancer?",
+      "options": [
+        "A) FadA adhesin",
+        "B) Fap2 protein",
+        "C) Gingipains",
+        "D) Leukotoxin A",
+        "E) Peptidylarginine deiminase (PPAD)"
+      ],
+      "correct_answer": "B) Fap2 protein",
+      "explanation": "While FadA binds E-cadherin to promote cellular proliferation, Fap2 specifically interacts with TIGIT receptors on immune cells, helping the tumor evade antitumor immunity."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "How do Porphyromonas gingivalis and Aggregatibacter actinomycetemcomitans contribute to the proposed mechanisms of rheumatoid arthritis?",
+      "options": [
+        "A) By producing FadA adhesin that degrades synovial cartilage directly",
+        "B) By promoting host-cell hypercitrullination via PPAD and leukotoxin A, respectively",
+        "C) By secreting advanced glycation end products (AGEs) into joint spaces",
+        "D) By inhibiting osteoclastogenesis through increased IL-10 and TGF-beta",
+        "E) By preventing the formation of anti-citrullinated protein antibodies (ACPAs)"
+      ],
+      "correct_answer": "B) By promoting host-cell hypercitrullination via PPAD and leukotoxin A, respectively",
+      "explanation": "P. gingivalis produces bacterial peptidylarginine deiminase (PPAD) and A. actinomycetemcomitans produces leukotoxin A; both promote citrullination of host proteins, which can generate autoantigens and lead to ACPAs."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which of the following is NOT listed as a major limitation or challenge in current oral microbiome and systemic disease research?",
+      "options": [
+        "A) Observational studies cannot establish causality",
+        "B) DNA detection does not establish microbial viability",
+        "C) Animal models may not accurately reproduce human disease",
+        "D) Different sampling methods produce different microbial profiles",
+        "E) Oral bacteria are completely eliminated before reaching the gastrointestinal tract"
+      ],
+      "correct_answer": "E) Oral bacteria are completely eliminated before reaching the gastrointestinal tract",
+      "explanation": "Under normal conditions many (not all) oral bacteria are eliminated by gastric acid and other defenses, and this is a physiological barrier rather than one of the six listed research limitations."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 55-year-old patient with poorly controlled type 2 diabetes mellitus presents with bleeding gums, deep periodontal pockets, and alveolar bone loss. Based on the bidirectional relationship between diabetes and periodontitis, why does treating this patient's periodontal disease have the potential to improve their glycemic control?",
+      "options": [
+        "A) Because periodontal therapy directly stimulates pancreatic beta cells to replace damaged insulin receptors",
+        "B) Because reducing chronic periodontal inflammation lowers circulating pro-inflammatory cytokines that impair insulin signaling and drive insulin resistance",
+        "C) Because removing oral biofilms completely eliminates advanced glycation end products (AGEs) from the liver",
+        "D) Because periodontal treatment permanently prevents the aspiration of Pseudomonas aeruginosa into the lungs",
+        "E) Because eradicating oral Candida albicans restores gastric acid production and gut microbial competition"
+      ],
+      "correct_answer": "B) Because reducing chronic periodontal inflammation lowers circulating pro-inflammatory cytokines that impair insulin signaling and drive insulin resistance",
+      "explanation": "In the vicious cycle between diabetes and periodontitis, chronic periodontal inflammation elevates pro-inflammatory mediators (such as IL-1, IL-6, and TNF-alpha) that worsen insulin resistance; controlling it helps break this loop."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A researcher finds Porphyromonas gingivalis DNA inside atherosclerotic plaques taken from patients with coronary artery disease and immediately concludes that P. gingivalis directly caused their heart attacks. Which combination of lecture principles best explains why this conclusion is scientifically premature?",
+      "options": [
+        "A) P. gingivalis is a Gram-positive aerobe that cannot survive inside blood vessels",
+        "B) Observational associations cannot establish causality, and DNA detection does not prove microbial viability or direct causation",
+        "C) Gingipains only affect the central nervous system in Alzheimer's disease and have no vascular effects",
+        "D) Atherosclerosis is exclusively caused by Streptococcus sanguinis vegetations on heart valves",
+        "E) Saliva samples are unable to detect oral pathogens or systemic inflammatory biomarkers"
+      ],
+      "correct_answer": "B) Observational associations cannot establish causality, and DNA detection does not prove microbial viability or direct causation",
+      "explanation": "The lecture emphasizes both that epidemiological associations between periodontitis and cardiovascular disease do not prove direct causation, and that detecting bacterial DNA does not confirm that the bacteria are alive or actively causing the lesion."
+    }
+  ]
+}
