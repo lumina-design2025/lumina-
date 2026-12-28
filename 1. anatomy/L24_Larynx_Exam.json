@@ -1,0 +1,153 @@
+{
+  "title": "Larynx Anatomy Exam (L24)",
+  "source": "Prof. Dr. Youssef Hussein - L24_Larynx.pdf",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which of the following cartilages of the larynx is the only complete cartilaginous ring in the entire air passage?",
+      "options": [
+        "A) Thyroid cartilage",
+        "B) Cricoid cartilage",
+        "C) Epiglottis",
+        "D) Arytenoid cartilage",
+        "E) Corniculate cartilage"
+      ],
+      "correct_answer": "B) Cricoid cartilage",
+      "explanation": "The cricoid cartilage is signet-ring shaped and forms the only complete cartilaginous ring in the whole respiratory air passage, lying opposite the C6 vertebra."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "The larynx extends vertically from the root of the tongue to the trachea, corresponding to which cervical vertebral levels?",
+      "options": [
+        "A) C1 to C4",
+        "B) C2 to C5",
+        "C) C3 to C6",
+        "D) C4 to C7",
+        "E) C5 to T1"
+      ],
+      "correct_answer": "C) C3 to C6",
+      "explanation": "The larynx extends from the root of the tongue to the trachea (lower border of the cricoid cartilage), which corresponds to the C3 to C6 vertebral levels."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Which depression acts as an important landmark during oral intubation of the trachea and holds small pools of saliva to prevent initiation of the swallowing reflex?",
+      "options": [
+        "A) Laryngeal ventricle (sinus)",
+        "B) Laryngeal saccule",
+        "C) Rima vestibuli",
+        "D) Vallecula",
+        "E) Infraglottic cavity"
+      ],
+      "correct_answer": "D) Vallecula",
+      "explanation": "The vallecula is the depression between the median and lateral glossoepiglottic folds on the anterior surface of the epiglottis. It holds saliva to delay swallowing and serves as a key landmark in oral intubation."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which two structures pierce the thyrohyoid membrane to enter the larynx?",
+      "options": [
+        "A) External laryngeal nerve and superior laryngeal artery",
+        "B) Internal laryngeal nerve and superior laryngeal artery",
+        "C) Recurrent laryngeal nerve and inferior laryngeal artery",
+        "D) Internal laryngeal nerve and inferior laryngeal artery",
+        "E) External laryngeal nerve and inferior thyroid artery"
+      ],
+      "correct_answer": "B) Internal laryngeal nerve and superior laryngeal artery",
+      "explanation": "The thyrohyoid membrane extends from the upper border of the thyroid cartilage to the hyoid bone and is pierced by the internal laryngeal nerve and the superior laryngeal artery."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Which intrinsic muscle of the larynx is unpaired (single) and functions to adduct the vocal cords?",
+      "options": [
+        "A) Posterior cricoarytenoid",
+        "B) Lateral cricoarytenoid",
+        "C) Transverse arytenoid",
+        "D) Cricothyroid",
+        "E) Thyroarytenoid"
+      ],
+      "correct_answer": "C) Transverse arytenoid",
+      "explanation": "The transverse arytenoid muscle is the only single (unpaired) intrinsic muscle of the larynx; it connects the posterior surfaces of the two arytenoid cartilages and adducts the vocal cords."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "The vocal fold (true vocal cord) is formed by the upper free border of which laryngeal membrane, and between which two structures does it extend?",
+      "options": [
+        "A) Quadrangular membrane; between epiglottis and arytenoid cartilage",
+        "B) Cricothyroid membrane (conus elasticus); between thyroid angle and vocal process of arytenoid cartilage",
+        "C) Thyrohyoid membrane; between thyroid lamina and hyoid bone",
+        "D) Cricotracheal membrane; between cricoid arch and first tracheal ring",
+        "E) Cricothyroid membrane (conus elasticus); between cricoid lamina and muscular process of arytenoid cartilage"
+      ],
+      "correct_answer": "B) Cricothyroid membrane (conus elasticus); between thyroid angle and vocal process of arytenoid cartilage",
+      "explanation": "The upper free border of the lateral cricothyroid membrane (conus elasticus) forms the true vocal fold, extending from the inner surface of the thyroid angle anteriorly to the vocal process of the arytenoid cartilage posteriorly."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Which of the following correctly pairs the laryngeal inlet's upper and lower free borders of the quadrangular membrane with the folds they form?",
+      "options": [
+        "A) Upper: vestibular fold; Lower: aryepiglottic fold",
+        "B) Upper: vocal fold; Lower: vestibular fold",
+        "C) Upper: aryepiglottic fold; Lower: vestibular fold (false vocal cord)",
+        "D) Upper: glossoepiglottic fold; Lower: vocal fold (true vocal cord)",
+        "E) Upper: aryepiglottic fold; Lower: vocal fold (true vocal cord)"
+      ],
+      "correct_answer": "C) Upper: aryepiglottic fold; Lower: vestibular fold (false vocal cord)",
+      "explanation": "The quadrangular membrane extends between the epiglottis and arytenoid cartilages. Its upper free border forms the aryepiglottic fold (laryngeal inlet), while its lower free border forms the vestibular fold (false vocal cord)."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which of the following statements accurately describes the sensory innervation of the laryngeal mucous membrane and the course of the recurrent laryngeal nerves?",
+      "options": [
+        "A) Above vocal folds by internal laryngeal nerve; left recurrent hooks around 1st part of subclavian artery",
+        "B) Below vocal folds by internal laryngeal nerve; right recurrent hooks around ligamentum arteriosum",
+        "C) Above vocal folds by external laryngeal nerve; left recurrent hooks around ligamentum arteriosum",
+        "D) Above vocal folds by internal laryngeal nerve; below by recurrent laryngeal nerve; left recurrent hooks around ligamentum arteriosum",
+        "E) Above and below vocal folds by recurrent laryngeal nerve; right recurrent hooks around 1st part of subclavian artery"
+      ],
+      "correct_answer": "D) Above vocal folds by internal laryngeal nerve; below by recurrent laryngeal nerve; left recurrent hooks around ligamentum arteriosum",
+      "explanation": "The internal laryngeal nerve supplies sensory fibers above the vocal folds, while the recurrent laryngeal nerve supplies below them. The left recurrent laryngeal nerve is longer and hooks around the ligamentum arteriosum, whereas the right hooks around the 1st part of the subclavian artery."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order",
+      "question": "During a thyroidectomy, ligation of the superior thyroid artery at the upper pole of the gland accidentally injures an adjacent nerve bilaterally. Which muscle is paralyzed, and what is the primary clinical outcome?",
+      "options": [
+        "A) Posterior cricoarytenoid; dyspnea and stridor due to narrowing of rima glottidis",
+        "B) Cricothyroid; loss of voice (aphonia)",
+        "C) Lateral cricoarytenoid; hoarseness of voice only",
+        "D) Thyroarytenoid; loss of sensation above the vocal folds",
+        "E) Transverse arytenoid; inability to abduct the vocal folds"
+      ],
+      "correct_answer": "B) Cricothyroid; loss of voice (aphonia)",
+      "explanation": "The external laryngeal nerve is closely related to the superior thyroid artery at the upper pole of the thyroid gland. It supplies the cricothyroid muscle; bilateral injury leads to paralysis of this muscle and loss of voice (aphonia)."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order",
+      "question": "A patient undergoes surgery near the inferior thyroid artery away from the thyroid gland and develops severe dyspnea (suffocation), stridor, and snoring. Which nerve was injured bilaterally, and what is the anatomical position of the vocal folds?",
+      "options": [
+        "A) Bilateral internal laryngeal nerve; vocal folds fully abducted",
+        "B) Bilateral external laryngeal nerve; vocal folds fully adducted",
+        "C) Bilateral recurrent laryngeal nerve; both vocal folds fixed midway between abduction and adduction",
+        "D) Unilateral recurrent laryngeal nerve; one vocal fold fixed in full abduction",
+        "E) Bilateral recurrent laryngeal nerve; both vocal folds fully abducted"
+      ],
+      "correct_answer": "C) Bilateral recurrent laryngeal nerve; both vocal folds fixed midway between abduction and adduction",
+      "explanation": "The recurrent laryngeal nerve lies close to the inferior thyroid artery. Bilateral injury paralyzes the posterior cricoarytenoid (the sole abductor) along with other intrinsic muscles, leaving both vocal folds midway between abduction and adduction, narrowing the rima glottidis and causing dyspnea, stridor, and snoring."
+    }
+  ]
+}
