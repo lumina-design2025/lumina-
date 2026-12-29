@@ -1,0 +1,163 @@
+{
+  "exam_title": "L24: Maxillary Sinus - Comprehensive Exam",
+  "source_lecture": "L24_Maxillary sinus.pdf",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "topic": "Paranasal Sinuses Lining",
+      "question": "Which type of epithelium lines each of the four paired paranasal sinuses?",
+      "options": [
+        "A) Stratified squamous keratinized epithelium",
+        "B) Simple cuboidal epithelium with microvilli",
+        "C) Ciliated pseudostratified columnar epithelium with goblet cells",
+        "D) Transitional epithelium",
+        "E) Simple squamous non-keratinized epithelium"
+      ],
+      "correct_answer": "C",
+      "explanation": "Each paranasal sinus (maxillary, frontal, sphenoid, and ethmoid) is lined by respiratory mucosa consisting of ciliated pseudostratified columnar epithelium with goblet cells."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "topic": "Gross Anatomy of the Maxillary Sinus",
+      "question": "The maxillary sinus is pyramidal in shape. Which anatomical structure is located at its base?",
+      "options": [
+        "A) The zygomatic bone",
+        "B) The orbital floor",
+        "C) The nasal cavity",
+        "D) The alveolar bone",
+        "E) The facial surface of the maxilla"
+      ],
+      "correct_answer": "C",
+      "explanation": "In the pyramidal maxillary sinus, the base faces medially toward the nasal cavity, while the apex points laterally toward the zygomatic bone."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "topic": "Functions of Paranasal Sinuses",
+      "question": "Which of the following is NOT listed as a function of the paranasal sinuses?",
+      "options": [
+        "A) Antibacterial effect through production of lysozyme",
+        "B) Warming and moistening inhaled air",
+        "C) Lightening of the skull and preservation of upright balance",
+        "D) Direct production of saliva for mastication",
+        "E) Resonance of voice and absorbing shock"
+      ],
+      "correct_answer": "D",
+      "explanation": "The paranasal sinuses warm/moisten air, resonate voice, produce lysozyme for antibacterial defense, lighten the skull, absorb shock, enhance maxillary growth, and contribute to olfaction—not saliva production for mastication."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "topic": "Drainage and Development",
+      "question": "During which month of intrauterine life does the maxillary sinus begin to develop, and where does it open into the nasal cavity?",
+      "options": [
+        "A) Second month; superior nasal meatus",
+        "B) Fourth month; middle nasal meatus under the hiatus semilunaris",
+        "C) Sixth month; inferior nasal meatus",
+        "D) Eighth month; sphenoethmoidal recess",
+        "E) Third month; nasopharynx"
+      ],
+      "correct_answer": "B",
+      "explanation": "The maxillary sinus begins developing during the fourth month of intrauterine life (4th m.i.u.) and drains into the middle nasal meatus under the hiatus semilunaris via the ostium maxillares."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "topic": "Growth and Expansion",
+      "question": "At birth, the maxillary sinus measures approximately 8 × 4 × 6 mm. By what mechanism does it gradually enlarge?",
+      "options": [
+        "A) Bone deposition on the inside and resorption on the outside",
+        "B) Pneumatization via bone resorption on the inside and deposition on the outside",
+        "C) Endochondral ossification of the zygomatic process",
+        "D) Cartilaginous hypertrophy along the orbital floor",
+        "E) Fibrous proliferation within the submucosa"
+      ],
+      "correct_answer": "B",
+      "explanation": "The maxillary sinus enlarges through pneumatization, which involves internal bone resorption and external bone deposition, continuing until permanent dentition is complete (and potentially throughout life)."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "topic": "Histology of the Sinus Mucosa",
+      "question": "Which histological feature uniquely distinguishes the lamina propria of the maxillary sinus lining?",
+      "options": [
+        "A) It is separated from bone by a thick, highly vascular submucosa",
+        "B) It contains abundant mixed glands evenly distributed throughout the entire sinus floor",
+        "C) There is no submucosa, so the lamina propria connects directly to bone, and mixed glands are found only around the sinus opening",
+        "D) It is completely devoid of collagen fibers and defensive cells",
+        "E) Its basement membrane is heavily folded and undulating"
+      ],
+      "correct_answer": "C",
+      "explanation": "The sinus mucosa rests on a straight basement membrane with no submucosa, attaching the lamina propria directly to bone. Mixed (mucous and serous) glands are located in the lamina propria only around the opening into the nasal cavity."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "topic": "Histology of Goblet Cells and Cilia",
+      "question": "According to the lecture, which statement accurately describes the cilia and goblet cells in the maxillary sinus epithelium?",
+      "options": [
+        "A) Cilia consist of 9 + 2 microtubules and are strictly under voluntary neural control",
+        "B) Goblet cells are multicellular merocrine glands that lack secretory vesicles",
+        "C) Cilia consist of 9 + 1 pairs of microtubules and beat automatically in one direction without neural control",
+        "D) Goblet cells have their nuclei situated in the swollen apical portion",
+        "E) Cilia move secretions from the nasal cavity into the sinus cavity"
+      ],
+      "correct_answer": "C",
+      "explanation": "As stated in the lecture, cilia under electron microscopy are composed of 9 + 1 pairs of microtubules and work automatically (not under neural control) in one direction to move material from the sinus cavity toward the nasal cavity. Goblet cells are unicellular apocrine glands with a basal nucleus."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "topic": "Age Changes and Radiographic Classification",
+      "question": "How does the shape of the maxillary sinus typically change from birth through childhood into adulthood?",
+      "options": [
+        "A) Pyramidal at birth → ovoid in childhood → tubular in adulthood",
+        "B) Ovoid at birth → tubular in childhood → pyramidal in adulthood",
+        "C) Tubular at birth → ovoid in childhood → pyramidal in adulthood",
+        "D) Tubular at birth → pyramidal in childhood → spherical in adulthood",
+        "E) Spherical at birth → ovoid in childhood → tubular in adulthood"
+      ],
+      "correct_answer": "C",
+      "explanation": "The maxillary sinus progresses in shape from tubular at birth, to ovoid in childhood, and finally to pyramidal in adulthood."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Clinical Correlation: Teeth-Sinus Relation",
+      "question": "A dentist evaluates a patient requiring extraction of an impacted maxillary third molar (8) and also notes periapical pathology involving the maxillary first molar (6). Based on the anatomical relationships described in the lecture, which combination of risks is most accurate?",
+      "options": [
+        "A) The canine is most frequently found ectopically in the sinus; the first premolar root usually projects directly inside the sinus",
+        "B) The maxillary third molar is the most common tooth found ectopically inside the sinus and its extraction can fracture the tuberosity, while the palatal root of the first molar most commonly projects directly into the sinus cavity",
+        "C) The sinus floor lies 1–1.5 mm above the nasal floor, protecting all molar roots from perforation during endodontic treatment",
+        "D) The distobuccal root of the second molar shows the highest rate of direct contact with the sinus floor, while the first molar is usually farthest from the sinus",
+        "E) Root tips classified as 'Outside the sinus (OS)' directly protrude beneath the sinus lining membrane"
+      ],
+      "correct_answer": "B",
+      "explanation": "The maxillary third molar is the most common tooth found ectopically in the sinus, and extension of the sinus into the tuberosity risks tuberosity fracture during its extraction. The maxillary first molar (especially the palatal root, then mesiobuccal) frequently projects directly into the sinus cavity (IS). Additionally, the sinus floor is 1–1.5 mm BELOW the nasal floor."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Integrated Clinical-Histological Reasoning",
+      "question": "An elderly patient presents with chronic dryness of the maxillary sinus and impaired clearance of trapped debris. Integrating the lecture's sections on age changes and histology, which mechanism best explains this clinical picture?",
+      "options": [
+        "A) Neural denervation halts the otherwise voluntary beating of the cilia",
+        "B) Atrophy of the lining mucosa and secretory cells reduces mucin production from goblet cells and mixed glands, impairing mucociliary clearance",
+        "C) Hyperplasia of the submucosa compresses the ostium maxillares in the superior meatus",
+        "D) Internal bone deposition shrinks the sinus cavity, trapping excess fluid",
+        "E) Replacement of pseudostratified epithelium with keratinized stratified squamous epithelium increases mucous secretion"
+      ],
+      "correct_answer": "B",
+      "explanation": "Age changes cause dryness of the maxillary sinus due to atrophy of the lining mucosa and secretory cells (goblet cells and mixed glands around the opening). Since cilia operate automatically without neural control and the mucosa lacks a submucosa, the dryness and impaired clearance stem directly from mucosal and secretory cell atrophy."
+    }
+  ]
+}
