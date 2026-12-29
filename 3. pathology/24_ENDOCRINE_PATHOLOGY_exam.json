@@ -1,0 +1,153 @@
+{
+  "title": "Endocrine Pathology - Thyroid Gland (Goiter & Graves' Disease)",
+  "source": "24. ENDOCRINE PATHOLOGY.pdf - Dr. Mahmoud Aburomman, Mutah University",
+  "total_questions": 10,
+  "distribution": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 3,
+    "higher_order_thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "How is a goiter best defined?",
+      "options": [
+        "A. A malignant neoplasm of the thyroid follicular cells",
+        "B. An acute bacterial inflammation of the thyroid gland",
+        "C. A non-neoplastic, non-inflammatory enlargement of the thyroid gland",
+        "D. A benign adenoma of the thyroid causing severe hypothyroidism",
+        "E. A congenital absence of the thyroid gland"
+      ],
+      "correct_answer": "C",
+      "explanation": "A goiter is explicitly defined as a non-neoplastic, non-inflammatory enlargement of the thyroid gland."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which of the following is an example of a food-borne goitrogenic substance mentioned in the etiology of endemic simple goiter?",
+      "options": [
+        "A. Fluorides in drinking water",
+        "B. Calcium in the water supply",
+        "C. Thiocyanates in cabbage and cauliflower",
+        "D. Excess iodinated salt",
+        "E. Excess dietary potassium"
+      ],
+      "correct_answer": "C",
+      "explanation": "Thiocyanates found in foods like cabbage and cauliflower are classic goitrogenic substances, whereas fluorides and calcium are found in the water supply."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "What is the characteristic microscopic appearance of the thyroid follicles in a Colloid Goiter?",
+      "options": [
+        "A. Mildly enlarged follicles containing little or no colloid, lined by hyperplastic cuboidal epithelium",
+        "B. Markedly enlarged follicles distended with abundant colloid, lined by flattened epithelium",
+        "C. Hyperplastic follicles lined by tall columnar epithelium with frequent papillary formations",
+        "D. Follicles completely replaced by fibrous tissue and heavy neutrophilic infiltrate",
+        "E. Small atrophic follicles surrounded by amyloid deposition"
+      ],
+      "correct_answer": "B",
+      "explanation": "Following iodine correction, the thyroid follicles in a colloid goiter become markedly enlarged and distended with abundant colloid, causing the lining epithelium to become flattened."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which of the following pressure effects in a nodular goiter is specifically associated with compression of the recurrent laryngeal nerve?",
+      "options": [
+        "A. Dysphagia",
+        "B. Dyspnea and stridor",
+        "C. Positive Pemberton's sign",
+        "D. Hoarseness of voice (vocal cord paralysis)",
+        "E. Superior vena cava syndrome"
+      ],
+      "correct_answer": "D",
+      "explanation": "Compression of the recurrent laryngeal nerve leads to vocal cord paralysis, which clinically manifests as hoarseness of voice."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "In Graves' disease (Diffuse Toxic Goiter), which autoantibodies act on TSH receptors to mimic its action?",
+      "options": [
+        "A. Thyroid growth stimulating immunoglobulins (TGI)",
+        "B. Thyroid stimulating immunoglobulins (TSI)",
+        "C. Exophthalmos-Producing Substance (EPS)",
+        "D. Anti-nuclear antibodies (ANA)",
+        "E. Anti-mitochondrial antibodies (AMA)"
+      ],
+      "correct_answer": "B",
+      "explanation": "TSI (Thyroid stimulating immunoglobulins) bind to and stimulate TSH receptors, mimicking the action of TSH and causing hyperthyroidism."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Which of the following accurately describes the pathogenesis and frequency of Pretibial Myxedema (Graves' Dermopathy) in Graves' disease?",
+      "options": [
+        "A. Occurs in about 50% of patients due to systemic lipid deposition in the dermis",
+        "B. Occurs in about 5% of patients due to localized accumulation of mucopolysaccharides in the pretibial skin",
+        "C. Occurs in about 25% of patients due to immune complex deposition in small dermal vessels",
+        "D. Occurs exclusively in secondary toxic nodular goiter (Plummer's disease)",
+        "E. Results from direct bacterial invasion of the pretibial subcutaneous tissue"
+      ],
+      "correct_answer": "B",
+      "explanation": "Pretibial myxedema occurs in roughly 5% of patients with Graves' disease and is caused by the localized accumulation of water-attracting mucopolysaccharides (GAGs) forming circumscribed patches on the pretibial skin."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "What is the exact underlying cause of the prominent peripheral scalloping (vacuolization) seen in the colloid of thyroid follicles in Graves' disease?",
+      "options": [
+        "A. Slow accumulation of colloid due to iodine deficiency",
+        "B. Degeneration of flattened epithelial cells into the lumen",
+        "C. Rapid absorption of thyroid hormones from the colloid",
+        "D. Dystrophic calcification along the follicular border",
+        "E. Secretion of mucopolysaccharides into the follicular lumen"
+      ],
+      "correct_answer": "C",
+      "explanation": "In Graves' disease, the hyperactive tall columnar epithelial cells rapidly absorb thyroid hormones from the colloid, leaving clear vacuolated spaces at the periphery known as peripheral scalloping."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which hematological and systemic lymphoid changes are classically associated with Graves' disease?",
+      "options": [
+        "A. Relative neutrophilia, eosinophilia, and atrophy of the spleen",
+        "B. Relative lymphocytosis, possible neutropenia, and diffuse hyperplasia of lymphoid organs",
+        "C. Pancytopenia and complete involution of the thymus",
+        "D. Leukemoid reaction with marked basophilia",
+        "E. Normocytic anemia and fibrosis of lymph nodes"
+      ],
+      "correct_answer": "B",
+      "explanation": "Graves' disease is associated with diffuse hyperplasia of lymphoid organs (lymph nodes, spleen, thymus), as well as blood findings of relative lymphocytosis and possible neutropenia."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 45-year-old patient with a long-standing multinodular goiter extending retrosternally suddenly develops severe, acute stridor and life-threatening tracheal compression. Which complication best explains this rapid clinical deterioration?",
+      "options": [
+        "A. Sudden toxic transformation into Plummer's disease",
+        "B. Acute onset of pretibial myxedema inside the mediastinum",
+        "C. Sudden intracystic hemorrhage causing rapid swelling of the trapped gland",
+        "D. Development of Graves' disease autoantibodies",
+        "E. Progressive replacement of the gland by amyloid"
+      ],
+      "correct_answer": "C",
+      "explanation": "In a retrosternal goiter trapped within the rigid thoracic inlet, a sudden intracystic hemorrhage causes rapid expansion of the gland, leading to acute, potentially fatal tracheal compression and stridor."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A 32-year-old woman presents with diffuse symmetrical thyroid enlargement, weight loss, tremors, tachycardia, and protruding eyeballs. If a biopsy of her thyroid gland is compared with a biopsy of a Diffuse Colloid Goiter, which combination of findings would most reliably distinguish her condition from the colloid goiter?",
+      "options": [
+        "A. Markedly enlarged follicles filled with abundant colloid and lined by flattened epithelium",
+        "B. Symmetrical enlargement of the gland on gross examination",
+        "C. Tall columnar epithelium with papillary formations, minimal scalloped colloid, and increased stromal vascularity with patchy lymphocytic infiltration",
+        "D. Variable-sized nodules separated by fibrous tissue with areas of hemorrhage and dystrophic calcification",
+        "E. Mildly enlarged follicles lined by cuboidal epithelium with no stromal lymphocytic infiltrate"
+      ],
+      "correct_answer": "C",
+      "explanation": "The clinical presentation describes Graves' disease (diffuse toxic goiter). Microscopically, Graves' disease is distinguished from diffuse colloid goiter (flattened epithelium, abundant colloid) and parenchymatous goiter by hyperplastic tall columnar cells with papillary formations, scanty scalloped colloid, increased vascularity, and patchy lymphocytic infiltration."
+    }
+  ]
+}
