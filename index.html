@@ -8,6 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="Lumina" />
   <meta name="application-name" content="Lumina" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <style id="luminaBootStyle">html.lumina-lang-booting body{opacity:0 !important;}</style>
+  <script>(function(){try{if(localStorage.getItem('lumina_lang')==='en'){var d=document.documentElement;d.lang='en';d.dir='ltr';d.classList.add('lumina-lang-booting');document.title='Lumina | Dental Study Vault';var s=document.createElement('script');s.src='./app-i18n-en.js?v=v38';s.async=false;document.head.appendChild(s);setTimeout(function(){d.classList.remove('lumina-lang-booting');},950);}}catch(e){}})();</script>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https:; worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src 'self' blob: https://view.officeapps.live.com https://docs.google.com https://drive.google.com https://www.youtube-nocookie.com https://www.youtube.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com;" />
   <title>Lumina | خزنة طب الأسنان الدراسية</title>
   <!-- Deferred Google Tag Manager (GTM-KMPKK2R9 — never blocks initial paint) -->
@@ -30,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="./styles.css?v=v37" />
+  <link rel="stylesheet" href="./styles.css?v=v38" />
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMPKK2R9"
@@ -375,11 +377,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="subjects-grid" id="subjectsGrid"></div>
 <div id="recentSection" class="hidden">
 <div class="odontogram-divider" style="margin-top:16px;" aria-hidden="true"><span>1 mm • LUMINA • 1 mm</span></div>
-<div class="section-title">
+<div class="recent-head-row">
 <h2>آخر ما تمت إضافته</h2>
-<span>أحدث الملفات والاختبارات</span>
+<button type="button" class="recent-history-btn" id="recentHistoryToggleBtn" onclick="toggleRecentHistoryExpanded()" aria-expanded="false">
+<span id="recentHistoryToggleLabel">سجل الإضافات الكامل</span>
+<svg class="svg-ic sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+</button>
+</div>
+<div id="recentHistoryControls" class="recent-history-controls hidden">
+<div class="recent-history-chips" id="recentHistoryFilterChips"></div>
+<span id="recentHistoryTotalBadge" style="font-size:11px;font-weight:800;color:var(--text-muted);font-variant-numeric:tabular-nums;"></span>
 </div>
 <div id="recentList" class="items-list"></div>
+<div id="recentHistoryMoreWrap" class="hidden" style="text-align:center;margin-top:10px;">
+<button type="button" class="btn btn-outline btn-sm" onclick="loadMoreRecentHistory()">عرض المزيد من السجل</button>
+</div>
 </div>
 </section>
 <section id="subjectView" class="hidden">
@@ -419,6 +431,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 <div id="splitStudyContainer" class="hidden" style="margin-bottom:16px;width:100%;max-width:100%;overflow:hidden;">
+<div class="split-sync-bar" id="splitSyncBar">
+<span class="split-sync-info">تزامن السلايد مع التفريغ — عند التفعيل تتزامن الصفحات بين النافذتين تلقائياً</span>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+<button type="button" class="btn btn-outline btn-sm" id="btnSplitSyncLock" onclick="toggleSplitSyncLock()">تزامن الصفحات: إيقاف</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="swapSplitPanes()" title="تبديل النافذة 1 مع النافذة 2">تبديل ⇄</button>
+</div>
+</div>
 <div class="split-grid">
 <div class="split-pane">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;min-width:0;">
@@ -533,6 +552,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button class="btn btn-outline" onclick="openLinkModal('recordings')">إضافة رابط ريكورد أو فيديو</button>
 </div>
 </div>
+<div id="subjectAudioClipsBox" class="audio-clips-card hidden"></div>
 <div id="recordingsList" class="items-list"></div>
 </div>
 <div id="quizzesPanel" class="hidden">
@@ -726,6 +746,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button type="button" class="btn btn-outline btn-sm" onclick="openMidQuizSetup()">خيارات الامتحان</button>
 <button type="button" class="btn btn-outline btn-sm" id="btnToggleExp" onclick="toggleShowExplanations()">التوضيح: ظاهر</button>
 <button type="button" class="btn btn-outline btn-sm" id="btnFilterFlagged" onclick="toggleFlaggedFilter()">المؤشّرة (0)</button>
+<button type="button" class="btn btn-outline btn-sm" id="btnToggleHighlight" onclick="toggleQuizHighlightMode()" title="اضغط على أي كلمة في نص السؤال لتظليلها">تظليل النص</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="adjustStudyFontScale(-0.1)" title="تصغير الخط">A−</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="adjustStudyFontScale(0.1)" title="تكبير الخط">A+</button>
 <button type="button" class="btn btn-danger btn-sm hidden" id="btnRetryWrongTop" onclick="retryWrongQuestionsOnly()">إعادة الأخطاء</button>
@@ -944,7 +965,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="offline-mgr-box" style="margin-top:8px;">
 <div style="min-width:0;flex:1;">
 <strong style="font-size:12.5px;display:block;">فحص سرعة التحديث وحالة النسخة</strong>
-<span id="speedDiagnosticsSummary" style="font-size:11px;color:var(--text-muted);display:block;line-height:1.5;">النسخة: v37 • اضغط فحص لقياس سرعة الكاش و Service Worker</span>
+<span id="speedDiagnosticsSummary" style="font-size:11px;color:var(--text-muted);display:block;line-height:1.5;">النسخة: v38 • اضغط فحص لقياس سرعة الكاش و Service Worker</span>
 </div>
 <button type="button" class="btn btn-primary btn-sm" onclick="runSpeedAndSwDiagnostics(true)">فحص السرعة</button>
 </div>
@@ -1134,6 +1155,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
 <button class="btn btn-outline" onclick="pendingBookmark=null;closeModal('bookmarkModal')">إلغاء</button>
 <button class="btn btn-primary" onclick="saveAudioBookmark()">حفظ العلامة</button>
+</div>
+</div>
+</div>
+<div id="audioClipModal" class="modal-backdrop">
+<div class="modal">
+<div class="modal-header">
+<h3>حفظ مقطع صوتي للمراجعة</h3>
+<button type="button" class="icon-btn" onclick="pendingClipItemId=null;closeModal('audioClipModal')">✕</button>
+</div>
+<p id="audioClipRecName" style="font-size:12px;color:var(--text-muted);margin-bottom:10px;font-weight:700;"></p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+<div class="form-group" style="margin-bottom:0;">
+<label for="clipStartInput">البداية (د:ث)</label>
+<div style="display:flex;gap:4px;">
+<input type="text" id="clipStartInput" class="form-control" dir="ltr" placeholder="05:10" style="padding:7px 9px;font-size:12.5px;" />
+<button type="button" class="btn btn-outline btn-sm" onclick="captureClipTime('start')" title="التقاط الوقت الحالي">الآن</button>
+</div>
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label for="clipEndInput">النهاية (د:ث)</label>
+<div style="display:flex;gap:4px;">
+<input type="text" id="clipEndInput" class="form-control" dir="ltr" placeholder="05:35" style="padding:7px 9px;font-size:12.5px;" />
+<button type="button" class="btn btn-outline btn-sm" onclick="captureClipTime('end')" title="التقاط الوقت الحالي">الآن</button>
+</div>
+</div>
+</div>
+<div class="form-group">
+<label for="clipNoteInput">عنوان المقطع</label>
+<input type="text" id="clipNoteInput" class="form-control" placeholder="مثال: تنبيه الدكتور حول سؤال الامتحان..." />
+</div>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+<button type="button" class="btn btn-outline" onclick="pendingClipItemId=null;closeModal('audioClipModal')">إلغاء</button>
+<button type="button" class="btn btn-primary" onclick="saveAudioClip()">حفظ المقطع</button>
 </div>
 </div>
 </div>
@@ -1330,9 +1384,20 @@ Explanation: Reason here"></textarea>
 <button class="btn btn-outline btn-sm" id="btnDistractionFree" onclick="toggleDistractionFreeReader()">ملء الشاشة</button>
 <button class="btn btn-outline btn-sm" id="btnPdfDarkInvert" onclick="togglePdfDarkInvert()">ليلي PDF</button>
 <button class="btn btn-outline btn-sm" id="btnPreviewNotes" onclick="togglePreviewInlineNotes()">ملاحظاتي</button>
+<button class="btn btn-outline btn-sm hidden" id="btnPreviewAudioSync" onclick="togglePreviewAudioSync()">ربط ريكورد</button>
 <button class="btn btn-outline btn-sm hidden" id="btnSwitchPreviewEngine" onclick="switchPreviewEngine()">عارض بديل</button>
 <a class="btn btn-outline btn-sm hidden" id="previewDirectLink" target="_blank" rel="noopener noreferrer">فتح خارجي</a>
 </div>
+</div>
+<div id="previewAudioSyncBar" class="preview-audio-sync-bar hidden">
+<div class="pas-top-row">
+<select id="previewSyncRecSelect" class="pas-rec-select" onchange="onPreviewSyncRecChange(this.value)" aria-label="اختر الريكورد المرتبط"></select>
+<button type="button" class="btn btn-primary btn-sm" id="btnPreviewSyncPlay" onclick="togglePreviewSyncPlayPause()">▶ تشغيل</button>
+<span class="pas-time-pill" id="previewSyncTimeLbl">00:00</span>
+<button type="button" class="btn btn-outline btn-sm" onclick="pinCurrentPdfPageToAudio()" title="ربط الصفحة الحالية بالدقيقة الحالية من الريكورد">+ ربط الصفحة</button>
+<button type="button" class="btn btn-outline btn-sm" id="btnPreviewAutoSync" onclick="togglePreviewAutoSync()" title="تقليب صفحات الملف تلقائياً أثناء تشغيل الريكورد">تزامن تلقائي</button>
+</div>
+<div id="previewSyncLinksStrip" class="pas-links-strip"></div>
 </div>
 <div id="previewContent"></div>
 <div id="previewInlineNotes" class="preview-inline-notes hidden">
@@ -1544,10 +1609,10 @@ Explanation: Reason here"></textarea>
 </div>
 </div>
 <div id="toast" class="toast"></div>
-<script defer src="./app-core.js?v=v37"></script>
-<script defer src="./app-quiz.js?v=v37"></script>
-<script defer src="./app-media.js?v=v37"></script>
-<script defer src="./app-tools.js?v=v37"></script>
+<script defer src="./app-core.js?v=v38"></script>
+<script defer src="./app-quiz.js?v=v38"></script>
+<script defer src="./app-media.js?v=v38"></script>
+<script defer src="./app-tools.js?v=v38"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "58d5727533654181b818dcd3d60190ae"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

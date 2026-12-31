@@ -1,4 +1,4 @@
-// Lumina v37 — Search, Flashcards, Guide, Boot & Service Worker
+// Lumina v38 — Search, Flashcards, Guide, Boot & Service Worker
 let searchDebounceTimer = null;
 function handleSearchDebounced(query) {
 clearTimeout(searchDebounceTimer);
@@ -143,6 +143,7 @@ if (e.dataTransfer && e.dataTransfer.files.length) handleDocUpload({ target: { f
 }
 function saveAllActiveMediaSnapshots() {
 saveCurrentAudioSnapshot();
+if (typeof saveFocusTimerSession === 'function') saveFocusTimerSession();
 if (activeQuiz) saveActiveQuizSession();
 if (activePreviewController && typeof activePreviewController.saveProgress === 'function') {
 activePreviewController.saveProgress();
@@ -363,62 +364,248 @@ const qEl = document.getElementById('todayQuestionsVal');
 if (fmEl) fmEl.textContent = `${today.focusMins || 0} د`;
 if (qEl) qEl.textContent = `${today.questions || 0}`;
 }
-function openWeeklySummaryModal() {
-const box = document.getElementById('weeklySummaryContent');
-if (!box) return;
-const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+let weeklySummaryTab = 'browse';
+let weeklyBrowseOffset = 0;
+let weeklyCompareOffsetA = 0;
+let weeklyCompareOffsetB = 1;
+function getMaxAvailableWeekOffset() {
+let maxOff = 11;
+const now = new Date();
+const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+Object.keys(dailyActivityMap || {}).forEach(k => {
+const m = String(k).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+if (!m) return;
+const dUtc = Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+const diffDays = Math.floor((todayUtc - dUtc) / 86400000);
+if (diffDays > 0) {
+const wOff = Math.floor(diffDays / 7);
+if (wOff > maxOff && wOff <= 52) maxOff = wOff;
+}
+});
+return maxOff;
+}
+function computeWeekStats(weekOffset) {
+const off = Math.max(0, Math.round(Number(weekOffset) || 0));
+const dayNames = isEnglishUI() ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+const now = new Date();
+const endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - off * 7);
+const startDate = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate() - 6);
+const startTs = startDate.getTime();
+const endTs = endDate.getTime() + 86400000 - 1;
 const days = [];
 let totalMins = 0, totalQs = 0, totalDone = 0;
 for (let i = 6; i >= 0; i--) {
-const d = new Date();
-d.setDate(d.getDate() - i);
+const d = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate() - i);
 const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const rec = dailyActivityMap[key] || { focusMins: 0, questions: 0, completed: 0 };
-totalMins += Number(rec.focusMins) || 0;
-totalQs += Number(rec.questions) || 0;
-totalDone += Number(rec.completed) || 0;
-days.push({ label: dayNames[d.getDay()], mins: Number(rec.focusMins) || 0, qs: Number(rec.questions) || 0 });
+const m = Number(rec.focusMins) || 0;
+const q = Number(rec.questions) || 0;
+const c = Number(rec.completed) || 0;
+totalMins += m;
+totalQs += q;
+totalDone += c;
+days.push({
+key,
+label: dayNames[d.getDay()],
+shortDate: `${d.getDate()}/${d.getMonth() + 1}`,
+mins: m,
+qs: q,
+done: c
+});
 }
-const recentHist = Object.values(quizHistoryMap).filter(h => h && h.date && (Date.now() - h.date) <= 7 * 86400000);
-const avgPct = recentHist.length
-? Math.round(recentHist.reduce((acc, h) => acc + (h.lastPct !== undefined ? h.lastPct : 0), 0) / recentHist.length)
+const histInWeek = Object.values(quizHistoryMap || {}).filter(h => h && h.date && h.date >= startTs && h.date <= endTs);
+const avgPct = histInWeek.length
+? Math.round(histInWeek.reduce((acc, h) => acc + (h.lastPct !== undefined ? h.lastPct : 0), 0) / histInWeek.length)
 : null;
-const maxMins = Math.max(30, ...days.map(x => x.mins));
-box.innerHTML = `
-        <div class="perf-kpi-grid" style="margin-bottom:10px;">
-          <div class="perf-kpi-tile">
-            <div class="perf-kpi-val" style="color:var(--primary);">${totalMins} د</div>
-            <div class="perf-kpi-lbl">تركيز آخر 7 أيام</div>
-          </div>
-          <div class="perf-kpi-tile">
-            <div class="perf-kpi-val" style="color:var(--success);">${totalDone}</div>
-            <div class="perf-kpi-lbl">عناصر مختومة</div>
-          </div>
-          <div class="perf-kpi-tile">
-            <div class="perf-kpi-val" style="color:var(--oral);">${totalQs}</div>
-            <div class="perf-kpi-lbl">أسئلة محلولة</div>
-          </div>
-          <div class="perf-kpi-tile">
-            <div class="perf-kpi-val" style="color:var(--warning);">${avgPct !== null ? avgPct + '%' : '—'}</div>
-            <div class="perf-kpi-lbl">متوسط الاختبارات</div>
-          </div>
-        </div>
-        <div style="font-size:12px;font-weight:800;margin-top:4px;">دقائق التركيز اليومية (آخر 7 أيام):</div>
-        <div class="weekly-bars-grid">
-          ${days.map(day => {
-const hPct = Math.max(6, Math.round((day.mins / maxMins) * 100));
-return `
-              <div class="weekly-bar-col">
-                <span class="weekly-bar-val">${day.mins > 0 ? day.mins : ''}</span>
-                <div class="weekly-bar-fill" style="height:${day.mins > 0 ? hPct : 6}%;opacity:${day.mins > 0 ? '1' : '0.25'};"></div>
-                <span class="weekly-bar-lbl">${day.label}</span>
-              </div>
-            `;
-}).join('')}
-        </div>
-        <p style="font-size:11.5px;color:var(--text-muted);text-align:center;">تُحسب الدقائق تلقائياً من جلسات بومودورو والعدّاد المفتوح.</p>
-      `;
+const fmtShort = (dt) => {
+try { return dt.toLocaleDateString(getUiLocale(), { day: 'numeric', month: 'short' }); }
+catch (e) { return `${dt.getDate()}/${dt.getMonth() + 1}`; }
+};
+const rangeLabel = `${fmtShort(startDate)} – ${fmtShort(endDate)}`;
+let title = rangeLabel;
+if (off === 0) title = isEnglishUI() ? `This Week (${rangeLabel})` : `هذا الأسبوع (${rangeLabel})`;
+else if (off === 1) title = isEnglishUI() ? `Last Week (${rangeLabel})` : `الأسبوع الماضي (${rangeLabel})`;
+else title = isEnglishUI() ? `${off} Weeks Ago (${rangeLabel})` : `قبل ${off} أسابيع (${rangeLabel})`;
+return { off, title, rangeLabel, days, totalMins, totalQs, totalDone, avgPct };
+}
+function switchWeeklySummaryTab(tab) {
+weeklySummaryTab = tab === 'compare' ? 'compare' : 'browse';
+renderWeeklySummaryContent();
+}
+function stepWeeklyBrowseOffset(delta) {
+const maxOff = getMaxAvailableWeekOffset();
+weeklyBrowseOffset = Math.max(0, Math.min(maxOff, weeklyBrowseOffset + delta));
+renderWeeklySummaryContent();
+}
+function setWeeklyBrowseOffset(val) {
+const maxOff = getMaxAvailableWeekOffset();
+weeklyBrowseOffset = Math.max(0, Math.min(maxOff, parseInt(val, 10) || 0));
+renderWeeklySummaryContent();
+}
+function setWeeklyCompareOffset(which, val) {
+const maxOff = getMaxAvailableWeekOffset();
+const clean = Math.max(0, Math.min(maxOff, parseInt(val, 10) || 0));
+if (which === 'A') weeklyCompareOffsetA = clean;
+else weeklyCompareOffsetB = clean;
+renderWeeklySummaryContent();
+}
+function buildWeekOptionsHtml(selectedOff, maxOff) {
+const opts = [];
+for (let i = 0; i <= maxOff; i++) {
+const st = computeWeekStats(i);
+const hasAct = st.totalMins > 0 || st.totalQs > 0 || st.totalDone > 0;
+opts.push(`<option value="${i}" ${i === selectedOff ? 'selected' : ''}>${escapeHtml(st.title)}${hasAct ? ' •' : ''}</option>`);
+}
+return opts.join('');
+}
+function formatDeltaBadgeHtml(valA, valB, unit = '') {
+if (valA === null || valB === null) return `<span class="wk-cmp-badge eq">—</span>`;
+const diff = valA - valB;
+if (diff === 0) return `<span class="wk-cmp-badge eq">${isEnglishUI() ? 'Same' : 'متساوي'}</span>`;
+const sign = diff > 0 ? '+' : '';
+const pctPart = valB > 0 ? ` (${sign}${Math.round((diff / valB) * 100)}%)` : '';
+return `<span class="wk-cmp-badge ${diff > 0 ? 'pos' : 'neg'}">${sign}${diff}${unit}${pctPart}</span>`;
+}
+function openWeeklySummaryModal() {
+weeklyBrowseOffset = 0;
+renderWeeklySummaryContent();
 openModal('weeklySummaryModal');
+}
+function renderWeeklySummaryContent() {
+const box = document.getElementById('weeklySummaryContent');
+if (!box) return;
+const maxOff = getMaxAvailableWeekOffset();
+const tabsHtml = `
+        <div class="wk-mode-tabs">
+          <button type="button" class="wk-mode-tab ${weeklySummaryTab === 'browse' ? 'active' : ''}" onclick="switchWeeklySummaryTab('browse')">سجل الأسابيع</button>
+          <button type="button" class="wk-mode-tab ${weeklySummaryTab === 'compare' ? 'active' : ''}" onclick="switchWeeklySummaryTab('compare')">مقارنة أسبوعين</button>
+        </div>
+      `;
+if (weeklySummaryTab === 'browse') {
+const w = computeWeekStats(weeklyBrowseOffset);
+const prevW = computeWeekStats(weeklyBrowseOffset + 1);
+const maxMins = Math.max(30, ...w.days.map(x => x.mins));
+const minDiff = w.totalMins - prevW.totalMins;
+const qDiff = w.totalQs - prevW.totalQs;
+const minDiffText = minDiff === 0 ? 'مساوٍ للأسبوع السابق' : (minDiff > 0 ? `+${minDiff} د عن الأسبوع السابق` : `${minDiff} د عن الأسبوع السابق`);
+box.innerHTML = tabsHtml + `
+          <div class="wk-nav-bar">
+            <button type="button" class="btn btn-outline btn-sm" ${weeklyBrowseOffset >= maxOff ? 'disabled' : ''} onclick="stepWeeklyBrowseOffset(1)" title="الأسبوع الأقدم">→ الأقدم</button>
+            <select class="wk-nav-select" aria-label="اختيار الأسبوع" onchange="setWeeklyBrowseOffset(this.value)">${buildWeekOptionsHtml(weeklyBrowseOffset, maxOff)}</select>
+            <button type="button" class="btn btn-outline btn-sm" ${weeklyBrowseOffset <= 0 ? 'disabled' : ''} onclick="stepWeeklyBrowseOffset(-1)" title="الأسبوع الأحدث">الأحدث ←</button>
+          </div>
+          <div class="perf-kpi-grid" style="margin-bottom:9px;">
+            <div class="perf-kpi-tile">
+              <div class="perf-kpi-val" style="color:var(--primary);">${w.totalMins} د</div>
+              <div class="perf-kpi-lbl">تركيز الأسبوع</div>
+            </div>
+            <div class="perf-kpi-tile">
+              <div class="perf-kpi-val" style="color:var(--success);">${w.totalDone}</div>
+              <div class="perf-kpi-lbl">عناصر مختومة</div>
+            </div>
+            <div class="perf-kpi-tile">
+              <div class="perf-kpi-val" style="color:var(--oral);">${w.totalQs}</div>
+              <div class="perf-kpi-lbl">أسئلة محلولة</div>
+            </div>
+            <div class="perf-kpi-tile">
+              <div class="perf-kpi-val" style="color:var(--warning);">${w.avgPct !== null ? w.avgPct + '%' : '—'}</div>
+              <div class="perf-kpi-lbl">متوسط الاختبارات</div>
+            </div>
+          </div>
+          <div class="wk-delta-strip">
+            <span>مقارنة بالأسبوع الذي سبقه:</span>
+            <strong style="color:${minDiff >= 0 ? 'var(--success)' : 'var(--danger)'};">${minDiffText}</strong>
+            <span>•</span>
+            <strong style="color:${qDiff >= 0 ? 'var(--oral)' : 'var(--danger)'};">${qDiff >= 0 ? '+' : ''}${qDiff} سؤال</strong>
+          </div>
+          <div style="font-size:12px;font-weight:800;margin-top:2px;">دقائق التركيز اليومية (${escapeHtml(w.rangeLabel)}):</div>
+          <div class="weekly-bars-grid">
+            ${w.days.map(day => {
+              const hPct = Math.max(6, Math.round((day.mins / maxMins) * 100));
+              return `
+                <div class="weekly-bar-col" title="${escapeAttr(day.shortDate + ': ' + day.mins + ' د • ' + day.qs + ' سؤال')}">
+                  <span class="weekly-bar-val">${day.mins > 0 ? day.mins : ''}</span>
+                  <div class="weekly-bar-fill" style="height:${day.mins > 0 ? hPct : 6}%;opacity:${day.mins > 0 ? '1' : '0.25'};"></div>
+                  <span class="weekly-bar-lbl">${day.label}</span>
+                  <span style="font-size:8.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;">${day.shortDate}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <p style="font-size:11.5px;color:var(--text-muted);text-align:center;">تُحسب الدقائق تلقائياً من جلسات بومودورو والعدّاد المفتوح.</p>
+        `;
+} else {
+const wA = computeWeekStats(weeklyCompareOffsetA);
+const wB = computeWeekStats(weeklyCompareOffsetB);
+const maxDual = Math.max(30, ...wA.days.map(x => x.mins), ...wB.days.map(x => x.mins));
+const minUnit = isEnglishUI() ? 'm' : ' د';
+box.innerHTML = tabsHtml + `
+          <div class="wk-cmp-pickers">
+            <div class="wk-cmp-picker-box">
+              <label><span class="wk-cmp-dot is-a"></span>الأسبوع الأول (A)</label>
+              <select class="wk-nav-select" style="text-align:start;" onchange="setWeeklyCompareOffset('A', this.value)">${buildWeekOptionsHtml(weeklyCompareOffsetA, maxOff)}</select>
+            </div>
+            <span style="font-size:12px;font-weight:800;color:var(--text-muted);text-align:center;">VS</span>
+            <div class="wk-cmp-picker-box">
+              <label><span class="wk-cmp-dot is-b"></span>الأسبوع الثاني (B)</label>
+              <select class="wk-nav-select" style="text-align:start;" onchange="setWeeklyCompareOffset('B', this.value)">${buildWeekOptionsHtml(weeklyCompareOffsetB, maxOff)}</select>
+            </div>
+          </div>
+          <div class="wk-cmp-grid">
+            <div class="wk-cmp-card">
+              <div class="wk-cmp-card-head"><span>دقائق التركيز</span>${formatDeltaBadgeHtml(wA.totalMins, wB.totalMins, minUnit)}</div>
+              <div class="wk-cmp-vals">
+                <span class="wk-cmp-val-a">${wA.totalMins}${minUnit}</span>
+                <span class="wk-cmp-val-b">${wB.totalMins}${minUnit}</span>
+              </div>
+            </div>
+            <div class="wk-cmp-card">
+              <div class="wk-cmp-card-head"><span>الأسئلة المحلولة</span>${formatDeltaBadgeHtml(wA.totalQs, wB.totalQs, '')}</div>
+              <div class="wk-cmp-vals">
+                <span class="wk-cmp-val-a">${wA.totalQs}</span>
+                <span class="wk-cmp-val-b">${wB.totalQs}</span>
+              </div>
+            </div>
+            <div class="wk-cmp-card">
+              <div class="wk-cmp-card-head"><span>العناصر المختومة</span>${formatDeltaBadgeHtml(wA.totalDone, wB.totalDone, '')}</div>
+              <div class="wk-cmp-vals">
+                <span class="wk-cmp-val-a">${wA.totalDone}</span>
+                <span class="wk-cmp-val-b">${wB.totalDone}</span>
+              </div>
+            </div>
+            <div class="wk-cmp-card">
+              <div class="wk-cmp-card-head"><span>متوسط الاختبارات</span>${formatDeltaBadgeHtml(wA.avgPct, wB.avgPct, '%')}</div>
+              <div class="wk-cmp-vals">
+                <span class="wk-cmp-val-a">${wA.avgPct !== null ? wA.avgPct + '%' : '—'}</span>
+                <span class="wk-cmp-val-b">${wB.avgPct !== null ? wB.avgPct + '%' : '—'}</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:800;">
+            <span>مقارنة التركيز اليومي:</span>
+            <span style="display:inline-flex;align-items:center;gap:10px;font-size:10.5px;color:var(--text-muted);">
+              <span><span class="wk-cmp-dot is-a"></span> ${escapeHtml(wA.rangeLabel)}</span>
+              <span><span class="wk-cmp-dot is-b"></span> ${escapeHtml(wB.rangeLabel)}</span>
+            </span>
+          </div>
+          <div class="wk-dual-bars">
+            ${wA.days.map((dA, idx) => {
+              const dB = wB.days[idx] || { mins: 0, label: dA.label };
+              const hA = Math.max(5, Math.round((dA.mins / maxDual) * 100));
+              const hB = Math.max(5, Math.round((dB.mins / maxDual) * 100));
+              return `
+                <div class="wk-dual-col" title="${escapeAttr(dA.label + ': ' + dA.mins + ' vs ' + dB.mins)}">
+                  <div class="wk-dual-pair">
+                    <div class="wk-bar-a" style="height:${dA.mins > 0 ? hA : 5}%;opacity:${dA.mins > 0 ? '1' : '0.22'};"></div>
+                    <div class="wk-bar-b" style="height:${dB.mins > 0 ? hB : 5}%;opacity:${dB.mins > 0 ? '0.82' : '0.22'};"></div>
+                  </div>
+                  <span class="weekly-bar-lbl">${dA.label}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+}
 }
 async function startFlashcards(id) {
 const item = allItemsById.get(id);
@@ -524,6 +711,7 @@ document.getElementById('pomoTabStopwatch').classList.toggle('active', focusTime
 document.getElementById('pomodoroDialPane').classList.toggle('hidden', focusTimerMode !== 'pomodoro');
 document.getElementById('stopwatchPane').classList.toggle('hidden', focusTimerMode !== 'stopwatch');
 updateStopwatchUI();
+saveFocusTimerSession();
 }
 function updateStopwatchUI() {
 const totalSec = swRunning ? (swElapsedSec + Math.floor((Date.now() - swStartedAt) / 1000)) : swElapsedSec;
@@ -552,6 +740,7 @@ clearInterval(swInterval);
 swInterval = setInterval(updateStopwatchUI, 500);
 }
 updateStopwatchUI();
+saveFocusTimerSession();
 }
 function saveStopwatchToToday() {
 const totalSec = swRunning ? (swElapsedSec + Math.floor((Date.now() - swStartedAt) / 1000)) : swElapsedSec;
@@ -572,6 +761,7 @@ clearInterval(swInterval);
 swInterval = null;
 updateStopwatchUI();
 if (!pomoRunning) updatePomodoroUI();
+saveFocusTimerSession();
 }
 function stopAmbientNoiseNodes() {
 try { if (ambientSourceNode) { ambientSourceNode.stop(); ambientSourceNode.disconnect(); } } catch (e) {}
@@ -1565,6 +1755,7 @@ initLanguage();
 initVaultId();
 initWaveformBars();
 initPomodoroDial();
+restoreFocusTimerSession();
 configureAudioSessionPlayback();
 initIosInAppBanner();
 initKeyboardShortcuts();
@@ -1770,7 +1961,7 @@ if (document.hidden || !navigator.onLine || activeQuiz || isSyncInFlight) return
 syncGitHubFiles(false);
 }, 120 * 1000);
 }
-const LUMINA_APP_VERSION = 'v37';
+const LUMINA_APP_VERSION = 'v38';
 function pingActiveServiceWorker(timeoutMs = 1200) {
 return new Promise((resolve) => {
 try {
@@ -1855,7 +2046,7 @@ const watchedKeys = new Set([
 'lumina_bookmarks_v1', 'lumina_quiz_hist_v1', 'lumina_exam_dates_v1',
 'lumina_mistakes_v1', 'lumina_comp_tables_v1', 'lumina_mega_presets_v1',
 'lumina_pdf_bm_v1', 'lumina_pdf_pages_v1', 'lumina_daily_activity_v1',
-'lumina_subject_order_v1', 'lumina_custom_order_v1', 'lumina_theme', 'lumina_lang'
+'lumina_subject_order_v1', 'lumina_custom_order_v1', 'lumina_audio_clips_v1', 'lumina_slide_audio_links_v1', 'lumina_theme', 'lumina_lang'
 ]);
 window.addEventListener('storage', (e) => {
 if (!e || !e.key || !watchedKeys.has(e.key)) return;

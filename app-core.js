@@ -1,4 +1,4 @@
-// Lumina v37 — Core State, Storage, Sync & Dashboard
+// Lumina v38 — Core State, Storage, Sync & Dashboard
 const GITHUB_CONFIG = {
 owner: 'lumina-design2025',
 repo: 'lumina-',
@@ -84,6 +84,13 @@ let pdfBookmarksMap = {};
 let dailyActivityMap = {};
 let subjectOrderIds = ['anatomy', 'oral', 'pathology', 'microbiology'];
 let customOrderMap = {};
+let audioClipsMap = {};
+let slideAudioLinksMap = {};
+let recentHistoryExpanded = false;
+let recentHistoryFilterSub = 'all';
+let recentHistoryLimit = 30;
+let splitSyncLocked = false;
+let splitSyncingGuard = false;
 let audioSkipStep = 10;
 let audioPlayQueue = [];
 let studyFontScale = 1.0;
@@ -170,6 +177,9 @@ let luminaLangObserver = null;
 function isEnglishUI() { return currentLang === 'en'; }
 function getUiLocale() { return isEnglishUI() ? 'en-US' : 'ar-JO'; }
 let luminaEnPackPromise = null;
+function clearLangBootMask() {
+try { document.documentElement.classList.remove('lumina-lang-booting'); } catch (e) {}
+}
 function ensureEnglishPackLoaded() {
 if (window.__LUMINA_I18N_EN_LOADED__ && window.EN_EXACT_MAP && window.EN_PATTERNS) {
 return Promise.resolve(true);
@@ -177,8 +187,22 @@ return Promise.resolve(true);
 if (luminaEnPackPromise) return luminaEnPackPromise;
 luminaEnPackPromise = new Promise((resolve) => {
 try {
+const existing = document.querySelector('script[src*="app-i18n-en.js"]');
+if (existing) {
+if (window.__LUMINA_I18N_EN_LOADED__ && window.EN_EXACT_MAP && window.EN_PATTERNS) {
+resolve(true);
+return;
+}
+existing.addEventListener('load', () => resolve(true), { once: true });
+existing.addEventListener('error', () => { luminaEnPackPromise = null; resolve(false); }, { once: true });
+setTimeout(() => {
+if (window.__LUMINA_I18N_EN_LOADED__ && window.EN_EXACT_MAP) resolve(true);
+else { luminaEnPackPromise = null; resolve(false); }
+}, 3000);
+return;
+}
 const s = document.createElement('script');
-s.src = './app-i18n-en.js?v=v37';
+s.src = './app-i18n-en.js?v=v38';
 s.async = true;
 s.onload = () => resolve(true);
 s.onerror = () => { luminaEnPackPromise = null; resolve(false); };
@@ -373,16 +397,19 @@ document.title = isEn ? 'Lumina | Dental Study Vault' : 'Lumina | خزنة طب 
 updateLangButtonUI();
 if (isEn && !(window.__LUMINA_I18N_EN_LOADED__ && window.EN_EXACT_MAP && window.EN_PATTERNS)) {
 ensureEnglishPackLoaded().then((ok) => {
-if (currentLang !== 'en') return;
-if (!ok && notify) {
-showToast('تعذر تحميل حزمة اللغة الإنجليزية — تحقق من الاتصال');
+if (currentLang !== 'en') { clearLangBootMask(); return; }
+if (!ok) {
+clearLangBootMask();
+if (notify) showToast('تعذر تحميل حزمة اللغة الإنجليزية — تحقق من الاتصال');
 return;
 }
 applyLanguageRefreshUI(true, notify);
+clearLangBootMask();
 });
 return;
 }
 applyLanguageRefreshUI(isEn, notify);
+clearLangBootMask();
 }
 function initLanguage() {
 const saved = safeStorageGet('lumina_lang', 'ar');
@@ -722,6 +749,8 @@ if (!preserveDbSketches || !db) {
 scratchpadImage = safeStorageGet('lumina_scratchpad_img_v1', '');
 }
 try { customOrderMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_custom_order_v1') || '{}')); } catch (e) { customOrderMap = {}; }
+try { audioClipsMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_audio_clips_v1') || '{}')); } catch (e) { audioClipsMap = {}; }
+try { slideAudioLinksMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_slide_audio_links_v1') || '{}')); } catch (e) { slideAudioLinksMap = {}; }
 const savedSort = safeStorageGet('lumina_sort_order_v1', 'desc');
 currentSortOrder = (savedSort === 'asc' || savedSort === 'desc') ? savedSort : 'desc';
 updateSortOrderUI();
@@ -782,6 +811,8 @@ function savePdfBookmarksState() { safeStorageSet('lumina_pdf_bm_v1', JSON.strin
 function saveDailyActivityState() { safeStorageSet('lumina_daily_activity_v1', JSON.stringify(dailyActivityMap)); }
 function saveSubjectOrderState() { safeStorageSet('lumina_subject_order_v1', JSON.stringify(subjectOrderIds)); }
 function saveCustomOrderState() { safeStorageSet('lumina_custom_order_v1', JSON.stringify(customOrderMap)); }
+function saveAudioClipsState() { safeStorageSet('lumina_audio_clips_v1', JSON.stringify(audioClipsMap)); }
+function saveSlideAudioLinksState() { safeStorageSet('lumina_slide_audio_links_v1', JSON.stringify(slideAudioLinksMap)); }
 function isReviewDue(id) {
 const val = completedMap[id];
 if (!val || typeof val !== 'number') return false;
@@ -1108,6 +1139,8 @@ pdfBookmarksMap,
 dailyActivityMap,
 subjectOrderIds,
 customOrderMap,
+audioClipsMap,
+slideAudioLinksMap,
 scratchpadText
 };
 if (includeSketches) payload.sketchesMap = sketchesMap;
@@ -1340,6 +1373,39 @@ ids: entry.ids.map(String).filter(Boolean).slice(0, 500)
 }
 });
 saveCustomOrderState();
+}
+if (data.audioClipsMap && typeof data.audioClipsMap === 'object') {
+const rawAc = sanitizePlainObject(data.audioClipsMap);
+audioClipsMap = {};
+Object.keys(rawAc).forEach(subId => {
+if (Array.isArray(rawAc[subId])) {
+audioClipsMap[subId] = rawAc[subId]
+.filter(c => c && typeof c === 'object' && c.itemId && isFinite(Number(c.start)) && isFinite(Number(c.end)) && Number(c.end) > Number(c.start))
+.map(c => ({
+id: String(c.id || ('clip-' + Date.now())),
+itemId: String(c.itemId),
+start: Math.max(0, Number(c.start)),
+end: Math.max(1, Number(c.end)),
+note: String(c.note || 'مقطع مهم').trim().slice(0, 80)
+}));
+}
+});
+saveAudioClipsState();
+}
+if (data.slideAudioLinksMap && typeof data.slideAudioLinksMap === 'object') {
+const rawSl = sanitizePlainObject(data.slideAudioLinksMap);
+slideAudioLinksMap = {};
+Object.keys(rawSl).forEach(pdfId => {
+const entry = rawSl[pdfId];
+if (entry && typeof entry === 'object') {
+const links = Array.isArray(entry.links) ? entry.links
+.filter(l => l && isFinite(Number(l.page)) && Number(l.page) >= 1 && isFinite(Number(l.time)) && Number(l.time) >= 0)
+.map(l => ({ page: Math.round(Number(l.page)), time: Math.max(0, Number(l.time)) }))
+.sort((a, b) => a.time - b.time) : [];
+slideAudioLinksMap[pdfId] = { recId: String(entry.recId || ''), links };
+}
+});
+saveSlideAudioLinksState();
 }
 if (typeof data.scratchpadText === 'string') {
 scratchpadText = data.scratchpadText;
@@ -1864,6 +1930,145 @@ pomoPhase = 'study';
 pomoTotalSec = pomoStudyMins * 60;
 pomoRemainingSec = pomoTotalSec;
 }
+const LUMINA_TIMER_SESSION_KEY = 'lumina_timer_session_v1';
+function getDateKeyFromTs(ts) {
+const d = new Date(ts || Date.now());
+return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function saveFocusTimerSession() {
+try {
+const now = Date.now();
+const payload = {
+mode: focusTimerMode === 'stopwatch' ? 'stopwatch' : 'pomodoro',
+pomoPhase: pomoPhase === 'break' ? 'break' : 'study',
+pomoRunning: !!pomoRunning,
+pomoEndTime: pomoRunning ? (Number(pomoEndTime) || 0) : 0,
+pomoRemainingSec: Math.max(0, Math.round(Number(pomoRemainingSec) || 0)),
+pomoTotalSec: Math.max(0, Math.round(Number(pomoTotalSec) || 0)),
+pomoStudyMins: Math.max(0, Math.round(Number(pomoStudyMins) || 25)),
+pomoBreakMins: Math.max(0, Math.round(Number(pomoBreakMins) || 5)),
+pomoSessionsCompleted: Math.max(0, Math.round(Number(pomoSessionsCompleted) || 0)),
+pomoSessionDay: getDateKeyFromTs(now),
+swRunning: !!swRunning,
+swElapsedSec: Math.max(0, Math.round(Number(swElapsedSec) || 0)),
+swStartedAt: swRunning ? (Number(swStartedAt) || now) : 0,
+savedAt: now
+};
+safeStorageSet(LUMINA_TIMER_SESSION_KEY, JSON.stringify(payload));
+} catch (e) {}
+}
+function recordDailyFocusMinutesForDay(mins, dayKey) {
+const m = Math.max(0, Math.round(Number(mins) || 0));
+if (!m) return;
+const key = (dayKey && /^\d{4}-\d{2}-\d{2}$/.test(dayKey)) ? dayKey : getDateKeyFromTs(Date.now());
+if (!dailyActivityMap[key] || typeof dailyActivityMap[key] !== 'object') {
+dailyActivityMap[key] = { focusMins: 0, questions: 0, completed: 0 };
+}
+dailyActivityMap[key].focusMins = (Number(dailyActivityMap[key].focusMins) || 0) + m;
+saveDailyActivityState();
+if (typeof updateDailyActivityUI === 'function') updateDailyActivityUI();
+}
+function restoreFocusTimerSession() {
+const raw = safeStorageGet(LUMINA_TIMER_SESSION_KEY, '');
+if (!raw) return;
+try {
+const snap = JSON.parse(raw);
+if (!snap || typeof snap !== 'object') return;
+const now = Date.now();
+const todayKey = getDateKeyFromTs(now);
+if (snap.pomoSessionDay === todayKey && isFinite(Number(snap.pomoSessionsCompleted))) {
+pomoSessionsCompleted = Math.max(0, Math.round(Number(snap.pomoSessionsCompleted)));
+} else {
+pomoSessionsCompleted = 0;
+}
+if (isFinite(Number(snap.pomoStudyMins))) pomoStudyMins = Math.max(0, Math.min(180, Math.round(Number(snap.pomoStudyMins))));
+if (isFinite(Number(snap.pomoBreakMins))) pomoBreakMins = Math.max(0, Math.min(60, Math.round(Number(snap.pomoBreakMins))));
+pomoPhase = snap.pomoPhase === 'break' ? 'break' : 'study';
+pomoTotalSec = Math.max(0, Math.round(Number(snap.pomoTotalSec) || ((pomoPhase === 'study' ? pomoStudyMins : pomoBreakMins) * 60)));
+let restoredNotice = '';
+if (snap.pomoRunning && Number(snap.pomoEndTime) > 0) {
+const endTs = Number(snap.pomoEndTime);
+const left = Math.ceil((endTs - now) / 1000);
+if (left > 0) {
+pomoRunning = true;
+pomoEndTime = endTs;
+pomoRemainingSec = left;
+clearInterval(pomoInterval);
+pomoInterval = setInterval(syncPomodoroWallClock, 500);
+restoredNotice = 'تم استئناف مؤقت التركيز تلقائياً ✓';
+} else {
+pomoRunning = false;
+pomoEndTime = 0;
+if (pomoPhase === 'study') {
+const creditMins = Math.max(1, Math.round((pomoTotalSec || pomoStudyMins * 60) / 60));
+pomoSessionsCompleted++;
+recordDailyFocusMinutesForDay(creditMins, getDateKeyFromTs(endTs));
+if (pomoBreakMins > 0 && pomoAutoBreak) {
+const breakEndTs = endTs + pomoBreakMins * 60 * 1000;
+const breakLeft = Math.ceil((breakEndTs - now) / 1000);
+if (breakLeft > 0) {
+pomoPhase = 'break';
+pomoTotalSec = pomoBreakMins * 60;
+pomoRemainingSec = breakLeft;
+pomoRunning = true;
+pomoEndTime = breakEndTs;
+clearInterval(pomoInterval);
+pomoInterval = setInterval(syncPomodoroWallClock, 500);
+restoredNotice = `اكتملت جلستك (${creditMins} د) وسُجّلت تلقائياً — جاري وقت الاستراحة ✓`;
+} else {
+pomoPhase = 'study';
+pomoTotalSec = pomoStudyMins * 60;
+pomoRemainingSec = pomoTotalSec;
+restoredNotice = `اكتملت جلستك (${creditMins} د) أثناء الإغلاق وسُجّلت في إنجازك ✓`;
+}
+} else {
+pomoPhase = pomoBreakMins > 0 ? 'break' : 'study';
+pomoTotalSec = (pomoPhase === 'break' ? pomoBreakMins : pomoStudyMins) * 60;
+pomoRemainingSec = pomoTotalSec;
+restoredNotice = `اكتملت جلستك (${creditMins} د) أثناء الإغلاق وسُجّلت في إنجازك ✓`;
+}
+} else {
+pomoPhase = 'study';
+pomoTotalSec = pomoStudyMins * 60;
+pomoRemainingSec = pomoTotalSec;
+restoredNotice = 'انتهت الاستراحة — جاهز لجلسة تركيز جديدة';
+}
+}
+} else if (isFinite(Number(snap.pomoRemainingSec)) && Number(snap.pomoRemainingSec) > 0 && Number(snap.pomoRemainingSec) <= pomoTotalSec) {
+pomoRunning = false;
+pomoEndTime = 0;
+pomoRemainingSec = Math.round(Number(snap.pomoRemainingSec));
+}
+const savedSwElapsed = Math.max(0, Math.round(Number(snap.swElapsedSec) || 0));
+const savedSwStart = Number(snap.swStartedAt) || 0;
+if (snap.swRunning && savedSwStart > 0 && (now - savedSwStart) < 16 * 3600 * 1000) {
+swElapsedSec = savedSwElapsed;
+swStartedAt = savedSwStart;
+swRunning = true;
+clearInterval(swInterval);
+swInterval = setInterval(updateStopwatchUI, 500);
+if (!restoredNotice) restoredNotice = 'تم استئناف العدّاد المفتوح تلقائياً ✓';
+} else if (savedSwElapsed > 0 && (now - (Number(snap.savedAt) || 0)) < 24 * 3600 * 1000) {
+swElapsedSec = savedSwElapsed;
+swRunning = false;
+swStartedAt = 0;
+}
+focusTimerMode = snap.mode === 'stopwatch' ? 'stopwatch' : 'pomodoro';
+const tabP = document.getElementById('pomoTabPomodoro');
+const tabS = document.getElementById('pomoTabStopwatch');
+const paneP = document.getElementById('pomodoroDialPane');
+const paneS = document.getElementById('stopwatchPane');
+if (tabP) tabP.classList.toggle('active', focusTimerMode === 'pomodoro');
+if (tabS) tabS.classList.toggle('active', focusTimerMode === 'stopwatch');
+if (paneP) paneP.classList.toggle('hidden', focusTimerMode !== 'pomodoro');
+if (paneS) paneS.classList.toggle('hidden', focusTimerMode !== 'stopwatch');
+syncPomodoroCustomInputs();
+updatePomodoroUI();
+if (typeof updateStopwatchUI === 'function') updateStopwatchUI();
+saveFocusTimerSession();
+if (restoredNotice) setTimeout(() => showToast(restoredNotice), 450);
+} catch (e) {}
+}
 function savePomodoroPrefs() {
 safeStorageSet('lumina_pomo_prefs_v1', JSON.stringify({
 studyMins: pomoStudyMins,
@@ -2024,6 +2229,7 @@ pomoPhase = 'study';
 pomoTotalSec = pomoStudyMins * 60;
 pomoRemainingSec = pomoTotalSec;
 savePomodoroPrefs();
+saveFocusTimerSession();
 syncPomodoroCustomInputs();
 updatePomodoroUI();
 const panel = document.getElementById('pomoCustomPanel');
@@ -2050,6 +2256,7 @@ pomoEndTime = Date.now() + pomoRemainingSec * 1000;
 pomoInterval = setInterval(syncPomodoroWallClock, 500);
 }
 updatePomodoroUI();
+saveFocusTimerSession();
 }
 function skipPomodoroPhase() {
 if (pomoPhase === 'study' && pomoBreakMins > 0) {
@@ -2095,6 +2302,7 @@ pomoRemainingSec = pomoTotalSec;
 showToast('انتهت الاستراحة! جاهز لجلسة جديدة');
 }
 updatePomodoroUI();
+saveFocusTimerSession();
 }
 }
 function togglePomodoro() {
@@ -2105,6 +2313,7 @@ pomoInterval = null;
 pomoRunning = false;
 pomoEndTime = 0;
 updatePomodoroUI();
+saveFocusTimerSession();
 } else {
 if (pomoPhase === 'study' && pomoStudyMins <= 0) {
 if (pomoBreakMins > 0) {
@@ -2129,6 +2338,7 @@ pomoEndTime = Date.now() + pomoRemainingSec * 1000;
 updatePomodoroUI();
 clearInterval(pomoInterval);
 pomoInterval = setInterval(syncPomodoroWallClock, 500);
+saveFocusTimerSession();
 }
 }
 function resetPomodoro() {
@@ -2140,6 +2350,7 @@ pomoPhase = 'study';
 pomoTotalSec = pomoStudyMins * 60;
 pomoRemainingSec = pomoTotalSec;
 updatePomodoroUI();
+saveFocusTimerSession();
 }
 function updatePomodoroUI() {
 const str = formatSeconds(pomoRemainingSec);
@@ -3345,6 +3556,47 @@ const rb = document.getElementById('splitRightBody');
 if (lb) lb.innerHTML = '';
 if (rb) rb.innerHTML = '';
 }
+function updateSplitSyncBtnUI() {
+const btn = document.getElementById('btnSplitSyncLock');
+if (!btn) return;
+btn.classList.toggle('btn-primary', splitSyncLocked);
+btn.classList.toggle('btn-outline', !splitSyncLocked);
+btn.textContent = splitSyncLocked ? 'تزامن الصفحات ✓' : 'تزامن الصفحات: إيقاف';
+}
+function toggleSplitSyncLock() {
+splitSyncLocked = !splitSyncLocked;
+updateSplitSyncBtnUI();
+showToast(splitSyncLocked ? 'تم تفعيل تزامن الصفحات بين السلايد والتفريغ ✓' : 'تم إيقاف تزامن الصفحات');
+}
+function swapSplitPanes() {
+const leftSel = document.getElementById('splitLeftSelect');
+const rightSel = document.getElementById('splitRightSelect');
+if (!leftSel || !rightSel) return;
+const tmp = leftSel.value;
+leftSel.value = rightSel.value;
+rightSel.value = tmp;
+renderSplitPane('left');
+renderSplitPane('right');
+}
+function onSplitPanePageChange(sourceSide, page, total) {
+if (!splitSyncLocked || splitSyncingGuard || !splitViewActive) return;
+const otherSide = sourceSide === 'left' ? 'right' : 'left';
+const otherCtrl = splitPdfControllers[otherSide];
+if (!otherCtrl || typeof otherCtrl.jumpToPage !== 'function' || typeof otherCtrl.getTotalPages !== 'function') return;
+const otherTotal = otherCtrl.getTotalPages();
+if (!otherTotal || otherTotal < 1) return;
+let targetPage = page;
+if (total > 1 && otherTotal > 1 && total !== otherTotal) {
+const ratio = (page - 1) / (total - 1);
+targetPage = Math.max(1, Math.min(otherTotal, Math.round(ratio * (otherTotal - 1)) + 1));
+} else {
+targetPage = Math.max(1, Math.min(otherTotal, page));
+}
+if (typeof otherCtrl.getPage === 'function' && otherCtrl.getPage() === targetPage) return;
+splitSyncingGuard = true;
+try { otherCtrl.jumpToPage(targetPage); } catch (e) {}
+setTimeout(() => { splitSyncingGuard = false; }, 220);
+}
 function toggleSplitStudyView() {
 splitViewActive = !splitViewActive;
 const btn = document.getElementById('btnSplitView');
@@ -3353,6 +3605,7 @@ const regBox = document.getElementById('regularSubjectContent');
 if (btn) btn.classList.toggle('btn-primary', splitViewActive);
 if (splitBox) splitBox.classList.toggle('hidden', !splitViewActive);
 if (regBox) regBox.classList.toggle('hidden', splitViewActive);
+updateSplitSyncBtnUI();
 if (splitViewActive) populateSplitSelectors();
 else destroySplitPanes();
 }
@@ -3411,7 +3664,7 @@ syncActiveAudioCardUI();
 }
 } else if (item.kind === 'files' && !item.isLink) {
 if (isPdfItem(item)) {
-const ctrl = await mountFastPdfReader(item, body, { compact: true });
+const ctrl = await mountFastPdfReader(item, body, { compact: true, onPageChange: (p, tot) => onSplitPanePageChange(side, p, tot) });
 if (reqId !== splitRequestSeq[side]) {
 try { ctrl.destroy(); } catch (e) {}
 return;
@@ -3703,15 +3956,74 @@ return `
           </div>
         `;
 }).join('');
-const recentSec = document.getElementById('recentSection');
-const recentList = document.getElementById('recentList');
-const latestItems = getLatestRecentItems(4);
-if (latestItems.length) {
-recentSec.classList.remove('hidden');
-recentList.innerHTML = latestItems.map(item => {
+renderRecentUploadsSection();
+}
+function getAllRecentItemsChronological(subjectFilter = 'all') {
+if (!allItems.length) return [];
+const scoped = (subjectFilter && subjectFilter !== 'all')
+? allItems.filter(i => i.subject === subjectFilter)
+: allItems;
+return scoped
+.map(item => ({ item, ts: getItemRecentTimestamp(item) }))
+.sort((a, b) => {
+if (b.ts !== a.ts) return b.ts - a.ts;
+const numA = extractItemNumber(a.item);
+const numB = extractItemNumber(b.item);
+if (numA && numB && numA.primary !== numB.primary) return numB.primary - numA.primary;
+return naturalCollator.compare(
+normalizeSortKey(b.item.title || b.item.fileName || ''),
+normalizeSortKey(a.item.title || a.item.fileName || '')
+);
+});
+}
+function formatHistoryDayGroupLabel(ts) {
+if (!ts || !isFinite(ts) || ts <= 0) return isEnglishUI() ? 'Earlier Uploads' : 'إضافات سابقة';
+const d = new Date(ts);
+const now = new Date();
+const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+const itemUtc = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+const diffDays = Math.round((todayUtc - itemUtc) / 86400000);
+if (diffDays === 0) return isEnglishUI() ? 'Today' : 'اليوم';
+if (diffDays === 1) return isEnglishUI() ? 'Yesterday' : 'أمس';
+try {
+return d.toLocaleDateString(getUiLocale(), { weekday: 'short', month: 'short', day: 'numeric', year: d.getFullYear() !== now.getFullYear() ? 'numeric' : undefined });
+} catch (e) {
+return d.toISOString().slice(0, 10);
+}
+}
+function toggleRecentHistoryExpanded() {
+recentHistoryExpanded = !recentHistoryExpanded;
+if (!recentHistoryExpanded) {
+recentHistoryLimit = 30;
+recentHistoryFilterSub = 'all';
+}
+renderRecentUploadsSection();
+}
+function setRecentHistorySubjectFilter(subId) {
+recentHistoryFilterSub = subId || 'all';
+recentHistoryLimit = 30;
+renderRecentUploadsSection();
+}
+function loadMoreRecentHistory() {
+recentHistoryLimit += 30;
+renderRecentUploadsSection();
+}
+function renderRecentItemCardHtml(item, ts, showFullDate = false) {
 const sub = SUBJECTS_BY_ID[item.subject];
-const recentTs = getItemRecentTimestamp(item);
-const whenStr = formatRecentRelativeDate(recentTs);
+const whenStr = formatRecentRelativeDate(ts);
+let exactClock = '';
+if (showFullDate && ts > 0) {
+try {
+exactClock = new Date(ts).toLocaleTimeString(getUiLocale(), { hour: '2-digit', minute: '2-digit' });
+} catch (e) {}
+}
+const kindTxt = item.kind === 'quizzes'
+? 'اختبار تفاعلي'
+: ((isVideoItem(item) || isEmbeddableVideoLink(item))
+? 'فيديو'
+: (item.kind === 'recordings'
+? 'ريكورد صوتي'
+: (isTranscriptItem(item) ? escapeHtml(getTranscriptSectionLabel(item.subject)) : 'ملف')));
 return `
             <div class="recent-card" onclick="openSubject('${item.subject}', '${item.kind}', '${isLabItem(item) ? 'labs' : 'lectures'}', '${isTranscriptItem(item) ? 'transcripts' : 'lectures'}')">
               <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
@@ -3719,17 +4031,63 @@ return `
                 <div style="min-width:0;">
                   <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
                   <div style="font-size:11px;color:var(--text-muted);">
-                    ${sub ? sub.name : ''} • ${item.kind === 'quizzes' ? 'اختبار تفاعلي' : ((isVideoItem(item) || isEmbeddableVideoLink(item)) ? 'فيديو' : (item.kind === 'recordings' ? 'ريكورد صوتي' : (isTranscriptItem(item) ? escapeHtml(getTranscriptSectionLabel(item.subject)) : 'ملف')))}${whenStr ? ` • ${escapeHtml(whenStr)}` : ''}
+                    ${sub ? sub.name : ''} • ${kindTxt}${whenStr ? ` • ${escapeHtml(whenStr)}` : ''}${exactClock ? ` (${escapeHtml(exactClock)})` : ''}
                   </div>
                 </div>
               </div>
               <span style="font-size:12px;font-weight:700;color:var(--primary);flex-shrink:0;">فتح ←</span>
             </div>
           `;
-}).join('');
-} else {
-recentSec.classList.add('hidden');
 }
+function renderRecentUploadsSection() {
+const recentSec = document.getElementById('recentSection');
+const recentList = document.getElementById('recentList');
+const toggleBtn = document.getElementById('recentHistoryToggleBtn');
+const toggleLbl = document.getElementById('recentHistoryToggleLabel');
+const ctrlBar = document.getElementById('recentHistoryControls');
+const filterChips = document.getElementById('recentHistoryFilterChips');
+const totalBadge = document.getElementById('recentHistoryTotalBadge');
+const moreWrap = document.getElementById('recentHistoryMoreWrap');
+if (!recentSec || !recentList) return;
+if (!allItems.length) {
+recentSec.classList.add('hidden');
+return;
+}
+recentSec.classList.remove('hidden');
+if (toggleBtn) {
+toggleBtn.classList.toggle('is-open', recentHistoryExpanded);
+toggleBtn.setAttribute('aria-expanded', recentHistoryExpanded ? 'true' : 'false');
+}
+if (toggleLbl) {
+toggleLbl.textContent = recentHistoryExpanded ? 'عرض الأحدث فقط' : `سجل الإضافات الكامل (${allItems.length})`;
+}
+if (!recentHistoryExpanded) {
+if (ctrlBar) ctrlBar.classList.add('hidden');
+if (moreWrap) moreWrap.classList.add('hidden');
+const latestItems = getLatestRecentItems(4);
+recentList.innerHTML = latestItems.map(item => renderRecentItemCardHtml(item, getItemRecentTimestamp(item), false)).join('');
+return;
+}
+if (ctrlBar) ctrlBar.classList.remove('hidden');
+if (filterChips) {
+const chips = [{ id: 'all', name: isEnglishUI() ? 'All' : 'الكل' }, ...getOrderedSubjects().map(s => ({ id: s.id, name: s.name }))];
+filterChips.innerHTML = chips.map(c => `<button type="button" class="chip ${recentHistoryFilterSub === c.id ? 'active' : ''}" onclick="setRecentHistorySubjectFilter('${c.id}')">${escapeHtml(c.name)}</button>`).join('');
+}
+const allChron = getAllRecentItemsChronological(recentHistoryFilterSub);
+if (totalBadge) totalBadge.textContent = `${allChron.length} عنصر`;
+const slice = allChron.slice(0, recentHistoryLimit);
+let htmlParts = [];
+let lastGroup = '';
+slice.forEach(({ item, ts }) => {
+const grp = formatHistoryDayGroupLabel(ts);
+if (grp !== lastGroup) {
+lastGroup = grp;
+htmlParts.push(`<div class="recent-date-divider">${escapeHtml(grp)}</div>`);
+}
+htmlParts.push(renderRecentItemCardHtml(item, ts, true));
+});
+recentList.innerHTML = htmlParts.length ? htmlParts.join('') : `<div class="empty-state"><strong>لا توجد ملفات في هذا القسم بعد</strong></div>`;
+if (moreWrap) moreWrap.classList.toggle('hidden', allChron.length <= recentHistoryLimit);
 }
 function updateSubjectControlVisibility() {
 const inQuizRunner = !!activeQuiz;
@@ -4052,6 +4410,7 @@ fileList.innerHTML = files.length
 ? files.map(item => renderItemCard(item, false)).join('')
 : `<div class="empty-state"><strong>${filesEmptyTitle}</strong><p style="font-size:12px;margin-top:4px;">${filesEmptyHint}</p></div>`;
 } else if (currentTab === 'recordings') {
+if (typeof renderSubjectAudioClips === 'function') renderSubjectAudioClips();
 const recs = sortItemsSmartly(subItems.filter(i => i.kind === 'recordings'), null, getOrderScopeKey(currentSubject, 'recordings', currentCategory));
 const recList = document.getElementById('recordingsList');
 recList.innerHTML = recs.length
@@ -4469,6 +4828,28 @@ a.click();
 document.body.removeChild(a);
 showToast('تم تنزيل الرسمة كصورة PNG');
 }
+function buildAudioSeekMarkersHtml(itemId, knownDur) {
+const bms = bookmarksMap[itemId] || [];
+if (!bms.length) return '';
+let dur = Number(knownDur) || 0;
+if (dur <= 0 && currentPlayingId === itemId && currentAudioObj && isFinite(currentAudioObj.duration) && currentAudioObj.duration > 0) {
+dur = currentAudioObj.duration;
+}
+if (dur <= 0 && audioProgressMap[itemId] && Number(audioProgressMap[itemId].duration) > 0) {
+dur = Number(audioProgressMap[itemId].duration);
+}
+if (dur <= 0) return '';
+return bms.map(bm => {
+const pct = Math.max(1, Math.min(99, (bm.time / dur) * 100));
+const tip = `${formatSeconds(bm.time)} — ${bm.note || ''}`;
+return `<button type="button" class="seek-bm-dot" style="left:${pct.toFixed(2)}%;" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" onclick="event.stopPropagation();jumpToBookmark('${itemId}', ${bm.time})"></button>`;
+}).join('');
+}
+function updateAudioSeekMarkers(itemId, duration) {
+if (!itemId) return;
+const html = buildAudioSeekMarkersHtml(itemId, duration);
+getAllMatchingEls('seekMarkers-' + itemId).forEach(el => { el.innerHTML = html; });
+}
 function openBookmarkModal(itemId) {
 if (guardTouchLock()) return;
 let time = 0;
@@ -4838,7 +5219,10 @@ const playerHTML = item.isLink
             <div class="audio-player" id="player-${item.id}">
               <div class="player-row">
                 <button class="play-btn" id="playBtn-${item.id}" onclick="togglePlayAudio('${item.id}')">▶</button>
-                <input type="range" class="seek-bar" id="seek-${item.id}" value="${savedPercent}" min="0" max="100" step="0.1" oninput="seekAudio('${item.id}', this.value)" />
+                <div class="seek-bar-wrap">
+                  <input type="range" class="seek-bar" id="seek-${item.id}" value="${savedPercent}" min="0" max="100" step="0.1" oninput="seekAudio('${item.id}', this.value)" />
+                  <div class="seek-markers-layer" id="seekMarkers-${item.id}">${buildAudioSeekMarkersHtml(item.id, savedPos && savedPos.duration ? savedPos.duration : 0)}</div>
+                </div>
                 <span class="time-label" id="time-${item.id}">${initialTimeText}</span>
               </div>
               <div class="audio-actions-bar">
@@ -4851,6 +5235,7 @@ const playerHTML = item.isLink
                 <div class="audio-ctrl-group">
                   <button type="button" class="audio-pill-btn ${audioPlayQueue.includes(item.id) ? 'is-active' : ''}" onclick="toggleAudioQueue('${item.id}')" title="تشغيل تلقائي بعد الريكورد الحالي">${audioPlayQueue.includes(item.id) ? 'في القائمة ✓' : '+ التالي'}</button>
                   <button type="button" class="audio-pill-btn" onclick="openBookmarkModal('${item.id}')" title="حفظ دقيقة مهمة">علامة</button>
+                  <button type="button" class="audio-pill-btn" onclick="openAudioClipModal('${item.id}')" title="حفظ مقطع صوتي قصير للمراجعة">مقطع</button>
                   <button type="button" class="audio-pill-btn ${hasAnyNote ? 'is-warn' : ''}" onclick="toggleNoteEditor('${item.id}')">ملاحظات${hasAnyNote ? ' ✓' : ''}</button>
                   ${renderDirectDownloadBtnHtml(item, '', 'audio-pill-btn', 'تحميل الريكورد')}
                 </div>

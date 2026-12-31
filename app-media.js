@@ -1,4 +1,4 @@
-// Lumina v37 — Audio, Video, PDF.js Studio & Downloads
+// Lumina v38 — Audio, Video, PDF.js Studio & Downloads
 function initWaveformBars() {
 const wf = document.getElementById('waveform');
 wf.innerHTML = '';
@@ -377,6 +377,11 @@ if (currentPlayingId !== id || currentAudioObj !== audio) return;
 if (abLoopState.itemId === id && abLoopState.a !== null && abLoopState.b !== null) {
 if (audio.currentTime >= abLoopState.b) audio.currentTime = abLoopState.a;
 }
+if (activeAudioClipPlay && activeAudioClipPlay.itemId === id && audio.currentTime >= activeAudioClipPlay.end) {
+handleActiveClipEnded();
+return;
+}
+updatePreviewAudioSyncTick(id, audio.currentTime);
 const dur = isFinite(audio.duration) ? audio.duration : 0;
 const pct = dur > 0 ? (audio.currentTime / dur) * 100 : 0;
 const curSecStr = formatSeconds(audio.currentTime);
@@ -579,6 +584,7 @@ try { audio.currentTime = savedPos.time; } catch (e) {}
 if (savedPos.forceSeek) delete savedPos.forceSeek;
 }
 audio.playbackRate = currentPlaybackRate;
+if (isFinite(audio.duration) && audio.duration > 0) updateAudioSeekMarkers(id, audio.duration);
 updateMediaSessionPositionState(audio);
 };
 if ('mediaSession' in navigator) {
@@ -1103,6 +1109,7 @@ let zoomScale = 1.0;
 let rotationDeg = 0;
 let spreadMode = false;
 let recallCoverActive = false;
+let enhanceLevel = 0;
 let currentPage = 1;
 let scrollTick = null;
 let activeDragCleanup = null;
@@ -1138,7 +1145,10 @@ setDark(isDark) {
 const stack = document.getElementById(`${uid}-stack`);
 if (stack) stack.classList.toggle('pdf-dark-invert', isDark);
 },
-refit: null
+refit: null,
+getPage: () => currentPage,
+getTotalPages: () => (pdfDoc ? pdfDoc.numPages : 0),
+jumpToPage: null
 };
 try {
 const [pdfjsLib, bytes] = await Promise.all([
@@ -1173,6 +1183,7 @@ container.innerHTML = `
             <div class="pdf-toolbar-group">
               ${!opts.compact ? `<button class="btn btn-outline btn-sm" id="${uid}-findToggle" style="padding:3px 8px;" title="البحث داخل صفحات الملف">بحث</button>` : ''}
               ${!opts.compact ? `<button class="btn btn-outline btn-sm" id="${uid}-bmAdd" style="padding:3px 8px;" title="حفظ علامة مرجعية للصفحة الحالية">علامة</button>` : ''}
+              <button class="btn btn-outline btn-sm" id="${uid}-enhance" style="padding:3px 8px;" title="توضيح الصفحات الباهتة والمسحوبة بالسكانر">توضيح</button>
               <button class="btn btn-outline btn-sm" id="${uid}-rot" style="padding:3px 8px;" title="تدوير الصفحات 90 درجة">تدوير ↻</button>
               ${!opts.compact ? `<button class="btn btn-outline btn-sm" id="${uid}-spread" style="padding:3px 8px;" title="عرض صفحتين معاً">صفحتان</button>` : ''}
               ${!opts.compact ? `<button class="btn btn-outline btn-sm" id="${uid}-recall" style="padding:3px 8px;" title="شريط حجب للتسميع النشط">تسميع</button>` : ''}
@@ -1308,6 +1319,7 @@ currentPage = found;
 if (pageInputEl) pageInputEl.value = String(found);
 syncScrubber(found);
 savePdfPage(item.id, found, totalPages);
+if (typeof opts.onPageChange === 'function') opts.onPageChange(found, totalPages);
 }
 };
 viewportEl.addEventListener('scroll', () => {
@@ -1327,12 +1339,13 @@ if (p < totalPages) renderPage(p + 1);
 });
 }, { root: viewportEl, rootMargin: '650px 0px' });
 slots.forEach(s => observer.observe(s));
-const jumpToPage = (p) => {
+const jumpToPage = (p, silentSync = false) => {
 const target = Math.max(1, Math.min(totalPages, parseInt(p, 10) || 1));
 currentPage = target;
 if (pageInputEl) pageInputEl.value = String(target);
 syncScrubber(target);
 savePdfPage(item.id, target, totalPages);
+if (!silentSync && typeof opts.onPageChange === 'function') opts.onPageChange(target, totalPages);
 const slot = slots[target - 1];
 if (slot) {
 viewportEl.scrollTo({ top: Math.max(0, slot.offsetTop - 8), behavior: 'smooth' });
@@ -1371,6 +1384,19 @@ pageInputEl.onchange = () => jumpToPage(pageInputEl.value);
 document.getElementById(`${uid}-zin`).onclick = () => applyZoom(zoomScale + 0.25);
 document.getElementById(`${uid}-zout`).onclick = () => applyZoom(zoomScale - 0.25);
 document.getElementById(`${uid}-zfit`).onclick = () => applyZoom(1.0);
+controller.jumpToPage = (p) => jumpToPage(p, true);
+const enhanceBtn = document.getElementById(`${uid}-enhance`);
+if (enhanceBtn) {
+enhanceBtn.onclick = () => {
+enhanceLevel = (enhanceLevel + 1) % 3;
+stackEl.classList.toggle('pdf-enhance-1', enhanceLevel === 1);
+stackEl.classList.toggle('pdf-enhance-2', enhanceLevel === 2);
+enhanceBtn.classList.toggle('btn-primary', enhanceLevel > 0);
+const lbls = ['توضيح', 'توضيح +', 'مسح حاد'];
+enhanceBtn.textContent = lbls[enhanceLevel];
+showToast(enhanceLevel === 0 ? 'توضيح الصفحات: عادي' : (enhanceLevel === 1 ? 'توضيح الصفحات الباهتة: متوسط +' : 'توضيح الصفحات الباهتة: مسح حاد'));
+};
+}
 const rotBtn = document.getElementById(`${uid}-rot`);
 if (rotBtn) {
 rotBtn.onclick = () => {
@@ -2122,6 +2148,13 @@ directBtn.classList.remove('hidden');
 }
 const myReq = ++previewRequestSeq;
 openModal('previewModal');
+const syncBtnEl = document.getElementById('btnPreviewAudioSync');
+const syncBarEl = document.getElementById('previewAudioSyncBar');
+if (syncBarEl) syncBarEl.classList.add('hidden');
+if (syncBtnEl) {
+syncBtnEl.classList.remove('btn-primary');
+syncBtnEl.classList.toggle('hidden', !isPdfItem(item));
+}
 if (isPdfItem(item)) {
 swBtn.textContent = 'عارض بديل';
 swBtn.classList.remove('hidden');
@@ -2174,6 +2207,9 @@ document.getElementById('previewModalBox').classList.remove('modal-xl');
 document.getElementById('previewContent').innerHTML = '';
 const pNotesBox = document.getElementById('previewInlineNotes');
 if (pNotesBox) pNotesBox.classList.add('hidden');
+const pSyncBar = document.getElementById('previewAudioSyncBar');
+if (pSyncBar) pSyncBar.classList.add('hidden');
+previewAutoSyncActive = false;
 closeModal('previewModal');
 if (currentSubject && (currentTab === 'files' || currentTab === 'recordings')) renderSubjectLists();
 else if (!currentSubject) renderDashboard();
@@ -2529,7 +2565,356 @@ coChanged = true;
 }
 });
 if (coChanged) saveCustomOrderState();
+let clipsChanged = false;
+Object.keys(audioClipsMap || {}).forEach(s => {
+if (Array.isArray(audioClipsMap[s])) {
+const before = audioClipsMap[s].length;
+audioClipsMap[s] = audioClipsMap[s].filter(c => c && c.itemId !== id);
+if (audioClipsMap[s].length !== before) clipsChanged = true;
+}
+});
+if (clipsChanged) saveAudioClipsState();
+if (slideAudioLinksMap[id]) { delete slideAudioLinksMap[id]; saveSlideAudioLinksState(); }
 await refreshLocalData();
 refreshSearchIfActive();
 showToast('تم الحذف');
+}
+
+let previewAutoSyncActive = false;
+let previewSyncLastJumpedPage = 0;
+function findBestMatchingRecordingForPdf(pdfItem) {
+if (!pdfItem) return '';
+const saved = slideAudioLinksMap[pdfItem.id];
+if (saved && saved.recId && allItemsById.has(saved.recId)) return saved.recId;
+const recs = allItems.filter(i => i.subject === pdfItem.subject && i.kind === 'recordings' && !i.isLink && !isVideoItem(i));
+if (!recs.length) return '';
+const pdfNum = extractItemNumber(pdfItem);
+if (pdfNum) {
+const numMatch = recs.find(r => {
+const rn = extractItemNumber(r);
+return rn && rn.primary === pdfNum.primary && (pdfNum.secondary === 0 || rn.secondary === pdfNum.secondary);
+});
+if (numMatch) return numMatch.id;
+}
+return recs[0].id;
+}
+function togglePreviewAudioSync() {
+if (!activePreviewItemId) return;
+const bar = document.getElementById('previewAudioSyncBar');
+const btn = document.getElementById('btnPreviewAudioSync');
+if (!bar) return;
+const nowHidden = bar.classList.toggle('hidden');
+if (btn) btn.classList.toggle('btn-primary', !nowHidden);
+if (!nowHidden) {
+populatePreviewSyncBar();
+}
+if (activePreviewController && activePreviewController.refit) {
+setTimeout(() => activePreviewController && activePreviewController.refit(), 60);
+}
+}
+function populatePreviewSyncBar() {
+if (!activePreviewItemId) return;
+const pdfItem = allItemsById.get(activePreviewItemId);
+const sel = document.getElementById('previewSyncRecSelect');
+if (!pdfItem || !sel) return;
+const recs = sortItemsSmartly(allItems.filter(i => i.subject === pdfItem.subject && i.kind === 'recordings' && !i.isLink && !isVideoItem(i)), 'asc');
+if (!recs.length) {
+sel.innerHTML = `<option value="">لا توجد ريكوردات في هذه المادة</option>`;
+renderPreviewSyncLinksStrip();
+return;
+}
+const bestId = findBestMatchingRecordingForPdf(pdfItem);
+sel.innerHTML = recs.map(r => `<option value="${r.id}">${escapeHtml(r.title)}</option>`).join('');
+if (bestId) sel.value = bestId;
+if (!slideAudioLinksMap[pdfItem.id]) {
+slideAudioLinksMap[pdfItem.id] = { recId: sel.value, links: [] };
+} else if (!slideAudioLinksMap[pdfItem.id].recId) {
+slideAudioLinksMap[pdfItem.id].recId = sel.value;
+}
+updatePreviewSyncButtonsUI();
+renderPreviewSyncLinksStrip();
+}
+function onPreviewSyncRecChange(recId) {
+if (!activePreviewItemId) return;
+if (!slideAudioLinksMap[activePreviewItemId]) slideAudioLinksMap[activePreviewItemId] = { recId: '', links: [] };
+slideAudioLinksMap[activePreviewItemId].recId = String(recId || '');
+saveSlideAudioLinksState();
+updatePreviewSyncButtonsUI();
+renderPreviewSyncLinksStrip();
+}
+function togglePreviewSyncPlayPause() {
+const sel = document.getElementById('previewSyncRecSelect');
+const recId = sel ? sel.value : '';
+if (!recId) { showToast('لا يوجد ريكورد محدد للربط'); return; }
+togglePlayAudio(recId);
+setTimeout(updatePreviewSyncButtonsUI, 120);
+}
+function pinCurrentPdfPageToAudio() {
+if (guardTouchLock()) return;
+if (!activePreviewItemId) return;
+const sel = document.getElementById('previewSyncRecSelect');
+const recId = sel ? sel.value : '';
+if (!recId) { showToast('اختر ريكورد أولاً لربط الصفحة به'); return; }
+const page = (activePreviewController && typeof activePreviewController.getPage === 'function') ? activePreviewController.getPage() : 1;
+let time = 0;
+if (currentPlayingId === recId && currentAudioObj) time = currentAudioObj.currentTime || 0;
+else if (audioProgressMap[recId]) time = Number(audioProgressMap[recId].time) || 0;
+if (!slideAudioLinksMap[activePreviewItemId]) slideAudioLinksMap[activePreviewItemId] = { recId, links: [] };
+const entry = slideAudioLinksMap[activePreviewItemId];
+entry.recId = recId;
+entry.links = (entry.links || []).filter(l => l.page !== page);
+entry.links.push({ page, time: Math.round(time) });
+entry.links.sort((a, b) => a.time - b.time);
+saveSlideAudioLinksState();
+renderPreviewSyncLinksStrip();
+showToast(`تم ربط صفحة ${page} بالدقيقة ${formatSeconds(time)} ✓`);
+}
+function jumpToSlideAudioLink(page, time) {
+if (activePreviewController && typeof activePreviewController.jumpToPage === 'function') {
+activePreviewController.jumpToPage(page);
+}
+const sel = document.getElementById('previewSyncRecSelect');
+const recId = sel ? sel.value : '';
+if (recId) {
+jumpToBookmark(recId, time);
+setTimeout(updatePreviewSyncButtonsUI, 150);
+}
+}
+function deleteSlideAudioLink(page, event) {
+if (event) event.stopPropagation();
+if (guardTouchLock()) return;
+if (!activePreviewItemId || !slideAudioLinksMap[activePreviewItemId]) return;
+slideAudioLinksMap[activePreviewItemId].links = (slideAudioLinksMap[activePreviewItemId].links || []).filter(l => l.page !== page);
+saveSlideAudioLinksState();
+renderPreviewSyncLinksStrip();
+}
+function togglePreviewAutoSync() {
+previewAutoSyncActive = !previewAutoSyncActive;
+previewSyncLastJumpedPage = 0;
+updatePreviewSyncButtonsUI();
+showToast(previewAutoSyncActive ? 'التزامن التلقائي مفعّل — ستتقلّب الصفحات تلقائياً مع الريكورد ✓' : 'تم إيقاف التزامن التلقائي');
+}
+function updatePreviewSyncButtonsUI() {
+const sel = document.getElementById('previewSyncRecSelect');
+const recId = sel ? sel.value : '';
+const playBtn = document.getElementById('btnPreviewSyncPlay');
+const timeLbl = document.getElementById('previewSyncTimeLbl');
+const autoBtn = document.getElementById('btnPreviewAutoSync');
+const isPlayingThis = !!(recId && currentPlayingId === recId && currentAudioObj && !currentAudioObj.paused);
+if (playBtn) playBtn.textContent = isPlayingThis ? '⏸ إيقاف' : '▶ تشغيل';
+if (timeLbl) {
+const curT = (recId && currentPlayingId === recId && currentAudioObj)
+? (currentAudioObj.currentTime || 0)
+: ((recId && audioProgressMap[recId]) ? (Number(audioProgressMap[recId].time) || 0) : 0);
+timeLbl.textContent = formatSeconds(curT);
+}
+if (autoBtn) {
+autoBtn.classList.toggle('btn-primary', previewAutoSyncActive);
+autoBtn.classList.toggle('btn-outline', !previewAutoSyncActive);
+autoBtn.textContent = previewAutoSyncActive ? 'تزامن تلقائي ✓' : 'تزامن تلقائي';
+}
+}
+function renderPreviewSyncLinksStrip() {
+const strip = document.getElementById('previewSyncLinksStrip');
+if (!strip || !activePreviewItemId) return;
+const entry = slideAudioLinksMap[activePreviewItemId];
+const links = (entry && Array.isArray(entry.links)) ? entry.links : [];
+if (!links.length) {
+strip.innerHTML = `<span style="font-size:11px;color:var(--text-muted);font-weight:600;">شغّل الريكورد واضغط «+ ربط الصفحة» لتثبيت دقيقة بداية كل سلايد.</span>`;
+return;
+}
+strip.innerHTML = links.map(l => `
+        <span class="bm-chip" onclick="jumpToSlideAudioLink(${l.page}, ${l.time})" title="الانتقال إلى صفحة ${l.page} والدقيقة ${formatSeconds(l.time)}">
+          <span>ص ${l.page}</span>
+          <span class="time">⇄ ${formatSeconds(l.time)}</span>
+          <button type="button" class="del" onclick="deleteSlideAudioLink(${l.page}, event)" title="حذف">✕</button>
+        </span>
+      `).join('');
+}
+function updatePreviewAudioSyncTick(recId, curTime) {
+if (!activePreviewItemId) return;
+const bar = document.getElementById('previewAudioSyncBar');
+if (!bar || bar.classList.contains('hidden')) return;
+const sel = document.getElementById('previewSyncRecSelect');
+if (!sel || sel.value !== recId) return;
+const timeLbl = document.getElementById('previewSyncTimeLbl');
+if (timeLbl) timeLbl.textContent = formatSeconds(curTime);
+const playBtn = document.getElementById('btnPreviewSyncPlay');
+if (playBtn && currentAudioObj) playBtn.textContent = currentAudioObj.paused ? '▶ تشغيل' : '⏸ إيقاف';
+if (!previewAutoSyncActive) return;
+const entry = slideAudioLinksMap[activePreviewItemId];
+const links = (entry && Array.isArray(entry.links)) ? entry.links : [];
+if (!links.length) return;
+let targetPage = 0;
+for (let i = 0; i < links.length; i++) {
+if (curTime + 0.35 >= links[i].time) targetPage = links[i].page;
+else break;
+}
+if (targetPage > 0 && targetPage !== previewSyncLastJumpedPage && activePreviewController && typeof activePreviewController.jumpToPage === 'function') {
+previewSyncLastJumpedPage = targetPage;
+if (typeof activePreviewController.getPage !== 'function' || activePreviewController.getPage() !== targetPage) {
+activePreviewController.jumpToPage(targetPage);
+}
+}
+}
+let pendingClipItemId = null;
+let activeAudioClipPlay = null;
+let audioClipSequenceQueue = [];
+function parseTimeToSeconds(raw) {
+const s = String(raw || '').trim()
+.replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+.replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+if (!s) return NaN;
+const parts = s.split(':').map(p => parseInt(p.trim(), 10));
+if (parts.some(isNaN)) return NaN;
+if (parts.length === 1) return Math.max(0, parts[0]);
+if (parts.length === 2) return Math.max(0, parts[0] * 60 + parts[1]);
+if (parts.length === 3) return Math.max(0, parts[0] * 3600 + parts[1] * 60 + parts[2]);
+return NaN;
+}
+function openAudioClipModal(itemId) {
+if (guardTouchLock()) return;
+const item = allItemsById.get(itemId);
+if (!item) return;
+pendingClipItemId = itemId;
+let cur = 0;
+if (currentPlayingId === itemId && currentAudioObj) cur = Math.floor(currentAudioObj.currentTime || 0);
+else if (audioProgressMap[itemId]) cur = Math.floor(Number(audioProgressMap[itemId].time) || 0);
+const nameEl = document.getElementById('audioClipRecName');
+const sInp = document.getElementById('clipStartInput');
+const eInp = document.getElementById('clipEndInput');
+const nInp = document.getElementById('clipNoteInput');
+if (nameEl) nameEl.textContent = item.title;
+if (sInp) sInp.value = formatSeconds(cur);
+if (eInp) eInp.value = formatSeconds(cur + 25);
+if (nInp) nInp.value = '';
+openModal('audioClipModal');
+}
+function captureClipTime(which) {
+if (!pendingClipItemId) return;
+let cur = 0;
+if (currentPlayingId === pendingClipItemId && currentAudioObj) cur = Math.floor(currentAudioObj.currentTime || 0);
+else if (audioProgressMap[pendingClipItemId]) cur = Math.floor(Number(audioProgressMap[pendingClipItemId].time) || 0);
+const inp = document.getElementById(which === 'end' ? 'clipEndInput' : 'clipStartInput');
+if (inp) inp.value = formatSeconds(cur);
+}
+function saveAudioClip() {
+if (guardTouchLock()) return;
+if (!pendingClipItemId) return;
+const item = allItemsById.get(pendingClipItemId);
+if (!item) return;
+const startSec = parseTimeToSeconds(document.getElementById('clipStartInput').value);
+const endSec = parseTimeToSeconds(document.getElementById('clipEndInput').value);
+const note = (document.getElementById('clipNoteInput').value || '').trim() || 'مقطع مهم';
+if (!isFinite(startSec) || !isFinite(endSec) || endSec <= startSec) {
+showToast('تأكّد من أن وقت النهاية أكبر من وقت البداية (مثال: 05:10 إلى 05:35)');
+return;
+}
+const subId = item.subject || currentSubject;
+if (!Array.isArray(audioClipsMap[subId])) audioClipsMap[subId] = [];
+audioClipsMap[subId].push({
+id: 'clip-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+itemId: item.id,
+start: startSec,
+end: endSec,
+note: note.slice(0, 80)
+});
+saveAudioClipsState();
+pendingClipItemId = null;
+closeModal('audioClipModal');
+renderSubjectAudioClips();
+showToast('تم حفظ المقطع الصوتي للمراجعة ✓');
+}
+function deleteAudioClip(clipId) {
+if (guardTouchLock()) return;
+if (!currentSubject || !Array.isArray(audioClipsMap[currentSubject])) return;
+audioClipsMap[currentSubject] = audioClipsMap[currentSubject].filter(c => c.id !== clipId);
+if (activeAudioClipPlay && activeAudioClipPlay.id === clipId) stopActiveClipSequence();
+saveAudioClipsState();
+renderSubjectAudioClips();
+showToast('تم حذف المقطع الصوتي');
+}
+function playAudioClip(clipId, keepQueue = false) {
+if (!currentSubject) return;
+const clips = Array.isArray(audioClipsMap[currentSubject]) ? audioClipsMap[currentSubject] : [];
+const clip = clips.find(c => c.id === clipId);
+if (!clip) return;
+if (!keepQueue) audioClipSequenceQueue = [];
+activeAudioClipPlay = clip;
+renderSubjectAudioClips();
+jumpToBookmark(clip.itemId, clip.start);
+}
+function playAllSubjectClips() {
+if (!currentSubject) return;
+const clips = (Array.isArray(audioClipsMap[currentSubject]) ? audioClipsMap[currentSubject] : []).filter(c => allItemsById.has(c.itemId));
+if (!clips.length) return;
+audioClipSequenceQueue = clips.slice(1).map(c => c.id);
+playAudioClip(clips[0].id, true);
+showToast(`جاري تشغيل ${clips.length} مقاطع صوتية متتالية`);
+}
+function stopActiveClipSequence() {
+activeAudioClipPlay = null;
+audioClipSequenceQueue = [];
+stopAnyAudio();
+renderSubjectAudioClips();
+}
+function handleActiveClipEnded() {
+const nextClipId = audioClipSequenceQueue.shift();
+if (nextClipId) {
+playAudioClip(nextClipId, true);
+return;
+}
+activeAudioClipPlay = null;
+if (currentAudioObj && !currentAudioObj.paused) {
+audioUserPaused = true;
+currentAudioObj.pause();
+}
+renderSubjectAudioClips();
+showToast('انتهى تشغيل المقطع الصوتي ✓');
+}
+function renderSubjectAudioClips() {
+const box = document.getElementById('subjectAudioClipsBox');
+if (!box || !currentSubject) return;
+const clips = (Array.isArray(audioClipsMap[currentSubject]) ? audioClipsMap[currentSubject] : []).filter(c => allItemsById.has(c.itemId));
+if (!clips.length) {
+box.classList.add('hidden');
+box.innerHTML = '';
+return;
+}
+const totalSec = clips.reduce((acc, c) => acc + Math.max(0, c.end - c.start), 0);
+box.classList.remove('hidden');
+box.innerHTML = `
+        <div class="audio-clips-head">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;">مقاطع المادة الصوتية (${clips.length})</div>
+            <div style="font-size:11px;color:var(--text-muted);">المدة الإجمالية للمراجعة السريعة: ${formatSeconds(totalSec)}</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${activeAudioClipPlay
+              ? `<button type="button" class="btn btn-danger btn-sm" onclick="stopActiveClipSequence()">■ إيقاف</button>`
+              : `<button type="button" class="btn btn-primary btn-sm" onclick="playAllSubjectClips()">▶ تشغيل الكل متتالياً</button>`}
+          </div>
+        </div>
+        <div class="audio-clips-list">
+          ${clips.map(c => {
+            const rec = allItemsById.get(c.itemId);
+            const isPlaying = !!(activeAudioClipPlay && activeAudioClipPlay.id === c.id);
+            return `
+              <div class="audio-clip-row ${isPlaying ? 'is-playing' : ''}">
+                <div class="audio-clip-meta">
+                  <div class="audio-clip-title">${escapeHtml(c.note)}</div>
+                  <div class="audio-clip-sub">
+                    <span class="audio-clip-range-pill">${formatSeconds(c.start)} → ${formatSeconds(c.end)}</span>
+                    <span>${rec ? escapeHtml(rec.title) : ''}</span>
+                  </div>
+                </div>
+                <div style="display:inline-flex;gap:4px;flex-shrink:0;">
+                  <button type="button" class="btn ${isPlaying ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="playAudioClip('${c.id}')">${isPlaying ? '▶ يعمل' : '▶ تشغيل'}</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteAudioClip('${c.id}')" title="حذف">✕</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
 }

@@ -1,4 +1,4 @@
-// Lumina v37 — Quiz Builder, Runner & Mega Exam Engine
+// Lumina v38 — Quiz Builder, Runner & Mega Exam Engine
 function sanitizeQuizImageRef(raw) {
 if (typeof raw !== 'string') return '';
 const s = raw.trim();
@@ -1273,6 +1273,122 @@ return;
 }
 launchQuizSession(id, title, questions);
 }
+let activeQuizTimeMap = {};
+let activeQuizChangeLog = {};
+let activeQuizHighlights = {};
+let quizHighlightMode = false;
+let quizLastTrackTs = 0;
+function initQuizAnalyticsTrackers() {
+activeQuizTimeMap = {};
+activeQuizChangeLog = {};
+activeQuizHighlights = {};
+quizLastTrackTs = Date.now();
+}
+function recordQuestionTimeDelta(qIdx) {
+if (!activeQuiz || quizExamSubmitted) return;
+const now = Date.now();
+if (quizLastTrackTs > 0 && qIdx !== undefined && qIdx !== null) {
+const dt = Math.min(240, Math.max(0, Math.round((now - quizLastTrackTs) / 1000)));
+if (dt > 0) activeQuizTimeMap[qIdx] = (Number(activeQuizTimeMap[qIdx]) || 0) + dt;
+}
+quizLastTrackTs = now;
+}
+function toggleQuizHighlightMode() {
+quizHighlightMode = !quizHighlightMode;
+updateQuizControlButtons();
+if (activeQuiz) renderActiveQuiz();
+showToast(quizHighlightMode ? 'وضع تظليل النص مفعّل — اضغط على أي كلمة في السؤال لتظليلها' : 'تم إيقاف وضع التظليل');
+}
+function toggleQuizWordHighlight(qIdx, wordIdx, el) {
+if (!activeQuiz || !quizHighlightMode) return;
+if (!Array.isArray(activeQuizHighlights[qIdx])) activeQuizHighlights[qIdx] = [];
+const list = activeQuizHighlights[qIdx];
+const pos = list.indexOf(wordIdx);
+let nowHl = false;
+if (pos >= 0) {
+list.splice(pos, 1);
+if (!list.length) delete activeQuizHighlights[qIdx];
+} else {
+list.push(wordIdx);
+nowHl = true;
+}
+if (el) el.classList.toggle('is-hl', nowHl);
+saveActiveQuizSession();
+}
+function renderHighlightableQuestionHtml(qText, qIdx) {
+const hlList = Array.isArray(activeQuizHighlights[qIdx]) ? activeQuizHighlights[qIdx] : [];
+if (!quizHighlightMode && !hlList.length) {
+return `${qIdx + 1}. ${escapeHtml(qText)}`;
+}
+const hlSet = new Set(hlList);
+const tokens = String(qText || '').split(/(\s+)/);
+let wIdx = 0;
+const body = tokens.map(tok => {
+if (!tok) return '';
+if (/^\s+$/.test(tok)) return tok;
+const curIdx = wIdx++;
+const isHl = hlSet.has(curIdx);
+return `<span class="q-word ${isHl ? 'is-hl' : ''}" onclick="toggleQuizWordHighlight(${qIdx}, ${curIdx}, this)">${escapeHtml(tok)}</span>`;
+}).join('');
+return `${qIdx + 1}. ${body}`;
+}
+function buildExamAnalyticsCardHtml(qs) {
+if (!quizExamMode || !quizExamSubmitted || !Array.isArray(qs) || !qs.length) return '';
+let wrongToRight = 0;
+let rightToWrong = 0;
+let wrongToWrong = 0;
+let totalSwitches = 0;
+Object.keys(activeQuizChangeLog).forEach(k => {
+const qIdx = parseInt(k, 10);
+const seq = activeQuizChangeLog[k];
+const q = qs[qIdx];
+if (!q || !Array.isArray(seq) || seq.length < 2) return;
+const first = seq[0];
+const finalAns = seq[seq.length - 1];
+if (first === finalAns) return;
+totalSwitches++;
+const firstOk = first === q.answer;
+const finalOk = finalAns === q.answer;
+if (!firstOk && finalOk) wrongToRight++;
+else if (firstOk && !finalOk) rightToWrong++;
+else if (!firstOk && !finalOk) wrongToWrong++;
+});
+const timeEntries = qs.map((q, idx) => ({ idx, sec: Number(activeQuizTimeMap[idx]) || 0 })).filter(x => x.sec > 0);
+const totalTrackedSec = timeEntries.reduce((a, b) => a + b.sec, 0);
+const answeredN = Math.max(1, Object.keys(activeQuizAnswers).length);
+const avgSec = totalTrackedSec > 0 ? Math.round(totalTrackedSec / answeredN) : 0;
+const slowest = [...timeEntries].sort((a, b) => b.sec - a.sec).slice(0, 3);
+const slowPillsHtml = slowest.length
+? slowest.map(x => `<button type="button" class="exam-slow-pill" onclick="jumpToQuestionNumber(${x.idx})">${isEnglishUI() ? 'Q' : 'س'} ${x.idx + 1} (${formatSeconds(x.sec)})</button>`).join('')
+: '';
+return `
+          <div class="exam-analytics-box">
+            <div class="exam-analytics-title">
+              <span>تحليل الوقت وتغيير الإجابات</span>
+              ${avgSec > 0 ? `<span style="font-size:11px;color:#7dd3fc;">متوسط السؤال: ${avgSec} ث</span>` : ''}
+            </div>
+            <div class="exam-an-grid">
+              <div class="exam-an-tile">
+                <div class="exam-an-val" style="color:#34d399;">${wrongToRight}</div>
+                <div class="exam-an-lbl">غلط ← صح</div>
+              </div>
+              <div class="exam-an-tile">
+                <div class="exam-an-val" style="color:#f87171;">${rightToWrong}</div>
+                <div class="exam-an-lbl">صح ← غلط</div>
+              </div>
+              <div class="exam-an-tile">
+                <div class="exam-an-val" style="color:#fbbf24;">${wrongToWrong}</div>
+                <div class="exam-an-lbl">غلط ← غلط</div>
+              </div>
+              <div class="exam-an-tile">
+                <div class="exam-an-val" style="color:#38bdf8;">${totalSwitches}</div>
+                <div class="exam-an-lbl">إجمالي التعديلات</div>
+              </div>
+            </div>
+            ${slowPillsHtml ? `<div class="exam-slowest-row"><span>أبطأ الأسئلة وقتاً:</span>${slowPillsHtml}</div>` : ''}
+          </div>
+        `;
+}
 function launchQuizSession(id, title, questions) {
 clearInterval(quizExamInterval);
 quizExamInterval = null;
@@ -1286,6 +1402,7 @@ historyRecorded: false
 };
 activeQuizAnswers = {};
 activeQuizFlagged = {};
+initQuizAnalyticsTrackers();
 quizExamSubmitted = false;
 quizFilterFlaggedOnly = false;
 currentQuizPage = 1;
@@ -1337,6 +1454,9 @@ historyRecorded: !!activeQuiz.historyRecorded,
 dailyRecorded: !!activeQuiz.dailyRecorded,
 answers: activeQuizAnswers,
 flagged: activeQuizFlagged,
+timeMap: activeQuizTimeMap,
+changeLog: activeQuizChangeLog,
+highlights: activeQuizHighlights,
 examMode: !!quizExamMode,
 examSubmitted: !!quizExamSubmitted,
 examEndTime: quizExamEndTime || 0,
@@ -1388,6 +1508,10 @@ dailyRecorded: !!snap.dailyRecorded
 };
 activeQuizAnswers = sanitizePlainObject(snap.answers);
 activeQuizFlagged = sanitizePlainObject(snap.flagged);
+activeQuizTimeMap = sanitizePlainObject(snap.timeMap);
+activeQuizChangeLog = sanitizePlainObject(snap.changeLog);
+activeQuizHighlights = sanitizePlainObject(snap.highlights);
+quizLastTrackTs = Date.now();
 quizFilterFlaggedOnly = false;
 currentQuizPage = Math.max(1, parseInt(snap.currentQuizPage, 10) || 1);
 quizSessionOpenedAt = Number(snap.sessionOpenedAt) || Date.now();
@@ -1488,6 +1612,11 @@ if (exBtn) exBtn.textContent = `التوضيح: ${quizShowExplanations ? 'ظاه
 if (flBtn) {
 flBtn.textContent = `المؤشّرة (${flagCount})`;
 flBtn.classList.toggle('btn-warning', quizFilterFlaggedOnly);
+}
+const hlBtn = document.getElementById('btnToggleHighlight');
+if (hlBtn) {
+hlBtn.classList.toggle('btn-warning', quizHighlightMode);
+hlBtn.textContent = quizHighlightMode ? 'تظليل النص ✓' : 'تظليل النص';
 }
 }
 function toggleShowExplanations() {
@@ -1606,6 +1735,7 @@ activeQuiz.historyRecorded = false;
 activeQuiz.dailyRecorded = false;
 activeQuizAnswers = {};
 activeQuizFlagged = {};
+initQuizAnalyticsTrackers();
 quizExamSubmitted = false;
 quizFilterFlaggedOnly = false;
 currentQuizPage = 1;
@@ -1626,11 +1756,16 @@ function selectQuizOption(qIdx, optIdx) {
 if (!activeQuiz) return;
 if (quizExamMode) {
 if (quizExamSubmitted) return;
+recordQuestionTimeDelta(qIdx);
+if (!Array.isArray(activeQuizChangeLog[qIdx])) activeQuizChangeLog[qIdx] = [];
+const seq = activeQuizChangeLog[qIdx];
+if (!seq.length || seq[seq.length - 1] !== optIdx) seq.push(optIdx);
 activeQuizAnswers[qIdx] = optIdx;
 saveActiveQuizSession();
 renderActiveQuiz();
 } else {
 if (activeQuizAnswers[qIdx] !== undefined) return;
+recordQuestionTimeDelta(qIdx);
 activeQuizAnswers[qIdx] = optIdx;
 recordDailyQuestionSolved(1);
 const q = activeQuiz.workingQuestions[qIdx];
@@ -1776,6 +1911,7 @@ banner.innerHTML = `
           <div style="font-size:13px;opacity:0.9;">انتهى الاختبار! نتيجتك النهائية</div>
           <div style="font-size:28px;font-weight:800;margin:4px 0;">${score} / ${total} (${pct}%)</div>
           ${deltaText}
+          ${buildExamAnalyticsCardHtml(qs)}
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
             <button class="btn btn-sm" style="background:#0d9488;color:#fff;" onclick="generateQuizScoreCard(${score}, ${total}, ${pct})">بطاقة النتيجة</button>
             ${wrongCount > 0 ? `<button class="btn btn-sm" style="background:#fee2e2;color:#b91c1c;" onclick="retryWrongQuestionsOnly()">إعادة الأخطاء فقط (${wrongCount})</button>` : ''}
@@ -1846,7 +1982,7 @@ const expHtml = (revealGrading && quizShowExplanations && q.explanation)
 return `
           <div class="q-card ${isFlagged ? 'flagged' : ''}">
             <div class="q-top-bar">
-              <div class="q-text">${qIdx + 1}. ${escapeHtml(q.question)}</div>
+              <div class="q-text ${quizHighlightMode ? 'is-hl-mode' : ''}">${renderHighlightableQuestionHtml(q.question, qIdx)}</div>
               <div style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;">
                 ${q.difficulty ? `<span class="q-diff-badge is-${q.difficulty}">${escapeHtml(getDifficultyLabel(q.difficulty))}</span>` : ''}
                 <button class="flag-btn ${isFlagged ? 'active' : ''}" onclick="toggleQuestionFlag(${qIdx})">${isFlagged ? 'مؤشّر' : 'تأشير'}</button>
