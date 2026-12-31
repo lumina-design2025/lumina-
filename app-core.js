@@ -1,4 +1,4 @@
-// Lumina v36 — Core State, Storage, Sync & Dashboard
+// Lumina v37 — Core State, Storage, Sync & Dashboard
 const GITHUB_CONFIG = {
 owner: 'lumina-design2025',
 repo: 'lumina-',
@@ -83,6 +83,7 @@ let pendingBookmark = null;
 let pdfBookmarksMap = {};
 let dailyActivityMap = {};
 let subjectOrderIds = ['anatomy', 'oral', 'pathology', 'microbiology'];
+let customOrderMap = {};
 let audioSkipStep = 10;
 let audioPlayQueue = [];
 let studyFontScale = 1.0;
@@ -152,6 +153,8 @@ let quizElapsedTicker = null;
 let pendingRestoreQuizId = null;
 let megaSelectedIdsBySubject = {};
 let megaPerQuizCountsBySubject = {};
+let megaPerQuizDiffBySubject = {};
+let megaLectureSearchQuery = '';
 let mediaRecorder = null;
 let recordedChunks = [];
 let recStream = null;
@@ -175,7 +178,7 @@ if (luminaEnPackPromise) return luminaEnPackPromise;
 luminaEnPackPromise = new Promise((resolve) => {
 try {
 const s = document.createElement('script');
-s.src = './app-i18n-en.js?v=v36';
+s.src = './app-i18n-en.js?v=v37';
 s.async = true;
 s.onload = () => resolve(true);
 s.onerror = () => { luminaEnPackPromise = null; resolve(false); };
@@ -718,6 +721,7 @@ scratchpadText = safeStorageGet('lumina_scratchpad_txt_v1', '');
 if (!preserveDbSketches || !db) {
 scratchpadImage = safeStorageGet('lumina_scratchpad_img_v1', '');
 }
+try { customOrderMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_custom_order_v1') || '{}')); } catch (e) { customOrderMap = {}; }
 const savedSort = safeStorageGet('lumina_sort_order_v1', 'desc');
 currentSortOrder = (savedSort === 'asc' || savedSort === 'desc') ? savedSort : 'desc';
 updateSortOrderUI();
@@ -777,6 +781,7 @@ function saveMegaPresetsState() { safeStorageSet('lumina_mega_presets_v1', JSON.
 function savePdfBookmarksState() { safeStorageSet('lumina_pdf_bm_v1', JSON.stringify(pdfBookmarksMap)); }
 function saveDailyActivityState() { safeStorageSet('lumina_daily_activity_v1', JSON.stringify(dailyActivityMap)); }
 function saveSubjectOrderState() { safeStorageSet('lumina_subject_order_v1', JSON.stringify(subjectOrderIds)); }
+function saveCustomOrderState() { safeStorageSet('lumina_custom_order_v1', JSON.stringify(customOrderMap)); }
 function isReviewDue(id) {
 const val = completedMap[id];
 if (!val || typeof val !== 'number') return false;
@@ -1102,6 +1107,7 @@ megaPresetsMap,
 pdfBookmarksMap,
 dailyActivityMap,
 subjectOrderIds,
+customOrderMap,
 scratchpadText
 };
 if (includeSketches) payload.sketchesMap = sketchesMap;
@@ -1277,7 +1283,8 @@ id: String(p.id || ('mp-' + Date.now())),
 name: String(p.name).trim().slice(0, 60),
 totalCount: Math.max(1, Math.min(500, parseInt(p.totalCount, 10) || 15)),
 selectedIds: p.selectedIds.map(String),
-quotas: sanitizePlainObject(p.quotas)
+quotas: sanitizePlainObject(p.quotas),
+diffs: sanitizePlainObject(p.diffs)
 }))
 .filter(p => p.name);
 }
@@ -1319,6 +1326,20 @@ const cleanOrd = data.subjectOrderIds.filter(id => validIds.includes(id));
 validIds.forEach(id => { if (!cleanOrd.includes(id)) cleanOrd.push(id); });
 subjectOrderIds = cleanOrd;
 saveSubjectOrderState();
+}
+if (data.customOrderMap && typeof data.customOrderMap === 'object') {
+const rawCo = sanitizePlainObject(data.customOrderMap);
+customOrderMap = {};
+Object.keys(rawCo).forEach(k => {
+const entry = rawCo[k];
+if (entry && typeof entry === 'object' && Array.isArray(entry.ids)) {
+customOrderMap[k] = {
+active: !!entry.active,
+ids: entry.ids.map(String).filter(Boolean).slice(0, 500)
+};
+}
+});
+saveCustomOrderState();
 }
 if (typeof data.scratchpadText === 'string') {
 scratchpadText = data.scratchpadText;
@@ -2340,10 +2361,28 @@ if (fallbackAfter) return fallbackAfter;
 if (allNums.length) return parsePair(allNums[0]);
 return null;
 }
-function sortItemsSmartly(items, orderOverride) {
+function getOrderScopeKey(subjectId, tab, category, lectureSub) {
+const sub = subjectId || currentSubject || '';
+if (!sub) return '';
+const t = tab || currentTab || 'files';
+const c = (category || currentCategory) === 'labs' ? 'labs' : 'lectures';
+if (t === 'files' && c === 'lectures') {
+const ls = (lectureSub || currentLectureSub) === 'transcripts' ? 'transcripts' : 'lectures';
+return `${sub}|files|lectures|${ls}`;
+}
+if (t === 'paired') return `${sub}|paired`;
+return `${sub}|${t}|${c}`;
+}
+function isCustomOrderActiveForScope(scopeKey) {
+if (!scopeKey) return false;
+const entry = customOrderMap && customOrderMap[scopeKey];
+return !!(entry && entry.active && Array.isArray(entry.ids) && entry.ids.length > 0);
+}
+function sortItemsSmartly(items, orderOverride, scopeKey) {
+const list = Array.isArray(items) ? items : [];
 const order = orderOverride || currentSortOrder || 'desc';
 const dir = order === 'asc' ? 1 : -1;
-const decorated = items.map(item => {
+const decorated = list.map(item => {
 const raw = (item && (item.title || item.fileName)) || '';
 return {
 item,
@@ -2367,7 +2406,22 @@ const rawCmp = naturalCollator.compare(a.raw, b.raw);
 if (rawCmp !== 0) return rawCmp * dir;
 return (((a.item && a.item.createdAt) || 0) - ((b.item && b.item.createdAt) || 0)) * dir;
 });
-return decorated.map(d => d.item);
+const baseSorted = decorated.map(d => d.item);
+if (!orderOverride && scopeKey && isCustomOrderActiveForScope(scopeKey)) {
+const customIds = customOrderMap[scopeKey].ids;
+const rankMap = new Map();
+customIds.forEach((id, idx) => { if (!rankMap.has(id)) rankMap.set(id, idx); });
+const pinned = [];
+const rest = [];
+baseSorted.forEach(it => {
+const k = it && (it.id || it.title);
+if (k && rankMap.has(k)) pinned.push(it);
+else rest.push(it);
+});
+pinned.sort((a, b) => rankMap.get(a.id || a.title) - rankMap.get(b.id || b.title));
+return pinned.concat(rest);
+}
+return baseSorted;
 }
 function normalizeArabicText(str) {
 const s = String(str || '');
@@ -2404,18 +2458,31 @@ function updateSortOrderUI() {
 const btn = document.getElementById('sortOrderBtn');
 const lbl = document.getElementById('sortOrderLabel');
 const ic = document.getElementById('sortOrderIcon');
+const customBtn = document.getElementById('customOrderBtn');
+const customLbl = document.getElementById('customOrderBtnLabel');
+const scopeKey = getOrderScopeKey();
+const isCustom = isCustomOrderActiveForScope(scopeKey);
 const isAsc = currentSortOrder === 'asc';
-if (btn) btn.classList.toggle('is-asc', isAsc);
+if (btn) btn.classList.toggle('is-asc', !isCustom && isAsc);
 if (lbl) lbl.textContent = isAsc ? 'تصاعدي (الأقدم)' : 'تنازلي (الأحدث)';
 if (ic) {
 ic.innerHTML = isAsc
 ? '<path d="M3 6h5M3 12h9M3 18h13"/><path d="M18 18V6m0 0-3 3m3-3 3 3"/>'
 : '<path d="M3 6h13M3 12h9M3 18h5"/><path d="M18 6v12m0 0-3-3m3 3 3-3"/>';
 }
+if (customBtn) customBtn.classList.toggle('is-active', isCustom);
+if (customLbl) customLbl.textContent = isCustom ? 'ترتيب مخصص ✓' : 'ترتيب مخصص';
 }
 function toggleSortOrder() {
+const scopeKey = getOrderScopeKey();
+const wasCustom = isCustomOrderActiveForScope(scopeKey);
+if (wasCustom && customOrderMap[scopeKey]) {
+customOrderMap[scopeKey].active = false;
+saveCustomOrderState();
+} else {
 currentSortOrder = currentSortOrder === 'desc' ? 'asc' : 'desc';
 safeStorageSet('lumina_sort_order_v1', currentSortOrder);
+}
 updateSortOrderUI();
 if (currentSubject) {
 renderSubjectLists();
@@ -2432,6 +2499,7 @@ const labBtn = document.getElementById('catLabsBtn');
 if (lecBtn) lecBtn.classList.toggle('active', currentCategory === 'lectures');
 if (labBtn) labBtn.classList.toggle('active', currentCategory === 'labs');
 updateSubjectControlVisibility();
+updateSortOrderUI();
 persistNavState();
 renderSubjectLists();
 }
@@ -2441,6 +2509,7 @@ const subLecBtn = document.getElementById('subLecturesBtn');
 const subTrBtn = document.getElementById('subTranscriptsBtn');
 if (subLecBtn) subLecBtn.classList.toggle('active', currentLectureSub === 'lectures');
 if (subTrBtn) subTrBtn.classList.toggle('active', currentLectureSub === 'transcripts');
+updateSortOrderUI();
 persistNavState();
 renderSubjectLists();
 }
@@ -3687,6 +3756,7 @@ document.getElementById('recordingsPanel').classList.toggle('hidden', tab !== 'r
 document.getElementById('quizzesPanel').classList.toggle('hidden', tab !== 'quizzes');
 document.getElementById('pairedPanel').classList.toggle('hidden', tab !== 'paired');
 updateSubjectControlVisibility();
+updateSortOrderUI();
 persistNavState();
 renderSubjectLists();
 }
@@ -3699,7 +3769,9 @@ persistNavState();
 renderSubjectLists();
 }
 function computePairedBundles(subjectId) {
-const cacheKey = subjectId + '|' + currentSortOrder;
+const pairedScope = getOrderScopeKey(subjectId, 'paired');
+const pairedSig = isCustomOrderActiveForScope(pairedScope) ? customOrderMap[pairedScope].ids.join(',') : currentSortOrder;
+const cacheKey = subjectId + '|' + pairedSig;
 if (pairedBundlesCache.version === itemsCacheVersion && pairedBundlesCache.bySubject[cacheKey]) {
 return pairedBundlesCache.bySubject[cacheKey];
 }
@@ -3718,7 +3790,7 @@ const list = Object.values(groups).filter(g => {
 const typesCount = (g.files.length > 0 ? 1 : 0) + (g.recordings.length > 0 ? 1 : 0) + (g.quizzes.length > 0 ? 1 : 0);
 return typesCount >= 2;
 });
-const sorted = sortItemsSmartly(list);
+const sorted = sortItemsSmartly(list, null, pairedScope);
 pairedBundlesCache.bySubject[cacheKey] = sorted;
 return sorted;
 }
@@ -3966,7 +4038,7 @@ const rawFiles = subItems.filter(i => i.kind === 'files');
 const scopedFiles = wantLabs
 ? rawFiles
 : rawFiles.filter(i => wantTranscripts ? isTranscriptItem(i) : !isTranscriptItem(i));
-const files = sortItemsSmartly(scopedFiles);
+const files = sortItemsSmartly(scopedFiles, null, getOrderScopeKey(currentSubject, 'files', currentCategory, currentLectureSub));
 const fileList = document.getElementById('filesList');
 const filesEmptyTitle = wantLabs
 ? 'لا توجد ملفات لابات حالياً'
@@ -3980,7 +4052,7 @@ fileList.innerHTML = files.length
 ? files.map(item => renderItemCard(item, false)).join('')
 : `<div class="empty-state"><strong>${filesEmptyTitle}</strong><p style="font-size:12px;margin-top:4px;">${filesEmptyHint}</p></div>`;
 } else if (currentTab === 'recordings') {
-const recs = sortItemsSmartly(subItems.filter(i => i.kind === 'recordings'));
+const recs = sortItemsSmartly(subItems.filter(i => i.kind === 'recordings'), null, getOrderScopeKey(currentSubject, 'recordings', currentCategory));
 const recList = document.getElementById('recordingsList');
 recList.innerHTML = recs.length
 ? recs.map(item => renderItemCard(item, false)).join('')
@@ -3990,7 +4062,7 @@ syncActiveAudioCardUI();
 renderQuizPerformanceReport();
 renderWeakestRadar();
 renderMegaSourceSelector();
-const quizzes = sortItemsSmartly(subItems.filter(i => i.kind === 'quizzes'));
+const quizzes = sortItemsSmartly(subItems.filter(i => i.kind === 'quizzes'), null, getOrderScopeKey(currentSubject, 'quizzes', currentCategory));
 const quizList = document.getElementById('quizzesList');
 quizList.innerHTML = quizzes.length
 ? quizzes.map(item => renderItemCard(item, false)).join('')

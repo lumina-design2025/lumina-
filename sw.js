@@ -1,7 +1,7 @@
-// Lumina Service Worker (v28) — Split App Shell Precache & Instant Boot
-const SW_VERSION = 'v28';
-const SHELL_CACHE = 'lumina-shell-v28';
-const APP_VER = 'v36';
+// Lumina Service Worker (v29) — Split App Shell Precache & Version-Safe Cache
+const SW_VERSION = 'v29';
+const SHELL_CACHE = 'lumina-shell-v29';
+const APP_VER = 'v37';
 
 const SHELL_URLS = [
   './',
@@ -123,13 +123,15 @@ self.addEventListener('fetch', (event) => {
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
 
-  // Never intercept external hosts (Cloudflare, GTM, GA4, GitHub, jsDelivr, Fonts)
-  // and never intercept course files (PDF, audio, video, JSON, catalog.json)
   if (!isShellRequest(url)) return;
+
+  const isNavDoc = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
 
   event.respondWith((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    const cached = await cache.match(req, { ignoreSearch: true });
+    const cached = isNavDoc
+      ? await cache.match(req, { ignoreSearch: true })
+      : await cache.match(req);
 
     const netFetch = fetch(req).then(async (res) => {
       if (res && res.ok && res.type === 'basic') {
@@ -146,9 +148,12 @@ self.addEventListener('fetch', (event) => {
     const fresh = await netFetch;
     if (fresh) return fresh;
 
-    if (req.mode === 'navigate') {
+    if (isNavDoc) {
       const fallback = await cache.match('./index.html', { ignoreSearch: true });
       if (fallback) return fallback;
+    } else {
+      const offlineAssetFallback = await cache.match(req, { ignoreSearch: true });
+      if (offlineAssetFallback) return offlineAssetFallback;
     }
     return new Response('Offline', { status: 503, statusText: 'Offline' });
   })());

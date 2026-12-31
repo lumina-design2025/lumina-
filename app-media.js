@@ -1,4 +1,4 @@
-// Lumina v36 — Audio, Video, PDF.js Studio & Downloads
+// Lumina v37 — Audio, Video, PDF.js Studio & Downloads
 function initWaveformBars() {
 const wf = document.getElementById('waveform');
 wf.innerHTML = '';
@@ -2519,6 +2519,16 @@ audioPlayQueue = audioPlayQueue.filter(qid => qid !== id);
 updateMiniQueueUI();
 }
 if (quizHistoryMap[id]) { delete quizHistoryMap[id]; saveQuizHistoryState(); }
+let coChanged = false;
+Object.keys(customOrderMap || {}).forEach(k => {
+const e = customOrderMap[k];
+if (e && Array.isArray(e.ids) && e.ids.includes(id)) {
+e.ids = e.ids.filter(x => x !== id);
+if (!e.ids.length) delete customOrderMap[k];
+coChanged = true;
+}
+});
+if (coChanged) saveCustomOrderState();
 await refreshLocalData();
 refreshSearchIfActive();
 showToast('تم الحذف');

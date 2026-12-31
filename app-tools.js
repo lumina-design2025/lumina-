@@ -1,4 +1,4 @@
-// Lumina v36 — Search, Flashcards, Guide, Boot & Service Worker
+// Lumina v37 — Search, Flashcards, Guide, Boot & Service Worker
 let searchDebounceTimer = null;
 function handleSearchDebounced(query) {
 clearTimeout(searchDebounceTimer);
@@ -794,6 +794,231 @@ const ib = subjectOrderIds.indexOf(b.id);
 return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
 });
 }
+let customOrderDraftIds = [];
+let customOrderDraftScope = '';
+let customOrderDraftItemsById = {};
+let customOrderDragIdx = -1;
+function getCurrentScopeItemsForCustomOrder() {
+if (!currentSubject) return [];
+const wantLabs = currentCategory === 'labs';
+const wantTranscripts = !wantLabs && currentLectureSub === 'transcripts';
+if (currentTab === 'files') {
+const raw = allItems.filter(i => i.subject === currentSubject && i.kind === 'files' && isLabItem(i) === wantLabs);
+return wantLabs ? raw : raw.filter(i => wantTranscripts ? isTranscriptItem(i) : !isTranscriptItem(i));
+}
+if (currentTab === 'recordings') {
+return allItems.filter(i => i.subject === currentSubject && i.kind === 'recordings' && isLabItem(i) === wantLabs);
+}
+if (currentTab === 'quizzes') {
+return allItems.filter(i => i.subject === currentSubject && i.kind === 'quizzes' && isLabItem(i) === wantLabs);
+}
+if (currentTab === 'paired') {
+return computePairedBundles(currentSubject).map(b => ({ id: b.title, title: b.title, _isBundle: true }));
+}
+return [];
+}
+function getCurrentOrderScopeLabel() {
+const sub = SUBJECTS_BY_ID[currentSubject];
+const subName = sub ? sub.name : '';
+if (currentTab === 'paired') return `${subName} • المحاضرات المجمّعة`;
+const catLbl = currentCategory === 'labs' ? 'اللابات' : (currentTab === 'files' && currentLectureSub === 'transcripts' ? getTranscriptSectionLabel(currentSubject) : 'المحاضرات');
+const tabLbl = currentTab === 'files' ? 'الملفات' : (currentTab === 'recordings' ? 'الريكوردات' : 'الاختبارات');
+return `${subName} • ${tabLbl} — ${catLbl}`;
+}
+function openCustomOrderModal() {
+if (!currentSubject) return;
+const scopeKey = getOrderScopeKey();
+const rawItems = getCurrentScopeItemsForCustomOrder();
+if (!rawItems.length) {
+showToast('لا توجد عناصر في هذا القسم لترتيبها');
+return;
+}
+const sorted = sortItemsSmartly(rawItems, null, scopeKey);
+customOrderDraftScope = scopeKey;
+customOrderDraftIds = sorted.map(it => it.id);
+customOrderDraftItemsById = {};
+sorted.forEach(it => { customOrderDraftItemsById[it.id] = it; });
+const subEl = document.getElementById('customOrderSubtitle');
+if (subEl) subEl.textContent = `${getCurrentOrderScopeLabel()} (${sorted.length} عنصر)`;
+const seqInp = document.getElementById('customOrderSeqInput');
+if (seqInp) seqInp.value = '';
+renderCustomOrderDraftList();
+openModal('customOrderModal');
+}
+function renderCustomOrderDraftList() {
+const box = document.getElementById('customOrderList');
+if (!box) return;
+box.innerHTML = customOrderDraftIds.map((id, idx) => {
+const it = customOrderDraftItemsById[id];
+if (!it) return '';
+const num = extractItemNumber(it);
+const numBadge = num ? `<span class="tag-pill" style="font-size:10px;direction:ltr;">#${num.primary}${num.secondary ? '.' + num.secondary : ''}</span>` : '';
+return `
+          <div class="co-item-row" draggable="true" data-co-idx="${idx}"
+               ondragstart="onCustomOrderDragStart(${idx}, event)"
+               ondragover="onCustomOrderDragOver(${idx}, event)"
+               ondragleave="onCustomOrderDragLeave(this)"
+               ondrop="onCustomOrderDrop(${idx}, event)"
+               ondragend="onCustomOrderDragEnd()">
+            <div class="co-item-main">
+              <span class="co-drag-handle" title="اسحب لتغيير الترتيب">⋮⋮</span>
+              <span class="co-pos-badge">${idx + 1}</span>
+              <div style="min-width:0;flex:1;">
+                <div class="co-item-title">${escapeHtml(it.title)}</div>
+                ${numBadge ? `<div style="margin-top:2px;">${numBadge}</div>` : ''}
+              </div>
+            </div>
+            <div class="co-row-btns">
+              <button type="button" class="co-move-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveCustomOrderItemToTop(${idx})" title="رفع للأول">⤒</button>
+              <button type="button" class="co-move-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveCustomOrderItem(${idx}, -1)" title="أعلى">▲</button>
+              <button type="button" class="co-move-btn" ${idx === customOrderDraftIds.length - 1 ? 'disabled' : ''} onclick="moveCustomOrderItem(${idx}, 1)" title="أسفل">▼</button>
+            </div>
+          </div>
+        `;
+}).join('');
+}
+function onCustomOrderDragStart(idx, ev) {
+customOrderDragIdx = idx;
+if (ev && ev.dataTransfer) {
+ev.dataTransfer.effectAllowed = 'move';
+try { ev.dataTransfer.setData('text/plain', String(idx)); } catch (e) {}
+}
+if (ev && ev.currentTarget) ev.currentTarget.classList.add('is-dragging');
+}
+function onCustomOrderDragOver(idx, ev) {
+if (ev) ev.preventDefault();
+if (ev && ev.currentTarget && idx !== customOrderDragIdx) {
+ev.currentTarget.classList.add('is-drag-over');
+}
+}
+function onCustomOrderDragLeave(el) {
+if (el) el.classList.remove('is-drag-over');
+}
+function onCustomOrderDrop(targetIdx, ev) {
+if (ev) ev.preventDefault();
+if (ev && ev.currentTarget) ev.currentTarget.classList.remove('is-drag-over');
+if (customOrderDragIdx < 0 || customOrderDragIdx === targetIdx || targetIdx < 0 || targetIdx >= customOrderDraftIds.length) {
+customOrderDragIdx = -1;
+return;
+}
+const moved = customOrderDraftIds.splice(customOrderDragIdx, 1)[0];
+customOrderDraftIds.splice(targetIdx, 0, moved);
+customOrderDragIdx = -1;
+renderCustomOrderDraftList();
+}
+function onCustomOrderDragEnd() {
+customOrderDragIdx = -1;
+document.querySelectorAll('#customOrderList .co-item-row').forEach(r => {
+r.classList.remove('is-dragging', 'is-drag-over');
+});
+}
+function moveCustomOrderItem(idx, delta) {
+const next = idx + delta;
+if (next < 0 || next >= customOrderDraftIds.length) return;
+[customOrderDraftIds[idx], customOrderDraftIds[next]] = [customOrderDraftIds[next], customOrderDraftIds[idx]];
+renderCustomOrderDraftList();
+}
+function moveCustomOrderItemToTop(idx) {
+if (idx <= 0 || idx >= customOrderDraftIds.length) return;
+const moved = customOrderDraftIds.splice(idx, 1)[0];
+customOrderDraftIds.unshift(moved);
+renderCustomOrderDraftList();
+}
+function applyCustomSequenceInput() {
+const inp = document.getElementById('customOrderSeqInput');
+const raw = String(inp ? inp.value : '')
+.replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+.replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+.trim();
+if (!raw) {
+showToast('اكتب أرقام المحاضرات بالترتيب المطلوب أولاً (مثال: 1, 3, 2)');
+return;
+}
+const tokens = raw.split(/[\s,،;\-\/]+/).map(t => t.trim()).filter(t => /^\d+(?:\.\d+)?$/.test(t));
+if (!tokens.length) {
+showToast('أدخل أرقاماً صحيحة مفصولة بمسافة أو فاصلة (مثال: 1, 3, 2)');
+return;
+}
+const ascBase = sortItemsSmartly(customOrderDraftIds.map(id => customOrderDraftItemsById[id]).filter(Boolean), 'asc');
+const used = new Set();
+const ordered = [];
+tokens.forEach(tok => {
+const parts = tok.split('.');
+const wantP = parseInt(parts[0], 10);
+const hasSub = parts.length > 1;
+const wantS = hasSub ? parseInt(parts[1], 10) : 0;
+let matchedAny = false;
+ascBase.forEach(it => {
+if (used.has(it.id)) return;
+const num = extractItemNumber(it);
+if (num && num.primary === wantP && (!hasSub || num.secondary === wantS)) {
+ordered.push(it.id);
+used.add(it.id);
+matchedAny = true;
+}
+});
+if (!matchedAny && !hasSub && wantP >= 1 && wantP <= customOrderDraftIds.length) {
+const byPosId = customOrderDraftIds[wantP - 1];
+if (byPosId && !used.has(byPosId)) {
+ordered.push(byPosId);
+used.add(byPosId);
+}
+}
+});
+if (!ordered.length) {
+showToast('لم يتم العثور على محاضرات تطابق الأرقام المدخلة');
+return;
+}
+customOrderDraftIds.forEach(id => {
+if (!used.has(id)) ordered.push(id);
+});
+customOrderDraftIds = ordered;
+renderCustomOrderDraftList();
+showToast(`تم ترتيب ${used.size} عنصر حسب التسلسل — اضغط «حفظ وتطبيق ✓»`);
+}
+function applyCustomOrderPreset(mode) {
+const items = customOrderDraftIds.map(id => customOrderDraftItemsById[id]).filter(Boolean);
+if (mode === 'asc' || mode === 'desc') {
+customOrderDraftIds = sortItemsSmartly(items, mode).map(it => it.id);
+} else if (mode === 'incomplete') {
+const base = sortItemsSmartly(items, 'asc');
+customOrderDraftIds = [...base.filter(it => !completedMap[it.id]), ...base.filter(it => !!completedMap[it.id])].map(it => it.id);
+} else if (mode === 'highyield') {
+const base = sortItemsSmartly(items, 'asc');
+customOrderDraftIds = [...base.filter(it => !!highYieldMap[it.id]), ...base.filter(it => !highYieldMap[it.id])].map(it => it.id);
+}
+renderCustomOrderDraftList();
+}
+function saveAndApplyCustomOrder() {
+if (guardTouchLock()) return;
+if (!customOrderDraftScope || !customOrderDraftIds.length) return;
+customOrderMap[customOrderDraftScope] = {
+active: true,
+ids: [...customOrderDraftIds]
+};
+saveCustomOrderState();
+closeModal('customOrderModal');
+updateSortOrderUI();
+if (currentSubject) {
+renderSubjectLists();
+if (currentTab === 'quizzes') renderMegaSourceSelector();
+}
+showToast('تم حفظ وتطبيق الترتيب المخصص ✓');
+}
+function resetCurrentCustomOrder() {
+if (guardTouchLock()) return;
+if (customOrderDraftScope && customOrderMap[customOrderDraftScope]) {
+delete customOrderMap[customOrderDraftScope];
+saveCustomOrderState();
+}
+closeModal('customOrderModal');
+updateSortOrderUI();
+if (currentSubject) {
+renderSubjectLists();
+if (currentTab === 'quizzes') renderMegaSourceSelector();
+}
+showToast('تم إلغاء الترتيب المخصص والعودة للترتيب التلقائي');
+}
 function openSubjectOrderModal() {
 renderSubjectOrderList();
 openModal('subjectOrderModal');
@@ -1545,7 +1770,7 @@ if (document.hidden || !navigator.onLine || activeQuiz || isSyncInFlight) return
 syncGitHubFiles(false);
 }, 120 * 1000);
 }
-const LUMINA_APP_VERSION = 'v36';
+const LUMINA_APP_VERSION = 'v37';
 function pingActiveServiceWorker(timeoutMs = 1200) {
 return new Promise((resolve) => {
 try {
@@ -1630,7 +1855,7 @@ const watchedKeys = new Set([
 'lumina_bookmarks_v1', 'lumina_quiz_hist_v1', 'lumina_exam_dates_v1',
 'lumina_mistakes_v1', 'lumina_comp_tables_v1', 'lumina_mega_presets_v1',
 'lumina_pdf_bm_v1', 'lumina_pdf_pages_v1', 'lumina_daily_activity_v1',
-'lumina_subject_order_v1', 'lumina_theme', 'lumina_lang'
+'lumina_subject_order_v1', 'lumina_custom_order_v1', 'lumina_theme', 'lumina_lang'
 ]);
 window.addEventListener('storage', (e) => {
 if (!e || !e.key || !watchedKeys.has(e.key)) return;

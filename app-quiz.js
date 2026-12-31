@@ -1,4 +1,4 @@
-// Lumina v36 — Quiz Builder, Runner & Mega Exam Engine
+// Lumina v37 — Quiz Builder, Runner & Mega Exam Engine
 function sanitizeQuizImageRef(raw) {
 if (typeof raw !== 'string') return '';
 const s = raw.trim();
@@ -229,13 +229,17 @@ if (rawImgVal && rawImgVal !== '[صورة مرفوعة من الجهاز]' && !c
 showToast('رابط أو اسم الصورة غير صالح (يدعم روابط https أو أسماء png/jpg/webp)');
 return;
 }
+const diffSelEl = document.getElementById('qbDifficulty');
+const qDiff = normalizeDifficultyValue(diffSelEl ? diffSelEl.value : '');
 const qEntry = { question: qText, options, answer: mappedCorrect, explanation };
+if (qDiff) qEntry.difficulty = qDiff;
 if (cleanImg) qEntry.image = cleanImg;
 if (imgCaption) qEntry.imageCaption = imgCaption;
 draftQuestions.push(qEntry);
 document.getElementById('qbQuestionText').value = '';
 for (let i = 0; i < 5; i++) document.getElementById('qbOpt' + i).value = '';
 document.getElementById('qbExplanation').value = '';
+if (diffSelEl) diffSelEl.value = '';
 document.querySelector('input[name="qbCorrect"][value="0"]').checked = true;
 clearQbQuestionImage();
 renderDraftQuestions();
@@ -257,7 +261,7 @@ list.innerHTML = draftQuestions.map((q, i) => `
         <div class="draft-q-item">
           <div style="min-width:0;flex:1;">
             <strong>${i + 1}.</strong> ${q.image ? '<span title="يحتوي على صورة" style="margin-inline-end:4px;">🖼️</span>' : ''}${escapeHtml(q.question.slice(0, 75))}${q.question.length > 75 ? '...' : ''}
-            <span style="color:var(--success);font-weight:800;margin-inline-start:6px;">(${LETTERS[q.answer]})</span>
+            <span style="color:var(--success);font-weight:800;margin-inline-start:6px;">(${LETTERS[q.answer]})</span>${q.difficulty ? `<span class="q-diff-badge is-${q.difficulty}" style="margin-inline-start:6px;font-size:10px;padding:1px 6px;">${escapeHtml(getDifficultyLabel(q.difficulty))}</span>` : ''}
           </div>
           <button class="btn btn-danger btn-sm" onclick="removeDraftQuestion(${i})">✕</button>
         </div>
@@ -282,14 +286,17 @@ let correctIdx = 0;
 let explanation = '';
 let image = '';
 let imageCaption = '';
+let difficulty = '';
 lines.forEach(line => {
 const ansMatch = line.match(/^(?:answer|ans|correct|الإجابة)\s*[:\-]\s*([A-Ea-e])/i);
 const expMatch = line.match(/^(?:explanation|exp|شرح|توضيح)\s*[:\-]\s*(.+)/i);
+const diffMatch = line.match(/^(?:difficulty|level|tier|المستوى|الصعوبة)\s*[:\-]\s*(.+)/i);
 const imgMatch = line.match(/^(?:image|img|imageurl|photo|figure|صورة)\s*[:\-]\s*(.+)/i);
 const capMatch = line.match(/^(?:caption|imagecaption|وصف\s*الصورة)\s*[:\-]\s*(.+)/i);
 const optMatch = line.match(/^(\*?)\s*([A-Ea-e])[\)\.\:\-]\s*(.+)$/);
 if (ansMatch) correctIdx = LETTERS.indexOf(ansMatch[1].toUpperCase());
 else if (expMatch) explanation = expMatch[1].trim();
+else if (diffMatch) difficulty = normalizeDifficultyValue(diffMatch[1].trim());
 else if (imgMatch) image = sanitizeQuizImageRef(imgMatch[1].trim());
 else if (capMatch) imageCaption = capMatch[1].trim();
 else if (optMatch) {
@@ -302,6 +309,7 @@ qLines.push(line.replace(/^\d+[\)\.\-]\s*/, ''));
 if (qLines.length && options.length >= 2) {
 if (correctIdx < 0 || correctIdx >= options.length) correctIdx = 0;
 const qObj = { question: qLines.join(' '), options, answer: correctIdx, explanation };
+if (difficulty) qObj.difficulty = difficulty;
 if (image) qObj.image = image;
 if (imageCaption) qObj.imageCaption = imageCaption;
 draftQuestions.push(qObj);
@@ -336,6 +344,7 @@ showToast('تم حفظ الاختبار في القائمة بنجاح');
 function triggerJsonDownload(title, questions) {
 const cleanQuestions = (questions || []).map(q => {
 const out = { question: q.question, options: q.options, answer: q.answer, explanation: q.explanation || '' };
+if (q.difficulty) out.difficulty = q.difficulty;
 if (q.image) out.image = q.image;
 if (q.imageCaption) out.imageCaption = q.imageCaption;
 return out;
@@ -428,6 +437,50 @@ const j = Math.floor(Math.random() * (i + 1));
 }
 return working;
 }
+const QUIZ_DIFF_ORDER = ['easy', 'medium', 'hard', 'higher'];
+function normalizeDifficultyValue(raw) {
+if (raw === undefined || raw === null) return '';
+const s = normalizeArabicText(String(raw)).trim().toLowerCase().replace(/[_\-]+/g, ' ').replace(/\s+/g, ' ');
+if (!s) return '';
+if (s === 'easy' || s === 'simple' || s === 'basic' || s === 'beginner' || s === 'low' || s === '1' || s === 'سهل' || s === 'سهلة' || s === 'بسيط' || s === 'بسيطة' || s === 'مباشر' || s === 'مباشرة') return 'easy';
+if (s === 'medium' || s === 'moderate' || s === 'intermediate' || s === 'mid' || s === 'normal' || s === 'average' || s === '2' || s === 'متوسط' || s === 'متوسطة' || s === 'عادي' || s === 'عادية') return 'medium';
+if (s === 'hard' || s === 'difficult' || s === 'challenging' || s === 'tough' || s === 'complex' || s === '3' || s === 'صعب' || s === 'صعبة' || s === 'متقدم' || s === 'متقدمة') return 'hard';
+if (s === 'higher' || s === 'higher order' || s === 'higherorder' || s === 'high order' || s === 'high' || s === 'hot' || s === 'hots' || s === 'critical' || s === 'critical thinking' || s === 'clinical' || s === 'application' || s === 'analysis' || s === 'synthesis' || s === 'advanced' || s === 'expert' || s === '4' || s.includes('قدرات') || s.includes('مهارات عليا') || s.includes('تفكير عليا') || s.includes('تفكير ناقد') || s.includes('higher order')) return 'higher';
+return '';
+}
+function getDifficultyLabel(key) {
+const isEn = isEnglishUI();
+if (key === 'easy') return isEn ? 'Easy' : 'سهل';
+if (key === 'medium') return isEn ? 'Medium' : 'متوسط';
+if (key === 'hard') return isEn ? 'Hard' : 'صعب';
+if (key === 'higher') return isEn ? 'Higher-Order' : 'قدرات عليا';
+return isEn ? 'All' : 'الكل';
+}
+function countQuizDifficulties(questions) {
+const counts = { total: 0, easy: 0, medium: 0, hard: 0, higher: 0, tagged: 0 };
+if (!Array.isArray(questions)) return counts;
+counts.total = questions.length;
+questions.forEach(q => {
+const d = normalizeDifficultyValue(q && q.difficulty);
+if (d && counts[d] !== undefined) {
+counts[d]++;
+counts.tagged++;
+}
+});
+return counts;
+}
+function getNormalizedMegaDiffList(subjectId, quizId) {
+const raw = megaPerQuizDiffBySubject[subjectId] && megaPerQuizDiffBySubject[subjectId][quizId];
+if (!Array.isArray(raw) || !raw.length) return [];
+const clean = QUIZ_DIFF_ORDER.filter(d => raw.includes(d));
+return clean.length === QUIZ_DIFF_ORDER.length ? [] : clean;
+}
+function getFilteredQuestionsForMega(qItem, diffList) {
+const qs = Array.isArray(qItem && qItem.questions) ? qItem.questions : [];
+if (!diffList || !diffList.length) return qs;
+const allowed = new Set(diffList);
+return qs.filter(q => allowed.has(normalizeDifficultyValue(q && q.difficulty)));
+}
 function normalizeQuizData(raw, srcCtx = null) {
 let list = [];
 if (Array.isArray(raw)) list = raw;
@@ -460,7 +513,10 @@ const rawImg = q.image || q.img || q.imageUrl || q.image_url || q.photo || q.fig
 const cleanImg = sanitizeQuizImageRef(String(rawImg || ''));
 const imgCaption = String(q.imageCaption || q.image_caption || q.caption || '').trim();
 if (!qText || !Array.isArray(opts) || opts.length < 2) return null;
+const rawDiff = q.difficulty !== undefined ? q.difficulty : (q.level !== undefined ? q.level : (q.tier !== undefined ? q.tier : (q.bloom !== undefined ? q.bloom : '')));
+const normDiff = normalizeDifficultyValue(rawDiff);
 const normalized = { question: String(qText), options: opts.map(String), answer: ans, explanation: String(exp) };
+if (normDiff) normalized.difficulty = normDiff;
 if (cleanImg) normalized.image = cleanImg;
 if (imgCaption) normalized.imageCaption = imgCaption;
 const effectiveCtx = srcCtx || q._imgCtx || null;
@@ -540,6 +596,7 @@ function ensureMegaSelectionInitialized(subjectId) {
 const subQuizzes = allItems.filter(i => i.subject === subjectId && i.kind === 'quizzes');
 if (!megaSelectedIdsBySubject[subjectId]) megaSelectedIdsBySubject[subjectId] = {};
 if (!megaPerQuizCountsBySubject[subjectId]) megaPerQuizCountsBySubject[subjectId] = {};
+if (!megaPerQuizDiffBySubject[subjectId]) megaPerQuizDiffBySubject[subjectId] = {};
 subQuizzes.forEach(q => {
 if (megaSelectedIdsBySubject[subjectId][q.id] === undefined) {
 const isLab = isLabItem(q);
@@ -560,17 +617,7 @@ for (let i = 0; i < pending.length; i += CONCURRENCY) {
 const chunk = pending.slice(i, i + CONCURRENCY);
 await Promise.allSettled(chunk.map(qItem => loadQuizQuestions(qItem)));
 if (currentSubject === subjectId) {
-chunk.forEach(qItem => {
-const badge = document.getElementById('megaBadge-' + qItem.id);
-if (badge) badge.textContent = getQuizQuestionCountLabel(qItem);
-const qInp = document.getElementById('megaQuota-' + qItem.id);
-const qWrap = document.getElementById('megaQuotaWrap-' + qItem.id);
-if (qInp && Array.isArray(qItem.questions) && qItem.questions.length) {
-qInp.max = String(qItem.questions.length);
-const curVal = parseInt(qInp.value, 10) || 0;
-if (qWrap) qWrap.classList.toggle('is-over', curVal > qItem.questions.length);
-}
-});
+chunk.forEach(qItem => { updateMegaLectureCardDynamicUI(qItem); });
 updateMegaSelectionSummary();
 }
 }
@@ -587,11 +634,77 @@ renderMegaSourceSelector();
 preloadMegaQuestionCounts(currentSubject);
 }
 }
-function getQuizQuestionCountLabel(q) {
+function setMegaQuickCount(n) {
+const inp = document.getElementById('megaCustomCountInput');
+if (inp) inp.value = String(n);
+onMegaCountInputChange();
+}
+function onMegaCountInputChange() {
+const inp = document.getElementById('megaCustomCountInput');
+const val = parseInt(inp ? inp.value : '15', 10) || 0;
+document.querySelectorAll('#megaQuickCounts .mega-qcount-pill').forEach(btn => {
+const target = parseInt(btn.dataset.qcnt, 10);
+btn.classList.toggle('active', target === val);
+});
+updateMegaSelectionSummary();
+}
+function filterMegaLectureList(query) {
+megaLectureSearchQuery = normalizeArabicText(String(query || '')).trim().toLowerCase();
+const cards = document.querySelectorAll('#megaSourceChecklists .mega-lec-card');
+cards.forEach(card => {
+const title = (card.dataset.searchTitle || '').toLowerCase();
+const visible = !megaLectureSearchQuery || title.includes(megaLectureSearchQuery);
+card.classList.toggle('hidden', !visible);
+});
+}
+function getQuizQuestionCountLabel(q, diffList) {
 if (Array.isArray(q.questions) && q.questions.length) {
+if (Array.isArray(diffList) && diffList.length) {
+const matchCount = getFilteredQuestionsForMega(q, diffList).length;
+return `${matchCount} / ${q.questions.length} سؤال`;
+}
 return `${q.questions.length} سؤال`;
 }
 return 'JSON';
+}
+function buildMegaDiffRowHtml(q, diffList) {
+const loaded = Array.isArray(q.questions) && q.questions.length > 0;
+const counts = loaded ? countQuizDifficulties(q.questions) : null;
+const isAllActive = !diffList.length;
+const pills = [
+`<button type="button" class="diff-pill is-all ${isAllActive ? 'active' : ''}" onclick="toggleMegaSourceDiff('${q.id}', 'all')"><span>الكل</span>${loaded ? `<span class="diff-cnt">(${counts.total})</span>` : ''}</button>`
+];
+QUIZ_DIFF_ORDER.forEach(dKey => {
+const active = diffList.includes(dKey);
+const cnt = counts ? counts[dKey] : null;
+const emptyCls = (loaded && cnt === 0) ? 'is-empty' : '';
+pills.push(`<button type="button" class="diff-pill is-${dKey} ${active ? 'active' : ''} ${emptyCls}" onclick="toggleMegaSourceDiff('${q.id}', '${dKey}')"><span>${escapeHtml(getDifficultyLabel(dKey))}</span>${loaded ? `<span class="diff-cnt">(${cnt})</span>` : ''}</button>`);
+});
+const untaggedHtml = (loaded && counts.tagged === 0) ? `<span class="mega-untagged-note">غير مصنّف</span>` : '';
+return `<span class="mega-diff-lbl">نوع الأسئلة:</span>${pills.join('')}${untaggedHtml}`;
+}
+function updateMegaLectureCardDynamicUI(qItem) {
+if (!qItem || !currentSubject) return;
+const diffList = getNormalizedMegaDiffList(currentSubject, qItem.id);
+const badge = document.getElementById('megaBadge-' + qItem.id);
+if (badge) badge.textContent = getQuizQuestionCountLabel(qItem, diffList);
+const diffRow = document.getElementById('megaDiffRow-' + qItem.id);
+if (diffRow) diffRow.innerHTML = buildMegaDiffRowHtml(qItem, diffList);
+const qInp = document.getElementById('megaQuota-' + qItem.id);
+const qWrap = document.getElementById('megaQuotaWrap-' + qItem.id);
+const filteredAvail = getFilteredQuestionsForMega(qItem, diffList).length;
+if (qInp && Array.isArray(qItem.questions) && qItem.questions.length) {
+qInp.max = String(Math.max(1, filteredAvail));
+const curVal = parseInt(qInp.value, 10) || 0;
+if (qWrap) qWrap.classList.toggle('is-over', curVal > filteredAvail);
+}
+const row = document.getElementById('megaRow-' + qItem.id);
+const checked = (megaSelectedIdsBySubject[currentSubject] || {})[qItem.id] !== false;
+const quotaNum = parseInt((megaPerQuizCountsBySubject[currentSubject] || {})[qItem.id], 10) || 0;
+if (row) {
+row.classList.toggle('is-unchecked', !checked);
+row.classList.toggle('has-custom', checked && (quotaNum > 0 || diffList.length > 0));
+}
 }
 function updateMegaSelectionSummary() {
 if (!currentSubject) return;
@@ -602,6 +715,7 @@ const chosen = subQuizzes.filter(q => selMap[q.id] !== false);
 let customLectures = 0;
 let customSum = 0;
 let autoLectures = 0;
+let diffFilteredLectures = 0;
 chosen.forEach(q => {
 const qVal = parseInt(quotaMap[q.id], 10) || 0;
 if (qVal > 0) {
@@ -610,11 +724,23 @@ customSum += qVal;
 } else {
 autoLectures++;
 }
+if (getNormalizedMegaDiffList(currentSubject, q.id).length > 0) {
+diffFilteredLectures++;
+}
 });
+const toggleBtn = document.getElementById('btnToggleMegaSelector');
+if (toggleBtn) {
+toggleBtn.textContent = subQuizzes.length ? `تحديد المحاضرات (${chosen.length}/${subQuizzes.length})` : 'تحديد المحاضرات';
+}
 const summaryEl = document.getElementById('megaSelectionSummary');
 const hintEl = document.getElementById('megaCountHint');
 const totalInp = document.getElementById('megaCustomCountInput');
 const globalTarget = Math.max(1, parseInt(totalInp ? totalInp.value : '15', 10) || 15);
+document.querySelectorAll('#megaQuickCounts .mega-qcount-pill').forEach(btn => {
+const target = parseInt(btn.dataset.qcnt, 10);
+btn.classList.toggle('active', target === globalTarget);
+});
+const diffNote = diffFilteredLectures > 0 ? ` • تصفية صعوبة مفعّلة في ${diffFilteredLectures} محاضرة` : '';
 if (summaryEl) {
 if (!subQuizzes.length) {
 summaryEl.classList.add('hidden');
@@ -623,20 +749,22 @@ summaryEl.classList.remove('hidden');
 if (!chosen.length) {
 summaryEl.textContent = 'لم يتم تحديد أي محاضرة حالياً — اختر محاضرة واحدة على الأقل.';
 } else if (customLectures === 0) {
-summaryEl.textContent = `محدد: ${chosen.length} محاضرة • السحب عشوائي تلقائي (اترك الخانة فارغة للتوزيع العشوائي أو اكتب العدد المطلوب جنب أي محاضرة).`;
+summaryEl.textContent = `محدد: ${chosen.length} محاضرة${diffNote} • السحب عشوائي تلقائي (أو حدّد العدد والمستوى لكل محاضرة بالأسفل).`;
 } else if (autoLectures === 0) {
-summaryEl.textContent = `محدد: ${chosen.length} محاضرة • مجموع الأسئلة المخصصة من المحاضرات: ${customSum} سؤال (سيتم سحب العدد المحدد من كل محاضرة بدقة).`;
+summaryEl.textContent = `محدد: ${chosen.length} محاضرة${diffNote} • مجموع الأسئلة المخصصة: ${customSum} سؤال.`;
 } else {
 const extraNeed = Math.max(0, globalTarget - customSum);
-summaryEl.textContent = `محدد: ${chosen.length} محاضرة • مخصص: ${customSum} سؤال من ${customLectures} محاضرة + ${extraNeed > 0 ? `${extraNeed} سؤال عشوائي` : 'تلقائي'} من باقي المحاضرات (${autoLectures}).`;
+summaryEl.textContent = `محدد: ${chosen.length} محاضرة${diffNote} • مخصص: ${customSum} سؤال من ${customLectures} محاضرة + ${extraNeed > 0 ? `${extraNeed} سؤال عشوائي` : 'تلقائي'} من الباقي (${autoLectures}).`;
 }
 }
 }
 if (hintEl) {
 if (customLectures > 0 && autoLectures === 0) {
-hintEl.textContent = `مفعّل: تحديد عدد لكل محاضرة (المجموع: ${customSum} سؤال)`;
+hintEl.textContent = `مفعّل: تحديد عدد لكل محاضرة (المجموع: ${customSum} سؤال)${diffNote}`;
 } else if (customLectures > 0) {
-hintEl.textContent = `مخصص ${customSum} سؤال + إكمال عشوائي من باقي المحاضرات المحددة`;
+hintEl.textContent = `مخصص ${customSum} سؤال + إكمال عشوائي من باقي المحاضرات المحددة${diffNote}`;
+} else if (diffFilteredLectures > 0) {
+hintEl.textContent = `تصفية مستوى الصعوبة مفعّلة على ${diffFilteredLectures} محاضرة — اضغط بدء Mega Exam`;
 } else {
 hintEl.textContent = 'كم سؤال بدك يطلعلك من الامتحانات المحددة';
 }
@@ -646,40 +774,97 @@ function renderMegaSourceSelector() {
 if (!currentSubject) return;
 const container = document.getElementById('megaSourceChecklists');
 if (!container) return;
-const subQuizzes = sortItemsSmartly(ensureMegaSelectionInitialized(currentSubject));
+const quizScopeKey = getOrderScopeKey(currentSubject, 'quizzes', currentCategory);
+const subQuizzes = sortItemsSmartly(ensureMegaSelectionInitialized(currentSubject), null, quizScopeKey);
 if (!subQuizzes.length) {
-container.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">لا توجد ملفات اختبارات في هذه المادة بعد.</div>`;
+container.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:8px 4px;">لا توجد ملفات اختبارات في هذه المادة بعد.</div>`;
 renderMegaPresetsBar();
 updateMegaSelectionSummary();
 return;
 }
 const selMap = megaSelectedIdsBySubject[currentSubject] || {};
 const quotaMap = megaPerQuizCountsBySubject[currentSubject] || {};
+const searchInp = document.getElementById('megaLectureSearchInput');
+if (searchInp && searchInp.value !== megaLectureSearchQuery) {
+searchInp.value = megaLectureSearchQuery;
+}
 container.innerHTML = subQuizzes.map(q => {
 const checked = selMap[q.id] !== false;
-const badgeText = getQuizQuestionCountLabel(q);
+const diffList = getNormalizedMegaDiffList(currentSubject, q.id);
+const badgeText = getQuizQuestionCountLabel(q, diffList);
 const quotaNum = parseInt(quotaMap[q.id], 10) || 0;
 const quotaVal = quotaNum > 0 ? String(quotaNum) : '';
-const availCount = (Array.isArray(q.questions) && q.questions.length) ? q.questions.length : 500;
-const isOver = quotaNum > 0 && Array.isArray(q.questions) && q.questions.length > 0 && quotaNum > q.questions.length;
+const loaded = Array.isArray(q.questions) && q.questions.length > 0;
+const availCount = loaded ? Math.max(1, getFilteredQuestionsForMega(q, diffList).length) : 500;
+const isOver = loaded && quotaNum > 0 && quotaNum > getFilteredQuestionsForMega(q, diffList).length;
+const hasCustom = checked && (quotaNum > 0 || diffList.length > 0);
+const searchKey = normalizeArabicText(q.title || '').toLowerCase();
+const hiddenCls = (megaLectureSearchQuery && !searchKey.includes(megaLectureSearchQuery)) ? 'hidden' : '';
 return `
-          <div class="mega-check-chip ${checked ? '' : 'is-unchecked'} ${checked && quotaNum > 0 ? 'has-quota' : ''}" id="megaRow-${q.id}">
-            <label class="mega-check-main" title="${escapeAttr(q.title)}">
-              <input type="checkbox" id="megaChk-${q.id}" ${checked ? 'checked' : ''} onchange="toggleMegaSourceItem('${q.id}', this.checked)" style="width:16px;height:16px;accent-color:var(--primary);flex-shrink:0;" />
-              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(q.title)}</span>
-            </label>
-            <div class="mega-check-controls">
-              <span class="mega-check-qbadge" id="megaBadge-${q.id}">${escapeHtml(badgeText)}</span>
-              <div class="mega-quota-wrap ${isOver ? 'is-over' : ''}" id="megaQuotaWrap-${q.id}" title="كم سؤال تريد من هذه المحاضرة (اتركه فارغاً للتلقائي)">
-                <input type="number" class="mega-quota-input" id="megaQuota-${q.id}" min="0" max="${availCount}" value="${escapeAttr(quotaVal)}" placeholder="تلقائي" aria-label="عدد الأسئلة من ${escapeAttr(q.title)}" oninput="setMegaSourceQuota('${q.id}', this.value)" />
-                <span class="mega-quota-unit">سؤال</span>
+          <div class="mega-lec-card ${checked ? '' : 'is-unchecked'} ${hasCustom ? 'has-custom' : ''} ${hiddenCls}" id="megaRow-${q.id}" data-search-title="${escapeAttr(searchKey)}">
+            <div class="mega-lec-top">
+              <label class="mega-lec-title-wrap" title="${escapeAttr(q.title)}">
+                <input type="checkbox" id="megaChk-${q.id}" ${checked ? 'checked' : ''} onchange="toggleMegaSourceItem('${q.id}', this.checked)" style="width:17px;height:17px;accent-color:var(--primary);flex-shrink:0;" />
+                <span class="mega-lec-title">${escapeHtml(q.title)}</span>
+              </label>
+              <div class="mega-lec-meta">
+                <span class="mega-check-qbadge" id="megaBadge-${q.id}">${escapeHtml(badgeText)}</span>
+                <div class="mega-quota-wrap ${isOver ? 'is-over' : ''}" id="megaQuotaWrap-${q.id}" title="كم سؤال تريد من هذه المحاضرة (اتركه فارغاً للتلقائي)">
+                  <input type="number" class="mega-quota-input" id="megaQuota-${q.id}" min="0" max="${availCount}" value="${escapeAttr(quotaVal)}" placeholder="تلقائي" aria-label="عدد الأسئلة من ${escapeAttr(q.title)}" oninput="setMegaSourceQuota('${q.id}', this.value)" />
+                  <span class="mega-quota-unit">سؤال</span>
+                </div>
               </div>
+            </div>
+            <div class="mega-diff-row" id="megaDiffRow-${q.id}">
+              ${buildMegaDiffRowHtml(q, diffList)}
             </div>
           </div>
         `;
 }).join('');
 renderMegaPresetsBar();
 updateMegaSelectionSummary();
+}
+function toggleMegaSourceDiff(quizId, diffKey) {
+if (!currentSubject) return;
+ensureMegaSelectionInitialized(currentSubject);
+const diffMap = megaPerQuizDiffBySubject[currentSubject];
+if (diffKey === 'all') {
+delete diffMap[quizId];
+} else if (QUIZ_DIFF_ORDER.includes(diffKey)) {
+const cur = getNormalizedMegaDiffList(currentSubject, quizId);
+const idx = cur.indexOf(diffKey);
+if (idx >= 0) cur.splice(idx, 1);
+else cur.push(diffKey);
+const ordered = QUIZ_DIFF_ORDER.filter(d => cur.includes(d));
+if (!ordered.length || ordered.length === QUIZ_DIFF_ORDER.length) delete diffMap[quizId];
+else diffMap[quizId] = ordered;
+if (megaSelectedIdsBySubject[currentSubject][quizId] === false) {
+megaSelectedIdsBySubject[currentSubject][quizId] = true;
+const chk = document.getElementById('megaChk-' + quizId);
+if (chk) chk.checked = true;
+}
+}
+const item = allItemsById.get(quizId);
+if (item) updateMegaLectureCardDynamicUI(item);
+updateMegaSelectionSummary();
+}
+function applyBulkMegaDifficulty(diffKey) {
+if (!currentSubject) return;
+const subQuizzes = ensureMegaSelectionInitialized(currentSubject);
+const selMap = megaSelectedIdsBySubject[currentSubject] || {};
+const diffMap = megaPerQuizDiffBySubject[currentSubject];
+const chosen = subQuizzes.filter(q => selMap[q.id] !== false);
+if (!chosen.length) {
+showToast('حدّد محاضرة واحدة على الأقل أولاً');
+return;
+}
+chosen.forEach(q => {
+if (diffKey === 'all') delete diffMap[q.id];
+else if (QUIZ_DIFF_ORDER.includes(diffKey)) diffMap[q.id] = [diffKey];
+});
+chosen.forEach(q => updateMegaLectureCardDynamicUI(q));
+updateMegaSelectionSummary();
+showToast(diffKey === 'all' ? 'تم ضبط كل المحاضرات المحددة على: الكل' : `تم ضبط المحاضرات المحددة على مستوى: ${getDifficultyLabel(diffKey)}`);
 }
 function renderMegaPresetsBar() {
 const bar = document.getElementById('megaPresetsBar');
@@ -731,9 +916,12 @@ return;
 const countInp = document.getElementById('megaCustomCountInput');
 const totalCount = Math.max(1, Math.min(500, parseInt(countInp ? countInp.value : '15', 10) || 15));
 const cleanQuotas = {};
+const cleanDiffs = {};
 selectedIds.forEach(id => {
 const qv = parseInt(quotaMap[id], 10);
 if (!isNaN(qv) && qv > 0) cleanQuotas[id] = Math.min(500, qv);
+const dl = getNormalizedMegaDiffList(currentSubject, id);
+if (dl.length) cleanDiffs[id] = dl;
 });
 if (!Array.isArray(megaPresetsMap[currentSubject])) megaPresetsMap[currentSubject] = [];
 const existingIdx = megaPresetsMap[currentSubject].findIndex(p => p.name === name);
@@ -742,7 +930,8 @@ id: existingIdx >= 0 ? megaPresetsMap[currentSubject][existingIdx].id : ('mp-' +
 name: name.slice(0, 60),
 totalCount,
 selectedIds,
-quotas: cleanQuotas
+quotas: cleanQuotas,
+diffs: cleanDiffs
 };
 if (existingIdx >= 0) megaPresetsMap[currentSubject][existingIdx] = entry;
 else megaPresetsMap[currentSubject].push(entry);
@@ -767,6 +956,14 @@ Object.keys(qMap).forEach(k => {
 const n = parseInt(qMap[k], 10);
 if (!isNaN(n) && n > 0 && chosenSet.has(k)) megaPerQuizCountsBySubject[currentSubject][k] = n;
 });
+megaPerQuizDiffBySubject[currentSubject] = {};
+const dMap = sanitizePlainObject(preset.diffs);
+Object.keys(dMap).forEach(k => {
+if (Array.isArray(dMap[k]) && chosenSet.has(k)) {
+const clean = QUIZ_DIFF_ORDER.filter(d => dMap[k].includes(d));
+if (clean.length && clean.length < QUIZ_DIFF_ORDER.length) megaPerQuizDiffBySubject[currentSubject][k] = clean;
+}
+});
 const countInp = document.getElementById('megaCustomCountInput');
 if (countInp && preset.totalCount) countInp.value = String(preset.totalCount);
 renderMegaSourceSelector();
@@ -785,12 +982,8 @@ function toggleMegaSourceItem(quizId, isChecked) {
 if (!currentSubject) return;
 ensureMegaSelectionInitialized(currentSubject);
 megaSelectedIdsBySubject[currentSubject][quizId] = !!isChecked;
-const row = document.getElementById('megaRow-' + quizId);
-const quotaNum = parseInt((megaPerQuizCountsBySubject[currentSubject] || {})[quizId], 10) || 0;
-if (row) {
-row.classList.toggle('is-unchecked', !isChecked);
-row.classList.toggle('has-quota', !!isChecked && quotaNum > 0);
-}
+const item = allItemsById.get(quizId);
+if (item) updateMegaLectureCardDynamicUI(item);
 updateMegaSelectionSummary();
 }
 function setMegaSourceQuota(quizId, rawVal) {
@@ -810,26 +1003,16 @@ if (chk) chk.checked = true;
 }
 }
 const item = allItemsById.get(quizId);
-const curNum = quotaMap[quizId] || 0;
-const checked = megaSelectedIdsBySubject[currentSubject][quizId] !== false;
-const row = document.getElementById('megaRow-' + quizId);
-const wrap = document.getElementById('megaQuotaWrap-' + quizId);
-if (row) {
-row.classList.toggle('is-unchecked', !checked);
-row.classList.toggle('has-quota', checked && curNum > 0);
-}
-if (wrap) {
-const over = !!(item && Array.isArray(item.questions) && item.questions.length > 0 && curNum > item.questions.length);
-wrap.classList.toggle('is-over', over);
-}
+if (item) updateMegaLectureCardDynamicUI(item);
 updateMegaSelectionSummary();
 }
 function clearAllMegaQuotas() {
 if (!currentSubject) return;
 ensureMegaSelectionInitialized(currentSubject);
 megaPerQuizCountsBySubject[currentSubject] = {};
+megaPerQuizDiffBySubject[currentSubject] = {};
 renderMegaSourceSelector();
-showToast('تم مسح الأعداد المخصصة (التوزيع الآن عشوائي تلقائي)');
+showToast('تم مسح الأعداد ومستويات الصعوبة المخصصة');
 }
 function setAllMegaSources(selectAll) {
 if (!currentSubject) return;
@@ -864,7 +1047,7 @@ const selMap = megaSelectedIdsBySubject[currentSubject] || {};
 const quotaMap = megaPerQuizCountsBySubject[currentSubject] || {};
 const chosenQuizzes = subQuizzes.filter(q => selMap[q.id] !== false);
 if (!chosenQuizzes.length) {
-showToast('اختر امتحاناً واحداً على الأقل من "تحديد الامتحانات"');
+showToast('اختر محاضرة واحدة على الأقل من "تحديد المحاضرات"');
 return;
 }
 const requestedCount = Math.max(1, parseInt(limit, 10) || 15);
@@ -878,17 +1061,28 @@ isStartingQuiz = false;
 }
 const loadedSources = [];
 let failedQuizCount = 0;
+const emptyDiffSources = [];
 results.forEach((r, idx) => {
 if (r.status === 'fulfilled' && Array.isArray(r.value) && r.value.length) {
 const item = chosenQuizzes[idx];
+const diffList = getNormalizedMegaDiffList(currentSubject, item.id);
+const filteredQs = diffList.length ? getFilteredQuestionsForMega(item, diffList) : r.value;
 const quota = Math.max(0, parseInt(quotaMap[item.id], 10) || 0);
-loadedSources.push({ item, questions: shuffleArrayCopy(r.value), quota });
+if (filteredQs.length) {
+loadedSources.push({ item, questions: shuffleArrayCopy(filteredQs), quota, diffList });
+} else if (diffList.length) {
+emptyDiffSources.push(item.title);
+}
 } else {
 failedQuizCount++;
 }
 });
 if (!loadedSources.length) {
+if (emptyDiffSources.length) {
+showToast('لا توجد أسئلة مطابقة لمستوى الصعوبة المحدد في المحاضرات المختارة');
+} else {
 showToast('تعذر قراءة الأسئلة من الامتحانات المحددة');
+}
 return;
 }
 if (failedQuizCount > 0) {
@@ -927,6 +1121,9 @@ selected = shuffleArrayCopy(selected);
 if (shortfalls.length) {
 showToast(`تم أخذ الحد الأقصى المتاح من: ${shortfalls.slice(0, 2).join('، ')}`);
 }
+}
+if (emptyDiffSources.length && !shortfalls.length) {
+showToast(`تنبيه: لم تُوجد أسئلة بالمستوى المحدد في: ${emptyDiffSources.slice(0, 2).join('، ')}`);
 }
 if (!selected.length) {
 showToast('لم يتم العثور على أسئلة كافية في المحاضرات المحددة');
@@ -1650,7 +1847,10 @@ return `
           <div class="q-card ${isFlagged ? 'flagged' : ''}">
             <div class="q-top-bar">
               <div class="q-text">${qIdx + 1}. ${escapeHtml(q.question)}</div>
-              <button class="flag-btn ${isFlagged ? 'active' : ''}" onclick="toggleQuestionFlag(${qIdx})">${isFlagged ? 'مؤشّر' : 'تأشير'}</button>
+              <div style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;">
+                ${q.difficulty ? `<span class="q-diff-badge is-${q.difficulty}">${escapeHtml(getDifficultyLabel(q.difficulty))}</span>` : ''}
+                <button class="flag-btn ${isFlagged ? 'active' : ''}" onclick="toggleQuestionFlag(${qIdx})">${isFlagged ? 'مؤشّر' : 'تأشير'}</button>
+              </div>
             </div>
             ${qImgHtml}
             <div class="q-options">${optsHtml}</div>

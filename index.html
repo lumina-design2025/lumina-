@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="./styles.css?v=v36" />
+  <link rel="stylesheet" href="./styles.css?v=v37" />
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMPKK2R9"
@@ -454,10 +454,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <span class="cat-count" id="catLabsCount">0</span>
 </button>
 </div>
+<div class="sort-controls-group">
 <button type="button" class="sort-toggle-btn" id="sortOrderBtn" onclick="toggleSortOrder()" title="تبديل الترتيب بين التنازلي والتصاعدي">
 <svg class="svg-ic sm" id="sortOrderIcon" viewBox="0 0 24 24"><path d="M3 6h13M3 12h9M3 18h5"/><path d="M18 6v12m0 0-3-3m3 3 3-3"/></svg>
 <span id="sortOrderLabel">تنازلي (الأحدث)</span>
 </button>
+<button type="button" class="sort-custom-btn" id="customOrderBtn" onclick="openCustomOrderModal()" title="رتّب المحاضرات بالترتيب الذي تريده (مثلاً 1 ثم 3 ثم 2)">
+<svg class="svg-ic sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+<span id="customOrderBtnLabel">ترتيب مخصص</span>
+</button>
+</div>
 </div>
 <div class="lecture-sub-bar" id="lectureSubBar" role="tablist" aria-label="اختيار المحاضرات أو التفاريغ">
 <button type="button" class="lecture-sub-btn active" id="subLecturesBtn" onclick="setLectureSubFilter('lectures')">
@@ -539,29 +545,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="mega-quiz-card" id="megaQuizBanner">
 <div class="mega-card-top">
 <div class="mega-card-info">
-<div style="font-size:14.5px;font-weight:800;">بنك الأسئلة الشامل للمادة (Mega Exam)</div>
-<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">يجمع أسئلة عشوائية من الامتحانات المحددة لتدريب شامل ومخصص</div>
+<div class="mega-title-row">
+<span class="mega-hero-icon" aria-hidden="true">
+<svg class="svg-ic" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+</span>
+<div style="min-width:0;">
+<div style="font-size:14.5px;font-weight:800;line-height:1.25;">بنك الأسئلة الشامل للمادة (Mega Exam)</div>
+<div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">اختر المحاضرات ومستوى صعوبة الأسئلة لكل محاضرة بدقة</div>
 </div>
-<button type="button" class="btn btn-outline btn-sm" id="btnToggleMegaSelector" onclick="toggleMegaSourceSelector()">تحديد الامتحانات</button>
+</div>
+</div>
+<button type="button" class="btn btn-outline btn-sm" id="btnToggleMegaSelector" onclick="toggleMegaSourceSelector()">تحديد المحاضرات</button>
 </div>
 <div class="mega-controls-panel">
 <div class="mega-count-box">
-<label for="megaCustomCountInput" style="font-size:12px;font-weight:800;">عدد الأسئلة المطلوب:</label>
-<input type="number" id="megaCustomCountInput" class="mega-custom-input" min="1" max="500" value="15" aria-label="عدد الأسئلة المطلوب" oninput="updateMegaSelectionSummary()" />
-<span class="mega-count-hint" id="megaCountHint">كم سؤال بدك يطلعلك من الامتحانات المحددة</span>
+<label for="megaCustomCountInput" style="font-size:12px;font-weight:800;">عدد الأسئلة:</label>
+<input type="number" id="megaCustomCountInput" class="mega-custom-input" min="1" max="500" value="15" aria-label="عدد الأسئلة المطلوب" oninput="onMegaCountInputChange()" />
+<div class="mega-quick-counts" id="megaQuickCounts">
+<button type="button" class="mega-qcount-pill" data-qcnt="10" onclick="setMegaQuickCount(10)">10</button>
+<button type="button" class="mega-qcount-pill" data-qcnt="20" onclick="setMegaQuickCount(20)">20</button>
+<button type="button" class="mega-qcount-pill" data-qcnt="30" onclick="setMegaQuickCount(30)">30</button>
+<button type="button" class="mega-qcount-pill" data-qcnt="50" onclick="setMegaQuickCount(50)">50</button>
+</div>
 </div>
 <button type="button" class="btn btn-primary btn-sm" onclick="startCustomMegaQuiz()">بدء Mega Exam</button>
 </div>
+<div class="mega-count-hint" id="megaCountHint">كم سؤال بدك يطلعلك من الامتحانات المحددة</div>
 <div id="megaPresetsBar" class="mega-presets-bar hidden"></div>
-<div id="megaSourceSelectorBox" class="hidden" style="width:100%;margin-top:8px;padding-top:10px;border-top:1px solid var(--border);">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-<span style="font-size:12px;font-weight:800;">اختر المحاضرات وحدّد كم سؤال بدك من كل محاضرة (اختياري):</span>
-<div style="display:flex;gap:5px;flex-wrap:wrap;">
+<div id="megaSourceSelectorBox" class="mega-selector-box hidden">
+<div class="mega-toolbar-top">
+<div class="mega-search-wrap">
+<input type="search" id="megaLectureSearchInput" class="mega-search-input" placeholder="ابحث عن محاضرة داخل القائمة..." oninput="filterMegaLectureList(this.value)" />
+</div>
+<div class="mega-toolbar-actions">
 <button type="button" class="btn btn-outline btn-sm" onclick="setAllMegaSources(true)">تحديد الكل</button>
 <button type="button" class="btn btn-outline btn-sm" onclick="setAllMegaSources(false)">إلغاء الكل</button>
-<button type="button" class="btn btn-outline btn-sm" onclick="clearAllMegaQuotas()">مسح الأعداد</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="clearAllMegaQuotas()">مسح التخصيص</button>
 <button type="button" class="btn btn-success btn-sm" onclick="toggleMegaPresetSaveRow()">+ حفظ كمفضلة</button>
 </div>
+</div>
+<div class="mega-bulk-diff-bar">
+<span class="mega-bulk-diff-lbl">تطبيق مستوى سريع على المحدد:</span>
+<button type="button" class="diff-pill is-all" onclick="applyBulkMegaDifficulty('all')">الكل</button>
+<button type="button" class="diff-pill is-easy" onclick="applyBulkMegaDifficulty('easy')">سهل</button>
+<button type="button" class="diff-pill is-medium" onclick="applyBulkMegaDifficulty('medium')">متوسط</button>
+<button type="button" class="diff-pill is-hard" onclick="applyBulkMegaDifficulty('hard')">صعب</button>
+<button type="button" class="diff-pill is-higher" onclick="applyBulkMegaDifficulty('higher')">قدرات عليا</button>
 </div>
 <div id="megaPresetSaveRow" class="mega-preset-save-row hidden">
 <input type="text" id="megaPresetNameInput" class="form-control" style="flex:1;min-width:150px;padding:6px 10px;font-size:12px;" placeholder="اسم المجموعة (مثال: مراجعة الميد 1-8)" />
@@ -638,6 +667,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <span class="opt-letter">E</span>
 <input type="text" id="qbOpt4" class="opt-input" placeholder="Option E (اختياري)" />
 </div>
+</div>
+<div class="form-group">
+<label>مستوى صعوبة السؤال (اختياري)</label>
+<select id="qbDifficulty" class="form-control">
+<option value="">غير محدد</option>
+<option value="easy">سهل</option>
+<option value="medium">متوسط</option>
+<option value="hard">صعب</option>
+<option value="higher">قدرات عليا</option>
+</select>
 </div>
 <div class="form-group">
 <label>توضيح الإجابة بعد الحل (اختياري)</label>
@@ -905,7 +944,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="offline-mgr-box" style="margin-top:8px;">
 <div style="min-width:0;flex:1;">
 <strong style="font-size:12.5px;display:block;">فحص سرعة التحديث وحالة النسخة</strong>
-<span id="speedDiagnosticsSummary" style="font-size:11px;color:var(--text-muted);display:block;line-height:1.5;">النسخة: v36 • اضغط فحص لقياس سرعة الكاش و Service Worker</span>
+<span id="speedDiagnosticsSummary" style="font-size:11px;color:var(--text-muted);display:block;line-height:1.5;">النسخة: v37 • اضغط فحص لقياس سرعة الكاش و Service Worker</span>
 </div>
 <button type="button" class="btn btn-primary btn-sm" onclick="runSpeedAndSwDiagnostics(true)">فحص السرعة</button>
 </div>
@@ -1392,6 +1431,38 @@ Explanation: Reason here"></textarea>
 </div>
 </div>
 </div>
+<div id="customOrderModal" class="modal-backdrop">
+<div class="modal co-modal-box">
+<div class="modal-header" style="margin-bottom:0;flex-shrink:0;">
+<div style="min-width:0;flex:1;">
+<h3 style="font-size:15.5px;line-height:1.25;">تخصيص ترتيب القائمة</h3>
+<div id="customOrderSubtitle" style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"></div>
+</div>
+<button type="button" class="icon-btn" onclick="closeModal('customOrderModal')" style="width:32px;height:32px;" aria-label="إغلاق">✕</button>
+</div>
+<div class="co-seq-box">
+<label for="customOrderSeqInput" style="font-size:11.5px;font-weight:800;color:var(--text);">ترتيب سريع بالأرقام (مثال: 1, 3, 2 لوضع محاضرة 1 ثم 3 ثم 2):</label>
+<div class="co-seq-row">
+<input type="text" id="customOrderSeqInput" class="co-seq-input" placeholder="1, 3, 2, 5, 4" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCustomSequenceInput();}" />
+<button type="button" class="btn btn-primary btn-sm" onclick="applyCustomSequenceInput()">تطبيق التسلسل</button>
+</div>
+<div class="co-presets-row">
+<button type="button" class="btn btn-outline btn-sm" onclick="applyCustomOrderPreset('incomplete')">غير المكتمل أولاً</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="applyCustomOrderPreset('highyield')">المهم ★ أولاً</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="applyCustomOrderPreset('asc')">تصاعدي (1 ← 9)</button>
+<button type="button" class="btn btn-outline btn-sm" onclick="applyCustomOrderPreset('desc')">تنازلي (9 ← 1)</button>
+</div>
+</div>
+<div id="customOrderList" class="co-list-scroll"></div>
+<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);flex-shrink:0;flex-wrap:wrap;">
+<button type="button" class="btn btn-danger btn-sm" onclick="resetCurrentCustomOrder()">إلغاء الترتيب المخصص</button>
+<div style="display:flex;gap:6px;">
+<button type="button" class="btn btn-outline btn-sm" onclick="closeModal('customOrderModal')">إلغاء</button>
+<button type="button" class="btn btn-primary btn-sm" onclick="saveAndApplyCustomOrder()">حفظ وتطبيق ✓</button>
+</div>
+</div>
+</div>
+</div>
 <div id="luminaGuideModal" class="modal-backdrop">
 <div class="modal guide-modal-box">
 <div class="modal-header" style="margin-bottom:0;flex-shrink:0;">
@@ -1473,10 +1544,10 @@ Explanation: Reason here"></textarea>
 </div>
 </div>
 <div id="toast" class="toast"></div>
-<script defer src="./app-core.js?v=v36"></script>
-<script defer src="./app-quiz.js?v=v36"></script>
-<script defer src="./app-media.js?v=v36"></script>
-<script defer src="./app-tools.js?v=v36"></script>
+<script defer src="./app-core.js?v=v37"></script>
+<script defer src="./app-quiz.js?v=v37"></script>
+<script defer src="./app-media.js?v=v37"></script>
+<script defer src="./app-tools.js?v=v37"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "58d5727533654181b818dcd3d60190ae"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
