@@ -1,4 +1,4 @@
-// Lumina v39 — Core State, Storage, Sync & Dashboard
+// Lumina v40 — Core State, Storage, Sync & Dashboard
 const GITHUB_CONFIG = {
 owner: 'lumina-design2025',
 repo: 'lumina-',
@@ -210,7 +210,7 @@ else { luminaEnPackPromise = null; resolve(false); }
 return;
 }
 const s = document.createElement('script');
-s.src = './app-i18n-en.js?v=v39';
+s.src = './app-i18n-en.js?v=v40';
 s.async = true;
 s.onload = () => resolve(true);
 s.onerror = () => { luminaEnPackPromise = null; resolve(false); };
@@ -1126,6 +1126,7 @@ document.getElementById('revisionSheetPrintable').innerHTML = html;
 openModal('revisionSheetModal');
 }
 function openBackupModal() {
+cancelBackupImportPreview();
 const ta = document.getElementById('syncCodeTextarea');
 if (ta) ta.value = '';
 openModal('backupModal');
@@ -2787,6 +2788,7 @@ if (lecBtn) lecBtn.classList.toggle('active', currentCategory === 'lectures');
 if (labBtn) labBtn.classList.toggle('active', currentCategory === 'labs');
 updateSubjectControlVisibility();
 updateSortOrderUI();
+updateSubjectBreadcrumbUI();
 persistNavState();
 renderSubjectLists();
 }
@@ -2797,6 +2799,7 @@ const subTrBtn = document.getElementById('subTranscriptsBtn');
 if (subLecBtn) subLecBtn.classList.toggle('active', currentLectureSub === 'lectures');
 if (subTrBtn) subTrBtn.classList.toggle('active', currentLectureSub === 'transcripts');
 updateSortOrderUI();
+updateSubjectBreadcrumbUI();
 persistNavState();
 renderSubjectLists();
 }
@@ -5549,14 +5552,22 @@ if (hintEl) {
 const nextUnfinished = allItems.find(i => !completedMap[i.id] && (i.kind === 'files' || i.kind === 'quizzes'));
 if (nextUnfinished) {
 const sub = SUBJECTS_BY_ID[nextUnfinished.subject];
+hintEl.dataset.nextItemId = nextUnfinished.id;
 hintEl.classList.remove('hidden');
-hintEl.textContent = isEnglishUI()
-? `Up next: ${sub ? sub.name : ''} — ${nextUnfinished.title.slice(0, 38)}`
-: `التالي للإنجاز: ${sub ? sub.name : ''} — ${nextUnfinished.title.slice(0, 38)}`;
+const txt = isEnglishUI()
+? `Up next: ${sub ? sub.name : ''} — ${nextUnfinished.title}`
+: `التالي للإنجاز: ${sub ? sub.name : ''} — ${nextUnfinished.title}`;
+hintEl.innerHTML = `<span>${escapeHtml(txt)}</span>`;
 } else {
+delete hintEl.dataset.nextItemId;
 hintEl.classList.add('hidden');
 }
 }
+}
+function openHeroUpNextItem() {
+const hintEl = document.getElementById('heroContextHint');
+const id = hintEl ? hintEl.dataset.nextItemId : '';
+if (id) openPinnedItem(id);
 }
 function updateSubjectBreadcrumbUI() {
 const bc = document.getElementById('subjectBreadcrumb');
@@ -5569,7 +5580,12 @@ const tabNames = isEn
 ? { files: 'Files', recordings: 'Recordings', quizzes: 'Quizzes', paired: 'Bundles' }
 : { files: 'الملفات', recordings: 'الريكوردات', quizzes: 'الاختبارات', paired: 'المجمّعة' };
 const tabLbl = tabNames[currentTab] || tabNames.files;
-bc.innerHTML = `<button type="button" class="breadcrumb-link" onclick="goHome()">${homeLbl}</button><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">${escapeHtml(sub.name)}</span><span class="breadcrumb-sep">/</span><span>${tabLbl}</span>`;
+let subPart = '';
+if (currentTab !== 'paired') {
+if (currentCategory === 'labs') subPart = isEn ? 'Labs' : 'اللابات';
+else if (currentTab === 'files' && currentLectureSub === 'transcripts') subPart = isEn ? 'Transcripts' : 'التفاريغ';
+}
+bc.innerHTML = `<button type="button" class="breadcrumb-link" onclick="goHome()">${homeLbl}</button><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">${escapeHtml(sub.name)}</span><span class="breadcrumb-sep">/</span><span>${tabLbl}${subPart ? ' • ' + subPart : ''}</span>`;
 }
 function togglePinItem(itemId, event) {
 if (event) event.stopPropagation();

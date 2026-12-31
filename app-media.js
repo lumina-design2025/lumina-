@@ -1,4 +1,4 @@
-// Lumina v39 — Audio, Video, PDF.js Studio & Downloads
+// Lumina v40 — Audio, Video, PDF.js Studio & Downloads
 function initWaveformBars() {
 const wf = document.getElementById('waveform');
 wf.innerHTML = '';

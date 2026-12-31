@@ -1,4 +1,4 @@
-// Lumina v39 — Quiz Builder, Runner & Mega Exam Engine
+// Lumina v40 — Quiz Builder, Runner & Mega Exam Engine
 function sanitizeQuizImageRef(raw) {
 if (typeof raw !== 'string') return '';
 const s = raw.trim();

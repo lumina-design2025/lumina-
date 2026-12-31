@@ -1,7 +1,7 @@
-// Lumina Service Worker (v31) — Split App Shell Precache & Version-Safe Cache
-const SW_VERSION = 'v31';
-const SHELL_CACHE = 'lumina-shell-v31';
-const APP_VER = 'v39';
+// Lumina Service Worker (v32) — Split App Shell Precache & Version-Safe Cache
+const SW_VERSION = 'v32';
+const SHELL_CACHE = 'lumina-shell-v32';
+const APP_VER = 'v40';
 
 const SHELL_URLS = [
   './',

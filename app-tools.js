@@ -1,4 +1,4 @@
-// Lumina v39 — Search, Flashcards, Guide, Boot & Service Worker
+// Lumina v40 — Search, Flashcards, Guide, Boot & Service Worker
 let searchDebounceTimer = null;
 function handleSearchDebounced(query) {
 clearTimeout(searchDebounceTimer);
@@ -955,7 +955,6 @@ const fLbl = document.getElementById('drawerFontScaleLbl');
 if (fLbl) fLbl.textContent = Math.round(studyFontScale * 100) + '%';
 const overlay = document.getElementById('warmDimOverlay');
 if (overlay) overlay.classList.toggle('hidden', !warmDimEnabled);
-document.body.classList.toggle('warm-night-active', warmDimEnabled);
 const wdBtn = document.getElementById('drawerWarmDimBtn');
 if (wdBtn) wdBtn.classList.toggle('active', warmDimEnabled);
 document.body.classList.toggle('density-compact', compactDensityMode);
@@ -2016,7 +2015,7 @@ if (document.hidden || !navigator.onLine || activeQuiz || isSyncInFlight) return
 syncGitHubFiles(false);
 }, 120 * 1000);
 }
-const LUMINA_APP_VERSION = 'v39';
+const LUMINA_APP_VERSION = 'v40';
 function pingActiveServiceWorker(timeoutMs = 1200) {
 return new Promise((resolve) => {
 try {
