@@ -1,4 +1,4 @@
-// Lumina v38 — Core State, Storage, Sync & Dashboard
+// Lumina v39 — Core State, Storage, Sync & Dashboard
 const GITHUB_CONFIG = {
 owner: 'lumina-design2025',
 repo: 'lumina-',
@@ -91,6 +91,14 @@ let recentHistoryFilterSub = 'all';
 let recentHistoryLimit = 30;
 let splitSyncLocked = false;
 let splitSyncingGuard = false;
+let pinnedItemIds = [];
+let pinnedBarCollapsed = false;
+let subjectLastTabMap = {};
+let streakRestDays = [];
+let currentAccentColor = 'teal';
+let compactDensityMode = false;
+let listScrollMemory = {};
+let pendingBackupImportData = null;
 let audioSkipStep = 10;
 let audioPlayQueue = [];
 let studyFontScale = 1.0;
@@ -202,7 +210,7 @@ else { luminaEnPackPromise = null; resolve(false); }
 return;
 }
 const s = document.createElement('script');
-s.src = './app-i18n-en.js?v=v38';
+s.src = './app-i18n-en.js?v=v39';
 s.async = true;
 s.onload = () => resolve(true);
 s.onerror = () => { luminaEnPackPromise = null; resolve(false); };
@@ -751,6 +759,13 @@ scratchpadImage = safeStorageGet('lumina_scratchpad_img_v1', '');
 try { customOrderMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_custom_order_v1') || '{}')); } catch (e) { customOrderMap = {}; }
 try { audioClipsMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_audio_clips_v1') || '{}')); } catch (e) { audioClipsMap = {}; }
 try { slideAudioLinksMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_slide_audio_links_v1') || '{}')); } catch (e) { slideAudioLinksMap = {}; }
+try { const rawPins = JSON.parse(localStorage.getItem('lumina_pinned_items_v1') || '[]'); pinnedItemIds = Array.isArray(rawPins) ? rawPins.map(String).slice(0, 6) : []; } catch (e) { pinnedItemIds = []; }
+pinnedBarCollapsed = safeStorageGet('lumina_pinned_collapsed_v1', '0') === '1';
+try { subjectLastTabMap = sanitizePlainObject(JSON.parse(localStorage.getItem('lumina_sub_tabs_v1') || '{}')); } catch (e) { subjectLastTabMap = {}; }
+try { const rawRd = JSON.parse(localStorage.getItem('lumina_streak_rest_v1') || '[]'); streakRestDays = Array.isArray(rawRd) ? rawRd.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d))) : []; } catch (e) { streakRestDays = []; }
+const savedAccent = safeStorageGet('lumina_accent_v1', 'teal');
+currentAccentColor = ['teal', 'blue', 'olive', 'crimson'].includes(savedAccent) ? savedAccent : 'teal';
+compactDensityMode = safeStorageGet('lumina_density_v1', 'comfortable') === 'compact';
 const savedSort = safeStorageGet('lumina_sort_order_v1', 'desc');
 currentSortOrder = (savedSort === 'asc' || savedSort === 'desc') ? savedSort : 'desc';
 updateSortOrderUI();
@@ -813,6 +828,9 @@ function saveSubjectOrderState() { safeStorageSet('lumina_subject_order_v1', JSO
 function saveCustomOrderState() { safeStorageSet('lumina_custom_order_v1', JSON.stringify(customOrderMap)); }
 function saveAudioClipsState() { safeStorageSet('lumina_audio_clips_v1', JSON.stringify(audioClipsMap)); }
 function saveSlideAudioLinksState() { safeStorageSet('lumina_slide_audio_links_v1', JSON.stringify(slideAudioLinksMap)); }
+function savePinnedItemsState() { safeStorageSet('lumina_pinned_items_v1', JSON.stringify(pinnedItemIds)); }
+function saveSubjectLastTabState() { safeStorageSet('lumina_sub_tabs_v1', JSON.stringify(subjectLastTabMap)); }
+function saveStreakRestDaysState() { safeStorageSet('lumina_streak_rest_v1', JSON.stringify(streakRestDays)); }
 function isReviewDue(id) {
 const val = completedMap[id];
 if (!val || typeof val !== 'number') return false;
@@ -827,6 +845,7 @@ showToast('تمت إزالة علامة الإنجاز');
 } else {
 completedMap[id] = Date.now();
 recordDailyCompletedLecture();
+triggerHaptic(10);
 showToast('تم تحديده كمكتمل ✓');
 }
 saveCompletedState();
@@ -1141,6 +1160,10 @@ subjectOrderIds,
 customOrderMap,
 audioClipsMap,
 slideAudioLinksMap,
+pinnedItemIds,
+streakRestDays,
+accentColor: currentAccentColor,
+density: compactDensityMode ? 'compact' : 'comfortable',
 scratchpadText
 };
 if (includeSketches) payload.sketchesMap = sketchesMap;
@@ -1407,6 +1430,10 @@ slideAudioLinksMap[pdfId] = { recId: String(entry.recId || ''), links };
 });
 saveSlideAudioLinksState();
 }
+if (Array.isArray(data.pinnedItemIds)) { pinnedItemIds = data.pinnedItemIds.map(String).slice(0, 6); savePinnedItemsState(); }
+if (Array.isArray(data.streakRestDays)) { streakRestDays = data.streakRestDays.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d))); saveStreakRestDaysState(); }
+if (typeof data.accentColor === 'string' && ['teal', 'blue', 'olive', 'crimson'].includes(data.accentColor)) { setAccentColor(data.accentColor, false); }
+if (data.density === 'compact' || data.density === 'comfortable') { compactDensityMode = data.density === 'compact'; safeStorageSet('lumina_density_v1', data.density); applyComfortPreferencesUI(); }
 if (typeof data.scratchpadText === 'string') {
 scratchpadText = data.scratchpadText;
 safeStorageSet('lumina_scratchpad_txt_v1', scratchpadText);
@@ -1440,6 +1467,58 @@ const reader = new FileReader();
 reader.onload = () => {
 try {
 const data = JSON.parse(reader.result);
+if (!data || typeof data !== 'object' || Array.isArray(data) || data.app !== 'Lumina') {
+showToast('ملف النسخة الاحتياطية غير صالح');
+return;
+}
+pendingBackupImportData = data;
+renderBackupPreviewBox(data, file.name);
+} catch (e) {
+showToast('حدث خطأ أثناء قراءة الملف');
+}
+};
+reader.readAsText(file);
+}
+function renderBackupPreviewBox(data, fileName) {
+const box = document.getElementById('backupPreviewBox');
+if (!box) return;
+const doneCnt = (data.completedMap && typeof data.completedMap === 'object') ? Object.keys(data.completedMap).length : 0;
+const notesCnt = (data.notesMap && typeof data.notesMap === 'object') ? Object.keys(data.notesMap).length : 0;
+const quizCnt = (data.quizHistoryMap && typeof data.quizHistoryMap === 'object') ? Object.keys(data.quizHistoryMap).length : 0;
+const bmCnt = (data.bookmarksMap && typeof data.bookmarksMap === 'object') ? Object.values(data.bookmarksMap).reduce((a, b) => a + (Array.isArray(b) ? b.length : 0), 0) : 0;
+let expDate = '';
+if (data.exportedAt) {
+try { expDate = new Date(data.exportedAt).toLocaleDateString(getUiLocale(), { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) {}
+}
+box.classList.remove('hidden');
+box.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <strong style="font-size:12px;color:var(--primary);">معاينة النسخة قبل الاستعادة</strong>
+          <span style="font-size:10.5px;color:var(--text-muted);font-weight:700;">${escapeHtml(expDate || fileName || '')}</span>
+        </div>
+        <div class="backup-preview-grid">
+          <div class="backup-preview-stat"><span>محاضرات مكتملة</span><strong>${doneCnt}</strong></div>
+          <div class="backup-preview-stat"><span>ملاحظات</span><strong>${notesCnt}</strong></div>
+          <div class="backup-preview-stat"><span>اختبارات محلولة</span><strong>${quizCnt}</strong></div>
+          <div class="backup-preview-stat"><span>علامات صوتية</span><strong>${bmCnt}</strong></div>
+        </div>
+        <div style="display:flex;gap:6px;justify-content:flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="cancelBackupImportPreview()">إلغاء</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="confirmBackupImportPreview()">تأكيد الاستعادة ✓</button>
+        </div>
+      `;
+}
+function cancelBackupImportPreview() {
+pendingBackupImportData = null;
+const box = document.getElementById('backupPreviewBox');
+if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+}
+function confirmBackupImportPreview() {
+if (!pendingBackupImportData) return;
+const data = pendingBackupImportData;
+pendingBackupImportData = null;
+const box = document.getElementById('backupPreviewBox');
+if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
 if (!applyImportedBackupData(data)) {
 showToast('ملف النسخة الاحتياطية غير صالح');
 return;
@@ -1448,12 +1527,7 @@ closeModal('backupModal');
 renderDashboard();
 if (currentSubject) renderSubjectView();
 refreshSearchIfActive();
-showToast('تمت استعادة جميع إنجازاتك وملاحظاتك بأمان');
-} catch (e) {
-showToast('حدث خطأ أثناء قراءة الملف');
-}
-};
-reader.readAsText(file);
+showToast('تمت استعادة جميع إنجازاتك وملاحظاتك بأمان ✓');
 }
 function bytesToBase64Url(bytes) {
 let binary = '';
@@ -2377,6 +2451,8 @@ const isBreak = pomoPhase === 'break';
 const isPausedMidway = !pomoRunning && pomoRemainingSec > 0 && pomoRemainingSec < pomoTotalSec;
 if (headerTime) headerTime.textContent = str;
 if (headerBtn) headerBtn.classList.toggle('active', pomoRunning);
+if (dialSvg) dialSvg.classList.toggle('is-breathing', pomoRunning);
+updateDynamicBrowserTitle();
 if (bigTimer) bigTimer.textContent = str;
 if (modeLabel) {
 modeLabel.textContent = pomoBreakMins > 0
@@ -3488,6 +3564,10 @@ btn.classList.toggle('active', btn.dataset.themeVal === theme);
 });
 }
 function setThemeDirect(theme, notify = true) {
+if (notify) {
+document.documentElement.classList.add('theme-transitioning');
+setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 240);
+}
 document.documentElement.setAttribute('data-theme', theme);
 safeStorageSet('lumina_theme', theme);
 updateThemeIcon(theme);
@@ -3761,8 +3841,14 @@ document.querySelectorAll('.drawer-sub-btn').forEach(b => b.classList.remove('ac
 const dEl = document.getElementById('drawerNav-' + id);
 if (dEl) dEl.classList.add('active');
 }
+function saveCurrentListScrollPos() {
+if (currentSubject && !activeQuiz) {
+listScrollMemory[getOrderScopeKey()] = window.scrollY || 0;
+}
+}
 function goHome() {
 if (activeQuiz && !closeQuizRunner()) return;
+saveCurrentListScrollPos();
 destroySplitPanes();
 splitViewActive = false;
 currentSubject = null;
@@ -3776,15 +3862,17 @@ persistNavState();
 renderDashboard();
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function openSubject(subjectId, targetTab = 'files', targetCategory = 'lectures', targetLectureSub = 'lectures') {
+function openSubject(subjectId, targetTab = null, targetCategory = 'lectures', targetLectureSub = 'lectures') {
 if (activeQuiz && !closeQuizRunner()) return;
+saveCurrentListScrollPos();
 destroySplitPanes();
 splitViewActive = false;
 document.getElementById('splitStudyContainer').classList.add('hidden');
 document.getElementById('regularSubjectContent').classList.remove('hidden');
 document.getElementById('btnSplitView').classList.remove('btn-primary');
 currentSubject = subjectId;
-currentTab = targetTab;
+const rememberedTab = subjectLastTabMap && subjectLastTabMap[subjectId];
+currentTab = targetTab || (['files', 'recordings', 'quizzes', 'paired'].includes(rememberedTab) ? rememberedTab : 'files');
 currentCategory = (targetCategory === 'labs') ? 'labs' : 'lectures';
 currentLectureSub = (targetLectureSub === 'transcripts') ? 'transcripts' : 'lectures';
 currentTagFilter = '';
@@ -3806,7 +3894,8 @@ document.getElementById('globalSearch').value = '';
 setBottomNavActive(subjectId);
 persistNavState();
 renderSubjectView();
-window.scrollTo({ top: 0, behavior: 'smooth' });
+const savedScrollY = listScrollMemory[getOrderScopeKey()] || 0;
+window.scrollTo({ top: savedScrollY > 40 ? savedScrollY : 0, behavior: savedScrollY > 40 ? 'auto' : 'smooth' });
 }
 function resumeSavedRecording(itemId, subjectId) {
 const targetItem = allItemsById.get(itemId);
@@ -3832,10 +3921,13 @@ const totalQuizzes = allItems.filter(i => i.kind === 'quizzes').length;
 const totalCount = allItems.length;
 const doneCount = allItems.filter(i => completedMap[i.id]).length;
 const overallPct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
-document.getElementById('statFiles').textContent = totalFiles;
-document.getElementById('statRecordings').textContent = totalRecs;
-document.getElementById('statQuizzes').textContent = totalQuizzes;
-document.getElementById('statCompleted').textContent = overallPct + '%';
+animateCountUpEl(document.getElementById('statFiles'), totalFiles, '');
+animateCountUpEl(document.getElementById('statRecordings'), totalRecs, '');
+animateCountUpEl(document.getElementById('statQuizzes'), totalQuizzes, '');
+animateCountUpEl(document.getElementById('statCompleted'), overallPct, '%');
+updateHeroGreetingUI();
+renderPinnedItemsBar();
+if (typeof updateStreakUI === 'function') updateStreakUI();
 const contSec = document.getElementById('continueListeningSection');
 const contCard = document.getElementById('continueListeningCard');
 const combinedMediaSaved = [
@@ -3952,6 +4044,9 @@ return `
                 <svg class="svg-ic sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                 <span>${quizzes} اختبار</span>
               </div>
+            </div>
+            <div class="subject-card-bar" aria-hidden="true">
+              <div class="subject-card-bar-fill" style="width:${subPct}%;background:${sub.color};"></div>
             </div>
           </div>
         `;
@@ -4104,6 +4199,11 @@ if (subTrLbl && currentSubject) subTrLbl.textContent = getTranscriptSectionLabel
 if (chips) chips.classList.toggle('hidden', inQuizRunner || currentTab === 'quizzes' || currentTab === 'paired');
 }
 function switchTab(tab) {
+if (currentSubject) {
+listScrollMemory[getOrderScopeKey()] = window.scrollY || 0;
+subjectLastTabMap[currentSubject] = tab;
+saveSubjectLastTabState();
+}
 currentTab = tab;
 document.getElementById('tabFiles').classList.toggle('active', tab === 'files');
 document.getElementById('tabRecordings').classList.toggle('active', tab === 'recordings');
@@ -4115,6 +4215,7 @@ document.getElementById('quizzesPanel').classList.toggle('hidden', tab !== 'quiz
 document.getElementById('pairedPanel').classList.toggle('hidden', tab !== 'paired');
 updateSubjectControlVisibility();
 updateSortOrderUI();
+updateSubjectBreadcrumbUI();
 persistNavState();
 renderSubjectLists();
 }
@@ -4160,6 +4261,9 @@ document.getElementById('subjectDetailDesc').textContent = sub.desc;
 const iconEl = document.getElementById('subjectDetailIcon');
 iconEl.innerHTML = SUBJECT_SVGS[sub.id];
 iconEl.style.background = sub.color;
+const hdrCard = document.getElementById('subjectHeaderCard');
+if (hdrCard) hdrCard.style.setProperty('--active-sub-color', sub.color);
+updateSubjectBreadcrumbUI();
 const subItems = allItems.filter(i => i.subject === currentSubject);
 const doneCount = subItems.filter(i => completedMap[i.id]).length;
 const pct = subItems.length ? Math.round((doneCount / subItems.length) * 100) : 0;
@@ -4603,8 +4707,10 @@ const val = ta.value.trim();
 if (val) notesMap[id] = val;
 else delete notesMap[id];
 saveNotesState();
-showToast(val || sketchesMap[id] ? 'تم حفظ ملاحظات المحاضرة' : 'تم مسح الملاحظة');
+triggerHaptic(8);
 refreshNoteViews(id);
+flashInlineSavedBadge('noteSavedBadge-' + id);
+if (!val && !sketchesMap[id]) showToast('تم مسح الملاحظة');
 }
 function copyItemNote(id, event) {
 if (event) event.stopPropagation();
@@ -4870,6 +4976,8 @@ bookmarksMap[itemId].sort((a, b) => a.time - b.time);
 saveBookmarksState();
 pendingBookmark = null;
 closeModal('bookmarkModal');
+triggerHaptic(8);
+updateAudioSeekMarkers(itemId);
 showToast('تم حفظ العلامة المرجعية');
 if (currentSubject) renderSubjectLists();
 refreshSearchIfActive();
@@ -4892,6 +5000,7 @@ if (guardTouchLock()) return;
 if (!bookmarksMap[itemId]) return;
 bookmarksMap[itemId] = bookmarksMap[itemId].filter(b => b.id !== bmId);
 saveBookmarksState();
+updateAudioSeekMarkers(itemId);
 if (currentSubject) renderSubjectLists();
 refreshSearchIfActive();
 }
@@ -5069,7 +5178,7 @@ const offlineBtnHtml = item.isGitHub
 const noteSectionHtml = `
         ${hasAnyNote ? `<div class="saved-note-preview" id="notePreview-${item.id}">
           <div class="saved-note-head">
-            <strong>دفتر ملاحظات المحاضرة</strong>
+            <strong>دفتر ملاحظات المحاضرة <span class="inline-saved-badge" id="noteSavedBadge-${item.id}">تم الحفظ ✓</span></strong>
             <div class="saved-note-actions">
               <button type="button" class="btn btn-outline btn-sm" onclick="openNoteEditor('${item.id}', event)">تعديل</button>
               ${savedNote ? `<button type="button" class="btn btn-outline btn-sm" onclick="copyItemNote('${item.id}', event)">نسخ</button>` : ''}
@@ -5136,6 +5245,7 @@ return `
 
             <div class="secondary-drawer-actions hidden" id="moreDrawer-${item.id}">
               <button class="btn ${isHY ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleItemHighYield('${item.id}', event)">${isHY ? '★ مهم جداً' : '☆ تمييز كمهم'}</button>
+              <button class="btn ${pinnedItemIds.includes(item.id) ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="togglePinItem('${item.id}', event)">${pinnedItemIds.includes(item.id) ? 'مثبّت في الرئيسية ✓' : 'تثبيت في الرئيسية'}</button>
               ${shareLinkBtnHtml}
               ${offlineBtnHtml}
               <button class="btn btn-outline btn-sm" onclick="toggleNoteEditor('${item.id}')">ملاحظة</button>
@@ -5194,6 +5304,7 @@ return `
 
               <div class="secondary-drawer-actions hidden" id="moreDrawer-${item.id}">
                 <button class="btn ${isHY ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleItemHighYield('${item.id}', event)">${isHY ? '★ مهم جداً' : '☆ تمييز كمهم'}</button>
+              <button class="btn ${pinnedItemIds.includes(item.id) ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="togglePinItem('${item.id}', event)">${pinnedItemIds.includes(item.id) ? 'مثبّت في الرئيسية ✓' : 'تثبيت في الرئيسية'}</button>
                 ${shareLinkBtnHtml}
                 ${offlineBtnHtml}
                 <button class="btn btn-outline btn-sm" onclick="toggleNoteEditor('${item.id}')">ملاحظة</button>
@@ -5305,6 +5416,7 @@ return `
 
             <div class="secondary-drawer-actions hidden" id="moreDrawer-${item.id}">
               <button class="btn ${isHY ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleItemHighYield('${item.id}', event)">${isHY ? '★ مهم جداً' : '☆ تمييز كمهم'}</button>
+              <button class="btn ${pinnedItemIds.includes(item.id) ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="togglePinItem('${item.id}', event)">${pinnedItemIds.includes(item.id) ? 'مثبّت في الرئيسية ✓' : 'تثبيت في الرئيسية'}</button>
               ${shareLinkBtnHtml}
               ${!item.isLink ? `<button class="btn ${voiceBoostEnabled ? 'btn-purple' : 'btn-outline'} btn-sm" onclick="toggleVoiceBoost()">وضوح الصوت</button>` : ''}
               ${!item.isLink ? `<button class="btn ${isLoopThis ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleAbLoop('${item.id}')">${loopLabel}</button>` : ''}
@@ -5361,6 +5473,7 @@ return `
 
             <div class="secondary-drawer-actions hidden" id="moreDrawer-${item.id}">
               <button class="btn ${isHY ? 'btn-warning' : 'btn-outline'} btn-sm" onclick="toggleItemHighYield('${item.id}', event)">${isHY ? '★ مهم جداً' : '☆ تمييز كمهم'}</button>
+              <button class="btn ${pinnedItemIds.includes(item.id) ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="togglePinItem('${item.id}', event)">${pinnedItemIds.includes(item.id) ? 'مثبّت في الرئيسية ✓' : 'تثبيت في الرئيسية'}</button>
               ${shareLinkBtnHtml}
               ${offlineBtnHtml}
               <button class="btn btn-outline btn-sm" onclick="toggleNoteEditor('${item.id}')">ملاحظة</button>
@@ -5370,4 +5483,168 @@ return `
           </div>
         `;
 }
+}
+
+function triggerHaptic(ms = 8) {
+try {
+if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+navigator.vibrate(ms);
+}
+} catch (e) {}
+}
+function animateCountUpEl(el, targetVal, suffix = '') {
+if (!el) return;
+const end = Math.max(0, Math.round(Number(targetVal) || 0));
+const prev = parseInt(el.dataset.lastCountVal, 10);
+if (prev === end || end === 0) {
+el.textContent = end + suffix;
+el.dataset.lastCountVal = String(end);
+return;
+}
+const start = isFinite(prev) ? prev : 0;
+el.dataset.lastCountVal = String(end);
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+el.textContent = end + suffix;
+return;
+}
+const dur = 280;
+const t0 = performance.now();
+const step = (now) => {
+const p = Math.min(1, (now - t0) / dur);
+const eased = 1 - Math.pow(1 - p, 3);
+el.textContent = Math.round(start + (end - start) * eased) + suffix;
+if (p < 1) requestAnimationFrame(step);
+};
+requestAnimationFrame(step);
+}
+function flashInlineSavedBadge(elId) {
+const el = document.getElementById(elId);
+if (!el) return;
+el.classList.add('is-visible');
+clearTimeout(el._hideTimer);
+el._hideTimer = setTimeout(() => el.classList.remove('is-visible'), 2000);
+}
+function updateDynamicBrowserTitle() {
+const baseTitle = isEnglishUI() ? 'Lumina | Dental Study Vault' : 'Lumina | خزنة طب الأسنان الدراسية';
+if (pomoRunning && pomoRemainingSec > 0) {
+document.title = `${formatSeconds(pomoRemainingSec)} • Lumina`;
+} else if (swRunning) {
+const swTot = swElapsedSec + Math.floor((Date.now() - swStartedAt) / 1000);
+document.title = `${formatSeconds(swTot)} • Lumina`;
+} else {
+document.title = baseTitle;
+}
+}
+function updateHeroGreetingUI() {
+const hEl = document.getElementById('heroGreetingTitle');
+const hintEl = document.getElementById('heroContextHint');
+if (hEl) {
+const hr = new Date().getHours();
+const isEn = isEnglishUI();
+if (hr >= 5 && hr < 12) hEl.textContent = isEn ? 'Good Morning' : 'صباح الخير';
+else if (hr >= 12 && hr < 18) hEl.textContent = isEn ? 'Good Afternoon' : 'مساء الخير';
+else hEl.textContent = isEn ? 'Focused Evening' : 'سهرة دراسية موفّقة';
+}
+if (hintEl) {
+const nextUnfinished = allItems.find(i => !completedMap[i.id] && (i.kind === 'files' || i.kind === 'quizzes'));
+if (nextUnfinished) {
+const sub = SUBJECTS_BY_ID[nextUnfinished.subject];
+hintEl.classList.remove('hidden');
+hintEl.textContent = isEnglishUI()
+? `Up next: ${sub ? sub.name : ''} — ${nextUnfinished.title.slice(0, 38)}`
+: `التالي للإنجاز: ${sub ? sub.name : ''} — ${nextUnfinished.title.slice(0, 38)}`;
+} else {
+hintEl.classList.add('hidden');
+}
+}
+}
+function updateSubjectBreadcrumbUI() {
+const bc = document.getElementById('subjectBreadcrumb');
+if (!bc || !currentSubject) return;
+const sub = SUBJECTS_BY_ID[currentSubject];
+if (!sub) return;
+const isEn = isEnglishUI();
+const homeLbl = isEn ? 'Home' : 'الرئيسية';
+const tabNames = isEn
+? { files: 'Files', recordings: 'Recordings', quizzes: 'Quizzes', paired: 'Bundles' }
+: { files: 'الملفات', recordings: 'الريكوردات', quizzes: 'الاختبارات', paired: 'المجمّعة' };
+const tabLbl = tabNames[currentTab] || tabNames.files;
+bc.innerHTML = `<button type="button" class="breadcrumb-link" onclick="goHome()">${homeLbl}</button><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">${escapeHtml(sub.name)}</span><span class="breadcrumb-sep">/</span><span>${tabLbl}</span>`;
+}
+function togglePinItem(itemId, event) {
+if (event) event.stopPropagation();
+if (guardTouchLock()) return;
+const idx = pinnedItemIds.indexOf(itemId);
+if (idx >= 0) {
+pinnedItemIds.splice(idx, 1);
+showToast('تم إلغاء التثبيت من الرئيسية');
+} else {
+if (pinnedItemIds.length >= 4) pinnedItemIds.pop();
+pinnedItemIds.unshift(itemId);
+triggerHaptic(10);
+showToast('تم التثبيت في الرئيسية ✓');
+}
+savePinnedItemsState();
+renderPinnedItemsBar();
+if (currentSubject) renderSubjectLists();
+}
+function togglePinnedBarCollapse() {
+pinnedBarCollapsed = !pinnedBarCollapsed;
+safeStorageSet('lumina_pinned_collapsed_v1', pinnedBarCollapsed ? '1' : '0');
+renderPinnedItemsBar();
+}
+function openPinnedItem(itemId) {
+const it = allItemsById.get(itemId);
+if (!it) return;
+if (it.kind === 'quizzes') { startQuiz(it.id); return; }
+if (it.kind === 'files' && !it.isLink) { previewItem(it.id); return; }
+openSubject(it.subject, it.kind, isLabItem(it) ? 'labs' : 'lectures', isTranscriptItem(it) ? 'transcripts' : 'lectures');
+}
+function renderPinnedItemsBar() {
+const sec = document.getElementById('pinnedItemsSection');
+const list = document.getElementById('pinnedItemsList');
+const btn = document.getElementById('btnTogglePinnedCollapse');
+if (!sec || !list) return;
+const valid = pinnedItemIds.map(id => allItemsById.get(id)).filter(Boolean);
+if (!valid.length) {
+sec.classList.add('hidden');
+return;
+}
+sec.classList.remove('hidden');
+if (btn) btn.textContent = pinnedBarCollapsed ? `إظهار (${valid.length})` : 'إخفاء';
+list.classList.toggle('hidden', pinnedBarCollapsed);
+if (pinnedBarCollapsed) return;
+list.innerHTML = valid.map(it => {
+const sub = SUBJECTS_BY_ID[it.subject];
+return `
+        <div class="pinned-chip" onclick="openPinnedItem('${it.id}')" title="${escapeAttr(it.title)}">
+          <span class="pinned-chip-title">${escapeHtml(it.title)}</span>
+          <span class="pinned-chip-sub">${sub ? escapeHtml(sub.name) : ''}</span>
+          <button type="button" class="pinned-chip-del" onclick="togglePinItem('${it.id}', event)" title="إزالة">✕</button>
+        </div>
+      `;
+}).join('');
+}
+function setAccentColor(accent, notify = true) {
+const valid = ['teal', 'blue', 'olive', 'crimson'];
+const clean = valid.includes(accent) ? accent : 'teal';
+currentAccentColor = clean;
+if (clean === 'teal') document.documentElement.removeAttribute('data-accent');
+else document.documentElement.setAttribute('data-accent', clean);
+safeStorageSet('lumina_accent_v1', clean);
+document.querySelectorAll('#accentSwatchesGroup .accent-dot-btn').forEach(b => {
+b.classList.toggle('active', b.dataset.accentVal === clean);
+});
+if (notify) {
+triggerHaptic(8);
+const names = { teal: 'تركواز Lumina', blue: 'أزرق هادئ', olive: 'زيتي', crimson: 'عنابي' };
+showToast(`لون التمييز: ${names[clean] || clean}`);
+}
+}
+function toggleDensityMode() {
+compactDensityMode = !compactDensityMode;
+safeStorageSet('lumina_density_v1', compactDensityMode ? 'compact' : 'comfortable');
+applyComfortPreferencesUI();
+triggerHaptic(8);
+showToast(compactDensityMode ? 'كثافة العرض: مضغوط' : 'كثافة العرض: مريح');
 }

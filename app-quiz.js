@@ -1,4 +1,4 @@
-// Lumina v38 — Quiz Builder, Runner & Mega Exam Engine
+// Lumina v39 — Quiz Builder, Runner & Mega Exam Engine
 function sanitizeQuizImageRef(raw) {
 if (typeof raw !== 'string') return '';
 const s = raw.trim();
@@ -1332,6 +1332,26 @@ return `<span class="q-word ${isHl ? 'is-hl' : ''}" onclick="toggleQuizWordHighl
 }).join('');
 return `${qIdx + 1}. ${body}`;
 }
+function buildPerQuestionTelemetryHtml(q, qIdx, isFinished) {
+if (!isFinished) return '';
+const sec = Number(activeQuizTimeMap[qIdx]) || 0;
+const seq = Array.isArray(activeQuizChangeLog[qIdx]) ? activeQuizChangeLog[qIdx] : [];
+const hasSwitch = seq.length >= 2 && seq[0] !== seq[seq.length - 1];
+if (!sec && !hasSwitch) return '';
+const isEn = isEnglishUI();
+const timeStr = sec > 0 ? (isEn ? `Time: ${formatSeconds(sec)}` : `الوقت: ${formatSeconds(sec)}`) : '';
+let switchBadge = '';
+if (hasSwitch) {
+const firstOk = seq[0] === q.answer;
+const finalOk = seq[seq.length - 1] === q.answer;
+if (!firstOk && finalOk) switchBadge = `<span class="q-tel-badge is-good">${isEn ? 'Changed: Wrong → Right' : 'تعديل: غلط ← صح'}</span>`;
+else if (firstOk && !finalOk) switchBadge = `<span class="q-tel-badge is-bad">${isEn ? 'Changed: Right → Wrong' : 'تعديل: صح ← غلط'}</span>`;
+else switchBadge = `<span class="q-tel-badge is-mid">${isEn ? 'Changed: Wrong → Wrong' : 'تعديل: غلط ← غلط'}</span>`;
+} else if (quizExamMode && activeQuizAnswers[qIdx] !== undefined) {
+switchBadge = `<span class="q-tel-badge is-mid">${isEn ? 'First choice kept' : 'إجابة أولى ثابتة'}</span>`;
+}
+return `<div class="q-telemetry-line"><span>${timeStr}</span>${switchBadge}</div>`;
+}
 function buildExamAnalyticsCardHtml(qs) {
 if (!quizExamMode || !quizExamSubmitted || !Array.isArray(qs) || !qs.length) return '';
 let wrongToRight = 0;
@@ -1439,6 +1459,7 @@ return;
 try {
 const stripHugeDataImg = (q) => {
 const out = { question: q.question, options: q.options, answer: q.answer, explanation: q.explanation };
+if (q.difficulty) out.difficulty = q.difficulty;
 if (q.image && (!String(q.image).startsWith('data:') || String(q.image).length < 180000)) out.image = q.image;
 if (q.imageCaption) out.imageCaption = q.imageCaption;
 if (q._imgCtx) out._imgCtx = q._imgCtx;
@@ -1761,6 +1782,7 @@ if (!Array.isArray(activeQuizChangeLog[qIdx])) activeQuizChangeLog[qIdx] = [];
 const seq = activeQuizChangeLog[qIdx];
 if (!seq.length || seq[seq.length - 1] !== optIdx) seq.push(optIdx);
 activeQuizAnswers[qIdx] = optIdx;
+triggerHaptic(6);
 saveActiveQuizSession();
 renderActiveQuiz();
 } else {
@@ -1906,10 +1928,11 @@ saveQuizHistoryState();
 const deltaText = prev
 ? `<div style="font-size:12.5px;margin-top:4px;opacity:0.95;">أول محاولة: <strong>${firstPct}%</strong> • الحالية: <strong>${pct}%</strong> ${delta !== 0 ? `(${delta > 0 ? '+' : ''}${delta}%)` : ''}</div>`
 : '';
+const shouldAnimateScore = banner.classList.contains('hidden');
 banner.classList.remove('hidden');
 banner.innerHTML = `
           <div style="font-size:13px;opacity:0.9;">انتهى الاختبار! نتيجتك النهائية</div>
-          <div style="font-size:28px;font-weight:800;margin:4px 0;">${score} / ${total} (${pct}%)</div>
+          <div style="font-size:28px;font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums;">${score} / ${total} (<span id="quizBannerPctVal">${pct}%</span>)</div>
           ${deltaText}
           ${buildExamAnalyticsCardHtml(qs)}
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
@@ -1918,6 +1941,10 @@ banner.innerHTML = `
             <button class="btn btn-sm" style="background:#fff;color:#0f766e;" onclick="resetActiveQuiz()">إعادة الاختبار كاملاً</button>
           </div>
         `;
+if (shouldAnimateScore) {
+const pctEl = document.getElementById('quizBannerPctVal');
+if (pctEl) { pctEl.dataset.lastCountVal = '0'; animateCountUpEl(pctEl, pct, '%'); }
+}
 } else {
 banner.classList.add('hidden');
 }
@@ -1991,6 +2018,7 @@ return `
             ${qImgHtml}
             <div class="q-options">${optsHtml}</div>
             ${expHtml}
+            ${buildPerQuestionTelemetryHtml(q, qIdx, isFinished)}
           </div>
         `;
 }).join('');

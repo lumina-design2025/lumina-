@@ -9,7 +9,7 @@
   <meta name="application-name" content="Lumina" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <style id="luminaBootStyle">html.lumina-lang-booting body{opacity:0 !important;}</style>
-  <script>(function(){try{if(localStorage.getItem('lumina_lang')==='en'){var d=document.documentElement;d.lang='en';d.dir='ltr';d.classList.add('lumina-lang-booting');document.title='Lumina | Dental Study Vault';var s=document.createElement('script');s.src='./app-i18n-en.js?v=v38';s.async=false;document.head.appendChild(s);setTimeout(function(){d.classList.remove('lumina-lang-booting');},950);}}catch(e){}})();</script>
+  <script>(function(){try{var d=document.documentElement;var th=localStorage.getItem('lumina_theme');if(th)d.setAttribute('data-theme',th);var ac=localStorage.getItem('lumina_accent_v1');if(ac&&ac!=='teal')d.setAttribute('data-accent',ac);if(localStorage.getItem('lumina_lang')==='en'){d.lang='en';d.dir='ltr';d.classList.add('lumina-lang-booting');document.title='Lumina | Dental Study Vault';var s=document.createElement('script');s.src='./app-i18n-en.js?v=v39';s.async=false;document.head.appendChild(s);setTimeout(function(){d.classList.remove('lumina-lang-booting');},950);}}catch(e){}})();</script>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https:; worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src 'self' blob: https://view.officeapps.live.com https://docs.google.com https://drive.google.com https://www.youtube-nocookie.com https://www.youtube.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com;" />
   <title>Lumina | خزنة طب الأسنان الدراسية</title>
   <!-- Deferred Google Tag Manager (GTM-KMPKK2R9 — never blocks initial paint) -->
@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="./styles.css?v=v38" />
+  <link rel="stylesheet" href="./styles.css?v=v39" />
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMPKK2R9"
@@ -49,6 +49,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="search-box">
 <svg class="svg-ic search-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
 <input id="globalSearch" type="search" placeholder="ابحث عن محاضرة، ريكورد، أو اختبار..." oninput="handleSearchDebounced(this.value)" />
+<button type="button" class="cmdk-kbd" onclick="openCommandPalette()" title="لوحة الأوامر السريعة (Ctrl+K)" style="cursor:pointer;margin-inline-end:6px;flex-shrink:0;">⌘K</button>
 </div>
 <button class="icon-btn" onclick="openScratchpadModal()" title="دفتر المسودات وسبورة الرسم السريع">
 <svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -223,6 +224,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button type="button" class="font-step-btn" onclick="adjustStudyFontScale(0.1)" aria-label="تكبير الخط">A+</button>
 </div>
 </div>
+<div class="drawer-comfort-row" style="margin-bottom:8px;">
+<button type="button" class="comfort-toggle-btn is-full" id="drawerDensityBtn" onclick="toggleDensityMode()" title="التبديل بين العرض المريح للآيباد والمضغوط للموبايل">كثافة العرض: مريح</button>
+</div>
+<div class="accent-swatches-row">
+<span style="font-size:11px;font-weight:700;color:var(--text-muted);">لون التمييز</span>
+<div class="accent-swatches-group" id="accentSwatchesGroup">
+<button type="button" class="accent-dot-btn active" data-accent-val="teal" style="background:#0f766e;" onclick="setAccentColor('teal')" title="تركواز Lumina" aria-label="تركواز Lumina"></button>
+<button type="button" class="accent-dot-btn" data-accent-val="blue" style="background:#0369a1;" onclick="setAccentColor('blue')" title="أزرق هادئ" aria-label="أزرق هادئ"></button>
+<button type="button" class="accent-dot-btn" data-accent-val="olive" style="background:#4d7c0f;" onclick="setAccentColor('olive')" title="زيتي" aria-label="زيتي"></button>
+<button type="button" class="accent-dot-btn" data-accent-val="crimson" style="background:#9f1239;" onclick="setAccentColor('crimson')" title="عنابي" aria-label="عنابي"></button>
+</div>
+</div>
 <div class="drawer-sec-label">المظهر البصري</div>
 <div class="theme-segmented" id="drawerThemeSeg">
 <button type="button" class="theme-seg-btn" data-theme-val="light" onclick="setThemeDirect('light')">نهاري</button>
@@ -263,6 +276,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div class="hero">
 <div class="hero-top-row">
+<div class="hero-brand-cluster">
 <div class="lumina-brand-mark">
 <span class="logo-gem" title="Lumina">
 <svg class="lumina-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -278,11 +292,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </span>
 <span>LUMINA</span>
 </div>
-<div class="hero-top-actions">
-<button class="sync-pill-inline" onclick="syncGitHubFiles(true)" title="تحديث الملفات من السحابة">
+<button type="button" class="status-dot-btn" onclick="syncGitHubFiles(true)" title="حالة الاتصال — اضغط للتحديث من السحابة">
 <span class="sync-dot loading" id="syncDot"></span>
-<span id="syncText">جاري المزامنة...</span>
+<span id="syncText">متصل</span>
 </button>
+</div>
+<div class="hero-top-actions">
 <button class="hero-share-btn" onclick="copyPrivateLink()">
 <svg class="svg-ic sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
 <span>نسخ الرابط</span>
@@ -298,8 +313,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 <div class="hero-headline-row">
-<h1>أهلاً بك</h1>
-<p>المحاضرات والريكوردات والاختبارات منظمة حسب المواد</p>
+<h1 id="heroGreetingTitle">أهلاً بك</h1>
+<p id="heroGreetingSub">المحاضرات والريكوردات والاختبارات منظمة حسب المواد</p>
+<div id="heroContextHint" class="hero-context-hint hidden"></div>
 </div>
 <div class="hero-stats">
 <div class="stat-box">
@@ -331,6 +347,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <span class="daily-metric-ic is-success"><svg class="svg-ic sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
 <span>أسئلة اليوم: <strong id="todayQuestionsVal">0</strong></span>
 </span>
+<span class="daily-metric-divider" aria-hidden="true"></span>
+<span class="streak-pill" id="homeStreakPill" title="سلسلة أيام الدراسة المستمرة (مع يوم استراحة أسبوعي)">0 يوم</span>
 </div>
 <span class="daily-summary-link">ملخص الأسبوع ←</span>
 </div>
@@ -355,6 +373,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 <button class="btn btn-primary btn-sm" onclick="triggerInstallApp()" style="flex-shrink:0;">تثبيت</button>
+</div>
+<div id="pinnedItemsSection" class="pinned-bar-card hidden">
+<div class="pinned-bar-head">
+<span style="font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;">
+<svg class="svg-ic sm" style="color:var(--primary);" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+<span>المثبّتات السريعة</span>
+</span>
+<button type="button" class="btn btn-outline btn-sm" id="btnTogglePinnedCollapse" onclick="togglePinnedBarCollapse()" style="padding:2px 8px;font-size:11px;">إخفاء</button>
+</div>
+<div id="pinnedItemsList" class="pinned-chips-row"></div>
 </div>
 <div id="continueListeningSection" class="hidden" style="margin-bottom:12px;">
 <div class="section-title" style="margin-top:4px;">
@@ -395,7 +423,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </section>
 <section id="subjectView" class="hidden">
-<div class="subject-header">
+<div class="subject-header" id="subjectHeaderCard">
+<nav class="breadcrumb-bar" id="subjectBreadcrumb" aria-label="مسار التنقل"></nav>
 <div class="back-row">
 <button class="btn btn-outline btn-sm" onclick="goHome()">→ الرجوع للرئيسية</button>
 <div class="subject-progress-pill" title="نسبة إنجازك في هذه المادة">
@@ -954,6 +983,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <input type="file" id="restoreBackupInput" accept=".json" class="hidden" onchange="importProgressBackup(event)" />
 <button type="button" class="btn btn-outline" onclick="document.getElementById('restoreBackupInput').click()">استعادة من ملف (.json)</button>
 </div>
+<div id="backupPreviewBox" class="backup-preview-box hidden"></div>
 <div class="offline-mgr-box">
 <div style="min-width:0;flex:1;">
 <strong style="font-size:12.5px;display:block;">مدير مساحة الأوفلاين والتخزين</strong>
@@ -965,7 +995,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="offline-mgr-box" style="margin-top:8px;">
 <div style="min-width:0;flex:1;">
 <strong style="font-size:12.5px;display:block;">فحص سرعة التحديث وحالة النسخة</strong>
-<span id="speedDiagnosticsSummary" style="font-size:11px;color:var(--text-muted);display:block;line-height:1.5;">النسخة: v38 • اضغط فحص لقياس سرعة الكاش و Service Worker</span>
+<span id="speedDiagnosticsSummary" style="font-size:11px;color:var(--text-muted);display:block;line-height:1.5;">النسخة: v39 • اضغط فحص لقياس سرعة الكاش و Service Worker</span>
 </div>
 <button type="button" class="btn btn-primary btn-sm" onclick="runSpeedAndSwDiagnostics(true)">فحص السرعة</button>
 </div>
@@ -1389,6 +1419,7 @@ Explanation: Reason here"></textarea>
 <a class="btn btn-outline btn-sm hidden" id="previewDirectLink" target="_blank" rel="noopener noreferrer">فتح خارجي</a>
 </div>
 </div>
+<div class="preview-read-progress hidden" id="previewReadProgressBar"><div class="preview-read-progress-fill" id="previewReadProgressFill"></div></div>
 <div id="previewAudioSyncBar" class="preview-audio-sync-bar hidden">
 <div class="pas-top-row">
 <select id="previewSyncRecSelect" class="pas-rec-select" onchange="onPreviewSyncRecChange(this.value)" aria-label="اختر الريكورد المرتبط"></select>
@@ -1609,10 +1640,23 @@ Explanation: Reason here"></textarea>
 </div>
 </div>
 <div id="toast" class="toast"></div>
-<script defer src="./app-core.js?v=v38"></script>
-<script defer src="./app-quiz.js?v=v38"></script>
-<script defer src="./app-media.js?v=v38"></script>
-<script defer src="./app-tools.js?v=v38"></script>
+<button type="button" id="backToTopBtn" class="back-to-top-btn" onclick="scrollBackToTop()" title="العودة للأعلى" aria-label="العودة للأعلى">
+<svg class="svg-ic" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+<div id="commandPaletteModal" class="modal-backdrop">
+<div class="modal cmdk-modal">
+<div class="cmdk-input-wrap">
+<svg class="svg-ic sm" style="color:var(--text-muted);flex-shrink:0;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+<input type="text" id="cmdkSearchInput" class="cmdk-input" placeholder="اكتب اسم محاضرة أو أداة (مؤقت، أسبوع، مسودة، لغة)..." oninput="renderCommandPaletteResults(this.value)" onkeydown="handleCommandPaletteKeydown(event)" />
+<span class="cmdk-kbd">ESC</span>
+</div>
+<div id="cmdkResultsList" class="cmdk-list"></div>
+</div>
+</div>
+<script defer src="./app-core.js?v=v39"></script>
+<script defer src="./app-quiz.js?v=v39"></script>
+<script defer src="./app-media.js?v=v39"></script>
+<script defer src="./app-tools.js?v=v39"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "58d5727533654181b818dcd3d60190ae"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

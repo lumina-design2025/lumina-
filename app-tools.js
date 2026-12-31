@@ -1,4 +1,4 @@
-// Lumina v38 — Search, Flashcards, Guide, Boot & Service Worker
+// Lumina v39 — Search, Flashcards, Guide, Boot & Service Worker
 let searchDebounceTimer = null;
 function handleSearchDebounced(query) {
 clearTimeout(searchDebounceTimer);
@@ -343,6 +343,7 @@ const entry = ensureTodayActivity();
 entry.focusMins = (Number(entry.focusMins) || 0) + m;
 saveDailyActivityState();
 updateDailyActivityUI();
+checkDailyMilestones();
 }
 function recordDailyQuestionSolved(count = 1) {
 const c = Math.max(1, Math.round(Number(count) || 1));
@@ -350,6 +351,7 @@ const entry = ensureTodayActivity();
 entry.questions = (Number(entry.questions) || 0) + c;
 saveDailyActivityState();
 updateDailyActivityUI();
+checkDailyMilestones();
 }
 function recordDailyCompletedLecture() {
 const entry = ensureTodayActivity();
@@ -363,6 +365,7 @@ const fmEl = document.getElementById('todayFocusMinsVal');
 const qEl = document.getElementById('todayQuestionsVal');
 if (fmEl) fmEl.textContent = `${today.focusMins || 0} د`;
 if (qEl) qEl.textContent = `${today.questions || 0}`;
+updateStreakUI();
 }
 let weeklySummaryTab = 'browse';
 let weeklyBrowseOffset = 0;
@@ -475,7 +478,8 @@ function renderWeeklySummaryContent() {
 const box = document.getElementById('weeklySummaryContent');
 if (!box) return;
 const maxOff = getMaxAvailableWeekOffset();
-const tabsHtml = `
+const streakBannerHtml = buildWeeklyStreakBannerHtml();
+const tabsHtml = streakBannerHtml + `
         <div class="wk-mode-tabs">
           <button type="button" class="wk-mode-tab ${weeklySummaryTab === 'browse' ? 'active' : ''}" onclick="switchWeeklySummaryTab('browse')">سجل الأسابيع</button>
           <button type="button" class="wk-mode-tab ${weeklySummaryTab === 'compare' ? 'active' : ''}" onclick="switchWeeklySummaryTab('compare')">مقارنة أسبوعين</button>
@@ -725,6 +729,7 @@ if (focusTimerMode === 'stopwatch' && (swRunning || totalSec > 0)) {
 if (hdr) hdr.textContent = formatSeconds(totalSec);
 if (hdrBtn) hdrBtn.classList.toggle('active', swRunning);
 }
+updateDynamicBrowserTitle();
 }
 function toggleStopwatch() {
 if (swRunning) {
@@ -950,8 +955,16 @@ const fLbl = document.getElementById('drawerFontScaleLbl');
 if (fLbl) fLbl.textContent = Math.round(studyFontScale * 100) + '%';
 const overlay = document.getElementById('warmDimOverlay');
 if (overlay) overlay.classList.toggle('hidden', !warmDimEnabled);
+document.body.classList.toggle('warm-night-active', warmDimEnabled);
 const wdBtn = document.getElementById('drawerWarmDimBtn');
 if (wdBtn) wdBtn.classList.toggle('active', warmDimEnabled);
+document.body.classList.toggle('density-compact', compactDensityMode);
+const dBtn = document.getElementById('drawerDensityBtn');
+if (dBtn) {
+dBtn.textContent = compactDensityMode ? 'كثافة العرض: مضغوط' : 'كثافة العرض: مريح';
+dBtn.classList.toggle('active', compactDensityMode);
+}
+setAccentColor(currentAccentColor, false);
 document.body.classList.toggle('handed-left', leftHandedMode);
 const hBtn = document.getElementById('drawerHandedBtn');
 if (hBtn) {
@@ -1279,52 +1292,86 @@ if (st) st.textContent = val.trim() ? 'تم الحفظ تلقائياً ✓' : '
 async function generateQuizScoreCard(score, total, pct) {
 const sub = SUBJECTS_BY_ID[currentSubject];
 const qTitle = (activeQuiz && activeQuiz.title) ? activeQuiz.title : 'Lumina Exam';
+const elapsedSec = quizSessionOpenedAt ? Math.max(1, Math.round((Date.now() - quizSessionOpenedAt) / 1000)) : 0;
+let improvedCnt = 0;
+if (activeQuiz && Array.isArray(activeQuiz.workingQuestions) && activeQuizChangeLog) {
+Object.keys(activeQuizChangeLog).forEach(k => {
+const qIdx = parseInt(k, 10);
+const seq = activeQuizChangeLog[k];
+const q = activeQuiz.workingQuestions[qIdx];
+if (q && Array.isArray(seq) && seq.length >= 2 && seq[0] !== q.answer && seq[seq.length - 1] === q.answer) {
+improvedCnt++;
+}
+});
+}
 const canvas = document.createElement('canvas');
 canvas.width = 1080;
 canvas.height = 1080;
 const ctx = canvas.getContext('2d');
 const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
-grad.addColorStop(0, '#070a0f');
-grad.addColorStop(0.55, '#101b29');
-grad.addColorStop(1, '#0c272c');
+grad.addColorStop(0, '#070a10');
+grad.addColorStop(0.5, '#0f172a');
+grad.addColorStop(1, '#0c2a2e');
 ctx.fillStyle = grad;
 ctx.fillRect(0, 0, 1080, 1080);
-ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-ctx.lineWidth = 4;
-ctx.strokeRect(42, 42, 996, 996);
+const glow = ctx.createRadialGradient(540, 420, 40, 540, 420, 380);
+glow.addColorStop(0, 'rgba(45,212,191,0.16)');
+glow.addColorStop(1, 'rgba(45,212,191,0)');
+ctx.fillStyle = glow;
+ctx.fillRect(0, 0, 1080, 1080);
+ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+ctx.lineWidth = 3;
+ctx.strokeRect(44, 44, 992, 992);
 ctx.fillStyle = '#2dd4bf';
-ctx.font = '800 42px sans-serif';
+ctx.font = '800 40px sans-serif';
 ctx.textAlign = 'center';
-ctx.fillText('LUMINA', 540, 130);
+ctx.fillText('LUMINA', 540, 126);
 ctx.fillStyle = '#94a3b8';
-ctx.font = '600 28px sans-serif';
-ctx.fillText(sub ? `${sub.name} — ${sub.en}` : 'Dental Study Vault', 540, 182);
-const cx = 540, cy = 470, r = 180;
+ctx.font = '600 26px sans-serif';
+ctx.fillText(sub ? `${sub.name} — ${sub.en}` : 'Dental Study Vault', 540, 174);
+const cx = 540, cy = 430, r = 165;
 ctx.beginPath();
 ctx.arc(cx, cy, r, 0, Math.PI * 2);
-ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-ctx.lineWidth = 24;
+ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+ctx.lineWidth = 22;
 ctx.stroke();
 const ringColor = pct >= 80 ? '#34d399' : (pct >= 60 ? '#fbbf24' : '#f87171');
 ctx.beginPath();
 ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * (pct / 100)));
 ctx.strokeStyle = ringColor;
-ctx.lineWidth = 24;
+ctx.lineWidth = 22;
 ctx.lineCap = 'round';
 ctx.stroke();
 ctx.fillStyle = '#f8fafc';
-ctx.font = '800 96px sans-serif';
+ctx.font = '800 92px sans-serif';
 ctx.fillText(`${pct}%`, cx, cy + 20);
-ctx.fillStyle = '#94a3b8';
-ctx.font = '700 34px sans-serif';
-ctx.fillText(`${score} / ${total}`, cx, cy + 78);
+ctx.fillStyle = '#cbd5e1';
+ctx.font = '700 32px sans-serif';
+ctx.fillText(`${score} / ${total}`, cx, cy + 72);
 ctx.fillStyle = '#f1f5f9';
-ctx.font = '700 34px sans-serif';
-const trimmedTitle = qTitle.length > 48 ? qTitle.slice(0, 46) + '…' : qTitle;
-ctx.fillText(trimmedTitle, 540, 760);
+ctx.font = '700 31px sans-serif';
+const trimmedTitle = qTitle.length > 46 ? qTitle.slice(0, 44) + '…' : qTitle;
+ctx.fillText(trimmedTitle, 540, 680);
+const drawStatPill = (x, y, w, h, lbl, val, accent) => {
+ctx.fillStyle = 'rgba(255,255,255,0.06)';
+ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+ctx.lineWidth = 2;
+ctx.fillRect(x, y, w, h);
+ctx.strokeRect(x, y, w, h);
+ctx.fillStyle = accent;
+ctx.font = '800 32px sans-serif';
+ctx.fillText(val, x + w / 2, y + 50);
+ctx.fillStyle = '#94a3b8';
+ctx.font = '600 20px sans-serif';
+ctx.fillText(lbl, x + w / 2, y + 86);
+};
+const isEn = isEnglishUI();
+drawStatPill(110, 735, 265, 110, isEn ? 'Course' : 'المادة', sub ? sub.name : 'Lumina', '#38bdf8');
+drawStatPill(407, 735, 265, 110, isEn ? 'Time Spent' : 'الوقت المستغرق', elapsedSec > 0 ? formatSeconds(elapsedSec) : '—', '#2dd4bf');
+drawStatPill(705, 735, 265, 110, isEn ? 'Improved (W→R)' : 'تعديل للأفضل', String(improvedCnt), '#34d399');
 ctx.fillStyle = '#64748b';
-ctx.font = '600 24px sans-serif';
-ctx.fillText(new Date().toLocaleDateString(getUiLocale(), { year: 'numeric', month: 'long', day: 'numeric' }), 540, 830);
+ctx.font = '600 23px sans-serif';
+ctx.fillText(new Date().toLocaleDateString(getUiLocale(), { year: 'numeric', month: 'long', day: 'numeric' }), 540, 945);
 canvas.toBlob(async (blob) => {
 if (!blob) return;
 const fname = `lumina-score-${pct}pct.png`;
@@ -1404,6 +1451,13 @@ showToast('تم تنزيل دفتر ملاحظات المادة ✓');
 }
 function initKeyboardShortcuts() {
 window.addEventListener('keydown', (e) => {
+if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+e.preventDefault();
+const cm = document.getElementById('commandPaletteModal');
+if (cm && cm.classList.contains('open')) closeModal('commandPaletteModal');
+else openCommandPalette();
+return;
+}
 const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
 if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
 if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1759,6 +1813,7 @@ restoreFocusTimerSession();
 configureAudioSessionPlayback();
 initIosInAppBanner();
 initKeyboardShortcuts();
+initScrollAndSheenUX();
 initMultiTabStorageSync();
 window.addEventListener('hashchange', () => { handleDeepLinkHash(); });
 const hasCachedGh = hydrateCachedGitHubItems(true);
@@ -1961,7 +2016,7 @@ if (document.hidden || !navigator.onLine || activeQuiz || isSyncInFlight) return
 syncGitHubFiles(false);
 }, 120 * 1000);
 }
-const LUMINA_APP_VERSION = 'v38';
+const LUMINA_APP_VERSION = 'v39';
 function pingActiveServiceWorker(timeoutMs = 1200) {
 return new Promise((resolve) => {
 try {
@@ -2046,7 +2101,7 @@ const watchedKeys = new Set([
 'lumina_bookmarks_v1', 'lumina_quiz_hist_v1', 'lumina_exam_dates_v1',
 'lumina_mistakes_v1', 'lumina_comp_tables_v1', 'lumina_mega_presets_v1',
 'lumina_pdf_bm_v1', 'lumina_pdf_pages_v1', 'lumina_daily_activity_v1',
-'lumina_subject_order_v1', 'lumina_custom_order_v1', 'lumina_audio_clips_v1', 'lumina_slide_audio_links_v1', 'lumina_theme', 'lumina_lang'
+'lumina_subject_order_v1', 'lumina_custom_order_v1', 'lumina_audio_clips_v1', 'lumina_slide_audio_links_v1', 'lumina_pinned_items_v1', 'lumina_streak_rest_v1', 'lumina_accent_v1', 'lumina_density_v1', 'lumina_theme', 'lumina_lang'
 ]);
 window.addEventListener('storage', (e) => {
 if (!e || !e.key || !watchedKeys.has(e.key)) return;
@@ -2063,4 +2118,240 @@ loadPdfPagesMemory();
 renderDashboard();
 if (currentSubject && !activeQuiz) renderSubjectView();
 });
+}
+
+function getWeekIdFromDateKey(dateKey) {
+const m = String(dateKey || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+if (!m) return '';
+const d = new Date(Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10)));
+const dayNum = d.getUTCDay() || 7;
+d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+const wkNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+return `${d.getUTCFullYear()}-W${String(wkNo).padStart(2, '0')}`;
+}
+function isDayActiveForStreak(dateKey) {
+const rec = dailyActivityMap && dailyActivityMap[dateKey];
+if (!rec || typeof rec !== 'object') return false;
+return (Number(rec.focusMins) || 0) >= 15 || (Number(rec.questions) || 0) >= 10 || (Number(rec.completed) || 0) >= 1;
+}
+function computeCalmStreakInfo() {
+const restSet = new Set(Array.isArray(streakRestDays) ? streakRestDays : []);
+const now = new Date();
+const todayKey = getTodayDateKey();
+const curWeekId = getWeekIdFromDateKey(todayKey);
+const restUsedThisWeek = (streakRestDays || []).some(d => getWeekIdFromDateKey(d) === curWeekId);
+let streak = 0;
+let startOffset = (isDayActiveForStreak(todayKey) || restSet.has(todayKey)) ? 0 : 1;
+for (let i = startOffset; i < 365; i++) {
+const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+if (isDayActiveForStreak(k)) {
+streak++;
+} else if (restSet.has(k)) {
+continue;
+} else {
+break;
+}
+}
+return {
+streak,
+todayActive: isDayActiveForStreak(todayKey),
+todayIsRest: restSet.has(todayKey),
+restUsedThisWeek
+};
+}
+function updateStreakUI() {
+const pill = document.getElementById('homeStreakPill');
+if (!pill) return;
+const info = computeCalmStreakInfo();
+const isEn = isEnglishUI();
+pill.classList.toggle('is-rest', info.todayIsRest);
+if (info.todayIsRest) {
+pill.textContent = isEn ? `Rest Day • ${info.streak}d` : `يوم استراحة • ${info.streak} ي`;
+} else {
+pill.textContent = isEn ? `${info.streak}d streak` : `${info.streak} يوم`;
+}
+}
+function toggleTodayStreakRestDay() {
+if (guardTouchLock()) return;
+const todayKey = getTodayDateKey();
+const curWeekId = getWeekIdFromDateKey(todayKey);
+const idx = streakRestDays.indexOf(todayKey);
+if (idx >= 0) {
+streakRestDays.splice(idx, 1);
+saveStreakRestDaysState();
+updateStreakUI();
+renderWeeklySummaryContent();
+showToast('تم إلغاء يوم الاستراحة لهذا اليوم');
+return;
+}
+const alreadyUsed = streakRestDays.some(d => getWeekIdFromDateKey(d) === curWeekId);
+if (alreadyUsed) {
+showToast('استخدمت يوم الاستراحة المجاني لهذا الأسبوع بالفعل');
+return;
+}
+streakRestDays.push(todayKey);
+if (streakRestDays.length > 60) streakRestDays = streakRestDays.slice(-60);
+saveStreakRestDaysState();
+triggerHaptic(10);
+updateStreakUI();
+renderWeeklySummaryContent();
+showToast('تم تفعيل يوم استراحة — سلسلتك الدراسية محفوظة ✓');
+}
+function buildWeeklyStreakBannerHtml() {
+const info = computeCalmStreakInfo();
+const isEn = isEnglishUI();
+const subTxt = info.todayIsRest
+? (isEn ? 'Rest day active — your streak is safely paused today' : 'يوم الاستراحة مفعّل — سلسلتك محفوظة اليوم')
+: (info.todayActive
+? (isEn ? 'Today counted ✓ (15m+ focus or 10+ Qs)' : 'تم احتساب اليوم ✓ (15 د تركيز أو 10 أسئلة)')
+: (isEn ? 'Study 15m or solve 10 Qs today to continue' : 'ادرس 15 دقيقة أو حل 10 أسئلة اليوم للاستمرار'));
+const btnTxt = info.todayIsRest
+? (isEn ? 'Cancel Rest Day' : 'إلغاء الاستراحة')
+: (info.restUsedThisWeek ? (isEn ? 'Rest Used' : 'استُخدمت الاستراحة') : (isEn ? 'Use Rest Day' : 'يوم استراحة'));
+return `
+        <div class="wk-streak-banner">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:13px;font-weight:800;color:var(--text);">
+              ${isEn ? `Study Streak: ${info.streak} day(s)` : `استمرارية الدراسة: ${info.streak} يوم`}
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:1px;">${subTxt}</div>
+          </div>
+          <button type="button" class="btn ${info.todayIsRest ? 'btn-primary' : 'btn-outline'} btn-sm" ${(!info.todayIsRest && info.restUsedThisWeek) ? 'disabled' : ''} onclick="toggleTodayStreakRestDay()">${btnTxt}</button>
+        </div>
+      `;
+}
+function checkDailyMilestones() {
+const key = getTodayDateKey();
+const today = dailyActivityMap[key] || { focusMins: 0, questions: 0, completed: 0 };
+const storeKey = 'lumina_milestones_' + key;
+let seen = {};
+try { seen = JSON.parse(safeStorageGet(storeKey, '{}') || '{}') || {}; } catch (e) { seen = {}; }
+let msg = '';
+const fm = Number(today.focusMins) || 0;
+const qs = Number(today.questions) || 0;
+if (fm >= 60 && !seen.m60) { seen.m60 = 1; msg = 'أنجزت ساعة تركيز كاملة اليوم — استمرار ممتاز ✓'; }
+else if (fm >= 30 && !seen.m30) { seen.m30 = 1; msg = 'أنجزت 30 دقيقة تركيز اليوم ✓'; }
+else if (qs >= 30 && !seen.q30) { seen.q30 = 1; msg = 'حللت 30 سؤالاً اليوم — أداء رائع ✓'; }
+else if (qs >= 15 && !seen.q15) { seen.q15 = 1; msg = 'أكملت 15 سؤالاً اليوم ✓'; }
+if (msg) {
+safeStorageSet(storeKey, JSON.stringify(seen));
+triggerHaptic(12);
+setTimeout(() => showToast(msg), 350);
+}
+}
+let cmdkActiveIndex = 0;
+let cmdkCurrentActions = [];
+function openCommandPalette() {
+const inp = document.getElementById('cmdkSearchInput');
+if (inp) inp.value = '';
+cmdkActiveIndex = 0;
+renderCommandPaletteResults('');
+openModal('commandPaletteModal');
+setTimeout(() => { if (inp) inp.focus(); }, 40);
+}
+function renderCommandPaletteResults(rawQuery) {
+const listEl = document.getElementById('cmdkResultsList');
+if (!listEl) return;
+const q = normalizeArabicText(String(rawQuery || '')).trim().toLowerCase();
+const isEn = isEnglishUI();
+const actions = [
+{ title: isEn ? 'Focus Timer (Pomodoro)' : 'مؤقت التركيز (بومودورو)', sub: isEn ? 'Tool' : 'أداة', run: () => openPomodoroModal() },
+{ title: isEn ? 'Weekly Progress & Compare' : 'ملخص الإنجاز الأسبوعي والمقارنة', sub: isEn ? 'Stats' : 'إنجاز', run: () => openWeeklySummaryModal() },
+{ title: isEn ? 'Scratchpad & Drawing' : 'دفتر المسودات وسبورة الرسم', sub: isEn ? 'Tool' : 'أداة', run: () => openScratchpadModal() },
+{ title: isEn ? 'Exam Dates Countdown' : 'جدول ومواعيد الامتحانات', sub: isEn ? 'Tool' : 'أداة', run: () => openExamDatesModal() },
+{ title: isEn ? 'GPA Calculator' : 'حاسبة المعدل التراكمي', sub: isEn ? 'Tool' : 'أداة', run: () => openGpaModal() },
+{ title: isEn ? 'Backup & Sync' : 'النسخ الاحتياطي والمزامنة', sub: isEn ? 'System' : 'نظام', run: () => openBackupModal() },
+{ title: isEn ? 'Switch Theme' : 'تبديل المظهر البصري', sub: isEn ? 'Appearance' : 'مظهر', run: () => cycleTheme() },
+{ title: isEn ? 'Switch Language (AR / EN)' : 'تبديل لغة الموقع (AR / EN)', sub: isEn ? 'Language' : 'لغة', run: () => toggleAppLanguage() }
+];
+getOrderedSubjects().forEach(s => {
+actions.push({
+title: `${s.name} — ${s.en}`,
+sub: isEn ? 'Course' : 'مادة',
+run: () => openSubject(s.id)
+});
+});
+const matchedActions = actions.filter(a => !q || normalizeArabicText(a.title + ' ' + a.sub).toLowerCase().includes(q));
+const matchedItems = q
+? allItems.filter(it => normalizeArabicText(it.title || '').toLowerCase().includes(q)).slice(0, 14).map(it => {
+const sub = SUBJECTS_BY_ID[it.subject];
+return {
+title: it.title,
+sub: `${sub ? sub.name : ''} • ${it.kind === 'quizzes' ? (isEn ? 'Quiz' : 'اختبار') : (it.kind === 'recordings' ? (isEn ? 'Audio' : 'ريكورد') : (isEn ? 'File' : 'ملف'))}`,
+run: () => openPinnedItem(it.id)
+};
+})
+: [];
+cmdkCurrentActions = [...matchedItems, ...matchedActions].slice(0, 18);
+if (cmdkActiveIndex >= cmdkCurrentActions.length) cmdkActiveIndex = 0;
+if (!cmdkCurrentActions.length) {
+listEl.innerHTML = `<div class="empty-state" style="padding:18px;"><strong>${isEn ? 'No matching results' : 'لا توجد نتائج مطابقة'}</strong></div>`;
+return;
+}
+listEl.innerHTML = cmdkCurrentActions.map((act, i) => `
+        <button type="button" class="cmdk-row ${i === cmdkActiveIndex ? 'is-active' : ''}" onclick="executeCommandPaletteItem(${i})">
+          <div class="cmdk-row-main">
+            <span class="cmdk-row-title">${escapeHtml(act.title)}</span>
+          </div>
+          <span class="cmdk-row-sub">${escapeHtml(act.sub)}</span>
+        </button>
+      `).join('');
+}
+function executeCommandPaletteItem(idx) {
+const act = cmdkCurrentActions[idx];
+closeModal('commandPaletteModal');
+if (act && typeof act.run === 'function') act.run();
+}
+function handleCommandPaletteKeydown(e) {
+if (!cmdkCurrentActions.length) return;
+if (e.key === 'ArrowDown') {
+e.preventDefault();
+cmdkActiveIndex = (cmdkActiveIndex + 1) % cmdkCurrentActions.length;
+updateCmdkActiveRow();
+} else if (e.key === 'ArrowUp') {
+e.preventDefault();
+cmdkActiveIndex = (cmdkActiveIndex - 1 + cmdkCurrentActions.length) % cmdkCurrentActions.length;
+updateCmdkActiveRow();
+} else if (e.key === 'Enter') {
+e.preventDefault();
+executeCommandPaletteItem(cmdkActiveIndex);
+}
+}
+function updateCmdkActiveRow() {
+const rows = document.querySelectorAll('#cmdkResultsList .cmdk-row');
+rows.forEach((r, i) => {
+r.classList.toggle('is-active', i === cmdkActiveIndex);
+if (i === cmdkActiveIndex && r.scrollIntoView) r.scrollIntoView({ block: 'nearest' });
+});
+}
+function scrollBackToTop() {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function initScrollAndSheenUX() {
+let scrollRaf = false;
+const syncScrollDecor = () => {
+scrollRaf = false;
+const y = window.scrollY || 0;
+document.body.classList.toggle('is-scrolled', y > 10);
+const topBtn = document.getElementById('backToTopBtn');
+if (topBtn) topBtn.classList.toggle('is-visible', y > 420);
+};
+window.addEventListener('scroll', () => {
+if (!scrollRaf) {
+scrollRaf = true;
+requestAnimationFrame(syncScrollDecor);
+}
+}, { passive: true });
+syncScrollDecor();
+if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+document.addEventListener('pointermove', (e) => {
+const card = e.target && e.target.closest ? e.target.closest('.subject-card, .item-card') : null;
+if (!card) return;
+const rect = card.getBoundingClientRect();
+card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+}, { passive: true });
+}
 }

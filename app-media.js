@@ -1,4 +1,4 @@
-// Lumina v38 — Audio, Video, PDF.js Studio & Downloads
+// Lumina v39 — Audio, Video, PDF.js Studio & Downloads
 function initWaveformBars() {
 const wf = document.getElementById('waveform');
 wf.innerHTML = '';
@@ -1228,6 +1228,7 @@ const scrubLblEl = document.getElementById(`${uid}-scrubLbl`);
 const syncScrubber = (p) => {
 if (scrubberEl) scrubberEl.value = String(p);
 if (scrubLblEl) scrubLblEl.textContent = `${p} / ${totalPages}`;
+if (!opts.compact) updatePreviewReadingProgress(p, totalPages);
 };
 const getBasePageWidth = () => {
 const avail = (viewportEl.clientWidth || 340) - 24;
@@ -2209,6 +2210,8 @@ const pNotesBox = document.getElementById('previewInlineNotes');
 if (pNotesBox) pNotesBox.classList.add('hidden');
 const pSyncBar = document.getElementById('previewAudioSyncBar');
 if (pSyncBar) pSyncBar.classList.add('hidden');
+const pProgBar = document.getElementById('previewReadProgressBar');
+if (pProgBar) pProgBar.classList.add('hidden');
 previewAutoSyncActive = false;
 closeModal('previewModal');
 if (currentSubject && (currentTab === 'files' || currentTab === 'recordings')) renderSubjectLists();
@@ -2575,6 +2578,7 @@ if (audioClipsMap[s].length !== before) clipsChanged = true;
 });
 if (clipsChanged) saveAudioClipsState();
 if (slideAudioLinksMap[id]) { delete slideAudioLinksMap[id]; saveSlideAudioLinksState(); }
+if (pinnedItemIds.includes(id)) { pinnedItemIds = pinnedItemIds.filter(x => x !== id); savePinnedItemsState(); renderPinnedItemsBar(); }
 await refreshLocalData();
 refreshSearchIfActive();
 showToast('تم الحذف');
@@ -2917,4 +2921,17 @@ box.innerHTML = `
           }).join('')}
         </div>
       `;
+}
+
+function updatePreviewReadingProgress(page, total) {
+const bar = document.getElementById('previewReadProgressBar');
+const fill = document.getElementById('previewReadProgressFill');
+if (!bar || !fill) return;
+if (!total || total <= 1) {
+bar.classList.add('hidden');
+return;
+}
+bar.classList.remove('hidden');
+const pct = Math.max(2, Math.min(100, Math.round((page / total) * 100)));
+fill.style.width = pct + '%';
 }
