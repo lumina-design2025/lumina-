@@ -1,0 +1,154 @@
+{
+  "title": "L26: Development of Tongue, Face, and Palate",
+  "subject": "Head and Neck Embryology / Anatomy",
+  "lecturer": "Dr. Rasha Abdelaziz Abd Ellatif",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "Which V-shaped groove divides the mucous membrane on the dorsum of the adult tongue into the anterior 2/3 and posterior 1/3?",
+      "options": [
+        "A) Nasolacrimal groove",
+        "B) Sulcus terminalis",
+        "C) Incisive foramen",
+        "D) Cervical sinus",
+        "E) Foramen cecum"
+      ],
+      "correct_answer": "B) Sulcus terminalis",
+      "explanation": "The dorsum of the adult tongue is divided by the V-shaped sulcus terminalis into the anterior 2/3 (body) and posterior 1/3 (root), which have different embryonic origins and nerve supplies."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which embryonic facial processes fuse across the midline to form the lower lip and lower jaw?",
+      "options": [
+        "A) Frontonasal prominences",
+        "B) Maxillary processes",
+        "C) Mandibular processes",
+        "D) Lateral nasal processes",
+        "E) Medial nasal processes"
+      ],
+      "correct_answer": "C) Mandibular processes",
+      "explanation": "The two mandibular processes of the first pharyngeal arches approach each other in the midline inferior to the stomodeum and fuse to form the lower jaw and lower lip."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "From which embryonic structures do the muscles of the tongue develop, and which nerve do they carry with them during migration?",
+      "options": [
+        "A) 1st pharyngeal arch — Mandibular nerve",
+        "B) 2nd pharyngeal arch — Facial nerve",
+        "C) 3rd pharyngeal arch — Glossopharyngeal nerve",
+        "D) Occipital myotomes — Hypoglossal nerve",
+        "E) Preotic somites — Vagus nerve"
+      ],
+      "correct_answer": "D) Occipital myotomes — Hypoglossal nerve",
+      "explanation": "The tongue muscles develop bilaterally from the occipital myotomes, which migrate ventrally around the side wall of the pharynx into the tongue while carrying their nerve supply, the hypoglossal nerve."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which three components are formed by the intermaxillary segment?",
+      "options": [
+        "A) Lower lip, cheeks, and secondary palate",
+        "B) Philtrum of the upper lip, median upper jaw carrying the four incisor teeth, and the triangular primary palate",
+        "C) Alae of the nose, bridge of the nose, and uvula",
+        "D) Lateral portion of the upper lip, primary palate, and nasolacrimal duct",
+        "E) Forehead, cheeks, and secondary palate"
+      ],
+      "correct_answer": "B) Philtrum of the upper lip, median upper jaw carrying the four incisor teeth, and the triangular primary palate",
+      "explanation": "The intermaxillary segment (from fused medial nasal processes) has a labial component (philtrum), an upper jaw component (carrying the four incisor teeth), and a palatal component (triangular primary palate)."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "In adults, which midline landmark marks the boundary between the primary palate and the secondary palate?",
+      "options": [
+        "A) Foramen cecum",
+        "B) Uvula",
+        "C) Incisive foramen",
+        "D) Sulcus terminalis",
+        "E) Stomodeum"
+      ],
+      "correct_answer": "C) Incisive foramen",
+      "explanation": "Anteriorly, the fused palatine shelves (secondary palate) fuse with the primary palate, and the incisive foramen serves as the midline landmark between them in adults."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Why does the second pharyngeal arch make no contribution to the mucosa of the definitive adult tongue?",
+      "options": [
+        "A) It degenerates completely before the 4th week of development",
+        "B) The lateral lingual swellings overgrow it and push it into the larynx",
+        "C) The hypobranchial eminence (copula) of the 3rd and 4th arches overgrows and eliminates any contribution of the 2nd arch",
+        "D) The tuberculum impar fuses directly with the epiglottal swelling",
+        "E) The occipital myotomes replace the 2nd arch mucosa during migration"
+      ],
+      "correct_answer": "C) The hypobranchial eminence (copula) of the 3rd and 4th arches overgrows and eliminates any contribution of the 2nd arch",
+      "explanation": "As the tongue develops, the hypobranchial eminence (from the 3rd and 4th arches) overgrows and eliminates any contribution from the 2nd pharyngeal arch in the definitive adult tongue."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Which sequence accurately describes the formation of the nasolacrimal duct?",
+      "options": [
+        "A) Ectoderm in the floor of the nasolacrimal groove forms a solid epithelial cord, detaches, processes fuse over it, and the cord canalizes",
+        "B) Endoderm of the 1st pharyngeal pouch invaginates between the maxillary and mandibular processes",
+        "C) Mesenchyme of the frontonasal process hollows out before the nasal placodes appear",
+        "D) The lateral nasal process fuses with the medial nasal process and traps a hollow tube from the start",
+        "E) The palatine shelves fail to ascend, leaving a duct that connects the eye to the oral cavity"
+      ],
+      "correct_answer": "A) Ectoderm in the floor of the nasolacrimal groove forms a solid epithelial cord, detaches, processes fuse over it, and the cord canalizes",
+      "explanation": "The ectoderm in the floor of the nasolacrimal groove forms a solid epithelial cord that detaches from the overlying ectoderm; the maxillary and lateral nasal processes then fuse, and the cord canalizes to form the nasolacrimal duct."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "Which statement correctly describes the timing and direction of fusion of the secondary palate?",
+      "options": [
+        "A) Appears in the 5th week; ascends in the 6th week; fuses from posterior to anterior",
+        "B) Appears in the 6th week; ascends horizontally in the 7th week; fuses from anterior to posterior so the uvula forms last",
+        "C) Appears in the 7th week; descends obliquely in the 8th week; fuses from posterior to anterior",
+        "D) Appears in the 4th week; fuses simultaneously along the entire midline before the tongue forms",
+        "E) Appears in the 6th week; ascends vertically in the 7th week; fuses from the incisive foramen toward the philtrum"
+      ],
+      "correct_answer": "B) Appears in the 6th week; ascends horizontally in the 7th week; fuses from anterior to posterior so the uvula forms last",
+      "explanation": "The palatine shelves appear in the 6th week, ascend to a horizontal position above the tongue in the 7th week, and fuse from anterior to posterior so that the uvula is the last structure to form."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A newborn is diagnosed with an oblique facial cleft where a cleft lip extends upward to the medial margin of the orbit. Failure of fusion between which two facial processes caused this anomaly?",
+      "options": [
+        "A) Both medial nasal processes",
+        "B) Maxillary process and medial nasal process",
+        "C) Maxillary process and lateral nasal process",
+        "D) Both mandibular processes",
+        "E) Maxillary process and mandibular process"
+      ],
+      "correct_answer": "C) Maxillary process and lateral nasal process",
+      "explanation": "An oblique facial cleft extends from the lip to the medial margin of the orbit and results from failure of the maxillary process to fuse with the lateral nasal process."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "An infant presents with a split involving the tip and anterior two-thirds of the tongue (bifid tongue), and separately a clinician checks the sensory innervation of that same anterior two-thirds. Which embryological failure caused the anomaly, and which nerve supplies general sensation to this region?",
+      "options": [
+        "A) Failure of the hypobranchial eminence to fuse; glossopharyngeal nerve",
+        "B) Failure of the lateral lingual swellings of the 1st pharyngeal arches to fuse in the midline; lingual branch of the mandibular nerve",
+        "C) Short frenulum tethering the tongue to the floor of the mouth; hypoglossal nerve",
+        "D) Failure of the tuberculum impar to degenerate; superior laryngeal nerve",
+        "E) Incomplete fusion of the mandibular processes; facial nerve"
+      ],
+      "correct_answer": "B) Failure of the lateral lingual swellings of the 1st pharyngeal arches to fuse in the midline; lingual branch of the mandibular nerve",
+      "explanation": "Bifid tongue results from failure of the lateral lingual swellings (from the 1st pharyngeal arches) to fuse in the midline, and the anterior 2/3 of the tongue is supplied by the lingual branch of the mandibular nerve (nerve of the 1st arch)."
+    }
+  ]
+}

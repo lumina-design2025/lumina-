@@ -1,0 +1,154 @@
+{
+  "title": "L25: Pharyngeal Arches (Branchial Apparatus)",
+  "subject": "Head and Neck Embryology / Anatomy",
+  "lecturer": "Dr. Rasha Abdelaziz Abd Ellatif",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "question": "During which week of intrauterine life does the middle mesodermal layer segment anteroposteriorly into 6 pharyngeal (branchial) arches on each side?",
+      "options": [
+        "A) 3rd week",
+        "B) 4th week",
+        "C) 5th week",
+        "D) 6th week",
+        "E) 7th week"
+      ],
+      "correct_answer": "C) 5th week",
+      "explanation": "In the 4th week the neck is not yet formed, and in the 5th week the middle mesodermal layer segments anteroposteriorly on each side into 6 pharyngeal arches."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "question": "Which cranial nerve supplies the muscles derived from the second pharyngeal (hyoid) arch?",
+      "options": [
+        "A) Mandibular nerve (V3)",
+        "B) Facial nerve (VII)",
+        "C) Glossopharyngeal nerve (IX)",
+        "D) Superior laryngeal nerve (X)",
+        "E) Recurrent laryngeal nerve (X)"
+      ],
+      "correct_answer": "B) Facial nerve (VII)",
+      "explanation": "The nerve of the second pharyngeal (hyoid) arch is the facial nerve, which supplies the muscles of facial expression, posterior belly of digastric, stylohyoid, and stapedius."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "question": "Which of the following skeletal structures is derived from the first pharyngeal arch?",
+      "options": [
+        "A) Stapes",
+        "B) Styloid process of the temporal bone",
+        "C) Stylohyoid ligament",
+        "D) Sphenomandibular ligament",
+        "E) Lesser cornu of the hyoid bone"
+      ],
+      "correct_answer": "D) Sphenomandibular ligament",
+      "explanation": "The skeletal derivatives of the first arch include the malleus, incus, sphenomandibular ligament, and mandible (around Meckel's cartilage), whereas the other choices are second-arch derivatives."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "question": "Which single muscle is derived from the third pharyngeal arch?",
+      "options": [
+        "A) Stylohyoid",
+        "B) Stylopharyngeus",
+        "C) Mylohyoid",
+        "D) Cricothyroid",
+        "E) Posterior belly of digastric"
+      ],
+      "correct_answer": "B) Stylopharyngeus",
+      "explanation": "The stylopharyngeus is the only muscle that develops from the third pharyngeal arch and is innervated by the glossopharyngeal nerve."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "question": "Which of the following structures develops from the second pharyngeal pouch?",
+      "options": [
+        "A) Auditory (Eustachian) tube",
+        "B) Palatine tonsils and tonsillar fossa",
+        "C) Inferior parathyroid gland",
+        "D) Superior parathyroid gland",
+        "E) Thymus"
+      ],
+      "correct_answer": "B) Palatine tonsils and tonsillar fossa",
+      "explanation": "The second pharyngeal pouch forms the palatine tonsils and tonsillar fossa, while the 1st forms the middle ear structures, the 3rd forms the inferior parathyroid and thymus, and the 4th forms the superior parathyroid and ultimobranchial body."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "question": "Which of the following correctly pairs a pharyngeal arch with one of its muscular derivatives and its nerve supply?",
+      "options": [
+        "A) 1st arch — Levator palati — Mandibular nerve",
+        "B) 2nd arch — Tensor tympani — Facial nerve",
+        "C) 4th arch — Cricothyroid — Superior laryngeal nerve",
+        "D) 6th arch — Constrictors of the pharynx — Recurrent laryngeal nerve",
+        "E) 1st arch — Posterior belly of digastric — Mandibular nerve"
+      ],
+      "correct_answer": "C) 4th arch — Cricothyroid — Superior laryngeal nerve",
+      "explanation": "The fourth pharyngeal arch gives rise to the cricothyroid, levator palati, and pharyngeal constrictors, all supplied by the superior laryngeal branch of the vagus nerve."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "question": "Which statement accurately describes the embryonic fate of the dorsal and ventral wings of the third and fourth pharyngeal pouches?",
+      "options": [
+        "A) 3rd pouch dorsal wing forms the superior parathyroid; 4th pouch dorsal wing forms the inferior parathyroid",
+        "B) 3rd pouch ventral wing forms the ultimobranchial body; 4th pouch ventral wing forms the main thymus",
+        "C) 3rd pouch dorsal wing forms the inferior parathyroid; 4th pouch ventral wing forms the ultimobranchial body and rudimentary thymus",
+        "D) 3rd pouch dorsal wing forms the thymus; 4th pouch dorsal wing forms the ultimobranchial body",
+        "E) 4th pouch dorsal wing migrates below the 3rd pouch dorsal wing to form the inferior parathyroid"
+      ],
+      "correct_answer": "C) 3rd pouch dorsal wing forms the inferior parathyroid; 4th pouch ventral wing forms the ultimobranchial body and rudimentary thymus",
+      "explanation": "The 3rd pouch forms the inferior parathyroid (dorsal wing) and thymus (ventral wing), while the 4th pouch forms the superior parathyroid (dorsal wing) and the ultimobranchial body plus a rudimentary thymus (ventral wing)."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "question": "How is the external auditory meatus formed, and how many surface elevations contribute to the pinna from the first and second arches respectively?",
+      "options": [
+        "A) Ventral part of 1st cleft; 2 from 1st arch and 4 from 2nd arch",
+        "B) Dorsal part of 1st cleft; 3 from 1st arch and 3 from 2nd arch",
+        "C) Dorsal part of 2nd cleft; 3 from 1st arch and 3 from 2nd arch",
+        "D) Cervical sinus obliteration; 4 from 1st arch and 2 from 2nd arch",
+        "E) 1st pharyngeal pouch; 3 from 1st arch and 3 from 2nd arch"
+      ],
+      "correct_answer": "B) Dorsal part of 1st cleft; 3 from 1st arch and 3 from 2nd arch",
+      "explanation": "The dorsal part of the 1st pharyngeal cleft penetrates the mesenchyme to form the external auditory meatus, and the pinna develops from 6 surface elevations (3 from the 1st arch and 3 from the 2nd arch)."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "question": "A newborn presents with a lateral neck cyst resulting from failure of obliteration of the cervical sinus. Which embryonic event normally buries the 2nd, 3rd, and 4th pharyngeal clefts to create this temporary sinus?",
+      "options": [
+        "A) Inferior overgrowth of the 1st pharyngeal arch over the stomodeum",
+        "B) Superior migration of the 4th and 6th arches to form laryngeal cartilages",
+        "C) Enlargement and inferior growth of the 2nd pharyngeal arch in the neck",
+        "D) Anterior fusion of the medial nasal and maxillary processes",
+        "E) Degeneration of the ultimobranchial body within the developing thyroid"
+      ],
+      "correct_answer": "C) Enlargement and inferior growth of the 2nd pharyngeal arch in the neck",
+      "explanation": "Normally, the 2nd pharyngeal arch enlarges and grows inferiorly in the neck, burying the 2nd, 3rd, and 4th clefts to form the ectoderm-lined cervical sinus, which subsequently obliterates by fusion of its walls."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "question": "During a thyroidectomy, a surgeon searches for the parathyroid glands on the posterior surface of the thyroid gland. Embryologically, why is the parathyroid gland derived from the 4th pouch located at a higher level than the one derived from the 3rd pouch?",
+      "options": [
+        "A) Because the 3rd pouch lies superior to the 4th pouch in the embryo and does not migrate",
+        "B) Because the 4th pouch superior parathyroid migrates caudally with the thyroid gland and adheres higher than the inferior parathyroid derived from the 3rd pouch",
+        "C) Because the ultimobranchial body pushes the 4th pouch superiorly toward the middle ear",
+        "D) Because the 3rd pouch dorsal wing degenerates and is replaced by the 2nd pouch",
+        "E) Because the superior parathyroid develops from the 1st pharyngeal pouch alongside the Eustachian tube"
+      ],
+      "correct_answer": "B) Because the 4th pouch superior parathyroid migrates caudally with the thyroid gland and adheres higher than the inferior parathyroid derived from the 3rd pouch",
+      "explanation": "The superior parathyroid (from the 4th pouch) loses connection with the pharyngeal wall, migrates caudally with the thyroid gland, and adheres to its posterior surface at a higher level than the inferior parathyroid (from the 3rd pouch)."
+    }
+  ]
+}
