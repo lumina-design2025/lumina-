@@ -1,0 +1,163 @@
+{
+  "exam_title": "Physiology of Taste - Lecture Exam",
+  "source_lecture": "4-Prof. Khaled Abdel-Sater- taste.pdf",
+  "total_questions": 10,
+  "difficulty_distribution": {
+    "Easy": 2,
+    "Medium": 3,
+    "Hard": 3,
+    "Higher-Order Thinking": 2
+  },
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "topic": "Taste Receptor Organ",
+      "question": "Approximately how many taste buds are present in an average adult human?",
+      "options": [
+        "A) 1,000",
+        "B) 5,000",
+        "C) 10,000",
+        "D) 50,000",
+        "E) 100,000"
+      ],
+      "correct_answer": "C) 10,000",
+      "explanation": "The lecture states that adults have approximately 10,000 taste buds, with higher numbers in children that decline with aging."
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "topic": "Papillae and Taste Bud Distribution",
+      "question": "Which type of lingual papillae covers most of the anterior dorsal surface of the tongue but does NOT contain any taste buds?",
+      "options": [
+        "A) Circumvallate papillae",
+        "B) Foliate papillae",
+        "C) Fungiform papillae",
+        "D) Filiform papillae",
+        "E) Vallate papillae"
+      ],
+      "correct_answer": "D) Filiform papillae",
+      "explanation": "Filiform papillae are numerous, small, conical papillae on the anterior dorsal surface that lack taste buds."
+    },
+    {
+      "id": 3,
+      "difficulty": "Medium",
+      "topic": "Types of Cells in a Taste Bud",
+      "question": "Which cell type inside a taste bud functions as an undifferentiated basal/stem cell that proliferates and differentiates into new taste cells every 10–14 days?",
+      "options": [
+        "A) Type I cell",
+        "B) Type II cell",
+        "C) Type III cell",
+        "D) Type IV cell",
+        "E) Glial-like supporting cell"
+      ],
+      "correct_answer": "D) Type IV cell",
+      "explanation": "Type IV cells are undifferentiated progenitor (basal/stem) cells at the base of the taste bud that replace worn-out taste cells."
+    },
+    {
+      "id": 4,
+      "difficulty": "Medium",
+      "topic": "Taste Regions on the Tongue",
+      "question": "According to the lecture's tongue taste map, which primary taste modality is most strongly associated with the sides of the tongue?",
+      "options": [
+        "A) Sweet",
+        "B) Sour",
+        "C) Bitter",
+        "D) Salt",
+        "E) Umami"
+      ],
+      "correct_answer": "B) Sour",
+      "explanation": "The lecture maps sour taste to the sides of the tongue, sweet to the tip, salt to the dorsum, and bitter to the posterior tongue."
+    },
+    {
+      "id": 5,
+      "difficulty": "Medium",
+      "topic": "Factors Affecting Taste Sensation",
+      "question": "At which temperature range is human taste sensitivity typically greatest?",
+      "options": [
+        "A) 0–10 °C",
+        "B) 10–20 °C",
+        "C) 20–30 °C",
+        "D) 30–40 °C",
+        "E) 50–60 °C"
+      ],
+      "correct_answer": "D) 30–40 °C",
+      "explanation": "The lecture notes that taste sensitivity is often greatest around 30–40 °C."
+    },
+    {
+      "id": 6,
+      "difficulty": "Hard",
+      "topic": "Gustatory Pathway",
+      "question": "Where do the second-order neurons of the gustatory pathway have their cell bodies, and what key event occurs to their axons?",
+      "options": [
+        "A) Posteroventral nucleus of the thalamus; they remain ipsilateral",
+        "B) Nucleus of tractus solitarius; they cross to the opposite side",
+        "C) Superior salivary nucleus; they synapse directly on salivary glands",
+        "D) Geniculate ganglion; they project to the olfactory bulb",
+        "E) Primary gustatory cortex; they terminate in the medulla"
+      ],
+      "correct_answer": "B) Nucleus of tractus solitarius; they cross to the opposite side",
+      "explanation": "Second-order neurons originate in the nucleus of tractus solitarius (NTS) in the brainstem and decussate (cross) to the opposite side before ascending to the thalamus."
+    },
+    {
+      "id": 7,
+      "difficulty": "Hard",
+      "topic": "Taste Reflex",
+      "question": "During food ingestion, the taste reflex increases saliva secretion via impulses traveling directly from the solitary nucleus to which brainstem structures?",
+      "options": [
+        "A) Ventral posteromedial (VPM) thalamic nuclei",
+        "B) Superior and inferior salivary nuclei",
+        "C) Insula and frontal gustatory cortex",
+        "D) Olfactory bulb and piriform cortex",
+        "E) Dorsal column nuclei"
+      ],
+      "correct_answer": "B) Superior and inferior salivary nuclei",
+      "explanation": "In the taste reflex, impulses travel from the solitary nucleus directly to the superior and inferior salivary nuclei to stimulate the salivary glands."
+    },
+    {
+      "id": 8,
+      "difficulty": "Hard",
+      "topic": "Disorders of Taste Sensation",
+      "question": "Which of the following correctly pairs a taste disorder with its definition and a cause listed in the lecture?",
+      "options": [
+        "A) Ageusia — decrease of taste sensation; caused by genetics",
+        "B) Hypogeusia — complete loss of taste; caused by captopril and penicillamine",
+        "C) Dysgeusia — disturbance of taste sensation; caused by brain lesions",
+        "D) Ageusia — disturbance of taste sensation; caused by brain lesions",
+        "E) Hypogeusia — disturbance of taste sensation; caused by cranial nerve lesions"
+      ],
+      "correct_answer": "C) Dysgeusia — disturbance of taste sensation; caused by brain lesions",
+      "explanation": "Dysgeusia is defined as a disturbance of taste sensation caused by brain lesions, whereas ageusia is loss of taste (nerve lesions/drugs like captopril and penicillamine) and hypogeusia is decreased taste (genetics)."
+    },
+    {
+      "id": 9,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Taste Adaptation & Factors Affecting Taste",
+      "question": "A person eats a very sweet dessert and then immediately drinks tea containing their usual amount of sugar, finding that the tea tastes much less sweet than normal. Which mechanism best explains this observation?",
+      "options": [
+        "A) Rapid peripheral destruction of Type II taste receptor cells within minutes",
+        "B) Rapid taste adaptation due to a CNS effect that increases the stimulus threshold",
+        "C) Complete blockage of the circumvallate papillae by salivary mucus",
+        "D) Inhibition of the vagus nerve's innervation to the anterior two-thirds of the tongue",
+        "E) Permanent ageusia induced by high glucose concentration"
+      ],
+      "correct_answer": "B) Rapid taste adaptation due to a CNS effect that increases the stimulus threshold",
+      "explanation": "Taste adaptation occurs rapidly within minutes as the stimulus threshold rises due to a central nervous system (CNS) effect, making subsequent stimuli of the same quality taste weaker."
+    },
+    {
+      "id": 10,
+      "difficulty": "Higher-Order Thinking",
+      "topic": "Integrated Gustatory Pathway & Disorders",
+      "question": "A patient sustains a unilateral lesion selectively affecting the left glossopharyngeal nerve (CN IX). Which of the following clinical findings would you most expect regarding taste sensation?",
+      "options": [
+        "A) Loss of sweet sensation on the tip of the tongue on the right side",
+        "B) Loss of taste sensation on the posterior one-third of the tongue on the left side",
+        "C) Complete loss of all taste sensation from the epiglottis and pharynx bilaterally",
+        "D) Loss of taste sensation exclusively on the anterior two-thirds of the tongue",
+        "E) Distortion of taste perception caused by a primary cortical brain lesion"
+      ],
+      "correct_answer": "B) Loss of taste sensation on the posterior one-third of the tongue on the left side",
+      "explanation": "The glossopharyngeal nerve (CN IX) carries taste fibers (1st-order neurons) from the posterior one-third of the tongue ipsilaterally before reaching the solitary nucleus."
+    }
+  ]
+}
